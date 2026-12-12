@@ -708,6 +708,12 @@
    "shift": "sweep",
    "usd": 4.435,
    "status": "success"
+  },
+  {
+   "at": "2026-12-13T05:36+08:00",
+   "shift": "concerts",
+   "usd": 0.599,
+   "status": "success"
   }
  ]
 }
