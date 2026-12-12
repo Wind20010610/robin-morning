@@ -1,0 +1,160 @@
+{
+  "column": "obituary",
+  "date": "2026-12-13",
+  "status": "update",
+  "form": "reverse",
+  "voice": "eulogist",
+  "title": "《The Notebook》編劇，本來是兒童心理學家",
+  "dek": "Jeremy Leven 85 歲過世。寫劇本之前，他在哈佛、州立醫院和耶魯做的是心理學。",
+  "brief": "美國編劇 Jeremy Leven 在 2026 年 12 月 8 日（美國時間）於紐約過世，85 歲，死因是攝護腺癌，由繼子向 Variety 證實。他寫過《The Notebook》和《The Legend of Bagger Vance》，在那之前是哈佛和耶魯的兒童心理研究者。今天可以從這些電影和他 1980 年的小說《Creator》遇見他。",
+  "topic_key": "obituary:leven-2026",
+  "updated_at": "2026-12-13T05:33:11+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f0",
+    "kind": "artwork",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Alexandre-%C3%89variste_Fragonard_-_Don_Juan_and_the_Statute_of_the_Commander_-_WGA8046.jpg/500px-Alexandre-%C3%89variste_Fragonard_-_Don_Juan_and_the_Statute_of_the_Commander_-_WGA8046.jpg",
+    "width": 500,
+    "height": 621,
+    "alt": "暗色背景的油畫：左邊一名穿褐色上衣、紅褲的男子，一手舉在半空，一手握著短劍，面對右邊一尊穿白色鎧甲、戴插羽頭盔的石像般人物；上方的光裡隱約有幾個朦朧的人影。",
+    "caption": "Alexandre-Évariste Fragonard 畫的〈唐璜與騎士長石像〉（Don Juan and the Statue of the Commander），19 世紀上半，油畫。這是歐洲的唐璜傳說，不是 Leven 的電影劇照；他 1994 年自編自導的《Don Juan DeMarco》，講的是一個相信自己是唐璜的年輕人。",
+    "credit": "Alexandre-Évariste Fragonard（影像：Web Gallery of Art，經 Wikimedia Commons）",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Alexandre-%C3%89variste_Fragonard_-_Don_Juan_and_the_Statute_of_the_Commander_-_WGA8046.jpg",
+    "made": "19 世紀上半"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "**Jeremy Leven** 是美國編劇、導演和小說家，2026 年 12 月 8 日（週二，美國時間）在紐約過世，85 歲。他的繼子 **John Krokidas** 向 Variety 宣布了這件事，死因是**攝護腺癌**。TheWrap 引家人的話，說他是睡夢中走的；這句只有 TheWrap 這樣寫。"
+    },
+    {
+      "type": "p",
+      "text": "編劇就是寫電影劇本的人，名字通常沒有人記得。Leven 寫的是 2004 年的愛情片 **《The Notebook》**，Ryan Gosling 和 Rachel McAdams 主演，講 1940 年代一對相愛的年輕人。片子改編自 Nicholas Sparks 1996 年的小說，預算 2,900 萬美元，全球票房 1 億 2,300 萬美元。Variety 稱它是 21 世紀最受喜愛的愛情片之一。"
+    },
+    {
+      "type": "p",
+      "text": "不過這位編劇不是在片場長大的。Krokidas 說，業界很多人不知道，Leven 在成為電影人之前，已經在**心理學和神經科學**這條路上走了很久。"
+    },
+    {
+      "type": "h",
+      "text": "先走的是心理學這條路"
+    },
+    {
+      "type": "p",
+      "text": "Leven 1941 年 8 月 16 日生在印第安納州 South Bend，後來在紐約州長大。他讀馬里蘭州 Annapolis 的 **St. John's College**，在那裡愛上戲劇；同時也迷心理學，後來成為哈佛的兒童心理學研究助理。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/McDowell_Hall%2C_St._John%27s_College%2C_Annapolis%2C_Maryland.jpg/500px-McDowell_Hall%2C_St._John%27s_College%2C_Annapolis%2C_Maryland.jpg",
+      "width": 500,
+      "height": 331,
+      "alt": "晴朗天空下的紅磚建築，白色圓頂小塔樓，門廊有白色柱子，前方是草坪和幾棵葉子還沒長出來的大樹。",
+      "caption": "馬里蘭州 Annapolis 的 St. John's College 麥克道爾樓（McDowell Hall）。Leven 在這所學校讀書，並在這裡愛上戲劇。這不是他在學時的照片，拍攝約 2005 年。",
+      "credit": "Doukinosakura（Wikimedia Commons）",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:McDowell_Hall,_St._John%27s_College,_Annapolis,_Maryland.jpg",
+      "made": "約 2005（攝影）"
+    },
+    {
+      "type": "p",
+      "text": "在哈佛的時候，他和人共同創辦了一個政治諷刺的即興劇團，叫 **The Proposition**，劇本和導演也是他。這個劇團 1968 年到 1978 年在麻州 Cambridge 和紐約外百老匯演出，演員有 Jane Curtin、Josh Mostel、Fred Grandy。"
+    },
+    {
+      "type": "p",
+      "text": "再來，他到麻州的 Northampton State Hospital 當心理學家，然後進了康乃狄克大學與**耶魯醫學院**的 M.D./Ph.D. 聯合學程，成為耶魯兒童研究中心的研究員。Hollywood Reporter 的說法是：一邊拚學術、一邊養家的經濟壓力，把他拉回了寫作。"
+    },
+    {
+      "type": "h",
+      "text": "兩本小說，然後是電影"
+    },
+    {
+      "type": "p",
+      "text": "1980 年他出版小說 **《Creator》**，寫一位科學家想用複製讓過世的妻子復活。1982 年又出了一本，書名長得驚人：《Satan, His Psychotherapy and Cure by the Unfortunate Dr. Kassler, J.S.P.S.》，寫一位精神科醫師被派去治療魔鬼。兩本都是暢銷書。《Creator》1985 年拍成同名電影，Peter O'Toole 和 Mariel Hemingway 主演；Variety 把這一年算成他進電影圈的開始。"
+    },
+    {
+      "type": "p",
+      "text": "1994 年，他第一次當導演，片名是 **《Don Juan DeMarco》**（各報寫 1994 年）。Marlon Brando 演一位精神科醫師，他的生活和婚姻，被一位年輕病人改變。這位病人由 Johnny Depp 演，相信自己是世上最偉大的情人。劇本有一部分改編自 Leven 自己的短篇小說。他的傳記說，對人腦的好奇貫穿他所有的電影工作，最明顯的就是這一部。"
+    },
+    {
+      "type": "p",
+      "text": "後面的名單很長。2000 年的 **《The Legend of Bagger Vance》** 是高爾夫球題材，Robert Redford 導演，Matt Damon 和 Will Smith 主演。2003 年他為 Rob Reiner 寫了原創劇本《Alex & Emma》。2009 年的《My Sister's Keeper》他和導演 Nick Cassavetes 合寫。2013 年他自編自導浪漫喜劇《Girl on a Bicycle》，Deadline 說這是他最近一部掛名作品。"
+    },
+    {
+      "type": "h",
+      "text": "讓人哭，又不能讓人發現他在讓人哭"
+    },
+    {
+      "type": "p",
+      "text": "Rolling Stone 引過他談《The Notebook》的話，沒寫是什麼時候、在哪裡說的。他講的是這類電影最難的地方："
+    },
+    {
+      "type": "quote",
+      "text": "最難的是讓它真實，而不是甜膩。這裡要有一點障眼法：你一邊拉動觀眾的情緒，一邊不能讓他們發現你在拉，他們才不會覺得被操弄……你還是讓他們在最後哭，但他們哭的是真實的東西。讓觀眾哭不難，要讓他們因為這件事和自己有關而哭，那才難。",
+      "cite": "Jeremy Leven 談寫《The Notebook》，Rolling Stone 引述，時間與場合來源未寫（本文自譯）",
+      "original": "The biggest challenge is to make it real, not to make it sacchrine. There's a slight of hand while you're pulling the audience's strings not to let them know, so they don't feel like you're pulling their strings. ... You still get them to cry at the end, but they're crying over something that's real. It's not hard to get an audience to cry, but to get them to cry because it resonates with them—that's hard."
+    },
+    {
+      "type": "p",
+      "text": "原作者 Sparks 在他過世後的那個週四，於社群貼文寫道，他記得讀 Leven 的劇本草稿時，很興奮，因為 Leven 抓到了 Noah 和 Allie 那種**長久的愛情**。他還說：「Jeremy 是很出色的作家，我會一直感謝他在這個故事搬上銀幕時扮演的重要角色。」"
+    },
+    {
+      "type": "h",
+      "text": "今天去哪裡遇見他"
+    },
+    {
+      "type": "p",
+      "text": "想看他的作品，有四個起點：**《The Notebook》**（2004）、**《Don Juan DeMarco》**（1994）、**《The Legend of Bagger Vance》**（2000），以及小說 **《Creator》**（1980）。這些片子現在在哪個平台，來源沒寫，要自己查。如果想看心理學怎麼走進他的電影，從 Brando 演精神科醫師的《Don Juan DeMarco》開始。"
+    },
+    {
+      "type": "p",
+      "text": "他的妻子 Roberta Danza 是家庭治療師，兩人結婚 41 年，她 2017 年過世。Leven 有五個孩子。"
+    },
+    {
+      "type": "p",
+      "text": "Krokidas 對 Variety 說，學界的成就再多，Leven 最後還是認為，替電影寫東西是世上最好的工作。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Jeremy Leven, 'The Notebook' and 'My Sister's Keeper' Screenwriter, Dies at 85",
+      "publisher": "Variety",
+      "date": "2026-12-08",
+      "url": "https://variety.com/2026/film/people-news/jeremy-leven-dead-the-notebook-screenwriter-1236969685/",
+      "note": "全文讀過；死訊由繼子 John Krokidas 向 Variety 證實、死因攝護腺癌、紐約、學歷與作品"
+    },
+    {
+      "title": "Jeremy Leven, Screenwriter of 'The Notebook,' Dead at 85",
+      "publisher": "Rolling Stone",
+      "date": "2026-12-09",
+      "url": "https://www.rollingstone.com/tv-movies/tv-movie-news/jeremy-leven-the-notebook-screenwriter-obituary-1235672681/",
+      "note": "全文讀過；兩本小說與改編年份、Leven 談《The Notebook》的引文"
+    },
+    {
+      "title": "Jeremy Leven Dead: 'The Notebook,' 'Don Juan DeMarco' Screenwriter Was 85",
+      "publisher": "The Hollywood Reporter",
+      "date": "2026-12-08",
+      "url": "https://www.hollywoodreporter.com/movies/movie-news/jeremy-leven-dead-notebook-don-juan-demarco-sisters-keeper-1236772706/",
+      "note": "全文讀過；The Proposition 劇團、耶魯、《The Notebook》票房、各片年份"
+    },
+    {
+      "title": "Jeremy Leven Dead: 'The Notebook' Screenwriter Was 85",
+      "publisher": "Deadline",
+      "date": "2026-12-09",
+      "url": "https://deadline.com/2026/12/jeremy-leven-dead-1237245432/",
+      "note": "全文讀過；12 月 8 日、《Don Juan DeMarco》劇本取材自他的短篇、遺族"
+    },
+    {
+      "title": "Jeremy Leven, 'The Notebook' Screenwriter, Dies at 85",
+      "publisher": "TheWrap",
+      "date": "2026-12-10",
+      "url": "https://www.thewrap.com/creative-content/movies/jeremy-leven-dead-the-notebook-screenwriter/",
+      "note": "全文讀過；家人說他睡夢中過世、Krokidas 與 Nicholas Sparks 的話"
+    }
+  ]
+}
