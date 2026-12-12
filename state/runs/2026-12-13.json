@@ -25,5 +25,10 @@
       "news"
     ],
     "note": "比賽夜初稿，未派試讀（football）；精簡：wildcard"
+  },
+  "concerts": {
+    "finished_at": "2026-12-13T05:36:43+08:00",
+    "missing": [],
+    "note": "新增 0、更新 0；補查做完（tanart 連線無回應）；歷史上的今天 1937；芝加哥（高雄）不收"
   }
 }
