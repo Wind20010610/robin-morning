@@ -1,11 +1,11 @@
 {
   "column": "football",
   "date": "2026-12-13",
-  "title": "巴薩在馬拉加半場就 3–0，下半場還在踢",
-  "dek": "截至台灣時間 02:47，下半場第 54 分鐘，巴薩 3–0 領先，比賽進行中。Fermín López 兩球，Raphinha 補時罰進十二碼。",
-  "brief": "巴薩在馬拉加作客，截至台灣時間 02:47（下半場 54 分鐘）3–0 領先，比賽進行中，最終結果由下一期補報。進球是 Fermín López 兩球、Raphinha 一記十二碼，全在上半場。下一場是國王盃，台灣時間 12 月 16 日（週三）04:00 作客 Real Zaragoza。",
+  "title": "馬拉加 0–6 巴薩，半場就收工了",
+  "dek": "西甲墊底、一場沒贏的馬拉加，被巴薩灌了六球。Gabriel Jesus 在巴薩第一次梅開二度，下一場是週三凌晨的國王盃。",
+  "brief": "巴薩今天凌晨作客墊底的馬拉加，6–0 大勝，半場 3–0，Fermín López 與 Gabriel Jesus 各進兩球，Raphinha 和 Adeyemi 各一球。巴薩 17 場 48 分，領先 Real Madrid 11 分，傷兵名單沒有新增。下一場是台灣時間 12 月 16 日（週三）凌晨 04:00 的國王盃，作客 Real Zaragoza。",
   "topic_key": "football:2026-12-13",
-  "updated_at": "2026-12-13T02:50:55+08:00",
+  "updated_at": "2026-12-13T05:31:00+08:00",
   "form": "argument",
   "voice": "fan",
   "spoiler": null,
@@ -20,53 +20,57 @@
   "hero": {
     "id": "hero",
     "kind": "photo",
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Dani_Olmo_France_v_Spain_7.24.26-199.jpg/1280px-Dani_Olmo_France_v_Spain_7.24.26-199.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Jules_Kounde_France_v_Spain_7.24.26-253.jpg/1280px-Jules_Kounde_France_v_Spain_7.24.26-253.jpg",
     "width": 1280,
     "height": 853,
-    "alt": "一名金白短髮的男子穿著白底酒紅滾邊、背號 10 的西班牙隊球衣，在草地上轉身看向左前方，後方有一名穿藍色 11 號球衣的對手，看台模糊。",
-    "caption": "Dani Olmo（巴薩中場，今晚先發），Bryan Berlin 拍攝，Commons 標示拍攝時間 2026 年 7 月 14 日，場合是世界盃法國對西班牙（Commons 說明）。資料照片，非當日比賽畫面。",
+    "alt": "一名綁著髮辮的球員穿著深藍色、背號 5 的法國隊球衣，單腳離地，右腳向前踢球，球在他右前方；後方有兩名穿白底酒紅短褲球衣的對手，看台坐滿觀眾。",
+    "caption": "Jules Koundé（巴薩右後衛，馬拉加一戰先發，賽後獲 Flick 點名稱讚），Bryan Berlin 拍攝，Commons 標示拍攝時間 2026 年 7 月 14 日，場合是世界盃法國對西班牙（Commons 說明）。資料照片，非當日比賽畫面。",
     "credit": "Bryan Berlin／Wikimedia Commons",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Dani_Olmo_France_v_Spain_7.24.26-199.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jules_Kounde_France_v_Spain_7.24.26-253.jpg",
     "made": "2026"
   },
   "body": [
     {
       "type": "p",
-      "text": "截至台灣時間 12 月 13 日凌晨 02:47，巴薩在馬拉加 3–0 領先，**比賽進行中**，下半場踢到第 54 分鐘。三球全在上半場進，下半場到目前沒有新進球。頭圖是今晚先發左中場的 Dani Olmo，他目前沒有進球。"
+      "text": "社長，先講結果：**巴薩今天凌晨在馬拉加 6–0 大勝**。這是西甲第 17 輪，台灣時間 01:30 開球，半場 3–0，下半場又進三球。"
     },
     {
       "type": "p",
-      "text": "這是西甲的比賽，台灣時間凌晨 01:30 開球，在馬拉加的主場 La Rosaleda 踢。馬拉加這季西甲墊底，15 場 0 勝 5 和 10 敗，只有 5 分。巴薩上次來這個球場是 2018 年 3 月 10 日，贏 2–0。"
+      "text": "馬拉加是安達盧西亞的球隊，這季西甲踢了 16 場，一場都沒贏，積 5 分，墊底。這場一輸，他們聯賽連輸六場。他們本週才和主帥 Juanfran Funes 分手。"
     },
     {
       "type": "p",
-      "text": "再補一個賽前的數字：巴薩這季西甲客場 7 戰 7 勝，馬拉加主場 7 戰 0 勝。這是照上一期的積分榜算的，今晚到目前為止，這個紀錄還沒被打破。"
-    },
-    {
-      "type": "p",
-      "text": "這篇寫到 02:47 為止，終場結果由下一期補報。你早上讀到的時候，比賽多半已經踢完，比分可能不同，一切以終場為準。巴薩賽前 16 場贏 15 場，45 分排榜首，領先第 2 名 Real Madrid 8 分。Yamal、Pedri、De Jong 等六人因傷缺陣。"
+      "text": "巴薩這邊，西甲七連勝，各賽事十連勝。17 場打完是 16 勝 0 和 1 敗，48 分，領先第二名 Real Madrid 11 分。Real Madrid 還少踢一場，台灣時間週一凌晨 04:00 在自己主場踢 Osasuna，他們要是贏了，差距就縮成 8 分。"
     },
     {
       "type": "h",
-      "text": "巴薩：上半場三球"
+      "text": "巴薩"
     },
     {
       "type": "p",
-      "text": "第 15 分鐘，Raphinha 傳球，**Fermín López** 在禁區中央右腳射門，球進球門上方中間，1–0。"
+      "text": "先看進球。第 15 分鐘，Fermín López 先開紀錄，Raphinha 有助攻。Fermín 是安達盧西亞人，官網說這球是在他的故鄉進的。第 33 分鐘，Gerard Martín 頭球把球回傳到球門前，Fermín 沒人盯，也用頭球頂進，2–0。"
     },
     {
       "type": "p",
-      "text": "第 33 分鐘，Gerard Martín 頭球傳中，Fermín López 在近距離再用頭球頂進左下角，2–0。Fermín López 是 2003 年 5 月出生的西班牙中場，今晚一腳一頭，進了兩球。Gerard Martín 是 24 歲的左後衛，這球是他從左路傳中製造的。"
+      "text": "上半場補時第 4 分鐘，Adeyemi 在禁區被馬拉加門將 Alfonso Herrero 放倒，裁判判十二碼，Raphinha 主罰進球，3–0。這是他本季西甲第 22 球，現在是西甲射手榜第一。Herrero 其實撲得不差，上半場連續擋下 Olmo 和 Gordon 的射門，全場撲了 5 次。可是巴薩射門 21 次，12 次射正，馬拉加只有 7 次，2 次射正。"
     },
     {
       "type": "p",
-      "text": "接著是上半場補時。第 2 分鐘，右路的 Karim Adeyemi 在禁區被犯規，馬拉加門將 Alfonso Herrero 吃黃牌，巴薩得到十二碼。巴西前鋒 **Raphinha** 補時第 4 分鐘左腳射向左下角，3–0。他今晚一個助攻、一個進球。這一腳之後一分鐘，上半場結束，巴薩帶著三球進更衣室。"
+      "text": "下半場馬拉加有一次射門打中門框，Fermín 也有機會完成帽子戲法，一次被 Herrero 擋下，一次遠射偏出。第 58 分鐘 Flick 一口氣換三個人：Cancelo 換下 Fermín，Gabriel Jesus 換下 Gordon，Balde 換下 Eric García。官網特別提到，Flick 把 Cancelo 放在一個不尋常的邊鋒位置。"
+    },
+    {
+      "type": "p",
+      "text": "後面三球，換上場的三個人都有份。第 76 分鐘，Balde 傳給左路的 Cancelo，Cancelo 傳給 Jesus，Jesus 在禁區拿球後一腳怒射入網，4–0。第 80 分鐘，Adeyemi 帶球過人後送出助攻，Jesus 再進一球，5–0。官網說，這是 **Jesus 在巴薩的第一次梅開二度**。第 85 分鐘，Balde 傳球，Adeyemi 一腳直接射門，6–0。Adeyemi 這場自己爭來十二碼，助攻一球，再進一球。"
+    },
+    {
+      "type": "p",
+      "text": "全場控球率巴薩 80.2%，馬拉加 19.8%。巴薩一張黃牌都沒有，馬拉加吃了 4 張，犯規 15 次，巴薩 6 次。Rodri 中場休息被 Marc Bernal 換下，Flick 賽後沒有提傷勢。"
     },
     {
       "type": "table",
-      "title": "上半場結束時的數據（台灣時間 12 月 13 日 02:38 讀取，比賽進行中）",
+      "title": "馬拉加 0–6 巴薩：終場數據（台灣時間 12 月 13 日 05:2x 讀取）",
       "head": [
         "項目",
         "馬拉加",
@@ -74,131 +78,190 @@
       ],
       "rows": [
         [
-          "半場比分",
+          "比分（半場 0–3）",
           "0",
-          "3"
+          "6"
         ],
         [
           "射門（射正）",
-          "3（1）",
-          "11（6）"
+          "7（2）",
+          "21（12）"
         ],
         [
           "控球率",
-          "19.7%",
-          "80.3%"
+          "19.8%",
+          "80.2%"
         ],
         [
           "犯規",
-          "8",
-          "3"
+          "15",
+          "6"
         ],
         [
           "黃牌",
-          "2",
+          "4",
+          "0"
+        ],
+        [
+          "紅牌",
+          "0",
           "0"
         ],
         [
           "進球",
           "—",
-          "Fermín López 15'、33'；Raphinha 45'+4'（十二碼）"
+          "Fermín López 15'、33'；Raphinha 45'+4'（十二碼）；Gabriel Jesus 76'、80'；Karim Adeyemi 85'"
         ]
       ],
-      "caption": "資料：ESPN 比賽紀錄 API（boxscore 與 keyEvents），進球另與 FC Barcelona 官網比賽頁核對。半場數據，下半場還在踢，終場數字會不同。"
+      "caption": "資料：ESPN 比賽紀錄 API（boxscore 與 keyEvents），比分與進球者另與 FC Barcelona 官網比賽頁、LaLiga 官網賽果頁核對。"
     },
     {
       "type": "p",
-      "text": "把上半場的數字攤開來看，也是一面倒：控球率巴薩 80.3%、馬拉加 19.7%，射門 11 比 3，射正 6 比 1。馬拉加犯規 8 次、吃兩張黃牌，第一張是 Rafa Rodríguez 在補時的惡意犯規。巴薩一張黃牌都沒有，截至 02:47 也沒有紅牌。這是上半場結束時的數據，下半場踢下去還會變。"
+      "text": "Flick 賽後在記者會上說的話，官網整理了一批。談整場，他說：「我對球隊的心態很滿意，每個人都拚盡全力。客場 6–0 贏球是很棒的結果。我們必須證明我們是一支很強的球隊。」"
     },
     {
       "type": "p",
-      "text": "中場休息，Marc Bernal 換下 Rodri；馬拉加那邊 Joaquín Muñoz 換下 Dani Lorenzo。巴薩擺 4-3-3，馬拉加擺 4-4-2，前面是 Adrián Niño 和 Chupete 兩個前鋒。巴薩先發是 Joan García 守門，後防 Koundé、Cubarsí、Eric García、Gerard Martín，中場 Rodri、Olmo、Fermín López，前線 Raphinha、Gordon、Adeyemi。板凳上有 Szczesny、Gavi、Gabriel Jesus、Cancelo、Balde 等人。Flick 賽後說了什麼，得等比賽踢完。"
+      "text": "談 Fermín 的兩球，他說：「這兩球幫了我們很多，給了我們信心，最後讓我們拿下一場令人信服的勝利。」談替補，他說：「今天從板凳上場的每個人都表現得很棒。」談 Jesus，他說：「全隊都為他高興。」"
     },
     {
       "type": "p",
-      "text": "只要巴薩贏，就是 48 分，比 Real Madrid 的 37 分多 11 分。Madrid 的比賽在台灣時間 12 月 14 日（週一）凌晨 04:00，西班牙是週日晚上九點，在 Bernabéu 對 Osasuna。"
-    },
-    {
-      "type": "h",
-      "text": "巴薩的其他事"
+      "text": "談 Rodri，他說：「Rodri 在場上你真的感覺得到，他溝通得很好。下半場我們很想念他。」談 Koundé，他說：「他現在的狀態讓我想起我的第一個賽季。他狀態好得驚人，永遠很正面，從來不抱怨。」談 Raphinha，他說：「他正是我很喜歡的那種球員。他在領導的角色上，在九號位置上，都做得非常好。我為他高興。」"
     },
     {
       "type": "p",
-      "text": "Anthony Gordon（左路，25 歲，今夏 7,000 萬歐元從 Newcastle 過來，本季 21 場 6 球 7 助攻）接受 Pro Direct Soccer 訪問，講的不是球，是睡覺。他說：「我還不習慣九點開球，而且是常常九點。」英格蘭晚上八點的比賽，大概兩三週才一次。他說這樣很難睡好，賽後會喝咖啡，兩三點才睡；開球晚於四點的比賽，他白天會午睡；賽前還會冥想、做視覺化。同一篇報導也提到，巴薩在歐冠聯賽階段的排名僅次於 Real Madrid。"
+      "text": "官網另外算了一筆帳：**Raphinha 聯賽 22 球、Lamine Yamal 12 球、Fermín 10 球**，17 場之內三個人同時聯賽破 10 球，是巴薩隊史第一次。三人合計 46 球，全隊 68 球。Yamal 已經缺了最近三場聯賽。Fermín 之前三個賽季聯賽進球是 8 球（31 場）、6 球、6 球，今年已經比任何一季都多。全隊 17 場進 68 球失 18 球，得失球差 +50，場均剛好 4 球。"
+    },
+    {
+      "type": "table",
+      "title": "西甲積分榜（馬拉加一戰後；台灣時間 12 月 13 日 05:25 讀取）",
+      "head": [
+        "名次",
+        "球隊",
+        "場",
+        "勝–和–負",
+        "得失球差",
+        "積分"
+      ],
+      "rows": [
+        [
+          "1",
+          "巴薩",
+          "17",
+          "16–0–1",
+          "+50",
+          "48"
+        ],
+        [
+          "2",
+          "Real Madrid",
+          "16",
+          "12–1–3",
+          "+25",
+          "37"
+        ],
+        [
+          "3",
+          "Atlético Madrid",
+          "16",
+          "11–1–4",
+          "+15",
+          "34"
+        ],
+        [
+          "20",
+          "馬拉加",
+          "16",
+          "0–5–11",
+          "−27",
+          "5"
+        ]
+      ],
+      "caption": "資料：ESPN 西甲積分榜 API 與 LaLiga 官網積分榜，兩處前三名與馬拉加的數字相同。Real Betis 對 Racing Santander 讀取時還在踢，第 4 名以下可能變動，所以不列。Real Madrid 還少踢一場（週一凌晨 04:00 對 Osasuna）。"
     },
     {
       "type": "p",
-      "text": "ESPN 的轉會彙整引 Football Insider 說，**Erling Haaland**（Man City 前鋒，26 歲，合約到 2034）如果離開 City，想來巴薩。起因是 City 可能因 114 項財務違規指控受罰。據報巴薩、Real Madrid、Arsenal 都有意。報導的原話是，他的心似乎已經決定要去諾坎普。這是單一媒體的說法，不是巴薩公告，沒有人確認，City 的處罰也還只是「可能」。",
+      "text": "傷兵名單沒有新消息。賽前官網名單上缺陣的六個人是 Lamine Yamal、Pedri、Frenkie de Jong、Xavi Espart、Andreas Christensen 和 Roony Bardghji。這場官網和 ESPN 都沒有報新的傷病，巴薩也沒有人被罰下。"
+    },
+    {
+      "type": "p",
+      "text": "Anthony Gordon 接受 Pro Direct Soccer 訪問，講到西甲的晚場。他是左路，25 歲，今夏 7,000 萬歐元從 Newcastle 過來，本季 21 場 6 球 7 助攻。他說：「我還不習慣九點開球，而且是常常九點。」英格蘭晚上八點的比賽，大概兩三週才一次。他賽後喝咖啡，兩三點才睡；開球晚於下午四點的比賽，白天他會午睡，賽前還要冥想、做視覺化訓練。"
+    },
+    {
+      "type": "p",
+      "text": "ESPN 的轉會彙整有幾則和巴薩有關的消息，全是單一媒體的說法，巴薩沒有任何表示。Football Insider 說，Manchester City 前鋒 Erling Haaland（26 歲，合約到 2034 年）如果離開 City，想來巴薩，背景是 City 因 114 項財務違規指控可能受罰。《世界體育報》（Mundo Deportivo）說，Balde 對去義甲沒興趣，但英超球隊或 Bayern 有意的話，態度就不同。TEAMtalk 說，Man United 在找左後衛，Balde 在他們的名單裡。Balde 這場第 58 分鐘上場，還助攻了 Adeyemi 的第 6 球。",
       "tag": "傳聞"
     },
     {
       "type": "p",
-      "text": "另外，Mundo Deportivo 報導，左後衛 Alejandro Balde 對去義甲沒興趣，但英超或 Bayern 有意的話，態度會不同。TEAMtalk 則說 Man United 在找左後衛，名單裡有他。兩條都是媒體說法，巴薩沒有任何表示。",
-      "tag": "傳聞"
-    },
-    {
-      "type": "p",
-      "text": "女足這邊，依 ESPN 的比賽紀錄，週六 Liga F Valencia 1–2 Barcelona，Aitana Bonmatí 在第 84 分鐘進球。巴薩女足 14 場 37 分排第 1，領先第 2 名的 Real Madrid 7 分，Real Madrid 13 場 30 分，第 3 名 Atlético 13 場 28 分。紀錄只標進球分鐘，沒寫進球方式。"
-    },
-    {
-      "type": "h",
-      "text": "歐洲足壇"
-    },
-    {
-      "type": "p",
-      "text": "德甲另一場，FC Cologne 4–1 贏 RB Leipzig，Mikey Moore 第 5、32 分鐘各進一球，Saïd El Mala 第 36 分鐘十二碼，Ragnar Ache 第 72 分鐘再進一球，Leipzig 的球是 Baumgartner 第 45 分鐘進的。法甲 Paris Saint-Germain 2–0 Paris FC，Vitinha 第 10 分鐘十二碼、Quentin Ndjantou 第 42 分鐘進球（依 ESPN 比賽紀錄）。西甲方面，Villarreal 2–0 Rayo Vallecano，Levante 3–3 Alavés，Elche 0–0 Sevilla。"
-    },
-    {
-      "type": "p",
-      "text": "英超 Manchester City 對 Chelsea 還在踢，台灣時間 02:44 讀到下半場 52 分鐘，City 0–1 落後。這場不寫結果，等下一期。已經踢完的在下面。"
+      "text": "女足這邊，Liga F 週六，Valencia 1–2 Barcelona，Aitana Bonmatí 第 84 分鐘進球（ESPN 紀錄）。巴薩女足 14 場 37 分排第 1，領先第 2 名 Real Madrid 7 分。"
     },
     {
       "type": "news",
       "title": "歐洲足壇速覽",
       "items": [
         {
-          "headline": "Dortmund 上半場 4–0，最後 4–2 贏 Augsburg",
-          "summary": "Borussia Dortmund 前 41 分鐘就進了四球：Augsburg 的 Juma Bah 17 分鐘烏龍，接著 Fábio Silva 27 分鐘、Felix Nmecha 36 分鐘（頭球）、Serhou Guirassy 41 分鐘各一球。下半場 Augsburg 靠 Anton Kade（46 分鐘）和 Fabian Rieder（69 分鐘）追回兩球，Dortmund 守住 4–2，13 場 30 分排德甲第 1，Bayern Munich 12 場 26 分，還有場次沒踢。",
+          "headline": "Manchester City 3–3 Chelsea，Colwill 第 84 分鐘烏龍扳平",
+          "summary": "英超 Etihad 這場，Chelsea 的 Colwill 先進球，City 靠 Haaland 與 Ndiaye 反超，Chelsea 的 Rogers 與 Palmer 又翻成 3–2，第 84 分鐘 Gvardiol 傳中，Colwill 和自家門將 Martínez 相撞，球被他碰進自己球門，3–3。Palmer 的進球和這個烏龍都經過 VAR 檢查。City 主帥 Maresca 新年那天離開 Chelsea，這是他第一次對老東家；City 週三（12 月 10 日）才在歐冠 1–2 輸給巴薩，近 12 場各賽事只贏 2 場，Haaland 這場補時第 11 分鐘射門飛出橫梁，Maresca 賽後說：「Erling 還在進球，我們也在製造機會。」",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50762482/man-city-chelsea-premier-league",
+          "when": "12 月 12 日",
+          "place": "GB"
+        },
+        {
+          "headline": "洲際盃準決賽：Sundowns 靠門將 Williams 在 PK 大戰淘汰 Palmeiras",
+          "summary": "這場在卡達杜哈打，90 分鐘加延長賽都是 0–0，PK 5–4 由南非球隊 Mamelodi Sundowns 拿下，對手是巴西的 Palmeiras。Sundowns 門將 Ronwen Williams 撲出 Gustavo Gómez 與 Felipe Anderson 的十二碼，全場 7 次撲救。決賽對手是歐冠冠軍 Paris Saint-Germain，12 月 16 日（週三）在卡達踢，台灣時間 12 月 17 日 00:00。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/espn/story/_/id/50760100/palmeiras-vs-mamelodi-sundowns-ronwen-williams-heroics-set-psg-clash-intercontinental-cup-final",
+          "when": "12 月 12 日",
+          "place": [
+            "QA",
+            "ZA",
+            "BR"
+          ]
+        },
+        {
+          "headline": "德甲：Dortmund 4–2 Augsburg，上半場就 4–0",
+          "summary": "Dortmund 上半場進了四球：Augsburg 的 Juma Bah 烏龍，加上 Fábio Silva、Felix Nmecha 和 Serhou Guirassy。Augsburg 的 Anton Kade 與 Fabian Rieder 下半場各扳回一球。Dortmund 13 場 30 分排第 1，Bayern 12 場 26 分，還有場次沒踢。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/match/_/gameId/401884709",
           "when": "12 月 12 日",
           "place": "DE"
         },
         {
-          "headline": "Van Dijk 膝傷，連續 53 場先發中斷",
-          "summary": "Liverpool 隊長 Virgil van Dijk（35 歲）因膝傷缺陣，英超連續先發紀錄停在 53 場。他是上週對 Chelsea 0–3 輸球時受的傷，這是他自 2025 年 5 月 19 日以來第一次缺席英超。Iraola 的說法是「We are going day to day, honestly.」，也就是一天一天看。Mac Allister 與 Barcola 停賽、Gravenberch 受傷，Liverpool 還是主場 0–0 逼和 Leeds United，守住零封的是 Jérémy Jacquet 和 Ronald Araujo。Liverpool 主場 8 場聯賽只贏 3 場；Leeds 在 Anfield 連三場不敗，是 1972 年 1 月以來第一次。",
+          "headline": "Van Dijk 膝傷缺陣，連續 53 場英超先發中斷",
+          "summary": "Liverpool 後衛 Virgil van Dijk 上週輸 Chelsea 0–3 時受傷，這是他自 2025 年 5 月 19 日以來第一次缺席英超。主帥 Andoni Iraola 說：「We are going day to day, honestly.」（老實說，我們走一天算一天。）Liverpool 0–0 Leeds，Jacquet 與 Araujo 守住零封；Leeds 在 Anfield 連三場不敗，是 1972 年 1 月以來第一次。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50760364/virgil-van-dijk-streak-liverpool-leeds-injured",
           "when": "12 月 12 日",
           "place": "GB"
         },
         {
-          "headline": "Newcastle 前 9 分鐘三球，Ipswich 掉進降級區",
-          "summary": "Newcastle United（Gordon 的老東家）客場 3–0 贏 Ipswich Town。Matías Fernández-Pardo 第 57 秒和第 7 分鐘各進一球，他是夏季轉會窗最後一天簽的，這是他在 Newcastle 的前兩球；第 9 分鐘再加 Dara O'Shea 的烏龍。Ipswich 連續 34 場英超沒有零封，九場不勝，球迷對著主帥 Gary O'Neil 唱「明天早上你就被炒了」。Newcastle 上週日剛輸掉和 Sunderland 的德比。",
+          "headline": "Ipswich 0–3 Newcastle，Ipswich 球迷對主帥唱「明天就被炒」",
+          "summary": "Newcastle 的 Matías Fernández-Pardo 開賽 57 秒就進球，第 7 分鐘再進一球，這是 Newcastle 這場的前兩球，他是夏季轉會窗最後一天簽的人；第 9 分鐘 Ipswich 的 Dara O'Shea 又烏龍。Ipswich 已經九場不勝，連續 34 場英超沒有零封，球迷對主帥 Gary O'Neil 唱「明天早上你就被炒了」。Newcastle 上週日剛輸給 Sunderland，這是他們的德比。",
           "source": "ESPN",
           "url": "http://www.espn.com/soccer/report/_/gameId/401878744",
           "when": "12 月 12 日",
           "place": "GB"
         },
         {
-          "headline": "Mourinho：Vinícius 週日先發，不是我賣他人情",
-          "summary": "Real Madrid 主帥 Mourinho 說，Vinícius Júnior 對 Osasuna 會先發：「He's playing tomorrow, not because I want to do him a favour, but because he deserves it.」Vinícius 上一場歐冠 4–2 贏 Arsenal 整場沒上場，由 Yan Diomande 頂替。Mourinho 另外說，球場外關係好是理想，但不是成功的必要條件，他強調這是泛論，不是在講 Madrid 更衣室。",
+          "headline": "Mourinho：Vinícius 週日對 Osasuna 先發",
+          "summary": "Real Madrid 主帥 Mourinho 在週六的賽前記者會說：「He's playing tomorrow, not because I want to do him a favour, but because he deserves it.」（他明天上場，不是我想賣他人情，是他應得的。）Vinícius 上一場歐冠 4–2 贏 Arsenal，整場沒上場，位置由 Yan Diomande 頂替。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50759204/jose-mourinho-defends-vinicius-junior-behaviour-real-madrid",
           "when": "12 月 12 日",
           "place": "ES"
         },
         {
-          "headline": "Inter 把 Bisseck 排出名單，原因是一場車禍",
-          "summary": "Inter Milan 宣布後衛 Yann Bisseck（26 歲，德國國腳）不進週日對 Torino 的名單，說是紀律原因。據義大利媒體 Gazzetta dello Sport 與 ANSA 報導，他 12 月 12 日清晨在米蘭開 Lamborghini Urus 撞上路燈，瘀傷、送醫檢查，警方調查原因。Inter 官方只確認晨間事件與排除名單，沒有講車禍細節。聲明說，俱樂部認為這起事件不符合所有註冊球員與員工應有的行為標準。",
+          "headline": "Inter 把後衛 Bisseck 排出週日對 Torino 名單",
+          "summary": "Inter 說是紀律原因，聲明裡說這起事件不符合所有註冊球員與員工應有的行為標準，只確認有晨間事件與排除名單。義大利媒體 Gazzetta dello Sport 與 ANSA 報導，26 歲的德國國腳 Yann Bisseck 12 月 12 日清晨在米蘭開 Lamborghini Urus 撞上路燈，瘀傷送醫檢查，警方調查原因。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50760275/inter-milan-yann-bisseck-car-crash",
           "when": "12 月 12 日",
           "place": "IT"
         },
         {
-          "headline": "PSV 提高報價挖 De Bruyne，Napoli 還沒點頭",
-          "summary": "消息人士告訴 ESPN，PSV（荷蘭球隊）對 Napoli 的 Kevin De Bruyne（35 歲，合約明夏到期）提高報價，首期 300 萬歐元，加最多 200 萬歐元的附加條件。Napoli 先前拒絕過約 200 萬歐元的報價，消息人士說 De Bruyne 願意去荷甲。這還不是定案。",
+          "headline": "PSV 提高報價挖 De Bruyne，Napoli 曾拒絕",
+          "summary": "據 ESPN 引消息人士，荷蘭的 PSV 對 Napoli 的 Kevin De Bruyne 提出首期 300 萬歐元、加最多 200 萬歐元附加條件的新報價，Napoli 先前拒絕過約 200 萬歐元的報價。35 歲的 De Bruyne 合約明夏到期，消息人士說他願意去荷甲。這是消息人士的說法，不是定案。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50760337/psv-kevin-de-bruyne-napoli-man-city-transfer",
           "when": "12 月 12 日",
@@ -215,7 +278,7 @@
     },
     {
       "type": "p",
-      "text": "從今天凌晨的馬拉加，到下週日凌晨對 Real Sociedad，巴薩這幾天要連踢三場球。馬拉加之後，下一場不是聯賽，是國王盃 32 強，作客 **Real Zaragoza**，在 Ibercaja Estadio。西班牙時間 12 月 15 日（週二）21:00。冬令時間的西班牙比台灣慢 7 小時，所以台灣時間是 12 月 16 日（週三）04:00。"
+      "text": "下一場是**國王盃 32 強，作客 Real Zaragoza**，在 Ibercaja Estadio。西班牙時間 12 月 15 日（週二）21:00，台灣時間是 **12 月 16 日（週三）凌晨 04:00**。這一輪是單場淘汰，沒有第二回合。"
     },
     {
       "type": "table",
@@ -250,7 +313,11 @@
     },
     {
       "type": "p",
-      "text": "官網賽程頁此刻沒有列出 1 月 10 日起的西甲場次，日期與時間還沒公布，所以先不寫。再來是 12 月 19 日（西班牙週六）主場對 Real Sociedad，台灣時間 12 月 20 日（週日）04:00；然後是 2027 年 1 月 2 日作客 Espanyol，台灣時間 1 月 3 日（週日）04:00。"
+      "text": "後面兩場在表上。1 月 10 日客場 Osasuna 起，官網的日期和時間還沒公布。"
+    },
+    {
+      "type": "p",
+      "text": "台灣時間週一凌晨 04:00，Real Madrid 主場踢 Osasuna，Mourinho 說 Vinícius 先發。"
     }
   ],
   "sources": [
@@ -259,49 +326,91 @@
       "publisher": "ESPN",
       "date": "2026-12-12",
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882770",
-      "note": "台灣時間 12-13 02:38 讀：半場 0–3；02:44 讀：下半場 51 分鐘 0–3（比賽進行中）。進球、黃牌、換人、先發、半場數據取自 keyEvents 與 boxscore"
+      "note": "05:1x 讀：FT 0–6，半場 0–3。進球、助攻、黃牌、換人、先發、終場數據取自 keyEvents 與 boxscore；出席 29,554"
     },
     {
       "title": "Málaga - FC Barcelona",
       "publisher": "FC Barcelona",
       "date": "2026-12-12",
       "url": "https://www.fcbarcelona.com/en/matches/138436/malaga-fc-barcelona-la-liga-2026-2027",
-      "note": "02:38 讀：顯示 Live 45'、0 - 3、HT: 0:3；進球 López 15'、33'，Raphinha 45+4'（penalty）；開球 18:30 CET"
+      "note": "05:1x 讀：FT、0 - 6、HT 0:3；進球 López 15'、33'，Raphinha 45+4'（pen.），Gabriel Jesus 76'、80'，Adeyemi 85'；主裁 Miguel Sesma Espinosa；出席 29,554"
     },
     {
-      "title": "ESPN 西甲 scoreboard（API）",
+      "title": "Málaga 0-6 FC Barcelona: Six of the best（賽後報導）",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-12",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4622784/malaga-0-6-fc-barcelona-six-of-the-best",
+      "note": "官網賽後報導：進球經過（第 1、2 球 Gerard Martín 傳中或回頭球助攻；第 4 球 Balde→Cancelo→Jesus；第 5 球 Adeyemi 助攻；第 6 球 Balde 傳球）、48 分／51 分、領先 Real Madrid 11 分、17 場 16 勝"
+    },
+    {
+      "title": "LaLiga 賽果頁",
+      "publisher": "LaLiga",
+      "date": "2026-12-12",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results",
+      "note": "05:2x 讀：12-12 Málaga CF 0 - 6 FC Barcelona；同日 Levante 3–3 Alavés、Villarreal 2–0 Rayo；Betis 對 Racing 進行中"
+    },
+    {
+      "title": "Gabriel Jesus scores brace as Barcelona rout Málaga for 10th straight win",
       "publisher": "ESPN",
       "date": "2026-12-12",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/scoreboard",
-      "note": "02:38 讀：Málaga 0–3 Barcelona，Halftime；同輪 Villarreal 2–0 Rayo Vallecano、Levante 3–3 Alavés 終場"
+      "url": "https://www.espn.com/soccer/report/_/gameId/401882770",
+      "note": "賽後報導（now.core.api 讀全文）：西甲七連勝、各賽事十連勝、Raphinha 本季聯賽第 22 球、Málaga 前 16 場無勝；注意該文把第 2 球的傳中寫成 Rodri，與官網及 ESPN 紀錄（Gerard Martín）不同，以官網為準"
     },
     {
-      "title": "Video: 12 goals as Barcelona midfielder turns into a nightmare for opponents!",
-      "publisher": "Goal",
+      "title": "Hansi Flick: 'We had to show we are a great team'",
+      "publisher": "FC Barcelona",
       "date": "2026-12-12",
-      "url": "https://www.goal.com/en/news/video-12-goals-as-barcelona-midfielder-turns-into-a-nightmare-for-opponents/blt62bf6a02d1d0e973",
-      "note": "旁證：Fermín López 對馬拉加進兩球，第二球 33 分鐘、Gerard Martín 傳中頭球（頁面只有相對時間，無 datePublished）"
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4622835/hansi-flick-we-had-to-show-we-are-a-great-team",
+      "note": "Flick 賽後記者會的說法（原文引句見事實清單）"
     },
     {
-      "title": "Real Zaragoza - FC Barcelona（國王盃 32 強）",
+      "title": "Fermín joins Raphinha and Lamine Yamal in making Barça history",
       "publisher": "FC Barcelona",
-      "date": "2026-12-15",
-      "url": "https://www.fcbarcelona.com/en/matches/142956/real-zaragoza-fc-barcelona-copa-del-rey-2026-2027",
-      "note": "Kickoff CET 21:00、Tue 15 Dec、Ibercaja Estadio（頁面 kickoff-time 1797364800000 ms＝UTC 12-15 20:00）；台灣時間 12-16 04:00"
+      "date": "2026-12-12",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4622836/fermin-joins-raphinha-and-lamine-yamal-in-making-barca-history",
+      "note": "Raphinha 22、Yamal 12、Fermín 10 球，17 場內三人破十球是隊史第一次；三人合計 46 球、全隊 68 球"
     },
     {
-      "title": "FC Barcelona 賽程",
+      "title": "22-man squad for trip to Málaga",
       "publisher": "FC Barcelona",
-      "date": "2026-12-13",
-      "url": "https://www.fcbarcelona.com/en/football/first-team/schedule",
-      "note": "02:4x 讀，頁面註明 peninsular Spain time：Tue 15 Dec 21:00 Zaragoza（客）、Sat 19 Dec 21:00 Real Sociedad（Spotify Camp Nou）、Sat 02 Jan 21:00 Espanyol（客）；1-10 起 TBA"
+      "date": "2026-12-11",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4622184/22-man-squad-for-trip-to-malaga",
+      "note": "缺陣名單：Yamal、Pedri、De Jong、Xavi Espart、Christensen、Roony；Málaga 本週與主帥 Juanfran Funes 分手"
     },
     {
       "title": "ESPN 西甲積分榜（API）",
       "publisher": "ESPN",
       "date": "2026-12-13",
       "url": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
-      "note": "02:4x 讀（馬拉加這場未完）：巴薩 16 場 45 分、Real Madrid 16 場 37 分、Atlético 34 分"
+      "note": "05:2x 讀：巴薩 17 場 48 分、Real Madrid 16 場 37 分、Atlético 16 場 34 分、Málaga 16 場 5 分"
+    },
+    {
+      "title": "LaLiga 積分榜",
+      "publisher": "LaLiga",
+      "date": "2026-12-13",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "note": "05:25 讀：前三名與 Málaga 數字與 ESPN 相同；Betis 對 Racing 進行中，名次含即時比分"
+    },
+    {
+      "title": "Real Zaragoza - FC Barcelona（國王盃 32 強）",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-13",
+      "url": "https://www.fcbarcelona.com/en/matches/142956/real-zaragoza-fc-barcelona-copa-del-rey-2026-2027",
+      "note": "05:1x 讀：Round of 32、Ibercaja Estadio、頁面 kickoff-time 1797364800000 ms＝UTC 12-15 20:00＝台灣 12-16 04:00（西班牙 21:00 CET）；本頁沒有發布日期，date 填查閱日"
+    },
+    {
+      "title": "FC Barcelona 賽程",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-13",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/schedule",
+      "note": "05:1x 讀（頁面註明 peninsular Spain time）：Tue 15 Dec 21:00 Zaragoza（客）、Sat 19 Dec 21:00 Real Sociedad（主）、Sat 2 Jan 21:00 Espanyol（客）；Jan 10 起 TBA"
+    },
+    {
+      "title": "ESPN 國王盃 scoreboard（API）",
+      "publisher": "ESPN",
+      "date": "2026-12-13",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261215",
+      "note": "旁證：Barcelona at Real Zaragoza，2026-12-15T20:00Z，Ibercaja Estadio"
     },
     {
       "title": "Anthony Gordon reveals struggles with 'challenging' late kickoffs at Barcelona",
@@ -318,13 +427,6 @@
       "note": "傳聞：Haaland（引 Football Insider）、Balde（引 Mundo Deportivo）；單一媒體說法，非定案"
     },
     {
-      "title": "Jose Mourinho defends Vinícius Júnior's 'impeccable' behaviour at Real Madrid",
-      "publisher": "ESPN",
-      "date": "2026-12-12",
-      "url": "https://www.espn.com/soccer/story/_/id/50759204/jose-mourinho-defends-vinicius-junior-behaviour-real-madrid",
-      "note": "Mourinho 週六賽前記者會：Vinícius 週日對 Osasuna 先發"
-    },
-    {
       "title": "Valencia vs Barcelona（Liga F）比賽紀錄（API）",
       "publisher": "ESPN",
       "date": "2026-12-12",
@@ -332,18 +434,53 @@
       "note": "女足 Liga F：Valencia 1–2 Barcelona，Rosalía Dominguez 16'、Aitana Bonmatí 84'；只有 ESPN 一個來源"
     },
     {
+      "title": "Man City, Chelsea play out six-goal draw featuring VAR drama and bizarre own goal",
+      "publisher": "ESPN",
+      "date": "2026-12-12",
+      "url": "https://www.espn.com/soccer/story/_/id/50762482/man-city-chelsea-premier-league",
+      "note": "Manchester City 3–3 Chelsea 賽後稿；進球者與分鐘取自 ESPN summary keyEvents（event 401878742）"
+    },
+    {
+      "title": "Levi Colwill own goal sees Man City snatch point from Chelsea in thriller",
+      "publisher": "ESPN",
+      "date": "2026-12-12",
+      "url": "http://www.espn.com/soccer/report/_/gameId/401878742",
+      "note": "賽後報導（now.core.api 讀全文）：比賽經過、VAR 檢查、Colwill 烏龍"
+    },
+    {
+      "title": "Enzo Maresca backs Erling Haaland despite costly misses in Chelsea draw",
+      "publisher": "ESPN",
+      "date": "2026-12-12",
+      "url": "https://www.espn.com/soccer/story/_/id/50763322/enzo-maresca-erling-haaland-chelsea",
+      "note": "Maresca 與 Rogers 賽後說法；City 距榜首 Arsenal 3 分"
+    },
+    {
+      "title": "英超賽果",
+      "publisher": "Sky Sports",
+      "date": "2026-12-13",
+      "url": "https://www.skysports.com/premier-league-results",
+      "note": "05:2x 讀：12-12 Manchester City 3 Chelsea 3、Liverpool 0 Leeds 0、Ipswich 0 Newcastle 3、Fulham 0 Brentford 2（旁證）"
+    },
+    {
+      "title": "Palmeiras vs. Mamelodi Sundowns - Ronwen Williams heroics set up PSG clash in Intercontinental Cup final",
+      "publisher": "ESPN",
+      "date": "2026-12-12",
+      "url": "https://www.espn.com/espn/story/_/id/50760100/palmeiras-vs-mamelodi-sundowns-ronwen-williams-heroics-set-psg-clash-intercontinental-cup-final",
+      "note": "0–0，PK 5–4，Williams 撲出兩次；決賽對 PSG 週三，Ahmad bin Ali Stadium"
+    },
+    {
+      "title": "Palmeiras (4) 0-0 (5) Mamelodi Sundowns",
+      "publisher": "Goal",
+      "date": "2026-12-12",
+      "url": "https://www.goal.com/en-za/lists/palmeiras-4-0-0-5-mamelodi-sundowns-world-class-ronwen-williams-how-is-percy-tau-starting-no-time-for-complacency/bltd724632958b559b9",
+      "note": "旁證：PK 比分 Palmeiras 4、Sundowns 5"
+    },
+    {
       "title": "Virgil van Dijk streak over! Liverpool captain misses Leeds tie, ends 53-game run",
       "publisher": "ESPN",
       "date": "2026-12-12",
       "url": "https://www.espn.com/soccer/story/_/id/50760364/virgil-van-dijk-streak-liverpool-leeds-injured",
       "note": "Van Dijk 膝傷缺陣；Iraola 賽前說法；Liverpool 0–0 Leeds"
-    },
-    {
-      "title": "Liverpool miss chance to put pressure on rivals as Leeds battle for 0-0 draw",
-      "publisher": "ESPN",
-      "date": "2026-12-12",
-      "url": "http://www.espn.com/soccer/report/_/gameId/401878743",
-      "note": "Liverpool 0–0 Leeds 賽後稿"
     },
     {
       "title": "Newcastle bounce back from derby loss to pile pressure on Ipswich's Gary O'Neil",
@@ -360,6 +497,13 @@
       "note": "進球依 summary keyEvents；Dortmund 13 場 30 分（ESPN 德甲積分榜 API）"
     },
     {
+      "title": "Jose Mourinho defends Vinícius Júnior's 'impeccable' behaviour at Real Madrid",
+      "publisher": "ESPN",
+      "date": "2026-12-12",
+      "url": "https://www.espn.com/soccer/story/_/id/50759204/jose-mourinho-defends-vinicius-junior-behaviour-real-madrid",
+      "note": "Mourinho 週六賽前記者會：Vinícius 週日對 Osasuna 先發"
+    },
+    {
       "title": "Inter Milan drop Yann Bisseck from squad after reported car crash",
       "publisher": "ESPN",
       "date": "2026-12-12",
@@ -374,18 +518,11 @@
       "note": "消息人士說法，非定案"
     },
     {
-      "title": "ESPN 德甲、英超、法甲、西甲 scoreboard 與 summary（API）",
-      "publisher": "ESPN",
-      "date": "2026-12-12",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard?dates=20261212",
-      "note": "Man City 對 Chelsea 02:44 讀為下半場 52 分鐘 0–1（進行中）；Köln 4–1 Leipzig、PSG 2–0 Paris FC、Elche 0–0 Sevilla 等賽果"
-    },
-    {
-      "title": "Dani Olmo France v Spain 7.24.26-199.jpg",
+      "title": "Jules Kounde France v Spain 7.24.26-253.jpg",
       "publisher": "Wikimedia Commons",
       "date": "2026-07-14",
-      "url": "https://commons.wikimedia.org/wiki/File:Dani_Olmo_France_v_Spain_7.24.26-199.jpg",
-      "note": "Bryan Berlin 攝，CC BY-SA 4.0；Commons 標拍攝時間 2026-07-14 16:14:38，說明為 France v Spain at the 2026 FIFA World Cup"
+      "url": "https://commons.wikimedia.org/wiki/File:Jules_Kounde_France_v_Spain_7.24.26-253.jpg",
+      "note": "Bryan Berlin 攝，CC BY-SA 4.0；Commons 標拍攝時間 2026-07-14 16:48:44，說明為 Jules Kounde during France v Spain at the 2026 FIFA World Cup"
     }
   ]
 }
