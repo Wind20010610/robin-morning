@@ -1,6 +1,6 @@
 {
-  "last": "2026-12-11",
-  "date": "2026-12-11",
+  "last": "2026-12-13",
+  "date": "2026-12-13",
   "sources": {
     "mna": {
       "urls": [
@@ -13,28 +13,25 @@
           "id": "philharmonix-2026"
         },
         {
-          "title": "郎朗鋼琴獨奏會",
+          "title": "Lang Lang Piano Recital",
           "verdict": "已列入",
           "id": "lang-lang-recital-2026"
         },
         {
           "title": "INTERSTELLAR LIVE",
           "verdict": "不收",
-          "why": "1 電影配樂"
+          "why": "電影配樂演出，不在收錄範圍"
         },
         {
-          "title": "進擊的巨人世界巡迴",
+          "title": "進擊的巨人世界巡演",
           "verdict": "不收",
-          "why": "1 動漫配樂"
+          "why": "動漫配樂，不在收錄範圍"
         }
       ]
     },
     "newaspect": {
       "urls": [
-        "https://www.newaspect.org.tw",
-        "https://www.newaspect.org.tw/argerichmartha2026",
-        "https://www.newaspect.org.tw/quintetolegrandtango",
-        "https://www.newaspect.org.tw/pianochopinproject"
+        "https://www.newaspect.org.tw"
       ],
       "seen": [
         {
@@ -43,77 +40,112 @@
           "id": "giltburg-beethoven-tso-2027"
         },
         {
-          "title": "阿格麗希音樂節",
+          "title": "2026阿格麗希音樂節在台灣",
           "verdict": "不收",
-          "why": "已演完（11 月）"
+          "why": "11月已演完"
         },
         {
-          "title": "皮亞佐拉五重奏",
+          "title": "2026皮亞佐拉五重奏",
           "verdict": "不收",
-          "why": "已演完（10/3）"
+          "why": "查不到台灣日期與場地，無法評分，下次再看"
+        },
+        {
+          "title": "煦春聞笛2027楊智越長笛演奏會",
+          "verdict": "不收",
+          "why": "頁面無日期場地，無法評分，下次再看"
+        },
+        {
+          "title": "博赫丹盧茨小提琴音樂會",
+          "verdict": "不收",
+          "why": "尚未啟售、無日期，無法評分"
         },
         {
           "title": "2026蕭邦計畫",
           "verdict": "不收",
-          "why": "已演完（8 月）"
-        },
-        {
-          "title": "窩噗瘋一下",
-          "verdict": "不收",
-          "why": "1 非古典"
+          "why": "頁面無日期、演出者，無法評分"
         }
       ]
     },
     "news": {
       "queries": [
-        "交響樂團 來台",
-        "訪台 音樂會 國家音樂廳",
-        "歌劇院 來台",
-        "鋼琴家 來台 獨奏會",
-        "音樂劇 原版 來台",
-        "貝九 12月",
-        "聖誕 音樂會 國家音樂廳",
-        "跨年 音樂會 衛武營",
-        "新年音樂會 台中"
+        "交響樂團 來台 2027 音樂會 宣布",
+        "新年音樂會 台中 2027 國家歌劇院",
+        "音樂劇 原版 來台 2027 巡演 台北 台中",
+        "貝多芬 第九號交響曲 台灣 2026 12月 演出",
+        "訪台 音樂會 國家音樂廳 2027",
+        "歌劇院 來台 2027",
+        "鋼琴家 來台 獨奏會 2027",
+        "貝九 12月 音樂會 台灣",
+        "聖誕 音樂會 國家音樂廳 2026",
+        "跨年 音樂會 衛武營 2026"
       ],
       "urls": [
-        "https://news.tvbs.com.tw/life/4031649"
+        "https://www.cna.com.tw/news/acul/202608060334.aspx"
       ],
       "seen": [
         {
-          "title": "郎朗聖誕雙場",
+          "title": "烏克蘭國家歌劇院管弦樂團貝九",
+          "verdict": "已列入",
+          "id": "ukraine-opera-beethoven9-2026"
+        },
+        {
+          "title": "MJ 麥可傑克森 百老匯音樂劇（臺北流行音樂中心，2027年4月）",
+          "verdict": "不收",
+          "why": "原製作團隊，但日期、場次未公布，無法列入，下次再看"
+        },
+        {
+          "title": "郎朗聖誕獨奏會",
           "verdict": "已列入",
           "id": "lang-lang-recital-2026"
-        },
-        {
-          "title": "維也納愛樂 10 月",
-          "verdict": "不收",
-          "why": "已演完"
-        },
-        {
-          "title": "MJ 麥可傑克森音樂劇 2027/4 台北流行音樂中心",
-          "verdict": "不收",
-          "why": "下次再看：原版百老匯完整製作，約 5 分，但場次與票價尚未公布"
         }
       ]
     },
-    "udn": {
-      "urls": [
-        "https://udn.com/news/story/7266/9318331"
-      ],
-      "seen": [
-        {
-          "title": "紐約之聲告別巡演",
-          "verdict": "不收",
-          "why": "2 爵士"
-        }
-      ]
+    "ntch": {
+      "auto": true,
+      "n": 134
+    },
+    "wwy": {
+      "auto": true,
+      "n": 119
+    },
+    "ntt": {
+      "auto": true,
+      "n": 39
     },
     "tanart": {
       "urls": [
         "https://www.arsformosa.com.tw/h/News?key=895669656116"
       ],
-      "error": "30 秒無回應"
+      "error": "連線 30 秒無回應"
+    },
+    "kham": {
+      "urls": [
+        "https://www.kham.com.tw"
+      ],
+      "seen": [
+        {
+          "title": "西貢小姐周邊商品",
+          "verdict": "不收",
+          "why": "是商品不是演出"
+        }
+      ]
+    },
+    "udn": {
+      "urls": [
+        "https://www.opentix.life/ticketpackage/2114997862611017729"
+      ],
+      "seen": [
+        {
+          "title": "紐約之聲謝幕巡演",
+          "verdict": "不收",
+          "why": "爵士演出，不在收錄範圍"
+        },
+        {
+          "title": "芝加哥（衛武營 2027/4）",
+          "verdict": "不收",
+          "why": "3 分：高雄須 4 分；卡司、製作來源、開賣日皆未公布"
+        }
+      ]
     },
     "pbc": {
       "urls": [
@@ -146,59 +178,46 @@
           "id": "bavouzet-recital-2027"
         },
         {
-          "title": "賈西亞",
+          "title": "馬丁．賈西亞．賈西亞鋼琴獨奏會 5/15 國家音樂廳",
           "verdict": "不收",
-          "why": "先前已判"
+          "why": "暫不評分：查不到曲目與單場售票頁，下次再看"
         },
         {
-          "title": "周善祥",
+          "title": "周善祥鋼琴獨奏會 6/7",
           "verdict": "不收",
-          "why": "先前已判"
+          "why": "暫不評分：無曲目資料，下次再看"
         }
       ]
-    },
-    "kham": {
-      "urls": [
-        "https://www.kham.com.tw"
-      ],
-      "error": "HTTP 503"
-    },
-    "ntch": {
-      "auto": true,
-      "n": 134
-    },
-    "wwy": {
-      "auto": true,
-      "n": 122
-    },
-    "ntt": {
-      "auto": true,
-      "n": 39
     }
   },
   "looked": {
-    "mna": "2026-12-11",
-    "pbc": "2026-12-11",
-    "newaspect": "2026-12-11",
+    "mna": "2026-12-13",
+    "pbc": "2026-12-13",
+    "newaspect": "2026-12-13",
     "tanart": "2026-12-07",
-    "kham": "2026-12-09",
-    "udn": "2026-12-11",
-    "ntch": "2026-12-11",
-    "ntt": "2026-12-11",
-    "wwy": "2026-12-11",
-    "news": "2026-12-11"
+    "kham": "2026-12-13",
+    "udn": "2026-12-13",
+    "ntch": "2026-12-13",
+    "ntt": "2026-12-13",
+    "wwy": "2026-12-13",
+    "news": "2026-12-13"
   },
   "order": [
     "mna",
     "newaspect",
     "news",
-    "udn",
     "tanart",
-    "pbc",
-    "kham"
+    "kham",
+    "udn",
+    "pbc"
   ],
-  "asked": {},
+  "asked": {
+    "news": 1,
+    "tanart": 1
+  },
   "calls": [
+    "05:35",
+    "05:35",
     "05:36"
   ]
 }
