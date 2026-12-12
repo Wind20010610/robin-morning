@@ -1,11 +1,11 @@
 {
   "column": "football",
   "date": "2026-12-13",
-  "title": "馬拉加 0–6 巴薩，半場就收工了",
+  "title": "馬拉加 0–6 巴薩，Fermín 和 Jesus 各進兩球",
   "dek": "西甲墊底、一場沒贏的馬拉加，被巴薩灌了六球。Gabriel Jesus 在巴薩第一次梅開二度，下一場是週三凌晨的國王盃。",
   "brief": "巴薩今天凌晨作客墊底的馬拉加，6–0 大勝，半場 3–0，Fermín López 與 Gabriel Jesus 各進兩球，Raphinha 和 Adeyemi 各一球。巴薩 17 場 48 分，領先 Real Madrid 11 分，傷兵名單沒有新增。下一場是台灣時間 12 月 16 日（週三）凌晨 04:00 的國王盃，作客 Real Zaragoza。",
   "topic_key": "football:2026-12-13",
-  "updated_at": "2026-12-13T05:31:00+08:00",
+  "updated_at": "2026-12-13T05:38:00+08:00",
   "form": "argument",
   "voice": "fan",
   "spoiler": null,
@@ -23,7 +23,7 @@
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Jules_Kounde_France_v_Spain_7.24.26-253.jpg/1280px-Jules_Kounde_France_v_Spain_7.24.26-253.jpg",
     "width": 1280,
     "height": 853,
-    "alt": "一名綁著髮辮的球員穿著深藍色、背號 5 的法國隊球衣，單腳離地，右腳向前踢球，球在他右前方；後方有兩名穿白底酒紅短褲球衣的對手，看台坐滿觀眾。",
+    "alt": "一名綁著髮辮的球員穿著深藍色、背號 5 的法國隊球衣，單腳站立、另一腿向前踢球，球在畫面右側；後方有兩名穿白底酒紅短褲球衣的對手，看台坐滿觀眾。",
     "caption": "Jules Koundé（巴薩右後衛，馬拉加一戰先發，賽後獲 Flick 點名稱讚），Bryan Berlin 拍攝，Commons 標示拍攝時間 2026 年 7 月 14 日，場合是世界盃法國對西班牙（Commons 說明）。資料照片，非當日比賽畫面。",
     "credit": "Bryan Berlin／Wikimedia Commons",
     "license": "CC BY-SA 4.0",
@@ -50,7 +50,7 @@
     },
     {
       "type": "p",
-      "text": "先看進球。第 15 分鐘，Fermín López 先開紀錄，Raphinha 有助攻。Fermín 是安達盧西亞人，官網說這球是在他的故鄉進的。第 33 分鐘，Gerard Martín 頭球把球回傳到球門前，Fermín 沒人盯，也用頭球頂進，2–0。"
+      "text": "先看進球。第 15 分鐘，Fermín López 先開紀錄，Raphinha 有助攻。第 33 分鐘，Gerard Martín 頭球把球回傳到球門前，Fermín 沒人盯，也用頭球頂進，2–0。Fermín 是安達盧西亞人，官網說這是他在老家進的第二球。"
     },
     {
       "type": "p",
@@ -70,7 +70,7 @@
     },
     {
       "type": "table",
-      "title": "馬拉加 0–6 巴薩：終場數據（台灣時間 12 月 13 日 05:2x 讀取）",
+      "title": "馬拉加 0–6 巴薩：終場數據",
       "head": [
         "項目",
         "馬拉加",
@@ -129,11 +129,11 @@
     },
     {
       "type": "p",
-      "text": "官網另外算了一筆帳：**Raphinha 聯賽 22 球、Lamine Yamal 12 球、Fermín 10 球**，17 場之內三個人同時聯賽破 10 球，是巴薩隊史第一次。三人合計 46 球，全隊 68 球。Yamal 已經缺了最近三場聯賽。Fermín 之前三個賽季聯賽進球是 8 球（31 場）、6 球、6 球，今年已經比任何一季都多。全隊 17 場進 68 球失 18 球，得失球差 +50，場均剛好 4 球。"
+      "text": "官網另外算了一筆帳：**Raphinha 聯賽 22 球、Lamine Yamal 12 球、Fermín 10 球**，17 場之內三個人同時聯賽破 10 球，是巴薩隊史第一次。三人合計 44 球，全隊 68 球。Yamal 已經缺了最近三場聯賽。Fermín 之前三個賽季聯賽進球是 8 球（31 場）、6 球、6 球，今年已經比任何一季都多。全隊 17 場進 68 球失 18 球，得失球差 +50，場均剛好 4 球。"
     },
     {
       "type": "table",
-      "title": "西甲積分榜（馬拉加一戰後；台灣時間 12 月 13 日 05:25 讀取）",
+      "title": "西甲積分榜（馬拉加一戰後）",
       "head": [
         "名次",
         "球隊",
@@ -176,7 +176,7 @@
           "5"
         ]
       ],
-      "caption": "資料：ESPN 西甲積分榜 API 與 LaLiga 官網積分榜，兩處前三名與馬拉加的數字相同。Real Betis 對 Racing Santander 讀取時還在踢，第 4 名以下可能變動，所以不列。Real Madrid 還少踢一場（週一凌晨 04:00 對 Osasuna）。"
+      "caption": "資料：ESPN 西甲積分榜 API 與 LaLiga 官網積分榜，兩處前三名與馬拉加的數字相同。Real Betis 對 Racing Santander 當時還沒踢完，第 4 名以下可能變動，所以不列。Real Madrid 還少踢一場（週一凌晨 04:00 對 Osasuna）。"
     },
     {
       "type": "p",
@@ -184,11 +184,11 @@
     },
     {
       "type": "p",
-      "text": "Anthony Gordon 接受 Pro Direct Soccer 訪問，講到西甲的晚場。他是左路，25 歲，今夏 7,000 萬歐元從 Newcastle 過來，本季 21 場 6 球 7 助攻。他說：「我還不習慣九點開球，而且是常常九點。」英格蘭晚上八點的比賽，大概兩三週才一次。他賽後喝咖啡，兩三點才睡；開球晚於下午四點的比賽，白天他會午睡，賽前還要冥想、做視覺化訓練。"
+      "text": "Anthony Gordon 接受 Pro Direct Soccer 訪問，講到西甲的晚場。他是左路，25 歲，今夏 7,000 萬歐元從 Newcastle 過來，本季各賽事 21 場 6 球 7 助攻。他說：「我還不習慣九點開球，而且是常常九點。」英格蘭晚上八點的比賽，大概兩三週才一次。他賽後通常會攝取咖啡因，兩三點才睡；開球晚於下午四點的比賽，白天他會午睡，賽前還要冥想、做視覺化訓練。"
     },
     {
       "type": "p",
-      "text": "ESPN 的轉會彙整有幾則和巴薩有關的消息，全是單一媒體的說法，巴薩沒有任何表示。Football Insider 說，Manchester City 前鋒 Erling Haaland（26 歲，合約到 2034 年）如果離開 City，想來巴薩，背景是 City 因 114 項財務違規指控可能受罰。《世界體育報》（Mundo Deportivo）說，Balde 對去義甲沒興趣，但英超球隊或 Bayern 有意的話，態度就不同。TEAMtalk 說，Man United 在找左後衛，Balde 在他們的名單裡。Balde 這場第 58 分鐘上場，還助攻了 Adeyemi 的第 6 球。",
+      "text": "ESPN 的轉會彙整有幾則和巴薩有關的消息，全是單一媒體的說法，巴薩沒有任何表示。Football Insider 說，Manchester City 前鋒 Erling Haaland（26 歲，合約到 2034 年）如果離開 City，想來巴薩，背景是 City 因 114 項財務違規指控可能受罰。《世界體育報》（Mundo Deportivo）說，Balde 對去義甲沒興趣，但英超球隊或 Bayern 有意的話，態度就不同。TEAMtalk 說，Man United 在找左後衛，Balde 在他們的名單裡。",
       "tag": "傳聞"
     },
     {
@@ -201,7 +201,7 @@
       "items": [
         {
           "headline": "Manchester City 3–3 Chelsea，Colwill 第 84 分鐘烏龍扳平",
-          "summary": "英超 Etihad 這場，Chelsea 的 Colwill 先進球，City 靠 Haaland 與 Ndiaye 反超，Chelsea 的 Rogers 與 Palmer 又翻成 3–2，第 84 分鐘 Gvardiol 傳中，Colwill 和自家門將 Martínez 相撞，球被他碰進自己球門，3–3。Palmer 的進球和這個烏龍都經過 VAR 檢查。City 主帥 Maresca 新年那天離開 Chelsea，這是他第一次對老東家；City 週三（12 月 10 日）才在歐冠 1–2 輸給巴薩，近 12 場各賽事只贏 2 場，Haaland 這場補時第 11 分鐘射門飛出橫梁，Maresca 賽後說：「Erling 還在進球，我們也在製造機會。」",
+          "summary": "英超 Etihad 這場，Chelsea 的 Colwill 先進球，City 靠 Haaland 與 Ndiaye 反超，Chelsea 的 Rogers 與 Palmer 又翻成 3–2，第 84 分鐘 Gvardiol 傳中，Colwill 和自家門將 Martínez 相撞，球被他碰進自己球門，3–3。Palmer 的進球和這個烏龍都經過 VAR 檢查。City 主帥 Maresca 新年那天離開 Chelsea，這是他第一次對老東家；City 12 月 8 日（週二，台灣時間週三凌晨）才在歐冠 1–2 輸給巴薩，近 12 場各賽事只贏 2 場，Haaland 這場補時第 11 分鐘射門飛出橫梁，Maresca 賽後說：「Erling 還在進球，我們也在製造機會。」",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50762482/man-city-chelsea-premier-league",
           "when": "12 月 12 日",
@@ -309,7 +309,7 @@
           "作客 Espanyol，Stage Front Stadium"
         ]
       ],
-      "caption": "資料：fcbarcelona.com 賽程頁（頁面標註 peninsular Spain time）與 Zaragoza 比賽頁；台灣時間為西班牙冬令時間加 7 小時換算。"
+      "caption": "資料：fcbarcelona.com 賽程頁（頁面標註為西班牙本土時間）與 Zaragoza 比賽頁；台灣時間為西班牙冬令時間加 7 小時換算。"
     },
     {
       "type": "p",
@@ -326,14 +326,14 @@
       "publisher": "ESPN",
       "date": "2026-12-12",
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882770",
-      "note": "05:1x 讀：FT 0–6，半場 0–3。進球、助攻、黃牌、換人、先發、終場數據取自 keyEvents 與 boxscore；出席 29,554"
+      "note": "FT 0–6，半場 0–3。進球、助攻、黃牌、換人、先發、終場數據取自 keyEvents 與 boxscore；出席 29,554"
     },
     {
       "title": "Málaga - FC Barcelona",
       "publisher": "FC Barcelona",
       "date": "2026-12-12",
       "url": "https://www.fcbarcelona.com/en/matches/138436/malaga-fc-barcelona-la-liga-2026-2027",
-      "note": "05:1x 讀：FT、0 - 6、HT 0:3；進球 López 15'、33'，Raphinha 45+4'（pen.），Gabriel Jesus 76'、80'，Adeyemi 85'；主裁 Miguel Sesma Espinosa；出席 29,554"
+      "note": "FT、0 - 6、HT 0:3；進球 López 15'、33'，Raphinha 45+4'（pen.），Gabriel Jesus 76'、80'，Adeyemi 85'；主裁 Miguel Sesma Espinosa；出席 29,554"
     },
     {
       "title": "Málaga 0-6 FC Barcelona: Six of the best（賽後報導）",
@@ -347,7 +347,7 @@
       "publisher": "LaLiga",
       "date": "2026-12-12",
       "url": "https://www.laliga.com/en-GB/laliga-easports/results",
-      "note": "05:2x 讀：12-12 Málaga CF 0 - 6 FC Barcelona；同日 Levante 3–3 Alavés、Villarreal 2–0 Rayo；Betis 對 Racing 進行中"
+      "note": "12-12 Málaga CF 0 - 6 FC Barcelona；同日 Levante 3–3 Alavés、Villarreal 2–0 Rayo；Betis 對 Racing 進行中"
     },
     {
       "title": "Gabriel Jesus scores brace as Barcelona rout Málaga for 10th straight win",
@@ -368,7 +368,7 @@
       "publisher": "FC Barcelona",
       "date": "2026-12-12",
       "url": "https://www.fcbarcelona.com/en/football/first-team/news/4622836/fermin-joins-raphinha-and-lamine-yamal-in-making-barca-history",
-      "note": "Raphinha 22、Yamal 12、Fermín 10 球，17 場內三人破十球是隊史第一次；三人合計 46 球、全隊 68 球"
+      "note": "Raphinha 22、Yamal 12、Fermín 10 球，17 場內三人破十球是隊史第一次；官網稱三人合計 46 球，但 22+12+10=44，正文用 44；全隊 68 球"
     },
     {
       "title": "22-man squad for trip to Málaga",
@@ -382,28 +382,28 @@
       "publisher": "ESPN",
       "date": "2026-12-13",
       "url": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
-      "note": "05:2x 讀：巴薩 17 場 48 分、Real Madrid 16 場 37 分、Atlético 16 場 34 分、Málaga 16 場 5 分"
+      "note": "巴薩 17 場 48 分、Real Madrid 16 場 37 分、Atlético 16 場 34 分、Málaga 16 場 5 分"
     },
     {
       "title": "LaLiga 積分榜",
       "publisher": "LaLiga",
       "date": "2026-12-13",
       "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
-      "note": "05:25 讀：前三名與 Málaga 數字與 ESPN 相同；Betis 對 Racing 進行中，名次含即時比分"
+      "note": "前三名與 Málaga 數字與 ESPN 相同；Betis 對 Racing 進行中，名次含即時比分"
     },
     {
       "title": "Real Zaragoza - FC Barcelona（國王盃 32 強）",
       "publisher": "FC Barcelona",
       "date": "2026-12-13",
       "url": "https://www.fcbarcelona.com/en/matches/142956/real-zaragoza-fc-barcelona-copa-del-rey-2026-2027",
-      "note": "05:1x 讀：Round of 32、Ibercaja Estadio、頁面 kickoff-time 1797364800000 ms＝UTC 12-15 20:00＝台灣 12-16 04:00（西班牙 21:00 CET）；本頁沒有發布日期，date 填查閱日"
+      "note": "Round of 32、Ibercaja Estadio、頁面 kickoff-time 1797364800000 ms＝UTC 12-15 20:00＝台灣 12-16 04:00（西班牙 21:00 CET）；本頁沒有發布日期，date 填查閱日"
     },
     {
       "title": "FC Barcelona 賽程",
       "publisher": "FC Barcelona",
       "date": "2026-12-13",
       "url": "https://www.fcbarcelona.com/en/football/first-team/schedule",
-      "note": "05:1x 讀（頁面註明 peninsular Spain time）：Tue 15 Dec 21:00 Zaragoza（客）、Sat 19 Dec 21:00 Real Sociedad（主）、Sat 2 Jan 21:00 Espanyol（客）；Jan 10 起 TBA"
+      "note": "頁面註明為西班牙本土時間：Tue 15 Dec 21:00 Zaragoza（客）、Sat 19 Dec 21:00 Real Sociedad（主）、Sat 2 Jan 21:00 Espanyol（客）；Jan 10 起 TBA"
     },
     {
       "title": "ESPN 國王盃 scoreboard（API）",
@@ -459,7 +459,7 @@
       "publisher": "Sky Sports",
       "date": "2026-12-13",
       "url": "https://www.skysports.com/premier-league-results",
-      "note": "05:2x 讀：12-12 Manchester City 3 Chelsea 3、Liverpool 0 Leeds 0、Ipswich 0 Newcastle 3、Fulham 0 Brentford 2（旁證）"
+      "note": "12-12 Manchester City 3 Chelsea 3、Liverpool 0 Leeds 0、Ipswich 0 Newcastle 3、Fulham 0 Brentford 2（旁證）"
     },
     {
       "title": "Palmeiras vs. Mamelodi Sundowns - Ronwen Williams heroics set up PSG clash in Intercontinental Cup final",
@@ -481,6 +481,13 @@
       "date": "2026-12-12",
       "url": "https://www.espn.com/soccer/story/_/id/50760364/virgil-van-dijk-streak-liverpool-leeds-injured",
       "note": "Van Dijk 膝傷缺陣；Iraola 賽前說法；Liverpool 0–0 Leeds"
+    },
+    {
+      "title": "Misfiring Liverpool fail to put pressure on title rivals（Liverpool 0–0 Leeds 賽後報導）",
+      "publisher": "ESPN",
+      "date": "2026-12-12",
+      "url": "https://www.espn.com/soccer/report/_/gameId/401878743",
+      "note": "Leeds 在 Anfield 連三場不敗、是 1972 年 1 月以來第一次；Liverpool 主場 8 場聯賽只贏 3 場"
     },
     {
       "title": "Newcastle bounce back from derby loss to pile pressure on Ipswich's Gary O'Neil",
