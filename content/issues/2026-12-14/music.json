@@ -1,0 +1,309 @@
+{
+  "column": "music",
+  "date": "2026-12-14",
+  "title": "趕工到首演前夕，獨奏家據說見譜就拉",
+  "dek": "貝多芬這首小提琴協奏曲，首演時被評「前後連貫像被撕開」，之後冷了約三十年。是誰把它救回來的？",
+  "brief": "貝多芬《D 大調小提琴協奏曲》的首演，這個月滿 220 年。據說獨奏家沒排練就上台，樂評還嫌它前後連貫像被撕開。這首後來冷了約三十年，要等一個 12 歲的男孩在倫敦拉它，才站穩。",
+  "topic_key": "music:beethoven-op61",
+  "updated_at": "2026-12-14T00:53:40+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "qa",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "document",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Beethoven_Violin_Concerto_Op.61.png/1280px-Beethoven_Violin_Concerto_Op.61.png",
+    "src_large": "https://upload.wikimedia.org/wikipedia/commons/4/44/Beethoven_Violin_Concerto_Op.61.png",
+    "width": 1280,
+    "height": 942,
+    "alt": "一頁泛黃的手寫總譜，橫放。左上角寫著「Op. 61」和「Allegro」，紅色大字寫著「Tutti」；左邊空白處手寫一排樂器名稱；頁面最上方有一行褐色墨水的手寫題字，右上角有「1806」；五線譜大部分是空的，只有中間和左側零星幾處寫了音符；底部有一個藍紫色的圖書館印章。",
+    "caption": "貝多芬《D 大調小提琴協奏曲》手稿第一頁，1806 年。頁頂那行手寫題字，就是文中引的「Concerto par Clemenza pour Clement…」，右上角寫著 1806。影像來自奧地利國家圖書館（Commons 檔案頁標示的持有機構），經 Wikimedia Commons 上傳。",
+    "credit": "Ludwig van Beethoven（手稿）；奧地利國家圖書館（影像）；經 Wikimedia Commons 上傳",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Beethoven_Violin_Concerto_Op.61.png",
+    "made": "1806"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1806 年 12 月 23 日，維也納一家劇院裡，小提琴家 **Franz Clement** 走上台，要拉貝多芬剛寫好的新曲子。據當時在 Lichnowsky 親王身邊的 Bertolini 說，Clement 沒有事先排練，是見譜就拉。這種拿到譜直接演奏的拉法，叫視奏。"
+    },
+    {
+      "type": "p",
+      "text": "這首曲子是**貝多芬的《D 大調小提琴協奏曲》**。小提琴協奏曲，就是一位小提琴家站在樂團前面當主角，和整個樂團一搭一唱的曲子。貝多芬留下來完整的小提琴協奏曲，只有這一首。"
+    },
+    {
+      "type": "p",
+      "text": "那家劇院叫 Theater an der Wien，1801 年開幕。貝多芬的歌劇《Leonore》，也就是後來的《Fidelio》，還有第五、第六號交響曲，都是在這裡首演的。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "artwork",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Theater_an_der_Wien_painting.jpg/1280px-Theater_an_der_Wien_painting.jpg",
+      "width": 1280,
+      "height": 853,
+      "alt": "一幅油畫：維也納一棟三層樓的淡黃色大建築，紅瓦屋頂上有一排小天窗，建築前是一片空地，幾輛馬車和幾個穿禮服的行人在走動，前景有幾棵樹和矮木柵；畫面最下方一條白色長條，左邊印德文、右邊印法文的劇院名稱。",
+      "caption": "Theater an der Wien，貝多芬這首協奏曲首演的劇院。Commons 檔案頁標為 Jakob Alt 所繪、1810 年，沒有列出收藏地；影像出處是 meetmeattheopera.com。畫下方印的德文是「Kaiserl. Königl. Schauspielhaus an der Wien」。",
+      "credit": "Jakob Alt（Commons 標示）；影像出處 meetmeattheopera.com；經 Wikimedia Commons 上傳",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Theater_an_der_Wien_painting.jpg",
+      "made": "1810（Commons 標示）"
+    },
+    {
+      "type": "p",
+      "text": "今天講它，是因為 12 月 23 日，首演剛好滿 **220 年**，離今天九天。"
+    },
+    {
+      "type": "h",
+      "text": "這首是為誰寫的？"
+    },
+    {
+      "type": "p",
+      "text": "為 Clement 寫的。他 1780 年生在維也納，是神童出身，當時是這家劇院的指揮，首演時 26 歲。他能憑記憶演奏很複雜的曲子，這點很出名。"
+    },
+    {
+      "type": "p",
+      "text": "那天的演出是 Clement 的受益音樂會，也就是為他本人辦的音樂會。貝多芬早就認識他。1794 年 Clement 才 13 歲，貝多芬在他的紀念冊上寫：「親愛的 Clement，請繼續走你至今走得這麼美、這麼了不起的路。……祝你幸福，親愛的孩子，早點回來，讓我再聽你那美好的演奏。」"
+    },
+    {
+      "type": "p",
+      "text": "前一年，1805 年 4 月 7 日，Clement 辦過上一場受益音樂會。那天貝多芬指揮了《英雄》交響曲第一次完整的公開演出，Clement 則拉了自己寫的 D 大調小提琴協奏曲。出版社 Breitkopf & Härtel 學術版樂譜的編者 Clive Brown 推測，貝多芬想替 Clement 寫協奏曲，可能是從這裡起的頭。他也說，從現存的資料沒辦法判斷。",
+      "tag": "推論"
+    },
+    {
+      "type": "h",
+      "text": "真的是趕出來的嗎？"
+    },
+    {
+      "type": "p",
+      "text": "看來是。和貝多芬有直接往來的 Czerny 說，這首寫得很快，完成後不到兩天就演出了。貝多芬到首演前不久才把總譜寫完。手稿也看得出來：後半越寫越潦草，塗改特別多，編者說連照貝多芬的標準都算多。"
+    },
+    {
+      "type": "p",
+      "text": "手稿第一頁上，貝多芬自己寫了一行題字，編者稱它是玩笑題字。clemenza 是義大利文，意思是寬容、對人手下留情。"
+    },
+    {
+      "type": "quote",
+      "text": "協奏曲，出於「寬容」（par Clemenza），為 Clement 而作；他是維也納劇院的首席小提琴與指揮。",
+      "original": "Concerto par Clemenza pour Clement primo Violino e direttore al theatro a vienne",
+      "cite": "貝多芬，手稿第一頁的題字（1806）；照 Breitkopf & Härtel 版前言轉錄，各來源的大小寫與標點略有不同；clemenza 是義大利文，意思是寬容；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "至於 Clement 是不是真的見譜就拉，說法不一。Bertolini 說是。印第安納波利斯交響樂團的曲目解說說，Clement 只比樂團早兩天拿到手抄譜，多半是視奏。波士頓交響樂團的解說寫的是「據報導」。Cedille 唱片公司的解說就存疑，只肯說貝多芬幾乎沒留排練的時間。"
+    },
+    {
+      "type": "h",
+      "text": "首演那晚，大家怎麼說？"
+    },
+    {
+      "type": "p",
+      "text": "能找到的當時報導只有一篇，是 Johann Nepomuk Möser 在維也納一份戲劇音樂報上寫的短評，1807 年刊出。樂評把貝多芬拼成 Beethhofen，Clement 拼成 Klement。"
+    },
+    {
+      "type": "quote",
+      "text": "這位出色的小提琴家 Klement，在好幾首精彩的曲子之外，也演奏了一首貝多芬的小提琴協奏曲；它因為原創性和多變的段落，受到格外熱烈的喝采。大家特別對 Klement 一向精湛的技巧與優雅，對他在琴上的力道和穩定（琴在他手下像奴隸一樣聽話），報以吵鬧的喝采。[…] 行家對貝多芬這首協奏曲的看法一致：承認它有不少美好之處，但也不得不說，前後的連貫常常像被撕開，一些平庸段落沒完沒了地重複，容易讓人厭倦。",
+      "original": "Der vortreffliche Violinspieler Klement spielte unter andern vorzüglichen Stücken, auch ein Violinconcert von Beethhofen, das seiner Originalität und mannigfaltigen Stellen wegen mit ausnehmenden Beifall aufgenommen wurde. Man empfieng besonders Klements bewährte Kunst und Anmuth, seine Stärke und Sicherheit auf der Violin, die sein Sclave ist, mit lärmenden Bravo. […] Ueber Beethhofens Concert ist das Urtheil von Kennern ungetheilt, es gesteht demselben manche Schönheit zu, bekennt aber, daß der Zusammenhang oft ganz zerrissen scheine, und daß die unendlichen Wiederholungen einiger gemeiner Stellen leicht ermüden könnten.",
+      "cite": "Johann Nepomuk Möser，《Wiener Zeitung für Theater, Musik und Poesie》第 2 年（1807）第 27 頁；轉引自 Breitkopf & Härtel 版前言（Clive Brown 編），原文拼法照錄（Klement、Beethhofen），本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "這是兩面話。Clement 拉得好，曲子有美的地方；但行家嫌它前後連貫像被撕開，平庸的段落沒完沒了地重複。"
+    },
+    {
+      "type": "p",
+      "text": "編者推測，原因可能出在首演版的獨奏部。它不太順小提琴的手，用了很多八度音和和弦，相同或相近的音型一再反覆。這只是編者的推測。",
+      "tag": "推論"
+    },
+    {
+      "type": "p",
+      "text": "後來貝多芬把獨奏部大改了。1808、09 年出版的版本，整體結構沒動，樂團部分只有小差異，獨奏部改了很多。首演原版的獨奏部，只留在貝多芬的手稿裡。"
+    },
+    {
+      "type": "h",
+      "text": "聽起來哪裡特別？"
+    },
+    {
+      "type": "p",
+      "text": "開頭是**定音鼓**，就是樂團後排那種大銅鍋形、能敲出固定音高的鼓。它先單獨敲出一個節奏，接著雙簧管、單簧管、低音管吹出主題。印第安納波利斯交響樂團的解說說，這個節奏會貫穿全曲，所以這首有個外號叫「定音鼓協奏曲」。"
+    },
+    {
+      "type": "p",
+      "text": "第三樂章一開始是有名的狩獵號角主題，接在第二樂章後面，中間不停頓。波士頓交響樂團的解說形容這一章踏實又帶點幽默。全曲三個樂章，約 40 分鐘。"
+    },
+    {
+      "type": "h",
+      "text": "它怎麼冷下去，又怎麼被救回來？"
+    },
+    {
+      "type": "p",
+      "text": "Schindler 後來說，1806 年 Clement 演出，一點成功也沒有；隔年再試一次，反應好些，但還不足以壓過這首曲子已經招來的成見。編者提醒，Schindler 1813 年才到維也納，這段證詞不見得完全可靠。"
+    },
+    {
+      "type": "p",
+      "text": "Clement 之後確知演過這首的，只有兩次：1815 年的布拉格，和 1833 年的維也納。首演後約三十年，這首的演出紀錄很少，要等到 1844 年才站穩。"
+    },
+    {
+      "type": "p",
+      "text": "1844 年 5 月 27 日，倫敦，德國作曲家孟德爾頌指揮樂團，他就是兩週前介紹過那首小提琴協奏曲的人。獨奏的是 12 歲的 **Joseph Joachim**，匈牙利出生的小提琴家。"
+    },
+    {
+      "type": "p",
+      "text": "維基百科轉引了當時的報導。《The Musical World》寫：最偉大的小提琴家，對這首協奏曲都是敬畏的。《Illustrated London News》稱 Joachim「也許是第一把小提琴，不只在他的年代，而是在他的世紀」。孟德爾頌的信裡寫，Joachim 一走到樂團前面，瘋狂的掌聲就響起來了。"
+    },
+    {
+      "type": "figure",
+      "id": "f3",
+      "kind": "illustration",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/9/99/Joseph_Joachim_1867_%28IZ_49-92%29.jpg",
+      "width": 656,
+      "height": 831,
+      "alt": "黑白木刻版畫：一位年輕男子的半身像，深色頭髮垂到頸邊，臉上沒有鬍子，穿深色外套、打領結，雙臂交叉擱在椅背上，臉朝向左側、眼睛看向畫外；畫面下方印著「Joseph Joachim」。",
+      "caption": "Joseph Joachim，《Illustrirte Zeitung》1867 年的版畫，作者不詳。他 1844 年在倫敦演這首協奏曲時才 12 歲，這張畫的是 23 年後的他。",
+      "credit": "不詳（版畫）；《Illustrirte Zeitung》第 49 卷（1867）第 92 頁；經 Wikimedia Commons 上傳",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Joseph_Joachim_1867_(IZ_49-92).jpg",
+      "made": "1867"
+    },
+    {
+      "type": "p",
+      "text": "華彩，是協奏曲裡樂團停下來、獨奏家一個人表演的一段。樂譜常留空讓演奏者自己填，所以有很多人寫過不同版本。這首的首演缺了華彩，印第安納波利斯交響樂團的解說說，Clement 多半是當場即興。Joachim 後來自己寫了一版，今天偶爾還聽得到。用得最多的，是 Fritz Kreisler 那一版。"
+    },
+    {
+      "type": "h",
+      "text": "鋼琴版是怎麼回事？"
+    },
+    {
+      "type": "p",
+      "text": "貝多芬把這首改成了鋼琴協奏曲，主意不是他的。1807 年 4 月 20 日，Muzio Clementi 路過維也納要去義大利，用 200 英鎊買下貝多芬七部近作的英國出版權。Clementi 是倫敦的鋼琴家、作曲家兼出版商，名字很像 Clement，是另一個人。兩天後，他寫信給合夥人 Collard。"
+    },
+    {
+      "type": "quote",
+      "text": "一首小提琴協奏曲，很美，應我的請求，他會把它改編成鋼琴版，有加鍵與不加鍵兩種都做。",
+      "original": "a concerto for the violin which is beautiful and which, at my request, he will adapt for the pianoforte with and without additional keys",
+      "cite": "Muzio Clementi 給合夥人 William Frederick Collard 的信，1807 年 4 月 22 日；轉引自 Breitkopf & Härtel 版前言（英文原文），本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "這個鋼琴版叫 Op. 61a。它的第一樂章有一段很長的華彩，是定音鼓手和鋼琴獨奏一起演奏的。"
+    },
+    {
+      "type": "h",
+      "text": "錄音"
+    },
+    {
+      "type": "p",
+      "text": "下面這張，是小提琴家 Jascha Heifetz 和指揮 Charles Munch、波士頓交響樂團，1955 年 11 月 27、28 日在波士頓錄的，廠牌是 RCA。BBC Radio 3 的《Building a Library》節目，2003 年 9 月把這張列為中價位首選。"
+    },
+    {
+      "type": "music",
+      "composer": "貝多芬（Ludwig van Beethoven）",
+      "work": "D 大調小提琴協奏曲，作品 61",
+      "work_original": "Violin Concerto in D major, Op. 61",
+      "composed": "1806",
+      "performers": "亞沙・海飛茲（Jascha Heifetz）小提琴，夏爾・明許（Charles Munch）指揮波士頓交響樂團（Boston Symphony Orchestra）",
+      "recording": "RCA，1955 年 11 月 27–28 日錄於波士頓",
+      "duration": "約 40 分鐘",
+      "movements": [
+        "I. Allegro ma non troppo",
+        "II. Larghetto",
+        "III. Rondo. Allegro"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Beethoven Violin Concerto in D major Op. 61 Heifetz Munch Boston Symphony Orchestra",
+        "artist_hint": "Heifetz",
+        "track_filter": [
+          "Violin Concerto",
+          "D major"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Beethoven, Violin Concerto D major op. 61, Urtext PB 5353：版前言（Preface，Clive Brown 編，Leeds，2009）",
+      "publisher": "Breitkopf & Härtel",
+      "date": "2009",
+      "url": "https://www.breitkopf.com/downloads/PB_5353_Vorwort.pdf",
+      "note": "學術版前言，德英對照。讀了全部前言：Beethoven 1794 年給 Clement 紀念冊的話、1805 年 4 月 7 日受益音樂會、手稿題字、Czerny 與 Bertolini 對趕工和視奏的說法、1807 年 Möser 的短評（含頁碼）、首演版與出版版獨奏部不同、Clementi 1807 年 4 月的合約與 4 月 22 日信、Schindler 與 1808 年 1 月字條、出版與題獻；2026-12-13 查閱"
+    },
+    {
+      "title": "Violin Concerto (Beethoven)",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Violin_Concerto_(Beethoven)",
+      "note": "二手。首演日期與地點、三樂章與長度、定音鼓開頭、鋼琴版 Op. 61a 與定音鼓華彩、1844 年 Joachim 復演、1923 年首張錄音、BBC Radio 3《Building a Library》；2026-12-13 查閱"
+    },
+    {
+      "title": "Violin Concerto (Beethoven)：BSO 曲目解說",
+      "publisher": "波士頓交響樂團（BSO）",
+      "date": "未註明",
+      "url": "https://www.bso.org/works/violin-concerto-2",
+      "note": "首演日期、Clement 的演奏評語、第二樂章的弱音器變奏、1844 年 5 月 27 日 Joachim 與孟德爾頌、手稿題字的另一種寫法；2026-12-13 查閱"
+    },
+    {
+      "title": "Beethoven: Concerto for Violin and Orchestra：曲目解說",
+      "publisher": "印第安納波利斯交響樂團",
+      "date": "未註明",
+      "url": "https://www.indianapolissymphony.org/backstage/program-notes/beethoven-concerto-for-violin-and-orchestra/",
+      "note": "定音鼓外號、華彩可能由 Clement 即興、「兩天前才拿到譜」的說法；其中把 Clement 與 Clementi 弄混、評語歸屬與 Breitkopf 不同之處，以 Breitkopf 為準；2026-12-13 查閱"
+    },
+    {
+      "title": "Ludwig van Beethoven: Violin Concerto in D major, Op. 61：曲目解說",
+      "publisher": "納許維爾交響樂團",
+      "date": "未註明",
+      "url": "https://www.nashvillesymphony.org/classical-program-notes/ludwig-van-beethoven-violin-concerto-in-d-major-op-61/",
+      "note": "首演後約三十年演出紀錄很少；2026-12-13 查閱"
+    },
+    {
+      "title": "Franz Clement",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Franz_Clement",
+      "note": "二手。生卒日期、神童與記憶力、Theater an der Wien 的指揮；2026-12-13 查閱"
+    },
+    {
+      "title": "Theater an der Wien",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Theater_an_der_Wien",
+      "note": "二手。1801 年 6 月 13 日開幕、Schikaneder、位置，以及貝多芬在該劇院的首演名單；2026-12-13 查閱"
+    },
+    {
+      "title": "Joseph Joachim",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Joseph_Joachim",
+      "note": "二手。1831 年 6 月 28 日出生、1844 年倫敦演出時的樂評與孟德爾頌的信（維基轉引，未讀原報）；2026-12-13 查閱"
+    },
+    {
+      "title": "Beethoven: Violin Concerto / Mendelssohn: Violin Concerto（Heifetz／Munch，RCA Living Stereo SACD 評論）",
+      "publisher": "MusicWeb International",
+      "date": "2004-12",
+      "url": "https://www.musicweb-international.com/classrev/2004/Dec04/Beethoven_Heifetz.htm",
+      "note": "錄音日期「Rec. Boston, November 27-28, 1955」、廠牌與全曲長度 37:49；2026-12-13 查閱"
+    },
+    {
+      "title": "Beethoven: Violin Concerto in D, Op. 61：曲目解說",
+      "publisher": "Cedille Records",
+      "date": "未註明",
+      "url": "https://cedillerecords.org/?p=835",
+      "note": "對「完全不排練」存疑、倒拿小提琴軼事的節目單說法；2026-12-13 查閱"
+    },
+    {
+      "title": "clemenza",
+      "publisher": "英文維基辭典",
+      "date": "未註明",
+      "url": "https://en.wiktionary.org/wiki/clemenza",
+      "note": "義大利文 clemenza 的意思與詞源；2026-12-13 查閱"
+    }
+  ]
+}
