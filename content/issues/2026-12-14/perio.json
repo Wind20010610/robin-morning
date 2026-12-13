@@ -4,12 +4,12 @@
   "title": "別再猜誰先病，先看牙根裂了沒",
   "dek": "牙髓牙周病灶，以前問病從牙髓還是牙周開始，一問幾十年。2017 年的新分類換了第一個問題：牙根有沒有受損？",
   "brief": "2017 年美國牙周病學會和歐洲牙周病學聯盟合辦的世界研討會，把牙髓牙周病灶改成照影響預後的徵象來分：先看牙根有沒有裂、穿孔或外吸收，再看病人有沒有牙周炎，最後看缺損多寬、占幾個牙面。牙根受損的那一群預後最差。這套分類是共識通過的，作者自己也把證據評為有限。",
-  "takeaway": "碰到深到根尖的孤立囊袋、牙髓測試又異常，先找根裂、穿孔、外吸收，有的話，它在 2017 年分類裡屬於預後最差的一群。排除了，再看病人有沒有牙周炎、缺損是一面窄、一面寬還是多面。",
+  "takeaway": "碰到深到根尖的囊袋、牙髓測試又異常，先找根裂、穿孔、外吸收，有的話，它在 2017 年分類裡屬於預後最差的一群。排除了，再看病人有沒有牙周炎、缺損是一面窄、一面寬還是多面。",
   "chairside": "這顆牙的發炎，牙齒裡面的神經和外面的牙床都有份。我要先確認牙根有沒有裂開或破洞，有的話這顆牙會很難留；牙根沒問題，我們再看您整口牙床的狀況，決定怎麼治療。",
   "topic_key": "perio:doi:10.1111/jcpe.12941",
   "form": "walk",
   "voice": "colleague",
-  "updated_at": "2026-12-14T00:53:00+08:00",
+  "updated_at": "2026-12-14T01:00:49+08:00",
   "spoiler": null,
   "disclaimer": "醫學教學導讀，非個別診療建議。",
   "hero": {
@@ -33,7 +33,7 @@
     },
     {
       "type": "p",
-      "text": "新分類出自 2017 年 11 月在芝加哥開的世界研討會。主辦的是美國牙周病學會和歐洲牙周病學聯盟，就是把牙周炎改成分期分級的那一次。這一題由西班牙的 **Herrera**、巴西的 Feres 等四人整理文獻、寫病例定義，2018 年 6 月刊出。"
+      "text": "新分類出自 2017 年 11 月在芝加哥開的世界研討會，是一場專家共識會議。主辦的是美國牙周病學會和歐洲牙周病學聯盟，就是把牙周炎改成分期分級的那一次。這一題由西班牙的 **Herrera**、巴西的 Feres 等四人整理文獻、寫病例定義，2018 年 6 月刊出。2024 年中國專家共識仍照它診斷。"
     },
     {
       "type": "quote",
@@ -43,13 +43,13 @@
     },
     {
       "type": "p",
-      "text": "他們的摘要講得很白：這種病灶不常見，但要立即處理，而且可能把那顆牙的預後嚴重拖垮。新分類只挑會改變預後和治療的徵象，一共三關。"
+      "text": "他們的摘要講得很白：這種病灶不常見，但要立即處理，而且可能把那顆牙的預後嚴重拖垮。中國共識引他們說，幾乎每個病人都是囊袋深到或接近根尖、牙髓測試異常。新分類只挑會改變預後和治療的徵象，一共三關。"
     },
     {
       "type": "svg",
       "title": "牙髓牙周病灶，2017 年分類的三道關卡",
-      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 560\">\n<rect class=\"paper\" x=\"0\" y=\"0\" width=\"720\" height=\"560\"/>\n<text class=\"ink\" x=\"20\" y=\"32\" font-size=\"18\" font-weight=\"bold\">牙髓牙周病灶，2017 年分類的三道關卡</text>\n<text class=\"muted\" x=\"20\" y=\"54\" font-size=\"12\">示意圖；依 2017 世界研討會分類重繪，分支內容依後續文獻轉述</text>\n<rect class=\"soft\" x=\"220\" y=\"72\" width=\"280\" height=\"48\" rx=\"8\" stroke-width=\"1.5\"/>\n<text class=\"ink\" x=\"360\" y=\"93\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">第一關：牙根有沒有受損？</text>\n<text class=\"muted\" x=\"360\" y=\"111\" font-size=\"11\" text-anchor=\"middle\">問病史、口內檢查、X 光</text>\n<line class=\"ink\" stroke-width=\"1.5\" x1=\"300\" y1=\"120\" x2=\"170\" y2=\"160\"/>\n<line class=\"ink\" stroke-width=\"1.5\" x1=\"420\" y1=\"120\" x2=\"520\" y2=\"160\"/>\n<text class=\"accent\" x=\"215\" y=\"145\" font-size=\"12\" text-anchor=\"middle\">有</text>\n<text class=\"ink\" x=\"490\" y=\"145\" font-size=\"12\" text-anchor=\"middle\">沒有</text>\n<rect class=\"accent\" fill-opacity=\"0.12\" x=\"30\" y=\"160\" width=\"270\" height=\"150\" rx=\"8\" stroke-width=\"1.5\"/>\n<text class=\"accent\" x=\"165\" y=\"184\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">有牙根損傷</text>\n<text class=\"ink\" x=\"50\" y=\"212\" font-size=\"13\">・根裂</text>\n<text class=\"ink\" x=\"50\" y=\"236\" font-size=\"13\">・根管或髓腔穿孔</text>\n<text class=\"ink\" x=\"50\" y=\"260\" font-size=\"13\">・牙根外吸收</text>\n<text class=\"accent\" x=\"165\" y=\"292\" font-size=\"12\" text-anchor=\"middle\">摘要：這一群預後最差</text>\n<rect class=\"soft\" x=\"390\" y=\"160\" width=\"300\" height=\"48\" rx=\"8\" stroke-width=\"1.5\"/>\n<text class=\"ink\" x=\"540\" y=\"181\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">第二關：病人有沒有牙周炎？</text>\n<text class=\"muted\" x=\"540\" y=\"199\" font-size=\"11\" text-anchor=\"middle\">全口牙周檢查</text>\n<line class=\"ink\" stroke-width=\"1.5\" x1=\"470\" y1=\"208\" x2=\"450\" y2=\"240\"/>\n<line class=\"ink\" stroke-width=\"1.5\" x1=\"610\" y1=\"208\" x2=\"630\" y2=\"240\"/>\n<rect class=\"gold\" fill-opacity=\"0.25\" x=\"380\" y=\"240\" width=\"150\" height=\"56\" rx=\"8\" stroke-width=\"1.2\"/>\n<text class=\"ink\" x=\"455\" y=\"263\" font-size=\"13\" text-anchor=\"middle\">牙周炎病人</text>\n<text class=\"muted\" x=\"455\" y=\"283\" font-size=\"11\" text-anchor=\"middle\">預後較差</text>\n<rect class=\"gold\" fill-opacity=\"0.25\" x=\"550\" y=\"240\" width=\"150\" height=\"56\" rx=\"8\" stroke-width=\"1.2\"/>\n<text class=\"ink\" x=\"625\" y=\"263\" font-size=\"13\" text-anchor=\"middle\">非牙周炎病人</text>\n<text class=\"muted\" x=\"625\" y=\"283\" font-size=\"11\" text-anchor=\"middle\">兩群都往下分級</text>\n<line class=\"ink\" stroke-width=\"1.5\" x1=\"455\" y1=\"296\" x2=\"540\" y2=\"330\"/>\n<line class=\"ink\" stroke-width=\"1.5\" x1=\"625\" y1=\"296\" x2=\"540\" y2=\"330\"/>\n<rect class=\"soft\" x=\"330\" y=\"330\" width=\"380\" height=\"48\" rx=\"8\" stroke-width=\"1.5\"/>\n<text class=\"ink\" x=\"520\" y=\"351\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">第三關：這顆牙的缺損多寬、幾個牙面？</text>\n<text class=\"muted\" x=\"520\" y=\"369\" font-size=\"11\" text-anchor=\"middle\">探診加 X 光</text>\n<rect class=\"paper\" x=\"330\" y=\"398\" width=\"120\" height=\"120\" rx=\"6\" stroke-width=\"1.2\"/>\n<rect class=\"paper\" x=\"460\" y=\"398\" width=\"120\" height=\"120\" rx=\"6\" stroke-width=\"1.2\"/>\n<rect class=\"paper\" x=\"590\" y=\"398\" width=\"120\" height=\"120\" rx=\"6\" stroke-width=\"1.2\"/>\n<text class=\"ink\" x=\"390\" y=\"420\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">第 1 級</text>\n<text class=\"ink\" x=\"520\" y=\"420\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">第 2 級</text>\n<text class=\"ink\" x=\"650\" y=\"420\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">第 3 級</text>\n<path class=\"muted\" fill-opacity=\"0.3\" stroke-width=\"1.2\" d=\"M375 432 L405 432 L398 500 L382 500 Z\"/>\n<rect class=\"accent\" x=\"386\" y=\"436\" width=\"4\" height=\"56\"/>\n<path class=\"muted\" fill-opacity=\"0.3\" stroke-width=\"1.2\" d=\"M505 432 L535 432 L528 500 L512 500 Z\"/>\n<rect class=\"accent\" x=\"514\" y=\"436\" width=\"14\" height=\"56\"/>\n<path class=\"muted\" fill-opacity=\"0.3\" stroke-width=\"1.2\" d=\"M635 432 L665 432 L658 500 L642 500 Z\"/>\n<rect class=\"accent\" x=\"628\" y=\"436\" width=\"7\" height=\"56\"/>\n<rect class=\"accent\" x=\"665\" y=\"436\" width=\"7\" height=\"56\"/>\n<text class=\"muted\" x=\"390\" y=\"512\" font-size=\"10\" text-anchor=\"middle\">一個牙面，窄而深</text>\n<text class=\"muted\" x=\"520\" y=\"512\" font-size=\"10\" text-anchor=\"middle\">一個牙面，寬而深</text>\n<text class=\"muted\" x=\"650\" y=\"512\" font-size=\"10\" text-anchor=\"middle\">超過一個牙面</text>\n<text class=\"muted\" x=\"30\" y=\"350\" font-size=\"11\">紅色長條＝深囊袋的位置</text>\n<text class=\"muted\" x=\"30\" y=\"368\" font-size=\"11\">灰色＝牙根，示意，不按比例</text>\n<text class=\"muted\" x=\"20\" y=\"546\" font-size=\"11\">依 Herrera 等 2018、Papapanou 等 2018（摘要）與 Ruetters 等 2021、Chen 等 2024（全文）整理</text>\n</svg>",
-      "caption": "示意圖，不按比例。第一關分出有牙根損傷的三種：根裂、根管或髓腔穿孔、牙根外吸收；沒有的再依病人有沒有牙周炎分兩群，兩群都依缺損形狀分三級。「預後最差」「預後較差」依 Herrera 等 2018 年摘要。依 Herrera 等 2018、Papapanou 等 2018 共識報告摘要與 Ruetters 等 2021、Chen 等 2024 全文對分類的轉述重繪。",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 560\">\n<rect class=\"paper\" x=\"0\" y=\"0\" width=\"720\" height=\"560\"/>\n<text class=\"ink\" x=\"20\" y=\"32\" font-size=\"18\" font-weight=\"bold\">牙髓牙周病灶，2017 年分類的三道關卡</text>\n<text class=\"muted\" x=\"20\" y=\"54\" font-size=\"12\">示意圖；依 2017 世界研討會分類重繪，分支內容依後續文獻轉述</text>\n<rect class=\"soft\" x=\"220\" y=\"72\" width=\"280\" height=\"48\" rx=\"8\" stroke-width=\"1.5\"/>\n<text class=\"ink\" x=\"360\" y=\"93\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">第一關：牙根有沒有受損？</text>\n<text class=\"muted\" x=\"360\" y=\"111\" font-size=\"11\" text-anchor=\"middle\">問病史、口內檢查、X 光</text>\n<line class=\"ink\" stroke-width=\"1.5\" x1=\"300\" y1=\"120\" x2=\"170\" y2=\"160\"/>\n<line class=\"ink\" stroke-width=\"1.5\" x1=\"420\" y1=\"120\" x2=\"520\" y2=\"160\"/>\n<text class=\"accent\" x=\"215\" y=\"145\" font-size=\"12\" text-anchor=\"middle\">有</text>\n<text class=\"ink\" x=\"490\" y=\"145\" font-size=\"12\" text-anchor=\"middle\">沒有</text>\n<rect class=\"accent\" fill-opacity=\"0.12\" x=\"30\" y=\"160\" width=\"270\" height=\"150\" rx=\"8\" stroke-width=\"1.5\"/>\n<text class=\"accent\" x=\"165\" y=\"184\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">有牙根損傷</text>\n<text class=\"ink\" x=\"50\" y=\"212\" font-size=\"13\">・根裂</text>\n<text class=\"ink\" x=\"50\" y=\"236\" font-size=\"13\">・根管或髓腔穿孔</text>\n<text class=\"ink\" x=\"50\" y=\"260\" font-size=\"13\">・牙根外吸收</text>\n<text class=\"accent\" x=\"165\" y=\"292\" font-size=\"12\" text-anchor=\"middle\">摘要：這一群預後最差</text>\n<rect class=\"soft\" x=\"390\" y=\"160\" width=\"300\" height=\"48\" rx=\"8\" stroke-width=\"1.5\"/>\n<text class=\"ink\" x=\"540\" y=\"181\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">第二關：病人有沒有牙周炎？</text>\n<text class=\"muted\" x=\"540\" y=\"199\" font-size=\"11\" text-anchor=\"middle\">全口牙周檢查</text>\n<line class=\"ink\" stroke-width=\"1.5\" x1=\"470\" y1=\"208\" x2=\"450\" y2=\"240\"/>\n<line class=\"ink\" stroke-width=\"1.5\" x1=\"610\" y1=\"208\" x2=\"630\" y2=\"240\"/>\n<rect class=\"gold\" fill-opacity=\"0.25\" x=\"380\" y=\"240\" width=\"150\" height=\"56\" rx=\"8\" stroke-width=\"1.2\"/>\n<text class=\"ink\" x=\"455\" y=\"263\" font-size=\"13\" text-anchor=\"middle\">牙周炎病人</text>\n<text class=\"muted\" x=\"455\" y=\"283\" font-size=\"11\" text-anchor=\"middle\">資料提示預後較差</text>\n<rect class=\"gold\" fill-opacity=\"0.25\" x=\"550\" y=\"240\" width=\"150\" height=\"56\" rx=\"8\" stroke-width=\"1.2\"/>\n<text class=\"ink\" x=\"625\" y=\"263\" font-size=\"13\" text-anchor=\"middle\">非牙周炎病人</text>\n<text class=\"muted\" x=\"625\" y=\"283\" font-size=\"11\" text-anchor=\"middle\">兩群都往下分級</text>\n<line class=\"ink\" stroke-width=\"1.5\" x1=\"455\" y1=\"296\" x2=\"540\" y2=\"330\"/>\n<line class=\"ink\" stroke-width=\"1.5\" x1=\"625\" y1=\"296\" x2=\"540\" y2=\"330\"/>\n<rect class=\"soft\" x=\"330\" y=\"330\" width=\"380\" height=\"48\" rx=\"8\" stroke-width=\"1.5\"/>\n<text class=\"ink\" x=\"520\" y=\"351\" font-size=\"14\" text-anchor=\"middle\" font-weight=\"bold\">第三關：這顆牙的缺損多寬、幾個牙面？</text>\n<text class=\"muted\" x=\"520\" y=\"369\" font-size=\"11\" text-anchor=\"middle\">探診加 X 光</text>\n<rect class=\"paper\" x=\"330\" y=\"398\" width=\"120\" height=\"120\" rx=\"6\" stroke-width=\"1.2\"/>\n<rect class=\"paper\" x=\"460\" y=\"398\" width=\"120\" height=\"120\" rx=\"6\" stroke-width=\"1.2\"/>\n<rect class=\"paper\" x=\"590\" y=\"398\" width=\"120\" height=\"120\" rx=\"6\" stroke-width=\"1.2\"/>\n<text class=\"ink\" x=\"390\" y=\"420\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">第 1 級</text>\n<text class=\"ink\" x=\"520\" y=\"420\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">第 2 級</text>\n<text class=\"ink\" x=\"650\" y=\"420\" font-size=\"13\" text-anchor=\"middle\" font-weight=\"bold\">第 3 級</text>\n<path class=\"muted\" fill-opacity=\"0.3\" stroke-width=\"1.2\" d=\"M375 432 L405 432 L398 500 L382 500 Z\"/>\n<rect class=\"accent\" x=\"386\" y=\"436\" width=\"4\" height=\"56\"/>\n<path class=\"muted\" fill-opacity=\"0.3\" stroke-width=\"1.2\" d=\"M505 432 L535 432 L528 500 L512 500 Z\"/>\n<rect class=\"accent\" x=\"514\" y=\"436\" width=\"14\" height=\"56\"/>\n<path class=\"muted\" fill-opacity=\"0.3\" stroke-width=\"1.2\" d=\"M635 432 L665 432 L658 500 L642 500 Z\"/>\n<rect class=\"accent\" x=\"628\" y=\"436\" width=\"7\" height=\"56\"/>\n<rect class=\"accent\" x=\"665\" y=\"436\" width=\"7\" height=\"56\"/>\n<text class=\"muted\" x=\"390\" y=\"512\" font-size=\"10\" text-anchor=\"middle\">一個牙面，窄而深</text>\n<text class=\"muted\" x=\"520\" y=\"512\" font-size=\"10\" text-anchor=\"middle\">一個牙面，寬而深</text>\n<text class=\"muted\" x=\"650\" y=\"512\" font-size=\"10\" text-anchor=\"middle\">超過一個牙面</text>\n<text class=\"muted\" x=\"30\" y=\"350\" font-size=\"11\">紅色長條＝深囊袋的位置</text>\n<text class=\"muted\" x=\"30\" y=\"368\" font-size=\"11\">灰色＝牙根，示意，不按比例</text>\n<text class=\"muted\" x=\"20\" y=\"546\" font-size=\"11\">依 Herrera 等 2018、Papapanou 等 2018（摘要）與 Ruetters 等 2021、Chen 等 2024（全文）整理</text>\n</svg>",
+      "caption": "示意圖，不按比例。第一關分出有牙根損傷的三種：根裂、根管或髓腔穿孔、牙根外吸收；沒有的再依病人有沒有牙周炎分兩群，兩群都依缺損形狀分三級。「預後最差」「資料提示預後較差」依 Herrera 等 2018 年摘要。依 Herrera 等 2018、Papapanou 等 2018 共識報告摘要與 Ruetters 等 2021、Chen 等 2024 全文對分類的轉述重繪。",
       "credit": "本報原創圖解"
     },
     {
@@ -70,11 +70,11 @@
     },
     {
       "type": "p",
-      "text": "牙根沒事，才往下走。這一關不看那顆牙，看全口。摘要說牙周炎病人的預後比較差，不過它用的字是「顯示」，不是證明。"
+      "text": "牙根沒事，才往下走。這一關不看那顆牙，看全口。摘要說牙周炎病人的預後比較差，不過它用的字是「提示」，不是證明。"
     },
     {
       "type": "quote",
-      "text": "現有資料顯示，牙周膿腫與牙髓牙周病灶的預後，牙周炎病人比非牙周炎病人差。伴隨牙根損傷（例如根裂與穿孔）的病灶，預後最差。",
+      "text": "現有資料提示，牙周膿腫與牙髓牙周病灶的預後，牙周炎病人比非牙周炎病人差。伴隨牙根損傷（例如根裂與穿孔）的病灶，預後最差。",
       "original": "The available data suggested that the prognosis of PA and EPL are worse in periodontitis than in nonperiodontitis patients. Lesions associated with root damage, such as fractures and perforations, had the worst prognosis.",
       "cite": "Herrera、Retamal-Valdes、Alonso、Feres，J Clin Periodontol 2018 年論文摘要（PA 指牙周膿腫，EPL 指牙髓牙周病灶）；本文自譯"
     },
@@ -89,9 +89,9 @@
     {
       "type": "list",
       "items": [
-        "第 1 級：一個牙面，窄而深的囊袋。",
-        "第 2 級：一個牙面，寬而深的囊袋。",
-        "第 3 級：超過一個牙面都有深囊袋。"
+        "第 1 級：一個牙面，深囊袋窄窄一道。",
+        "第 2 級：一個牙面，深囊袋範圍寬。",
+        "第 3 級：不止一個牙面有深囊袋。"
       ]
     },
     {
@@ -119,7 +119,7 @@
     },
     {
       "type": "p",
-      "text": "之後的研究也還小。2021 年德國一篇翻舊病歷的研究，挑牙周炎病人身上第 3 級、牙根沒受損的牙，19 顆只做根管治療。有 X 光追蹤的 11 顆裡，5 顆改善。作者自己說，結果還不好預測。"
+      "text": "分類提出後的頭幾年，研究也還小。2021 年德國一篇翻舊病歷的研究，挑牙周炎病人身上第 3 級、牙根沒受損的牙，19 顆只做根管、不做齦下刮治；病人全口另做牙周治療，必要時加抗生素。有 X 光追蹤的 11 顆裡，5 顆改善。作者自己說，結果還不好預測。"
     },
     {
       "type": "table",
@@ -159,11 +159,11 @@
     },
     {
       "type": "p",
-      "text": "通道有根尖孔、側枝根管、副根管，還有牙頸部的牙本質小管。牙髓感染不做根管治療，一定會引起根尖周圍反應；反過來，邊緣性牙周炎經由牙本質小管讓牙髓發炎，可能性低。"
+      "text": "通道有根尖孔、側枝根管、副根管；另一條可能的通道是牙頸部的牙本質小管。牙髓感染不做根管治療，一定會引起根尖周圍反應；反過來，邊緣性牙周炎經由牙本質小管讓牙髓發炎，可能性低。"
     },
     {
       "type": "p",
-      "text": "牙髓測試也別全信：冷測有反應的，90% 真的是活髓，電測是 84%。牙還活著、缺損純屬牙周，就別做根管治療。該做根管的，目前建議**先做根管，等 3 個月再評估**，病灶還在，才加做牙周治療。"
+      "text": "牙髓測試也別全信：冷測有反應的，90% 真的是活髓，電測是 84%。這是預測值，不是敏感度。牙還活著、缺損純屬牙周，就別做根管治療。該做根管的，德國那篇引的建議：**先做根管，等 3 個月再評估**，病灶還在，可能要加牙周治療；中國共識則說，非手術牙周治療可同時做，手術放根管後。"
     },
     {
       "type": "paper",
@@ -213,6 +213,13 @@
       "date": "2020-09-19",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7966136/",
       "note": "讀全文（Europe PMC，CC BY 4.0）：引言轉述 2017 年分類的分支與三級定義、牙髓牙周相通路徑、冷測 90% 與電測 84%、先根管治療等 3 個月再評估；結果 13 人 19 顆牙、X 光追蹤 11 顆中 5 顆改善。日期為線上發表日。PMID 32948927"
+    },
+    {
+      "title": "Evaluation of the ability of thermal and electrical tests to register pulp vitality（PubMed 10530156）",
+      "publisher": "Endodontics & Dental Traumatology 1999;15(3):127–131（Petersson K 等）；Europe PMC",
+      "date": "1999-06",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10530156/",
+      "note": "Ruetters 等 2021 引的冷測 90%、電測 84% 出處。依摘要：75 顆牙（46 顆活髓、29 顆壞死）；有反應代表活髓的機率冷測 90%、電測 84%，在作者的計算裡屬於預測值（以壞死為陽性時的陰性預測值），不是敏感度。DOI 10.1111/j.1600-9657.1999.tb00769.x"
     },
     {
       "title": "Expert consensus on the diagnosis and therapy of endo-periodontal lesions（PMC11365950）",
