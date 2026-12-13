@@ -5,7 +5,7 @@
   "dek": "Real Madrid 補完少踢的那一場，40 分，巴薩 48 分。Goal 引的裁判專家說，第一球的十二碼看來不該判。",
   "brief": "Real Madrid 主場 5–0 贏 Osasuna，積分 40 分，離巴薩 48 分只差 8 分，開球前是 11 分。第一球是 Mbappé 第 23 分鐘的十二碼，Goal 引的裁判專家說看來不該判。巴薩下一場是台灣週三凌晨 4 點的國王盃，客場對 Real Zaragoza。",
   "topic_key": "football:2026-12-14",
-  "updated_at": "2026-12-14T06:03:00+08:00",
+  "updated_at": "2026-12-14T06:16:00+08:00",
   "form": "timeline",
   "voice": "fan",
   "spoiler": null,
@@ -23,7 +23,7 @@
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Pedri_Argentina_v_Spain_19_July_2026-197.jpg/1280px-Pedri_Argentina_v_Spain_19_July_2026-197.jpg",
     "width": 1280,
     "height": 853,
-    "alt": "一名短髮球員穿著紅色、藍色袖口、背號 20 的西班牙隊球衣，站在草地上看向左前方，嘴微張；後方是模糊的滿場觀眾與場邊人員。",
+    "alt": "一名短髮球員穿著紅色、藍色袖口、背號 20 的西班牙隊球衣，站在草地上看向畫面右側，嘴微張；後方是模糊的滿場觀眾與場邊人員。",
     "caption": "Pedri（巴薩中場，官方名單上缺陣，傳出本週加入全隊訓練），Bryan Berlin 拍攝，Commons 標示拍攝時間 2026 年 7 月 19 日，場合是世界盃決賽阿根廷對西班牙（Commons 說明）。資料照片，非當日比賽畫面。",
     "credit": "Bryan Berlin／Wikimedia Commons",
     "license": "CC BY-SA 4.0",
@@ -34,11 +34,11 @@
   "body": [
     {
       "type": "p",
-      "text": "今天凌晨 4 點，Real Madrid 在自己的主場 Santiago Bernabéu 以 **5–0** 贏了 Osasuna。Real Madrid 賽前比巴薩少踢一場，這場補上之後，西甲積分榜變成巴薩 17 場 48 分，Real Madrid 17 場 40 分，差 **8 分**，不到三場勝場。開球前差的是 11 分。Osasuna 輸完是 16 場 19 分，巴薩 1 月 10 日客場就是去踢他們。"
+      "text": "今天凌晨 4 點，Real Madrid 在自己的主場 Santiago Bernabéu 以 **5–0** 贏了 Osasuna。Real Madrid 賽前比巴薩少踢一場，這場補上之後，西甲積分榜變成巴薩 17 場 48 分，Real Madrid 17 場 40 分，差 **8 分**，還不到三場勝利（一場勝利 3 分）。開球前差的是 11 分。Osasuna 輸完是 16 場 19 分，巴薩 1 月 10 日客場就是去踢他們。"
     },
     {
       "type": "p",
-      "text": "先講最有話題的一球。Kylian Mbappé 第 23 分鐘主罰十二碼，右腳射向左下角，Osasuna 門將 Sergio Herrera 碰到球，沒擋住，1–0。Goal 寫，是 Osasuna 後衛 Manu Herrando 在禁區裡對 Mbappé 犯規，主裁 Quintero González 立刻判了十二碼。可是 Goal 找來的裁判專家 González Fuertes 說：「It seems it was not a penalty.」（看來這不是十二碼。）Radio Marca 的裁判分析員也說，後衛有手上的動作，但看來不構成十二碼。"
+      "text": "先講最有話題的一球。Kylian Mbappé 第 23 分鐘主罰十二碼，右腳射向左下角，Osasuna 門將 Sergio Herrera 碰到球，沒擋住，1–0。是 Osasuna 後衛 Jorge Herrando 在禁區裡對 Mbappé 犯規，主裁 Quintero González 立刻判了十二碼。可是 Goal 引的裁判專家 González Fuertes 說：「It seems it was not a penalty.」（看來這不是十二碼。）Goal 另外引 Radio Marca 的裁判分析員說，後衛把手放在球員背上，但看來不構成十二碼。"
     },
     {
       "type": "p",
@@ -101,7 +101,7 @@
           "26"
         ]
       ],
-      "caption": "資料：LaLiga 官網積分榜與 Sky Sports 積分榜（Sky 標 13 December 9:49pm 英國時間，即台灣 2026-12-14 05:49 更新；兩邊 2026-12-14 06:00 前後查閱），前五名數字相同，已含 Real Madrid 5–0 Osasuna。ESPN 積分榜 API 同時段 Real Madrid 仍是 16 場 37 分，尚未更新，本表不採用；用 ESPN 舊數字加 5–0 自己推算（17 場 13–1–3、進 44 失 14、+30、40 分）與官網、Sky 一致。第 6 名以下不列。"
+      "caption": "資料：LaLiga 官網與 Sky Sports 積分榜，台灣 12 月 14 日清晨查閱，已含 Real Madrid 5–0 Osasuna。第 6 名以下不列。"
     },
     {
       "type": "h",
@@ -109,7 +109,7 @@
     },
     {
       "type": "p",
-      "text": "巴薩週六晚上在馬拉加贏了 6–0，回到巴塞隆納已經是半夜。週日一早球員還是回到訓練基地 Ciutat Esportiva 報到，官網的說法是「巴薩沒時間躺在功勞簿上」。上場踢得多的人在健身房練，其他人在草地上練，二隊 Barça Atlètic 的 Campos 和 Bisiwu 也上來一起練。官網沒有提任何傷病。"
+      "text": "巴薩週六（西班牙時間）晚上在馬拉加贏了 6–0，回到巴塞隆納已經是半夜。週日一早球員還是回到訓練基地 Ciutat Esportiva 報到，官網的說法是「巴薩沒時間躺在功勞簿上」。上場踢得多的人在健身房練，其他人在草地上練，二隊 Barça Atlètic 的 Campos 和 Bisiwu 也上來一起練。官網沒有提任何傷病。"
     },
     {
       "type": "p",
@@ -125,7 +125,7 @@
         "Andreas Christensen：12 月 2 日對 Atlético 又復發。Flick 找了醫療、復健和體能人員開會，初步計畫是 1 月整個月持續檢測，不給回歸日期。",
         "Lamine Yamal：右大腿後側有傷。Goal 報導計畫 12 月 28 日回訓練，準備 1 月 2 日 Espanyol 德比；這個日期只有 Goal 一家這樣寫，官方沒有公布。",
         "Frenkie de Jong：11 月 29 日對 Deportivo 受傷。官方醫療公告只寫左小腿內側傷，沒有給期限；Goal 寫更衣室估計四到五週，AS 說可能更久，下一次出賽比較可能是 1 月 9、10 日對 Osasuna，或一週後對 Elche。",
-        "Roony Bardghji：前十字韌帶撕裂，Goal 寫他本季不會回來。"
+        "Roony Bardghji：十字韌帶撕裂，Goal 寫他本季不會回來。"
       ]
     },
     {
@@ -134,7 +134,7 @@
     },
     {
       "type": "p",
-      "text": "官網另外算了一筆帳：馬拉加是 Flick 在西甲和德甲贏過的第 44 支球隊，不管是帶 Bayern 還是帶巴薩，聯賽裡交手過的對手他全贏過。本季三支升班馬 Racing de Santander、Deportivo A Coruña、Málaga 都贏了。國內聯賽交手最多的是 Atlético Madrid，6 場贏 5 場；Athletic Club 5 場 5 勝。帶 Bayern 的一個半球季，對 Dortmund 和 Wolfsburg 各贏 4 場。"
+      "text": "官網另外算了一筆帳：馬拉加是 Flick 在西甲和德甲贏過的第 44 支球隊，不管是帶 Bayern 還是帶巴薩，聯賽裡交手過的對手他全贏過。本季三支升班馬 Racing de Santander、Deportivo A Coruña、Málaga 都贏了。國內聯賽交手最多的是 Atlético Madrid，6 場贏 5 場；Athletic Club 5 場 5 勝。帶 Bayern 的一個半球季，對 Dortmund 和 Wolfsburg 贏了四場。"
     },
     {
       "type": "p",
@@ -170,7 +170,7 @@
         },
         {
           "headline": "Lazio 2–1 贏 Roma，Gasperini 被罰上看台",
-          "summary": "Lazio 的 Tijjani Noslin 第 4 分鐘先進球，Roma 的 Donyell Malen 第 31 分鐘頭球扳平，Mattia Zaccagni 下半場十二碼定了勝負。Roma 主帥 Gasperini 在上半場補時 45+4 分鐘跟主裁 Fabio Maresca 吵起來，被罰上看台；Matías Soulé 上半場尾聲的進球，因為 Paulo Dybala 起點手球被 VAR 取消。Lazio 39 分排第 1，主帥 Gattuso 賽後說功勞是球員的，不談爭冠，只說離保級還差一分。",
+          "summary": "Lazio 的 Tijjani Noslin 第 4 分鐘先進球，Roma 的 Donyell Malen 第 31 分鐘頭球扳平，Mattia Zaccagni 下半場十二碼定了勝負。Roma 主帥 Gasperini 在上半場補時 45+4 分鐘跟主裁 Fabio Maresca 吵起來，被罰上看台；Matías Soulé 上半場尾聲的進球，因為 Paulo Dybala 起點手球被 VAR 取消。Lazio 39 分排第 1，主帥 Gattuso 賽後說功勞是球員的，被問到爭冠時，笑說離確定保級還差一分。",
           "source": "Goal",
           "url": "https://www.goal.com/en/news/video-lazio-beat-roma-to-move-clear-at-the-top-of-serie-a/blt800af846833be770",
           "when": "12 月 13 日",
@@ -186,7 +186,7 @@
         },
         {
           "headline": "Bayern 客場 1–3 輸 Hoffenheim，掉到德甲第 4",
-          "summary": "Bayern 12 月 8 日歐冠主場 3–5 輸給 Slavia Prague，主帥 Kompany 賽前說：「我們輸了，丟了五球，一定要變好，也沒有藉口。」這場他換了三名先發，結果又輸了。Kane、Musiala、Laimer 缺陣，Olise 腳痛；Goal 引 Kicker 說 Kane 復健順利，可能 2 月中回來。Leverkusen 在 Bremen 3–0 贏球之後，德甲榜變成 Dortmund 30 分、Leverkusen 28 分、Freiburg 27 分、Bayern 26 分，Bayern 排第 4。",
+          "summary": "Bayern 12 月 8 日歐冠主場 3–5 輸給 Slavia Prague，主帥 Kompany 賽前說：「我們輸了，丟了五球，一定要變好，也沒有藉口。」結果這場又輸了。Kane、Musiala、Laimer 缺陣，Olise 腳痛；Goal 引 Kicker 說 Kane 復健順利，可能 2 月中回來。Leverkusen 在 Bremen 3–0 贏球之後，德甲榜變成 Dortmund 30 分、Leverkusen 28 分、Freiburg 27 分、Bayern 26 分，Bayern 排第 4。",
           "source": "Goal",
           "url": "https://www.goal.com/en-us/team/bayrn-mywnkh/apoawtpvac4zqlancmvw4nk4o",
           "when": "12 月 13 日",
@@ -194,7 +194,7 @@
         },
         {
           "headline": "Fenerbahçe 3–1 贏 Trabzonspor，Salah 先進球仍輸",
-          "summary": "前 Liverpool 球星 Mohamed Salah 今年夏天轉到土耳其的 Trabzonspor，第 10 分鐘先進球。Fenerbahçe 靠 Milan Škriniar（上半場尾聲）、Vedat Muriqi（下半場剛開始）和 7 月從 Marseille 轉來的 Mason Greenwood（第 51 分鐘）連進三球逆轉；Muriqi 第 29 分鐘的十二碼被撲出。Trabzonspor 九連勝中斷，仍排第 2，領先第 5 名的 Fenerbahçe 七分。",
+          "summary": "前 Liverpool 球星 Mohamed Salah 今年夏天轉到土耳其的 Trabzonspor，第 10 分鐘先進球。Fenerbahçe 靠 Milan Škriniar（上半場尾聲）、Vedat Muriqi（下半場剛開始）和同樣夏天轉到土耳其的 Mason Greenwood（第 51 分鐘）連進三球逆轉；Muriqi 第 29 分鐘的十二碼被撲出。Trabzonspor 九連勝中斷，仍排第 2，領先第 5 名的 Fenerbahçe 七分。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50770695/mason-greenwood-mohamed-salah-fenerbahce-trabzonspor",
           "when": "12 月 13 日",
@@ -248,7 +248,7 @@
         },
         {
           "when": "12.14 18:00",
-          "label": "巴薩恢復訓練",
+          "label": "球隊訓練",
           "note": "官網：Flick 週一上午 11:00（CET）訓練"
         },
         {
