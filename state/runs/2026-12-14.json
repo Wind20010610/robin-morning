@@ -25,5 +25,10 @@
       "news"
     ],
     "note": "精簡：canon（compare，超級瑪利歐兄弟）、football 初稿（timeline，非比賽夜，已走完整鏈含試讀）；查事實與試讀皆已採納修正"
+  },
+  "4": {
+    "finished_at": "2026-12-14T06:25:07+08:00",
+    "missing": [],
+    "note": "精簡：football 賽後版（皇馬 5–0 奧薩蘇納，頭條與積分表換新）、news、obituary（Fritz Senn）、cosmere-watch 靜默（來源受限）；快訊網域實測 aljazeera、france24、cna.com.tw、focustaiwan、pts、un.org 可用，cdc.gov.tw 僅列表、cwa 預報表動態載入讀不到，其餘未測；巴薩 next 國王盃 Zaragoza 12/16 04:00 經官網核對無需改"
   }
 }
