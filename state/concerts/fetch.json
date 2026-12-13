@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "complete": true,
   "note": "",
   "incomplete_since": null,
@@ -87,20 +87,6 @@
       ],
       "why": "標題含「親子」"
     },
-    "wwy:6ab0da798697570008853e87": {
-      "title": "《海象莫雷的漂流日誌》親子音樂劇",
-      "shows": [
-        "2026-12-13 高雄"
-      ],
-      "why": "標題含「親子」"
-    },
-    "wwy:6a792e31d9f99a000814f5d4": {
-      "title": "《南都幽靈夜譚》",
-      "shows": [
-        "2026-12-13 高雄"
-      ],
-      "why": "戲劇類，標題沒有「音樂劇」或「歌劇」"
-    },
     "wwy:69b9fe66f0402e0007963cd1": {
       "title": "2026 明華園總團旗艦製作《烏龍天下》",
       "shows": [
@@ -167,22 +153,52 @@
     "zimerman-recital-2027": "2026-12-08"
   },
   "recheck": {
-    "sweep:kham:西貢小姐全本巡演周邊": {
-      "title": "西貢小姐全本巡演周邊",
-      "why": "下次再看：只有周邊商品，缺演出日期",
-      "from": "補查 kham",
+    "sweep:newaspect:博赫丹盧茨小提琴": {
+      "title": "博赫丹盧茨小提琴音樂會",
+      "why": "尚未啟售、無日期，無法評分",
+      "from": "補查 newaspect",
       "urls": [
-        "https://kham.com.tw"
+        "https://www.newaspect.org.tw"
       ],
-      "seen": "2026-12-09",
-      "asked": "2026-12-10"
+      "seen": "2026-12-13",
+      "asked": "2026-12-14"
     },
-    "sweep:news:MJ麥可傑克森音樂劇4台北流行音樂中心": {
-      "title": "MJ 麥可傑克森音樂劇 2027/4 台北流行音樂中心",
-      "why": "下次再看：原版百老匯完整製作，約 5 分，但場次與票價尚未公布",
+    "sweep:newaspect:煦春聞笛楊智越長笛": {
+      "title": "煦春聞笛2027楊智越長笛演奏會",
+      "why": "頁面無日期場地，無法評分，下次再看",
+      "from": "補查 newaspect",
+      "urls": [
+        "https://www.newaspect.org.tw"
+      ],
+      "seen": "2026-12-13",
+      "asked": "2026-12-14"
+    },
+    "sweep:newaspect:皮亞佐拉五重奏": {
+      "title": "2026皮亞佐拉五重奏",
+      "why": "查不到台灣日期與場地，無法評分，下次再看",
+      "from": "補查 newaspect",
+      "urls": [
+        "https://www.newaspect.org.tw"
+      ],
+      "seen": "2026-12-13",
+      "asked": "2026-12-14"
+    },
+    "sweep:newaspect:蕭邦計畫": {
+      "title": "2026蕭邦計畫",
+      "why": "頁面無日期、演出者，無法評分",
+      "from": "補查 newaspect",
+      "urls": [
+        "https://www.newaspect.org.tw"
+      ],
+      "seen": "2026-12-13",
+      "asked": "2026-12-14"
+    },
+    "sweep:news:MJ麥可傑克森百老匯音樂劇臺北流行音樂中心年4月": {
+      "title": "MJ 麥可傑克森 百老匯音樂劇（臺北流行音樂中心，2027年4月）",
+      "why": "原製作團隊，但日期、場次未公布，無法列入，下次再看",
       "from": "補查 news",
       "urls": [],
-      "seen": "2026-12-11",
+      "seen": "2026-12-13",
       "asked": "2026-12-08"
     },
     "sweep:news:或有幸福結局來台": {
@@ -200,6 +216,26 @@
       "urls": [],
       "seen": "2026-12-05",
       "asked": "2026-12-08"
+    },
+    "sweep:pbc:周善祥鋼琴獨奏會67": {
+      "title": "周善祥鋼琴獨奏會 6/7",
+      "why": "暫不評分：無曲目資料，下次再看",
+      "from": "補查 pbc",
+      "urls": [
+        "https://www.opentix.life/ticketpackage/2114997862611017729"
+      ],
+      "seen": "2026-12-13",
+      "asked": "2026-12-14"
+    },
+    "sweep:pbc:馬丁賈西亞賈西亞鋼琴獨奏會515國家音樂廳": {
+      "title": "馬丁．賈西亞．賈西亞鋼琴獨奏會 5/15 國家音樂廳",
+      "why": "暫不評分：查不到曲目與單場售票頁，下次再看",
+      "from": "補查 pbc",
+      "urls": [
+        "https://www.opentix.life/ticketpackage/2114997862611017729"
+      ],
+      "seen": "2026-12-13",
+      "asked": "2026-12-14"
     }
   },
   "sources": {
@@ -211,7 +247,7 @@
       "ok": true,
       "note": "",
       "new": 1,
-      "pages": 66,
+      "pages": 71,
       "left": 0,
       "newest": "2026-12-09"
     },
@@ -221,17 +257,17 @@
       "read": {
         "ntch": {
           "ok": true,
-          "n": 134,
+          "n": 131,
           "note": ""
         },
         "wwy": {
           "ok": true,
-          "n": 119,
+          "n": 115,
           "note": ""
         },
         "ntt": {
           "ok": true,
-          "n": 39,
+          "n": 37,
           "note": ""
         },
         "bach": {
@@ -243,12 +279,6 @@
     }
   },
   "log": [
-    {
-      "date": "2026-11-30",
-      "feed": true,
-      "opentix": true,
-      "venues": true
-    },
     {
       "date": "2026-12-01",
       "feed": true,
@@ -323,6 +353,12 @@
     },
     {
       "date": "2026-12-13",
+      "feed": true,
+      "opentix": true,
+      "venues": true
+    },
+    {
+      "date": "2026-12-14",
       "feed": true,
       "opentix": true,
       "venues": true

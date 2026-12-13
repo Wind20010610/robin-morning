@@ -1,36 +1,6 @@
 {
-  "checked": "2026-12-13",
+  "checked": "2026-12-14",
   "events": [
-    {
-      "id": "van-zweden-goerne-eso-2026",
-      "title": "梵志登與葛納、長榮交響樂團",
-      "kind": "交響樂",
-      "rating": 4,
-      "why": "梵志登帶長榮交響樂團，baritone 葛納唱舒伯特與理查．史特勞斯的藝術歌曲，壓軸蕭士塔高維契第九號。",
-      "who": "梵志登（指揮）、馬提亞斯．葛納（男中音）、長榮交響樂團",
-      "program": "貝多芬《科利奧蘭序曲》、舒伯特與理查．史特勞斯藝術歌曲（含〈暮色中〉）、蕭士塔高維契《第九號交響曲》",
-      "shows": [
-        {
-          "date": "2026-12-13",
-          "time": "14:30",
-          "city": "台北",
-          "venue": "國家音樂廳",
-          "tickets": "https://www.opentix.life/program/2102976712891215872"
-        }
-      ],
-      "uids": [
-        "6abe953a26b324165c32e56f",
-        "ntch:28872",
-        "wwy:6a793128b1b5840007664bdd"
-      ],
-      "sources": [
-        {
-          "title": "OPENTIX 節目頁",
-          "url": "https://www.opentix.life/program/2102976712891215872"
-        }
-      ],
-      "added": "2026-11-02"
-    },
     {
       "id": "chen-pi-hsien-recital-2026",
       "title": "陳必先鋼琴獨奏會",
