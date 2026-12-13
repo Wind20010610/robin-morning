@@ -1,0 +1,448 @@
+{
+  "column": "artwork",
+  "date": "2026-12-14",
+  "title": "梵谷信裡的牆是紫的，畫上卻是藍的",
+  "dek": "梵谷畫完臥室前一天，寫信把每一塊顏色報給弟弟。拿那份清單對照今天的畫，牆和門對不上。",
+  "brief": "梵谷 1888 年在法國亞爾畫自己的臥室，寫信給弟弟西奧，把牆、床、被子的顏色一樣一樣列出來。今天畫上的牆和門是藍的，他寫的卻是淡紫，因為調紫色用的紅顏料褪掉了。看這幅畫先看三處：藍色的牆和門、左上那面黑框鏡子、床頭上方那兩張臉。",
+  "topic_key": "artwork:van-gogh-the-bedroom",
+  "name_zh": "亞爾的臥室",
+  "form": "document",
+  "voice": "appraiser",
+  "updated_at": "2026-12-14T01:54:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "artwork",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg/1280px-Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg",
+    "src_large": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg/3840px-Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg",
+    "width": 1280,
+    "height": 1016,
+    "alt": "一間小臥室的油畫。右半邊是一張黃色木床，床尾板很高，床上有淺黃的枕頭和一條紅色被子。後牆和兩側的門是淡藍色，後牆有一扇綠框的窗，左上掛著黑框鏡子和毛巾，床頭上方掛著一幅風景和兩幅人像，下面還有兩張小畫。左邊一張橘色小桌上放著水壺和臉盆，前景和桌旁各有一把黃色草編椅。地板是粉褐色，有綠色的線條。",
+    "caption": "梵谷《臥室》第一版，1888 年 10 月 16–17 日畫於亞爾黃屋，油彩、畫布，72.4 × 91.3 公分，阿姆斯特丹梵谷博物館藏。今天看到的藍牆，梵谷信裡寫的是「淡紫」。",
+    "credit": "文森・梵谷（Vincent van Gogh）；梵谷博物館（文森・梵谷基金會）藏；影像：Google Arts & Culture，經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg",
+    "made": "1888"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，先看頭圖的牆和兩扇門，是藍的。可是畫的人在畫完前一天寫信說：牆是淡紫色，門是丁香紫。他把房裡每樣東西的顏色都寫了，大部分到今天還對得上，偏偏牆、門和地板對不上。"
+    },
+    {
+      "type": "p",
+      "text": "這幅畫叫**《臥室》**，畫家是荷蘭人**文森・梵谷**。1888 年 10 月，他住在法國南部的小城亞爾，租了一棟大家叫「黃屋」的房子，畫的就是自己的臥室。他後來又照著畫了兩張。今天看的是最早那一張，在阿姆斯特丹的梵谷博物館。他寫的顏色清單和畫都還在，可以擺在一起一格一格對。"
+    },
+    {
+      "type": "facts",
+      "title": "作品資料",
+      "items": [
+        [
+          "作品",
+          "《臥室》（De slaapkamer／The Bedroom），通稱「亞爾的臥室」，第一版"
+        ],
+        [
+          "作者",
+          "文森・梵谷（Vincent van Gogh，1853–1890）"
+        ],
+        [
+          "年代",
+          "1888 年 10 月 16–17 日，法國亞爾"
+        ],
+        [
+          "媒材與尺寸",
+          "油彩、畫布，72.4 × 91.3 公分"
+        ],
+        [
+          "現藏",
+          "阿姆斯特丹，梵谷博物館（文森・梵谷基金會）"
+        ],
+        [
+          "另外兩版",
+          "1889 年 9 月畫於聖雷米：芝加哥藝術博物館（73.6 × 92.3 公分）、巴黎奧塞美術館（57.5 × 74 公分）"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "10 月 16 日那封信"
+    },
+    {
+      "type": "p",
+      "text": "收信人是弟弟**西奧**。西奧在巴黎賣畫，常隨信寄錢給哥哥。梵谷在信裡說，他眼睛還很累，但腦子裡有了新點子，所以附上一張草圖。他說這又是一張 30 號畫布，30 號是畫布的尺寸規格。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Vincent_van_Gogh_-_Vincent%27s_Bedroom_in_Arles_-_Letter_Sketch_October_1888.jpg/1280px-Vincent_van_Gogh_-_Vincent%27s_Bedroom_in_Arles_-_Letter_Sketch_October_1888.jpg",
+      "width": 1280,
+      "height": 803,
+      "alt": "褐色紙上的墨水線描，畫同一間臥室：右邊一張木床，床尾板很高；左邊一張小桌放著水壺和臉盆，前景和桌旁各一把椅子；後牆一扇窗，牆上掛著幾幅畫；地板用許多短線畫成一塊塊磚。沒有顏色。",
+      "caption": "隨 10 月 16 日那封信寄給西奧的草圖，只有線條。拿它和油畫比對床頭上方那幅畫：草圖裡掛的是一幅人像，油畫裡換成一幅風景。",
+      "credit": "文森・梵谷（Vincent van Gogh）；影像：Wikimedia Commons（檔案頁標來源為梵谷博物館）",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Vincent%27s_Bedroom_in_Arles_-_Letter_Sketch_October_1888.jpg",
+      "made": "1888 年 10 月"
+    },
+    {
+      "type": "p",
+      "text": "草圖只有線。顏色他用寫的："
+    },
+    {
+      "type": "quote",
+      "text": "這一次就只是我的臥室，只是這裡要讓顏色包辦一切，用它的簡化給東西更大的格局，讓人想到休息，或泛指的睡眠。一句話，看這幅畫應該讓腦子休息，或者說讓想像力休息。牆是淡紫色。地板是紅磚。床和椅子的木頭是新鮮奶油的黃，床單和枕頭是很淡的帶綠檸檬色。被子猩紅。窗戶綠。梳洗桌橘色，臉盆藍色。門是丁香紫。就這樣——這間關著百葉窗的房間裡，什麼都沒有。",
+      "original": "This time it's just simply my bedroom, only here colour is to do everything, and giving by its simplification a grander style to things, is to be suggestive here of rest or of sleep in general. In a word, looking at the picture ought to rest the brain, or rather the imagination. The walls are pale violet. The floor is of red tiles. The wood of the bed and chairs is the yellow of fresh butter, the sheets and pillows very light greenish-citron. The coverlet scarlet. The window green. The toilet table orange, the basin blue. The doors lilac. And that is all - there is nothing in this room with its closed shutters.",
+      "cite": "梵谷致弟弟西奧，1888 年 10 月 16 日，亞爾（原信法文；據喬安娜・梵谷-邦格英譯、Robert Harrison 校訂本，本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "拿這張清單對頭圖，一項一項看："
+    },
+    {
+      "type": "list",
+      "items": [
+        "床和椅子：信裡是新鮮奶油的黃，圖上是黃的。",
+        "被子：信裡是猩紅，圖上是紅的。",
+        "窗、梳洗桌、臉盆：信裡是綠、橘、藍，圖上也是。",
+        "牆和門：信裡是淡紫和丁香紫，圖上是藍的。",
+        "地板：信裡是紅磚，圖上是粉褐色，夾著綠色的線。"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "牆和門裡的紅色褪掉了"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.88,
+        0.0,
+        0.12,
+        0.8
+      ],
+      "position": "畫面右緣，床尾後面那扇門和牆",
+      "caption": "局部：梵谷寫「門是丁香紫」，今天看是藍的。梵谷博物館說，牆和門原本是紫色；顏料分析顯示，混在鈷藍裡的胭脂紅褪掉了。"
+    },
+    {
+      "type": "p",
+      "text": "梵谷博物館說，研究顯示牆和門原本是紫色。顏料分析發現，那個紫是用**鈷藍**加一種紅色顏料調的，這種紅怕光，久了會褪。紅褪掉，剩下的就是藍。地板也一樣，裡面的紅褪了，整片往藍偏。"
+    },
+    {
+      "type": "p",
+      "text": "梵谷自己知道這件事。他從亞爾寫給西奧的一封信裡，在一句話底下畫了線：「印象派流行起來的顏色全都不穩定。」接著說，那就更要大膽用，用得生一點，反正時間只會把它們弄得太柔。好笑的是，他寫這封信的紫色墨水也會褪。"
+    },
+    {
+      "type": "p",
+      "text": "順便看後牆的角度，有點怪。梵谷博物館說那不是畫錯，那個牆角真的是歪的。整間房的透視也不太守規矩，這是故意的。他在信裡說，陰影都拿掉了，用一塊塊平平的顏色塗，像日本版畫。日本版畫就是江戶時代的彩色木刻畫，色塊平、沒有陰影。他在巴黎時向畫商買過 660 張。"
+    },
+    {
+      "type": "h",
+      "text": "左上那面黑框鏡子"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.15,
+        0.1,
+        0.08,
+        0.13
+      ],
+      "position": "畫面左上，窗戶左邊、毛巾上方",
+      "caption": "局部：黑框鏡子。梵谷寫信告訴高更，整幅畫除了這面鏡子帶出的一小點，沒有白色。"
+    },
+    {
+      "type": "p",
+      "text": "給西奧的信說，畫裡沒有白色，所以畫框要用白的。他還加一句：這算是報復他被迫休息。"
+    },
+    {
+      "type": "p",
+      "text": "隔天他寫信給**高更**。高更是法國畫家，答應來亞爾跟他同住，10 月 23 日搬進黃屋。這封信講同一幅畫，說法差了一點："
+    },
+    {
+      "type": "quote",
+      "text": "我又為我的裝飾畫了一張 30 號的畫，畫我的臥室，裡面是你知道的那些白松木家具。這間什麼都沒有的室內，我畫得非常痛快。像秀拉那樣簡單。……用這些差別很大的色調，我想表達的是絕對的安歇，你懂吧；畫裡完全沒有白色，只有黑框鏡子帶出來的一小點（為了把第四組互補色放進去）。",
+      "original": "I have done, still for my decoration, a size 30 canvas of my bedroom with the white deal furniture that you know. Well, I enormously enjoyed doing this interior of nothing at all. Of a simplicity à la Seurat. … By means of all these very diverse tones I have wanted to express an absolute restfulness, you see, and there is no white in it at all except a little note produced by the mirror with its black frame (in order to get the fourth pair of complementaries into it).",
+      "cite": "梵谷致高更，1888 年 10 月 17 日，亞爾（據喬安娜・梵谷-邦格英譯、Robert Harrison 校訂本，本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "一封說完全沒有白，一封說有鏡子那一小點。互補色是色環上對面的兩個顏色，像紅和綠、黃和紫，擺在一起最顯眼。他說那點白是為了湊第四組。把照片放大，鏡子裡是幾筆淡綠帶白，沒有照出人影。"
+    },
+    {
+      "type": "h",
+      "text": "床頭上方的兩張臉"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.62,
+        0.0,
+        0.22,
+        0.15
+      ],
+      "position": "畫面右上，床頭上方的牆",
+      "caption": "局部：兩幅人像。芝加哥藝術博物館說，第一版照實畫了他牆上掛的兩幅肖像：比利時畫家博赫，和米利耶中尉。"
+    },
+    {
+      "type": "p",
+      "text": "芝加哥藝術博物館說，這張畫很忠實，連牆上的肖像都照實畫。一幅是比利時畫家博赫，梵谷說他「做著大夢，像夜鶯唱歌那樣工作」。另一幅是米利耶中尉，在北非服役的法國兵，梵谷把他的畫像叫作《情人》。"
+    },
+    {
+      "type": "p",
+      "text": "對著圖看，左邊那幅是黃臉配藍底，右邊那幅是綠底，頂上有一點紅。博赫的原畫是藍配橘，米利耶的是紅軍帽配翠綠背景，配色對得上。",
+      "tag": "推論"
+    },
+    {
+      "type": "h",
+      "text": "一張畫壞了，再畫兩張"
+    },
+    {
+      "type": "timeline",
+      "title": "一個房間，三個版本",
+      "items": [
+        {
+          "when": "1888.9.17",
+          "label": "搬進黃屋",
+          "note": "亞爾拉馬丁廣場的黃屋，他租下四個房間，想做成藝術家之家。"
+        },
+        {
+          "when": "1888.10.16",
+          "label": "寫信、附草圖",
+          "note": "眼睛累、在床上休息了兩天半，寫信告訴西奧要畫自己的臥室。"
+        },
+        {
+          "when": "1888.10.17",
+          "label": "畫完第一版",
+          "note": "當天下午畫完；同一天寫信告訴高更。"
+        },
+        {
+          "when": "1888.10.23",
+          "label": "高更搬進來",
+          "note": "兩人在黃屋同住到 12 月。"
+        },
+        {
+          "when": "1888.12.24",
+          "label": "住進醫院",
+          "note": "高更隔天離開亞爾；梵谷 1889 年 1 月 8 日出院。"
+        },
+        {
+          "when": "1889.4.30",
+          "label": "畫受潮",
+          "note": "芝加哥藝術博物館：黃屋淹水，好幾幅畫受潮，包括第一版《臥室》。"
+        },
+        {
+          "when": "1889.6.16",
+          "label": "西奧回信",
+          "note": "先照著畫一張，再把原作寄回巴黎加襯。"
+        },
+        {
+          "when": "1889.9.5 前",
+          "label": "第二版",
+          "note": "在聖雷米療養院畫，和第一版同尺寸，今藏芝加哥藝術博物館。"
+        },
+        {
+          "when": "1889.9",
+          "label": "第三版",
+          "note": "縮小尺寸，送給母親和妹妹威廉明娜，今藏巴黎奧塞美術館。"
+        },
+        {
+          "when": "1889.12.18",
+          "label": "寄回巴黎",
+          "note": "第一版和第二版一起寄給西奧。"
+        }
+      ],
+      "caption": "依芝加哥藝術博物館 2016 年「梵谷的臥室」展時間線與梵谷書信整理"
+    },
+    {
+      "type": "p",
+      "text": "1889 年 4 月 30 日的信裡，梵谷說他不在的那段時間房子沒燒暖氣，回來時牆在滲水、滲硝。芝加哥藝術博物館的時間線記下，受潮的畫裡有第一版《臥室》。"
+    },
+    {
+      "type": "p",
+      "text": "他請西奧把畫拿去加襯，就是在舊畫布背後再黏一層新畫布，讓它牢一點。西奧怕出事，回信要他先照著畫一張，別在原作上補畫。9 月，梵谷寫信說畫好了："
+    },
+    {
+      "type": "quote",
+      "text": "所以我把臥室那幅畫又畫了一次。那肯定是我最好的習作之一——遲早一定得加襯。它畫得太快，乾的方式又讓松節油一下子就揮發掉，顏料根本沒有牢牢黏在畫布上。",
+      "original": "Thus I've done the painting of the Bedroom once more. That's certainly one of my best studies - and sooner or later it must definitely be relined. It was painted so quickly and has dried in such a way that the turpentine evaporated straight away and the paint hasn't stuck firmly to the canvas at all.",
+      "cite": "梵谷致西奧，1889 年 9 月 5 或 6 日，聖雷米（據喬安娜・梵谷-邦格英譯、Robert Harrison 校訂本，本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "後來的兩張，床頭上方都換了人：梵谷自畫像，配一個身分不明的女人。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "artwork",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg/1280px-Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg",
+      "width": 1280,
+      "height": 999,
+      "alt": "和頭圖幾乎相同的臥室：黃色木床、紅被子、綠框窗、橘色小桌和兩把黃椅子。牆是較深的藍，地板以綠色為主、夾著粉褐色。床頭上方的兩幅人像換了：左邊是一個留鬍子的男人，右邊是一個女人。",
+      "caption": "第二版，1889 年 9 月畫於聖雷米療養院，油彩、畫布，73.6 × 92.3 公分，芝加哥藝術博物館藏。比對床頭上方：兩位朋友換成了梵谷自畫像和一位身分不明的女子。",
+      "credit": "文森・梵谷（Vincent van Gogh）；芝加哥藝術博物館藏（Helen Birch Bartlett Memorial Collection）；影像：Google Arts & Culture，經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Bedroom_-_Google_Art_Project.jpg",
+      "made": "1889"
+    },
+    {
+      "type": "p",
+      "text": "這幅畫要緊在這裡：畫家寫下的顏色和今天看到的顏色都留著，誰都能拿來對。下次看到它，先看牆和門，在腦子裡把紅色加回去；再看床頭上方那兩張臉；最後看左上那面黑框鏡子，梵谷說整幅畫只有那裡有一點白。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Letter 554：Vincent van Gogh to Theo van Gogh, Arles, 16 October 1888",
+      "publisher": "WebExhibits（Van Gogh's Letters，喬安娜・梵谷-邦格英譯、Robert Harrison 校訂）",
+      "url": "https://www.webexhibits.org/vangogh/letter/18/554.htm",
+      "note": "全文：附《臥室》草圖、顏色清單、日本版畫、白畫框、明早趁涼光畫完。原信法文，vangoghletters.org 編號 705；該站改為 JavaScript 頁面無法讀取，改用此英譯。頁面未標發布日期"
+    },
+    {
+      "title": "Letter 555：Vincent van Gogh to Theo van Gogh, Arles, 17 October 1888",
+      "publisher": "WebExhibits（Van Gogh's Letters，喬安娜・梵谷-邦格英譯、Robert Harrison 校訂）",
+      "url": "https://www.webexhibits.org/vangogh/letter/18/555.htm",
+      "note": "附筆：今天下午畫完臥室；高更約二十日到；南方陽光下色彩褪淡"
+    },
+    {
+      "title": "Letter B22：Vincent van Gogh to Paul Gauguin, Arles, 17 October 1888",
+      "publisher": "WebExhibits（Van Gogh's Letters，喬安娜・梵谷-邦格英譯、Robert Harrison 校訂）",
+      "url": "https://www.webexhibits.org/vangogh/letter/18/B22.htm",
+      "note": "休息兩天半、白松木家具、像秀拉那樣簡單、顏色清單、鏡子那一點白與第四組互補色、像夢遊一樣作畫"
+    },
+    {
+      "title": "Letter 573：Vincent van Gogh to Theo van Gogh, Arles, 22 or 23 January 1889",
+      "publisher": "WebExhibits（Van Gogh's Letters，喬安娜・梵谷-邦格英譯、Robert Harrison 校訂）",
+      "url": "https://www.webexhibits.org/vangogh/letter/19/573.htm",
+      "note": "病後重看畫布，最好的是臥室；開頭謝西奧寄 50 法郎"
+    },
+    {
+      "title": "Letter 588：Vincent van Gogh to Theo van Gogh, Arles, 30 April 1889",
+      "publisher": "WebExhibits（Van Gogh's Letters，喬安娜・梵谷-邦格英譯、Robert Harrison 校訂）",
+      "url": "https://www.webexhibits.org/vangogh/letter/19/588.htm",
+      "note": "打包寄畫、一張剝落的畫貼了報紙、淹水與牆壁滲水、寄件清單含 The Bedroom"
+    },
+    {
+      "title": "Letter 594：Vincent van Gogh to Theo van Gogh, Saint-Rémy, c. 9 June 1889",
+      "publisher": "WebExhibits（Van Gogh's Letters，喬安娜・梵谷-邦格英譯、Robert Harrison 校訂）",
+      "url": "https://www.webexhibits.org/vangogh/letter/20/594.htm",
+      "note": "受損的臥室習作，請捲起寄回，他要臨摹"
+    },
+    {
+      "title": "Letter T10：Theo van Gogh to Vincent van Gogh, Paris, 16 June 1889",
+      "publisher": "WebExhibits（Van Gogh's Letters，喬安娜・梵谷-邦格英譯、Robert Harrison 校訂）",
+      "url": "https://www.webexhibits.org/vangogh/letter/20/T10.htm",
+      "note": "西奧：先臨摹，再寄回原作去托裱，不要補畫"
+    },
+    {
+      "title": "Letter 595（WebExhibits 編號）：Vincent van Gogh to Theo van Gogh, Saint-Rémy, 17 or 18 June 1889",
+      "publisher": "WebExhibits（Van Gogh's Letters，喬安娜・梵谷-邦格英譯、Robert Harrison 校訂）",
+      "url": "https://www.webexhibits.org/vangogh/letter/20/595.htm",
+      "note": "若能先托裱再寄回比較好。注意：此編號與梵谷博物館 REVIGO 頁所說的「letter 595」不是同一封"
+    },
+    {
+      "title": "Letter 604：Vincent van Gogh to Theo van Gogh, Saint-Rémy, 5 or 6 September 1889",
+      "publisher": "WebExhibits（Van Gogh's Letters，喬安娜・梵谷-邦格英譯、Robert Harrison 校訂）",
+      "url": "https://www.webexhibits.org/vangogh/letter/20/604.htm",
+      "note": "臥室又畫了一次、遲早要托裱、松節油太快揮發；替母親與妹妹畫畫"
+    },
+    {
+      "title": "Vincent van Gogh, The Bedroom",
+      "publisher": "Van Gogh Museum",
+      "url": "https://www.vangoghmuseum.nl/en/collection/s0047V1962",
+      "note": "作品說明（自己佈置房間、牆與門原為紫色、牆角真的歪、刻意壓平、病後最好的是臥室）、尺寸、F/JH 編號、來源與展覽紀錄"
+    },
+    {
+      "title": "Vincent van Gogh, The Yellow House (The Street)",
+      "publisher": "Van Gogh Museum",
+      "url": "https://www.vangoghmuseum.nl/en/collection/s0032V1962",
+      "note": "1888 年 5 月在拉馬丁廣場租四個房間；藝術家之家的計畫"
+    },
+    {
+      "title": "Research results REVIGO: paintings",
+      "publisher": "Van Gogh Museum",
+      "url": "https://www.vangoghmuseum.nl/en/knowledge-and-research/research-projects/revigo/research-results-revigo-paintings",
+      "note": "引梵谷信（梵谷博物館編號 595）「印象派流行的顏色都不穩定」；紫色墨水也褪色"
+    },
+    {
+      "title": "Why Did Van Gogh Collect Japanese Prints?",
+      "publisher": "Van Gogh Museum",
+      "url": "https://www.vangoghmuseum.nl/en/japanese-prints/about-the-collection",
+      "note": "1886–87 年冬向 Bing 買 660 張；釘在牆上的針孔"
+    },
+    {
+      "title": "The Bedroom, 1889 (1926.417)",
+      "publisher": "Art Institute of Chicago",
+      "url": "https://www.artic.edu/artworks/28560/the-bedroom",
+      "note": "第二版：1889 年 9 月、73.6 × 92.3 公分、來源（1926 年 Bartlett 購入並捐贈）；說明文字經 api.artic.edu 讀取"
+    },
+    {
+      "title": "Van Gogh's Bedrooms: About the Paintings",
+      "publisher": "Art Institute of Chicago（2016 年展覽網站）",
+      "date": "2016",
+      "url": "https://archive.artic.edu/van-gogh-bedrooms/about-paintings",
+      "note": "三個版本的來歷；西奧建議先畫複本再托裱；第三版給母親與妹妹威廉明娜"
+    },
+    {
+      "title": "Van Gogh's Nomadic Life Timeline",
+      "publisher": "Art Institute of Chicago（2016 年展覽網站）",
+      "date": "2016",
+      "url": "https://archive.artic.edu/van-gogh-bedrooms/timeline",
+      "note": "黃屋租約與搬入、10 月 16–17 日畫第一版、高更到達與離開、住院、淹水、聖雷米、第二三版日期與尺寸、寄出日期、生卒"
+    },
+    {
+      "title": "Van Gogh's Bedrooms: The Portraits",
+      "publisher": "Art Institute of Chicago（2016 年展覽網站）",
+      "date": "2016",
+      "url": "https://archive.artic.edu/van-gogh-bedrooms/portraits",
+      "note": "第一版牆上是博赫與米利耶；後兩版換成自畫像與不明女子（AIC 的詮釋）"
+    },
+    {
+      "title": "Van Gogh's Bedrooms: The Floor",
+      "publisher": "Art Institute of Chicago（2016 年展覽網站）",
+      "date": "2016",
+      "url": "https://archive.artic.edu/van-gogh-bedrooms/floor",
+      "note": "三版地板底色不同、紅色顏料變色速度不同"
+    },
+    {
+      "title": "Van Gogh's Bedrooms: The Bed",
+      "publisher": "Art Institute of Chicago（2016 年展覽網站）",
+      "date": "2016",
+      "url": "https://archive.artic.edu/van-gogh-bedrooms/bed",
+      "note": "第一版的床像日本版畫、紅與深藍輪廓線"
+    },
+    {
+      "title": "On the Wall of Van Gogh's Bedroom",
+      "publisher": "Art Institute of Chicago（Katie Rahn）",
+      "url": "https://www.artic.edu/articles/572/on-the-wall-of-van-goghs-bedroom",
+      "note": "博赫與米利耶兩幅肖像原作；第一版兩天畫成、高更到前一週。網頁擋程式抓取，內文經 api.artic.edu/api/v1/articles/572 讀取；未標發布日期"
+    },
+    {
+      "title": "Vincent van Gogh, Bedroom in Arles",
+      "publisher": "ColourLex",
+      "url": "https://colourlex.com/project/van-gogh-bedroom-in-arles",
+      "note": "顏料分析（依 J. Salvant, A comparative study of Vincent van Gogh's Bedroom series, 2011）：牆與門原為紫，鈷藍混胭脂紅；地板紅色澱褪色"
+    },
+    {
+      "title": "Van Gogh's Bedrooms: The Window",
+      "publisher": "Art Institute of Chicago（2016 年展覽網站）",
+      "date": "2016",
+      "url": "https://archive.artic.edu/van-gogh-bedrooms/window",
+      "note": "三版窗戶開合不同；第一版窗框用翡翠綠"
+    },
+    {
+      "title": "Van Gogh's Bedrooms: The Chair",
+      "publisher": "Art Institute of Chicago（2016 年展覽網站）",
+      "date": "2016",
+      "url": "https://archive.artic.edu/van-gogh-bedrooms/chair",
+      "note": "第一版椅子平塗、椅背淺綠加亮藍輪廓；梵谷椅與高更椅"
+    }
+  ]
+}
