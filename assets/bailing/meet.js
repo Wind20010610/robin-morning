@@ -69,7 +69,7 @@ const SAY_Y = 352, SAY_MAX = 300; // 結果緞帶：鏡子下緣（懸著的鈴�
 const ITEM_K = { bronze: 1, silver: 1.5, gold: 1.5 }; // 換到中間時放大幾倍
 const SIZE_K = { giant: 1.22, palm: 0.7 };
 const SIZE_ZH = { giant: "巨型", palm: "掌心" };
-const RAR_ZH = { common: "常見", uncommon: "少見", rare: "稀有", legendary: "傳說", amber: "琥珀" };
+const RAR_ZH = G.RARITY_ZH; // 稀有度的字只寫在 game.js（圖鑑、說明頁同一份）
 const WX_ZH = { clear: "晴", cloudy: "陰", fog: "霧", rain: "雨", storm: "雷雨" };
 const SHINY_KEY = { moon: "moonwhite", gold: "goldleaf", blue: "blueware" }; // art.js 的異色鍵 → species.json rules.shiny.kinds
 const TENSE = { common: 1, uncommon: 1, rare: 2, legendary: 2 }; // 現身時的緊張：0 calm、1 wild、2 tight（撒一口降一級、掙脫一次升一級）

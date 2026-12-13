@@ -134,6 +134,8 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 /* 鉛筆速寫頁（只遇過）：名字與字都是鉛筆的灰 */
 .bl-bk-sk .bl-bk-zh { color: #4b4741; }
 .bl-bk-sk .bl-bk-row b { color: #6a645c; }
+.bl-bk-fam.is-sk { margin-top: 6px; } /* 速寫頁名字底下的稀有度章（12-14）：只有這一枚，置中、不留左邊距 */
+.bl-bk-fam.is-sk .bl-bk-rar { margin-left: 0; }
 .bl-bk-txt .bl-bk-wxrow { align-items: center; }
 .bl-bk-txt .bl-bk-wxrow > span { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
 .bl-bk-wx { display: inline-flex; align-items: center; gap: 4px; color: #4b4741; }

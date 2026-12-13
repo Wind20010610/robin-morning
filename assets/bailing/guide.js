@@ -3,6 +3,9 @@
 // 讀法照 v0 第 2 節最後一點：完整＝玩的人碰得到的每一項都講到（照 12-10 程式裡真的有的：火漆信、溜出溫室、每週新品種
 // 已拿掉，不寫）；圖文＝每段配圖，用真的生靈圖（art.js）與遭遇、圖鑑真的器物畫法（try.js、meet.js、lens.js、society.js）；
 // 淺顯＝短句、一段一件事、先講怎麼做，數字講成「大約十天一次」，從 species.json 的 rules 算，不手抄、不放百分比。
+//   例外（2026-12-14）：收服與逃走的機會寫成百分比，集中在「稀有度」那一段一張表（傳說的在「傳說」段）——社長問過少見收到的機率，
+//   並要稀有度寫進說明頁；別段要講就指去那張表，不再各寫一份。
+//   同一天補「研究和進化差在哪」與圖鑑「溫室」紙那一句：兩件都是社長 12-11～12 在對話裡問過、說明頁沒寫的。
 // 只講怎麼玩，不是名冊：示範只用赤紋雨蠑螈那一條線（試玩頁就是牠）；沒遇過的稀有、傳說、異色不放真圖（傳說畫空的金框，
 // 異色只放三個色票蓋在剪影上）。另一種讀法（直接放各族代表的真圖）沒做。
 // 問博物學家、稀有現身推播（三、13，12-10 02:3x `[x]`）：細節照窗 10 回覆與 game.js「稀有現身推播」、book.js askable()。
@@ -54,7 +57,8 @@ function daysWord(d) { // 平均幾天一次 → 話
   return "好幾個月才一次";
 }
 const oneIn = (p) => (p > 0 ? zhNum(Math.round(1 / p)) : "很多");
-const fleeWord = (p) => (p < 0.2 ? "很少逃" : p < 0.45 ? "有時會逃" : "多半會逃");
+const pct = (p) => `${Math.round(Math.max(0, p) * 100)}%`; // 收服、逃走的機會（只在稀有度那張表與傳說段用）
+const tenths = (m) => `${zhNum(Math.round(Math.abs(m - 1) * 10))}成`; // 乘 1.3 → 「三成」、乘 0.8 → 「兩成」
 // 圖鑑出不出「問博士」的條件（照 book.js askable() 原樣：加入過後院；預覽站的假伺服器也算）
 const askable = () => { try { if (typeof window.__blAsk === "function") return true; const n = JSON.parse(localStorage.getItem("rm.nest") || "null"); return !!(n && typeof n.code === "string" && n.me); } catch { return false; } };
 const md = (s) => { const [m, d] = String(s).split("-").map(Number); return `${m} 月 ${d} 日`; };
@@ -168,6 +172,25 @@ function chapters(D) {
   const maxStir = Math.max(...Object.keys(per).map(Number).filter(Number.isFinite), 0);
   const tiers = R.tiers || { common: 0.8, uncommon: 0.17, rare: 0.03 };
   const cb = R.catch?.base || {}, fl = R.flee || {};
+  // 稀有度那張表（12-14）：公式照 world.js catchProbability／throwOnce（一拋＝底×道具，封頂 cap；沒中再判逃走），這裡只排版
+  const CR = R.catch || {}, cap = CR.cap ?? 0.95, itm = CR.item || {};
+  const skn = (() => { try { return G.world().skillNum || {}; } catch { return {}; } })(); // 安撫、留住的倍數（rules.skills 只有說明文字）
+  const TIERS = ["common", "uncommon", "rare"];
+  const one = (t, k) => Math.min(cap, (cb[t] ?? 0) * (itm[k] ?? 1)); // 一拋：不抓時機、不撒花蜜
+  const endP = (t) => { const p = one(t, "bronze"), f = fl[t] ?? 0; return p + f * (1 - p) > 0 ? p / (p + f * (1 - p)) : 0; }; // 一直用銅鈴拋，拋到收到或逃走
+  const often = (t) => daysWord(1 / (perDay * (tiers[t] || 0))).replace(/^大約/, "約").replace(/才?一次$/, ""); // 「約三天」「約半個月」：一隻寫在左欄，格子窄不斷行
+  const rarRow = (h, f, cls = "") => `<tr${cls}><th scope="row">${h}</th>${TIERS.map((t) => `<td>${f(t)}</td>`).join("")}</tr>`;
+  const rarTable = `<table class="bl-gd-tbl"><caption>最後一行：同一隻一直用銅鈴拋，拋到收到、或牠逃走為止。</caption>`
+    + `<thead><tr><td></td>${TIERS.map((t, i) => `<th scope="col"><i class="is-${"cur"[i]}"></i>${esc(G.RARITY_ZH[t])}</th>`).join("")}</tr></thead><tbody>`
+    + rarRow("動靜裡占", (t) => pct(tiers[t] || 0))
+    + rarRow("多久遇到一隻", often)
+    + rarRow("銅鈴一拋", (t) => pct(one(t, "bronze")), ' class="is-top"')
+    + rarRow("銀響環一拋", (t) => pct(one(t, "silver")))
+    + rarRow("金笛秘印一拋", (t) => pct(one(t, "gold")))
+    + rarRow("沒收到會逃", (t) => pct(fl[t] ?? 0), ' class="is-top"')
+    + rarRow("只用銅鈴，<br>最後收到", (t) => pct(endP(t)), ' class="is-top is-sum"')
+    + `</tbody></table>`;
+  const lineSp = (D.species || []).filter((s) => s.line), lineN = new Set(lineSp.map((s) => s.line)).size;
   const slots = R.slots || {};
   const mig = R.migration || {};
   const migN = Object.keys(mig.perSlot || {}).map(Number).filter(Number.isFinite);
@@ -186,6 +209,8 @@ function chapters(D) {
   const sizeP = ((pal.giant || 0) + (pal.palm || 0)) / 2;
   const meet0 = R.legendary?.meetingCatch?.[0] ?? 0.05, meets = R.legendary?.meetingCatch?.length || 3;
   const goldLast = Math.min(R.catch?.cap ?? 0.95, (R.legendary?.meetingCatch?.[meets - 1] ?? 0.35) * (R.catch?.item?.gold ?? 2.5)); // 第三次起帶金笛（沒有必收，2026-12-11）
+  const meetC = R.legendary?.meetingCatch?.length ? R.legendary.meetingCatch : [meet0]; // 留了幾根蹤跡時銅鈴一拋（world.js 照蹤跡數取，不是照見面次數；12-14 起寫百分比，跟稀有度那張表同一種寫法）
+  const goldTiming = Math.min(cap, (meetC[meetC.length - 1] ?? 0.35) * (itm.gold ?? 2.5) * (CR.timing ?? 1.3));
   const egg = R.eggs || {}, amber = R.amber || {};
   const demo = (D.species || []).find((s) => s.id === "molch2") || {};
   const spById = Object.fromEntries((D.species || []).map((s) => [s.id, s]));
@@ -218,16 +243,16 @@ function chapters(D) {
         fig: `<div class="bl-gd-throw"><span class="bl-gd-ringbox">${ringSvg()}</span><span class="bl-gd-bellbox">${bellSvg()}</span><i class="bl-gd-up"></i></div>`,
         p: ["牠現身以後，底下托盤上擺著道具。點一樣，換到中間。", "按住它，鏡子裡圍著牠的共鳴環一縮一放。", "環最亮的那一下，往上一滑放手，就拋出去了。抓準最亮的時候放手，比較容易收到。"] },
       { key: "shake", h: "搖三下就收到", fig: shakeSvg(),
-        p: ["拋中以後，鈴會搖。搖滿三下，就收到了。", "搖一兩下就停，是牠掙脫了，可以再拋一次。",
-          `用銅鈴拋：常見的${chanceWord(cb.common ?? 0.6)}收到，少見的${chanceWord(cb.uncommon ?? 0.4)}，稀有的${chanceWord(cb.rare ?? 0.2)}。`] },
+        p: ["拋中以後，鈴會搖。搖滿三下，就收到了。", "搖一兩下就停，是牠掙脫了；牠沒逃走的話，可以再拋一次。",
+          "多容易收，看牠的稀有度和你拿的道具，見下面「稀有度」那張表。"] },
       { key: "calm", h: "讓牠安心",
         fig: `<div class="bl-gd-row">${item(vialSvg(), "雨露花蜜")}</div>`,
         p: ["共鳴環晃得越急，是牠越緊張：越稀有的越緊張，掙脫過一次也會晃得更急。晃得急只是牠的樣子，不會因此更難收。",
-          `真正讓牠好收的是這兩樣。第一次拋之前，點托盤上的雨露花蜜，撒一口讓牠放鬆，也比較好收；最多撒${zhNum(nectarMax)}口。`,
+          `讓牠安心、也比較好收的，是這兩樣。第一次拋之前，點托盤上的雨露花蜜，撒一口讓牠放鬆，也比較好收；最多撒${zhNum(nectarMax)}口。`,
           `隨行夥伴裡有「${esc(sk.soothe?.zh || "安撫")}」本事的，遇到跟牠同一族的生靈，那一隻一現身就比較安心，也比較好收。`] },
       { key: "flee", h: "逃走與走開",
         fig: `<div class="bl-gd-row">${item(`<span class="bl-gd-xbox">${closeSvg}</span>`, "先走開")}</div>`,
-        p: [`沒收到，牠可能逃走：常見的${fleeWord(fl.common ?? 0.15)}，少見的${fleeWord(fl.uncommon ?? 0.35)}，稀有的${fleeWord(fl.rare ?? 0.6)}。逃走了，這一處就空了。`,
+        p: ["沒收到，牠可能逃走；越稀有的越容易逃（見下面「稀有度」）。逃走了，這一處就空了。",
           "右上角的 × 是先走開：牠還待在原處，這個時辰裡回來可以再試。"] },
       { key: "items", h: "三樣道具",
         fig: `<div class="bl-gd-row">${item(bellSvg(), "黃銅鈴")}${item(silverSvg(), "銀響環")}${item(`<span class="bl-gd-flute" data-flute></span>`, "金笛秘印")}</div>`,
@@ -235,9 +260,13 @@ function chapters(D) {
           `<b>銀響環</b>：比銅鈴容易收。湊滿${zhNum(shards)}片碎片換一個；碎片在重複收到時偶爾附一片，也有夥伴會帶回來。`,
           "<b>金笛秘印</b>：最容易收。學會的委託信做完、第一次收到異色，各給一枚。",
           "拋之前會先替你擺好一樣，想換就自己點。"] },
-      { key: "rarity", h: "常見、少見、稀有", fig: `${dotsSvg(tiers)}<p class="bl-gd-key"><i class="is-c"></i>常見<i class="is-u"></i>少見<i class="is-r"></i>稀有</p>`,
-        p: [`每一處動靜先抽牠有多稀有：十處裡大約${zhNum(Math.round(tiers.common * 10))}處是常見的。`,
-          `少見的${daysWord(1 / (perDay * tiers.uncommon))}；稀有的${daysWord(1 / (perDay * tiers.rare))}。`,
+      { key: "rarity", h: "稀有度：多常遇到、多好收", fig: `${dotsSvg(tiers)}<p class="bl-gd-key"><i class="is-c"></i>常見<i class="is-u"></i>少見<i class="is-r"></i>稀有</p>`,
+        p: ["每一處動靜，先抽牠有多稀有，再抽是哪一種。越稀有的，越少來、越難收，沒收到也越容易逃：",
+          rarTable,
+          `抓準環最亮的那一下放手，機會多${tenths(CR.timing ?? 1.3)}（少見的銅鈴一拋 ${pct(one("uncommon", "bronze"))} 變 ${pct(Math.min(cap, one("uncommon", "bronze") * (CR.timing ?? 1.3)))}）；第一次拋之前每撒一口雨露花蜜，再多${tenths(CR.nectar ?? 1.2)}（最多${zhNum(nectarMax)}口）；隨行有「${esc(sk.soothe?.zh || "安撫同族")}」的夥伴、遇到同一族，又多${tenths(skn.soothe ?? 1.2)}。全部疊起來，一拋最多 ${pct(cap)}。`,
+          `隨行有「${esc(sk.linger?.zh || "留住")}」的夥伴，逃走的機會少${tenths(skn.linger ?? 0.8)}。`,
+          "遇到時，鏡框上方的黃銅名牌寫著牠的稀有度；還不認得、名字寫「？？？」的，也照寫。圖鑑裡牠那一頁，名字底下也有。",
+          "傳說另有一套：第一次見面很難收，每逃走一次就好收一點，見下面「傳說」。圖鑑寫「琥珀」的，是學會從琥珀裡復原的古生靈，窗外遇不到。",
           "有些種只在特別的時候出來，見下面「天地與日子」。"] },
       { key: "caught", h: "收到以後",
         fig: `<div class="bl-gd-row"><span class="bl-gd-seal">${sealSvg("molch2")}</span><span class="bl-gd-pm">${postmarkSvg(twToday())}</span></div>`,
@@ -250,11 +279,17 @@ function chapters(D) {
         p: ["觀測鏡左上角的小書，或宮殿棕櫚溫室的水池，都能打開圖鑑。",
           "遇過的一種一頁。目錄裡沒遇過的是空框；遇見過是鉛筆速寫；收到是銅版畫；研究滿是手工上色的典藏頁。",
           `研究滿要做到這幾件：<ul class="bl-gd-ul">${research}</ul>`,
-          "目錄第一張點一行，就跳到那一部分；每一族一條進化線排一排。點一格打開牠那一頁，左上銅鈕回目錄；傳說、古生靈在目錄第一張點那一行打開。牠那一頁往下捲是同一張紙的背面：出處、球探報告、蹤跡、生態。"] },
+          "目錄第一張點一行，就跳到那一部分；每一族一條進化線排一排。點一格打開牠那一頁，左上銅鈕回目錄；傳說、古生靈在目錄第一張點那一行打開。牠那一頁往下捲是同一張紙的背面：出處、球探報告、蹤跡、生態。",
+          "目錄最後兩張是「溫室」紙：收齊套組亮起的燈與銅章、苔巢裡的蛋、各族的族印，都記在那裡（見第五章）。"] },
       { key: "evolve", h: "靈露與進化",
         fig: `<div class="bl-gd-frames is-line">${frame(DEMO[0], "sketch", "第一階")}${frame(DEMO[1], "sketch", "第二階")}${frame(DEMO[2], "sketch", "第三階")}</div>`,
-        p: ["已經收過的再收到一次，會變成那條線的一滴靈露；偶爾還附一口花蜜或一片碎片。",
-          `第一階滴滿${zhNum(ev["1to2"] ?? 3)}滴、第二階滴滿${zhNum(ev["2to3"] ?? 5)}滴，在圖鑑牠那一頁長按，當場進化。`, "進化後的樣子，野外偶爾也遇得到。"] },
+        p: ["已經收過的再收到一隻，照樣算一隻，也給那條線多一滴靈露；偶爾還附一口花蜜或一片碎片。",
+          `第一階滴滿${zhNum(ev["1to2"] ?? 3)}滴、第二階滴滿${zhNum(ev["2to3"] ?? 5)}滴，圖鑑牠那一頁的水滴旁會出現「進化」銅鈕；點它（或長按那一頁），當場進化。還沒滿，水滴旁寫著再收幾隻。`, "進化後的樣子，野外偶爾也遇得到。"] },
+      { key: "vs", h: "研究和進化差在哪",
+        fig: `<div class="bl-gd-vs"><div><b>進化</b><span>變出下一種</span><i>點「進化」・用掉靈露</i></div><div><b>研究</b><span>把這一種看完</span><i>自己換頁・不花東西</i></div></div>`,
+        p: [`<b>進化</b>：只有進化線上的才會——一共${zhNum(lineN)}條線、${zhNum(lineSp.length)}種，每條線的最後一階不再進化。靈露滴滿，點「進化」，靈露用掉，下一階收進圖鑑。`,
+          "<b>研究</b>：每一種的頁上都有一張研究清單，就是上面「研究滿」那幾件。做到了，那一頁自己換成手工上色的典藏頁；不用按，也不花東西。",
+          "已經收過的再收到一隻，兩邊一起算：研究的隻數多一隻；在進化線上的，那條線也多一滴靈露。拿靈露去進化，不會扣研究的隻數。"] },
       { key: "forms", h: "形態與代表", // 社長 12-12 刪掉圖鑑的「名字」那一行：這裡不再講取名
         fig: `<div class="bl-gd-namefig"><span class="bl-gd-pm is-small">${postmarkSvg(twToday())}</span><span class="bl-gd-pm is-small is-under">${postmarkSvg(twToday())}</span></div>`,
         p: ["有些種會隨季節或天氣換樣子；收過的形態，在圖鑑可以切換。", "同一種收了不只一隻，郵戳會疊成一疊；點那一疊，換一隻當代表。"] },
@@ -277,7 +312,8 @@ function chapters(D) {
         p: [`傳說一共${zhNum(legends)}隻，各有出現的時候，例如月亮最圓的那幾夜、寒流的清晨、平安夜。圖鑑的「傳說」頁寫著每一隻的那一句。`,
           "只有那段時候才遇得到牠，也不是每次都會來；來的時候是多出來的一處動靜，不占原本的。",
           "接下來七天裡有這種時候，觀測鏡下面會釘一張便條，寫哪幾天、什麼時辰；只說可能，不說是哪一隻。那個時辰過了、或已經看過窗外（首頁小鏡也算），便條上就拿掉。",
-          `第一次見面很難收到，${chanceWord(meet0)}。每逃走一次，留下一根蹤跡，下次就容易一點；第${zhNum(meets)}次見面起帶著金笛秘印最有把握，${chanceWord(goldLast)}收得到。`] },
+          `第一次見面很難收。每逃走一次，留下一根蹤跡，下次就好收一點——銅鈴一拋：${meetC.map((p, i) => `${i ? `${zhNum(i)}根${i === meetC.length - 1 ? "以上" : ""}` : "還沒有蹤跡"} ${pct(p)}`).join("、")}；沒收到，有 ${pct(fl.legendary ?? 0.5)} 會逃。按 × 先走開不算逃走，不留蹤跡。`,
+          `留了${zhNum(meetC.length - 1)}根以上、帶著金笛秘印最有把握：一拋 ${pct(goldLast)}，抓準時機最多 ${pct(goldTiming)}。`] },
     ] },
     { key: "keep", title: "夥伴與收藏", secs: [
       { key: "party", h: "帶牠隨行", fig: partySvg(),
@@ -304,7 +340,7 @@ function chapters(D) {
 
 const NUM = ["一", "二", "三", "四", "五"];
 const chapterHtml = (c, i) => `<section class="bl-gd-ch" id="bl-gd-${c.key}"><h2><span>${NUM[i]}</span>${esc(c.title)}</h2>${c.secs.map((s) => `
-    <article class="bl-gd-sec" id="bl-gd-${s.key}"><h3>${esc(s.h)}</h3><figure class="bl-gd-fig">${s.fig}</figure>${s.p.map((t) => (/^<ul/.test(t) ? t : `<p>${t}</p>`)).join("")}</article>`).join("")}</section>`;
+    <article class="bl-gd-sec" id="bl-gd-${s.key}"><h3>${esc(s.h)}</h3><figure class="bl-gd-fig">${s.fig}</figure>${s.p.map((t) => (/^<(ul|table)/.test(t) ? t : `<p>${t}</p>`)).join("")}</article>`).join("")}</section>`;
 // 第一次開頁只建頁頂與第一章（WebKit 量到一次建完 25 段，開頁那一秒 47～50 格），其餘各章淡入後一章一章接在下面
 function pageHtml(chs, upTo) {
   const toc = chs.map((c, i) => `<button type="button" class="bl-gd-tocb" data-go="${c.key}"><span>${NUM[i]}</span>${esc(c.title)}</button>`).join("");

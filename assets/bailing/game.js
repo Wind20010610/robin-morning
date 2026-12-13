@@ -1222,6 +1222,8 @@ export function legends() {
 //   這一片已經現身過的（oncePerRun：連成一片的窗口中過一次，這一片剩下的日子不再抽；隔了 runBreakDays 整天才算下一片）。
 //   列出來的是「有機會」不是「一定」：每一個時候另外照各隻的 chance 抽（world.js）。
 //   圖鑑的傳說星曆用 legends() 的 run（同一套規矩，legendDays），所以便條上有的，星曆也蓋「這週」。
+// RARITY_ZH：稀有度的字（遭遇名牌、圖鑑、說明頁共用；2026-12-14 從 book.js 與 meet.js 各一份收成這一份）。
+export const RARITY_ZH = { common: "常見", uncommon: "少見", rare: "稀有", legendary: "傳說", amber: "琥珀" };
 // LEGEND_LINE：出沒那一句（便條與圖鑑傳說星曆共用）。
 export const LEGEND_LINE = {
   fullMoon: "月亮最圓的那幾夜", newMoon: "看不見月亮的那幾夜", summerStorm: "盛夏，雷雨的黃昏與夜裡",

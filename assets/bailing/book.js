@@ -3,7 +3,7 @@
 //   （專長的白話 G.SKILL_SAY、傳說出現那一句 G.LEGEND_LINE 也在 game.js，跟說明頁、觀測鏡便條同一份）；
 // 生靈的圖一律經 art.js 讀（沒有自己圖的種借 molch2；替身不借剪影）。
 // 一種一頁，照圖鑑三階（v0 晚加選）：
-//   沒遇過＝沒有頁（目錄留空框〔社長 12-09 定沒遇過是空框〕，點了不開）；只遇過＝鉛筆速寫頁（速寫、名字、遇見過的天氣）；
+//   沒遇過＝沒有頁（目錄留空框〔社長 12-09 定沒遇過是空框〕，點了不開）；只遇過＝鉛筆速寫頁（速寫、名字、稀有度、遇見過的天氣）；
 //   收到＝銅版畫頁（試玩頁那張圖鑑紙：正面＝四籤、形態、名字／身長／脾氣、郵戳蠟印、名字三行、族、稀有度、出沒、進化；
 //   往下捲是同一張紙的背面＝出處、球探報告、蹤跡、生態）；研究滿＝同一頁預設換成手工上色（典藏籤這時才開）。
 //   研究與隨行（社長 12-11 勾選）：正面紙邊最上面一行「研究 ☑☑☐」，點了捲到正面與背面之間夾的一張小卡（研究打勾清單附現況、
@@ -41,7 +41,7 @@ const SLOT = { dawn: "晨", day: "晝", dusk: "暮", night: "夜" };
 const WEA = { clear: "晴天", cloudy: "陰天", fog: "霧天", rain: "雨天", storm: "雷雨天" };
 const SEA = { spring: "春", summer: "夏", autumn: "秋", winter: "冬" };
 const MOON = { full: "滿月前後", new: "新月前後", crescent: "彎月的時候" };
-const RAR = { common: "常見", uncommon: "少見", rare: "稀有", legendary: "傳說", amber: "琥珀" };
+const RAR = G.RARITY_ZH; // 稀有度的字只寫在 game.js（遭遇名牌、說明頁同一份）
 const WX1 = { clear: "晴", cloudy: "陰", fog: "霧", rain: "雨", storm: "雷雨" }; // 郵戳、速寫頁的天氣
 const CATS = ["clear", "cloudy", "fog", "rain", "storm"];
 const SIZE = { giant: "巨型", palm: "掌心" };
@@ -558,14 +558,14 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   ${eco ? `<section class="bl-bk-sec"><h3>生態</h3><p class="bl-bk-p">${tail(eco)}</p></section>` : ""}
 </div></div>`;
   }
-  // 只遇過：鉛筆速寫頁（速寫、名字、遇見過的天氣）
+  // 只遇過：鉛筆速寫頁（速寫、名字、稀有度、遇見過的天氣；稀有度 12-14 起補上——遭遇名牌連「？？？」都寫，遇過的頁卻沒有）
   function sketchHtml(p) {
     const pm = PM, rc = R(pm.creature, { x: 150, y: 196, w: 900, h: 675 }), rt = R(pm.title, { x: 190, y: 930, w: 820, h: 250 });
     const rx = R(pm.text, { x: 190, y: 1250, w: 520, h: 380 }); rx.w = rt.w; rx.h = Math.min(rx.h, 110);
     const wx = CATS.filter((c) => p.d.weathers.includes(c));
     return `<div class="bl-bk-pg bl-bk-sk">
   <div class="bl-bk-plate" style="${box(rc)}"></div>
-  <div class="bl-bk-ttl" style="${box(rt)}"><h2 class="bl-bk-zh">${esc(p.sp.zh)}</h2></div>
+  <div class="bl-bk-ttl" style="${box(rt)}"><h2 class="bl-bk-zh">${esc(p.sp.zh)}</h2>${RAR[p.sp.rarity] ? `<p class="bl-bk-fam is-sk"><span class="bl-bk-rar">${esc(RAR[p.sp.rarity])}</span></p>` : ""}</div>
   <div class="bl-bk-txt is-wide" style="${box(rx)}">${wx.length ? `<p class="bl-bk-row bl-bk-wxrow"><b>遇見</b><span>${wx.map((c) => `<span class="bl-bk-wx">${wxGlyph(c)}<i>${WX1[c]}</i></span>`).join("")}</span></p>` : ""}${setRowHtml(p.sp.id)}</div>
 </div>`;
   }

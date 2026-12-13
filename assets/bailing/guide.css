@@ -110,7 +110,25 @@ html.bl-gd-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); }
 /* 稀有度一百點的圖例 */
 .bl-gd-key { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 4px 0 0 !important; font-size: 12px !important; color: #5a4022 !important; }
 .bl-gd-key i { width: 8px; height: 8px; border-radius: 50%; margin-left: 8px; }
-.bl-gd-key i.is-c { background: #8a6a3a; } .bl-gd-key i.is-u { background: #2F5597; } .bl-gd-key i.is-r { background: #D9A93C; box-shadow: 0 0 0 .6px #6f420c; }
+.bl-gd-key i.is-c, .bl-gd-tbl i.is-c { background: #8a6a3a; } .bl-gd-key i.is-u, .bl-gd-tbl i.is-u { background: #2F5597; } .bl-gd-key i.is-r, .bl-gd-tbl i.is-r { background: #D9A93C; box-shadow: 0 0 0 .6px #6f420c; }
+/* 稀有度那張表（12-14）：左欄標籤、三欄數字，細墨線分三組（多常來／一拋收到／逃走與最後）；最後一行加重 */
+.bl-gd-tbl { width: 100%; margin: 2px 0 10px; border-collapse: collapse; caption-side: bottom; font-size: 14px; color: #2a1d10; font-variant-numeric: tabular-nums; }
+.bl-gd-tbl caption { margin-top: 6px; font-size: 12px; line-height: 1.5; color: #5a4022; text-align: left; }
+.bl-gd-tbl th, .bl-gd-tbl td { padding: 5px 2px; text-align: center; line-height: 1.3; border-bottom: 1px solid rgba(125, 90, 40, .2); }
+.bl-gd-tbl thead th { font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 14px; letter-spacing: .12em; color: var(--bl-gd-lab); white-space: nowrap; }
+.bl-gd-tbl thead > tr > * { border-bottom: 1px solid #b8862e; }
+.bl-gd-tbl thead i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+.bl-gd-tbl tbody th { width: 34%; padding-left: 0; text-align: left; font-weight: 600; font-size: 13px; letter-spacing: .04em; color: #5a4022; }
+.bl-gd-tbl tr.is-top > * { border-top: 1.5px solid rgba(184, 134, 46, .7); } /* 比格線寬：border-collapse 下寬的那條才勝出 */
+.bl-gd-tbl tr.is-sum td { font-weight: 700; color: #7a1018; }
+.bl-gd-tbl tbody tr:last-child > * { border-bottom: 1px solid #b8862e; }
+/* 研究和進化差在哪（12-14）：兩張並排的小卡 */
+.bl-gd-vs { display: flex; gap: 10px; width: 100%; max-width: 320px; }
+.bl-gd-vs > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 6px 9px; background: rgba(255, 250, 236, .4);
+  border: 1px solid rgba(125, 90, 40, .45); box-shadow: inset 0 0 0 3px rgba(255, 250, 236, .55), inset 0 0 0 4px rgba(184, 134, 46, .4); }
+.bl-gd-vs b { font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 16px; letter-spacing: .2em; padding-left: .2em; color: var(--bl-gd-lab); }
+.bl-gd-vs span { font-size: 14px; color: #2a1d10; }
+.bl-gd-vs i { font-style: normal; font-size: 12px; color: #5a4022; }
 
 /* 蠟印與郵戳 */
 .bl-gd-seal { position: relative; width: 70px; height: 70px; transform: rotate(-10deg); }
