@@ -9,5 +9,14 @@
       "concept"
     ],
     "note": "精簡：devotion（詩篇100:2–5）、perio（walk）、music（qa，貝多芬小提琴協奏曲）；查事實與試讀皆已採納修正；validate 無 ERROR/WARN"
+  },
+  "2": {
+    "finished_at": "2026-12-14T02:01:37+08:00",
+    "missing": [
+      "football",
+      "news",
+      "canon"
+    ],
+    "note": "精簡：artwork（document）、concept（flow）；查事實各改約5處，無接手"
   }
 }
