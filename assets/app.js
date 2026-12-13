@@ -10,7 +10,7 @@ import { initPull } from "./pull.js";
 import { calm, reveal, transition, celebrate, seal, digestRing, mastheadShow, pressRun, ripples, flip, shine, tiltGrant } from "./motion.js";
 import { allMarks, removeMark, applyMarks, pencil, land } from "./marks.js";
 import { pressHtml } from "./press.js";
-import { fetchWeather, keptWeather, shownDays, shownHtml } from "./wetter.js";
+import { fetchWeather, keptWeather, shownDays, shownHtml, sunTimes } from "./wetter.js";
 import { skyLine, skyRow, eveningRain, ferienLine } from "./almanac.js";
 import { boerseBox, fillBoerse } from "./boerse.js";
 import { outdoorFront, closeOutdoor } from "./outdoor-card.js";
@@ -3221,7 +3221,8 @@ function setFs(v) { document.documentElement.style.setProperty("--fs", v); try {
 function setTheme(v, from) {
   const swap = () => {
     try { v === "auto" ? localStorage.removeItem("rm.theme") : localStorage.setItem("rm.theme", v); } catch { /* ignore */ }
-    if (v === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = v;
+    // 平安夜燭光: while the candle is lit the root stays dark; the choice is kept and comes back as it goes out (candleNight.light)
+    if (document.documentElement.classList.contains("cn")) { /* lit */ } else if (v === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = v;
     themeBar(v);
   };
   if (calm() || !document.startViewTransition || !from) { swap(); return; }
@@ -3407,6 +3408,7 @@ async function route(ev) {
   if ($("#sheet")?.open) $("#sheet").close(); // the contents sheet (or any other) does not outlive the page it was raised from
   if ($("#viewer")?.open) $("#viewer").close(); // nor a picture opened large (blocks.js openViewer): a step back left it standing over the page before
   closeOutdoor(); // nor the 出門前 card
+  candle(); // 平安夜燭光: lit or put out as the page is drawn
   document.title = S.cfg.title;
   const h = location.hash || "#/";
   if (h !== "#/") dropBag(); // nor the rain bag (rainbag.js) on another page: the tab bar is above it, and a bag left unopened is gone for the day (the front page drawn again keeps it)
@@ -3558,8 +3560,21 @@ function watchUpdates() {
 // The browser's toolbar colour (index.html's theme-color metas) follows the system scheme; a theme forced in 設定 paints it too.
 // The light one is the paper's colour of the hour (masthead.js 紙放一天), so the bar warms with the page.
 function themeBar(v) {
-  const bar = { light: paperTone(paperNow()), dark: "#15120E" };
-  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = bar[v] || bar[/dark/.test(m.media) ? "dark" : "light"]; });
+  const bar = { light: paperTone(paperNow()), dark: "#15120E" }, lit = document.documentElement.classList.contains("cn") && window.candleNight?.bar; // 平安夜燭光: the candle's dark
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = lit || bar[v] || bar[/dark/.test(m.media) ? "dark" : "light"]; });
+}
+// 平安夜燭光 (index.html window.candleNight, which lit it for the first frame; style.css): 24 December from Taichung's sunset
+// (wetter.js sunTimes: today's forecast, or its fallback) to 23:59. Lit as a page is drawn (route, 下拉更新 — not the minute's
+// redraw in place), at the start and on coming back to the app, never under a reader in the middle of a page (說明.md, the
+// owner's pick 2026-12-14); put out by any of those and by the minute's tick (refreshFront, enter false), so the page
+// open at midnight comes back to its day or night by itself.
+function candle(enter = true) {
+  const c = window.candleNight, n = twNow();
+  if (!c) return;
+  const lit = c.on(n.date, n.minutes, sunTimes().set), was = document.documentElement.classList.contains("cn");
+  if (lit === was || (lit && !enter)) return;
+  c.light(lit);
+  themeBar(curTheme());
 }
 // 紙放一天: the paper's tone of the hour on the root and the status bar — at the start, once the index is in, whenever the
 // front page is drawn (a new paper there is a new sheet at once), every ten minutes while the app stays open, and on
@@ -3639,6 +3654,7 @@ async function boot() {
   // and pick up late articles. Nothing changed: leave the page alone. Only the countdown moved: rewrite that line
   // in place, so focus and the reader's position survive the minute-by-minute tick. Anything else redraws.
   const refreshFront = () => {
+    candle(false); // 平安夜燭光: out after 23:59 on whatever page is open (lit only with a page's draw)
     // 印務室 is drawn as of one moment too (今晨's date, 此刻, which shift is overdue): kept current on the same ticks (audit c19)
     if ((location.hash || "#/").startsWith("#/press")) { viewPress(true); return; }
     if ((location.hash || "#/") !== "#/") return;
@@ -3700,7 +3716,7 @@ async function boot() {
     const before = S.index?.generated_at;
     navigator.serviceWorker?.getRegistration().then((r) => r?.update()).catch(() => {});
     await loadIndex();
-    if ((location.hash || "#/") === "#/") { enteredFront = false; viewFront(); } else await route();
+    if ((location.hash || "#/") === "#/") { enteredFront = false; candle(); viewFront(); } else await route(); // 平安夜燭光: the front page drawn again by hand lights it as route does
     runAutoAdd();
     // Offline, the index above came out of the service worker's kept copy: 「已經是最新的」 would be a promise nobody
     // checked. pull.js says 連不上 for a throw. (iOS's onLine is sometimes wrong the other way; then the old word stands.)
@@ -3716,6 +3732,7 @@ async function boot() {
   document.addEventListener("visibilitychange", async () => {
     if (document.hidden) { hiddenAt = Date.now(); dropBag(); holdVesper(main); tellBailing(S.cfg?.nest?.api, S.index?.push); return; } // a rain bag left unopened is not there when the reader comes back (rainbag.js)
     agePaper();
+    candle(); // 平安夜燭光: coming back to the app is opening it
     clearNotices();
     const replay = hiddenAt && Date.now() - hiddenAt > 30 * 1000 && (location.hash || "#/") === "#/" && scrollY < 400 && !typing();
     const stale = Date.now() - fetchedAt > 60 * 1000;

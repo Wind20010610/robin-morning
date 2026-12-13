@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wqoFyWTTVUP1RElDGjjyMPrlS4gyOzAehfoORaKQJGM=' https://sdk.scdn.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; frame-src https://open.spotify.com https://sdk.scdn.co; connect-src 'self' https://api.spotify.com https://accounts.spotify.com https://api.open-meteo.com https://robin-nest.ansel20010610.workers.dev; media-src 'self' https:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6fpXFwR2aMpHP89cu250UgAgpYixCQyjGGFFa/z1zHk=' https://sdk.scdn.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data: blob:; frame-src https://open.spotify.com https://sdk.scdn.co; connect-src 'self' https://api.spotify.com https://accounts.spotify.com https://api.open-meteo.com https://robin-nest.ansel20010610.workers.dev; media-src 'self' https:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15120E" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -59,6 +59,42 @@
     } catch (e) {}
     return { age: age, tone: tone, tint: tint };
   })();
+  // 平安夜燭光 (the owner, 2026-12-14, sample 甲 燭台在下): on 24 December, Taiwan time, from Taichung's sunset to 23:59
+  // the whole app goes dark around one candle at the foot of the screen (style.css 平安夜燭光), on a light phone too:
+  // the root is put to the night theme for the evening and takes the class cn; rm.theme is left as it is and comes back
+  // with the morning. Decided here first, so that the app opens dark from the first frame; app.js candle() decides again
+  // as each page is drawn and puts it out on the minute's tick after 23:59. Every year, no year written anywhere.
+  window.candleNight = (function () {
+    var root = document.documentElement, BAR = "#0C0A08"; // the status bar while lit: style.css's candle --paper
+    // date: "YYYY-MM-DD" and m: minutes since midnight, Taiwan time; set: the day's sunset, "HH:MM" (wetter.js sunTimes)
+    var on = function (date, m, set) {
+      var s = /^(\d{2}):(\d{2})$/.exec(set || "");
+      return /^\d{4}-12-24$/.test(date || "") && Boolean(s) && m >= Number(s[1]) * 60 + Number(s[2]) && m < 1440;
+    };
+    // lit: dark and the class; out: the reader's own 日夜 back on the root, as the first lines of this script put it
+    var light = function (lit) {
+      root.classList.toggle("cn", Boolean(lit));
+      if (lit) { root.dataset.theme = "dark"; return; }
+      var t = null; try { t = localStorage.getItem("rm.theme"); } catch (e) {}
+      if (t === "light" || t === "dark") root.dataset.theme = t; else delete root.dataset.theme;
+    };
+    try {
+      // the sunset as wetter.js sunTimes reads it: today's kept forecast (rm.wx), else its own fallback, the same 17:20
+      // (the one place app.js takes it from; this first frame cannot import it, so a change to one is a change to both)
+      var d = new Date(Date.now() + 288e5), date = d.toISOString().slice(0, 10), set = "17:20";
+      try { // a copy that will not parse is no forecast, as wetter.js's store.get has it
+        var wx = JSON.parse(localStorage.getItem("rm.wx") || "null"), x = wx && wx.date === date && wx.data && wx.data.daily && wx.data.daily.sunset;
+        x = x ? String(x[0] || "") : "";
+        if (/T\d{2}:\d{2}/.test(x)) set = x.slice(11, 16);
+      } catch (e) {}
+      if (on(date, d.getUTCHours() * 60 + d.getUTCMinutes(), set)) {
+        light(true);
+        var bars = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < bars.length; i++) bars[i].content = BAR;
+      }
+    } catch (e) {}
+    return { on: on, light: light, bar: BAR };
+  })();
 </script>
 <script type="module" src="assets/app.js"></script>
 </head>
@@ -75,5 +111,17 @@
 <dialog id="sheet" class="bottom"></dialog>
 <dialog id="viewer"></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- 平安夜燭光 (style.css): shown only while the root has the class cn -->
+<div class="cn-candle" aria-hidden="true"><svg viewBox="0 0 44 92"><defs>
+  <radialGradient id="cnF" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#FFF4C8"/><stop offset=".45" stop-color="#FFC24A"/><stop offset="1" stop-color="#E8741C"/></radialGradient>
+  <radialGradient id="cnG"><stop offset="0" stop-color="#FFC877" stop-opacity=".55"/><stop offset=".5" stop-color="#FFB25A" stop-opacity=".16"/><stop offset="1" stop-color="#FFA040" stop-opacity="0"/></radialGradient>
+  <linearGradient id="cnW" x1="0" x2="1"><stop offset="0" stop-color="#FBF1DA"/><stop offset=".55" stop-color="#EBDDBD"/><stop offset="1" stop-color="#BFA984"/></linearGradient>
+  <linearGradient id="cnB" x1="0" x2="1"><stop offset="0" stop-color="#8A6A2E"/><stop offset=".5" stop-color="#E4C47A"/><stop offset="1" stop-color="#7A5C26"/></linearGradient></defs>
+  <circle class="cn-glow" cx="22" cy="26" r="24" fill="url(#cnG)"/>
+  <g class="cn-flame"><path d="M22 9C30.64 19.8 29.776 33 22 33C14.224 33 13.36 19.8 22 9Z" fill="url(#cnF)"/><ellipse cx="22" cy="27.72" rx="3.2832" ry="4.8" fill="#FFF7DC" opacity=".9"/></g>
+  <path d="M22 32v5" stroke="#3A2A1A" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="15" y="36" width="14" height="44" rx="1.5" fill="url(#cnW)"/><path d="M15 38c3 1 4 6 3 9-.6 1.8 1.6 1.6 2-.6.5-3 3-5 9-8.4V36H15z" fill="#FFF8E8" opacity=".75"/>
+  <ellipse cx="22" cy="81.5" rx="16" ry="3.2" fill="url(#cnB)"/><path d="M8 82c2 5 26 5 28 0" fill="none" stroke="url(#cnB)" stroke-width="2"/><path d="M36 82c4-1 6 2 4 4" fill="none" stroke="#C7A45C" stroke-width="1.6"/>
+</svg></div>
 </body>
 </html>

@@ -1725,9 +1725,10 @@ img.img-off { visibility: hidden; }
   .nav { view-transition-name: nav; }
   .dock:not([hidden]) { view-transition-name: dock; }
   .toast { view-transition-name: toast; }
-  ::view-transition-group(dock), ::view-transition-group(toast) { animation: none; }
+  .cn-candle { view-transition-name: cn-candle; } /* 平安夜燭光: stands still while the page turns under it */
+  ::view-transition-group(dock), ::view-transition-group(toast), ::view-transition-group(cn-candle) { animation: none; }
   /* Switching day and night: the new look spreads out in a circle from the button. */
-  html.theme-vt :is(.nav, .dock, .toast) { view-transition-name: none; }
+  html.theme-vt :is(.nav, .dock, .toast, .cn-candle) { view-transition-name: none; }
   html.theme-vt #main > * { animation: none; }
   html.theme-vt::view-transition-old(root), html.theme-vt::view-transition-new(root) { mix-blend-mode: normal; }
   html.theme-vt::view-transition-old(root) { animation: none; z-index: 0; }
@@ -4333,3 +4334,44 @@ html .pl .pl-name.pl-fly { opacity: 1 !important; visibility: visible !important
 .wish-hits .d { font-family: var(--latin); font-weight: 600; font-variant-numeric: lining-nums; color: var(--wine); white-space: nowrap; }
 .wish-hits i { margin-left: auto; font-style: normal; font-family: var(--sans); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
 .wish-x { position: absolute; top: 6px; right: 0; width: 32px; height: 32px; border: 0; background: none; font-size: 20px; line-height: 1; color: var(--muted); cursor: pointer; }
+
+/* ——— 平安夜燭光 (index.html window.candleNight, app.js candle; the owner's pick 2026-12-14, 甲 燭台在下) ———
+   On 24 December from sunset to 23:59, Taiwan time, the whole app is dark around one candle standing on the tab bar's
+   top edge (on the player when it is open). Colours and layers fixed over everything, nothing else: no box changes
+   size, so the page keeps its height (the iPhone has no scroll anchoring). The root carries data-theme="dark"
+   meanwhile, so every night rule applies; the palette here is one step darker and warmer. The veil is a plain gradient
+   painted once onto a fixed layer, light at the flame and darker away from it; at its darkest (a top corner, 0.28 on
+   phones 800 to 956 high) every text colour here still reads at 4.5:1 or more on paper, paper-2 and paper-3 (the
+   sample's 0.52 left the masthead's topline at 3.7 and the grey small print near 2.3), hence the lighter greys and
+   reds than the night theme's. It is laid again inside a dialog open in the top layer (the contents sheet, a picture
+   opened large, 年代線, 出門前), which no z-index reaches. The candle only lights: no sound, no tap (taps go through to
+   the page under it). */
+:root.cn[data-theme] {
+  --paper: #0C0A08; --paper-2: #15110D; --paper-3: #1E1913;
+  --ink: #F0E3C8; --ink-2: #D6C6A6; --muted: #BFB094;
+  --rule: #4E4130; --gold: #D2AE62; --gold-ink: #D9B66E; --gold-soft: #5E4D2E;
+  --wine: #E8A3AF; --red-letter: #E0A598; --red: #EDA098; --robin: #EC9F78;
+  color-scheme: dark;
+  /* the light's centre, on the flame: 68px over the top edge of the tab bar, or of the player over it */
+  --cn-at: 50% calc(100% - var(--nav-h) - var(--dock-h) - env(safe-area-inset-bottom) - 68px);
+  --cn-veil: radial-gradient(150% 115% at var(--cn-at), rgba(255, 176, 92, .16) 0%, rgba(255, 160, 70, .05) 16%, rgba(10, 6, 3, 0) 26%,
+    rgba(8, 5, 3, .17) 46%, rgba(6, 4, 2, .26) 70%, rgba(5, 3, 2, .30) 100%);
+}
+:root.cn body::before, :root.cn body::after, :root.cn dialog[open]::after { content: ""; position: fixed; inset: 0; pointer-events: none; }
+:root.cn body::before { z-index: 61; mix-blend-mode: soft-light; background: radial-gradient(90% 60% at var(--cn-at), rgba(255, 170, 70, .55), rgba(255, 150, 60, 0) 70%); }
+:root.cn body::after { z-index: 62; background: var(--cn-veil); }
+:root.cn dialog[open]::after { z-index: 2147483647; background: var(--cn-veil); }
+.cn-candle { display: none; }
+:root.cn .cn-candle { display: block; position: fixed; left: 50%; z-index: 63; width: 44px; height: 92px; margin-left: -22px; pointer-events: none;
+  bottom: calc(var(--nav-h) + var(--dock-h) + env(safe-area-inset-bottom) + 2px); } /* the sample's size and place: the owner's pick of 2026-12-14 over a smaller one, knowing a line read past it loses a few characters */
+:root.cn:is(.bl-on, .bl-sc-on, .bl-bk-on, .bl-gd-on) .cn-candle { display: none; } /* 百靈誌's pages that hide the tab bar (try, scope, book,
+   guide): no candle there, the veil stays (the owner's pick of 2026-12-14); back out of 百靈誌, it stands again */
+.cn-candle svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.cn-flame { transform-origin: 22px 30px; animation: cn-flick 2.6s ease-in-out infinite; }
+.cn-glow { animation: cn-glow 3.1s ease-in-out infinite; }
+@keyframes cn-flick { 0%, 100% { transform: scale(1, 1) skewX(0); } 30% { transform: scale(.96, 1.05) skewX(-2deg); } 55% { transform: scale(1.03, .97) skewX(1.5deg); } 80% { transform: scale(.98, 1.03) skewX(-1deg); } }
+@keyframes cn-glow { 0%, 100% { opacity: .9; } 40% { opacity: 1; } 70% { opacity: .8; } }
+@media (prefers-reduced-motion: reduce) { .cn-flame, .cn-glow { animation: none; } }
+/* what stands centred just over the tab bar (a toast, 接著讀, the yard's feed note) stands 80px higher, clear of the candle; a palace room's name stays
+   where it is (the owner's pick of 2026-12-14) */
+:root.cn :is(.toast, .resume, .feed-note) { margin-bottom: 80px; }
