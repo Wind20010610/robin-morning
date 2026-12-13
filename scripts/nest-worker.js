@@ -349,25 +349,40 @@ async function diary(req, env, code) {
 }
 // API 額度 (the owner, 2026-11-11: 我想在設定頁加入可以看api剩餘額度): GET /{code}/credits → {month, from, until, used,
 // budget, left, days: [{d, usd}]} — what the Console organisation has spent in this credit cycle, from the Admin API's
-// cost report (amounts in cents), against the 200 USD a cycle that does not carry over. The cycle is the plan's billing
-// cycle, not the calendar month (Console → Billing, 2026-11-11: the grant of 11-10 expires 12-13 00:00 UTC): the 13th
-// to the 13th, UTC, the first from the grant — the same rule as scripts/api_shift.py cycle(). Needs the Worker secret
-// ANTHROPIC_ADMIN_KEY (an sk-ant-admin key from the Console; it can read the organisation, not send messages). Only the
-// owner's yard; kept for ten minutes.
+// cost report (amounts in cents), against the 200 USD a cycle that does not carry over; `ends` is the moment the grant
+// expires. Needs the Worker secret ANTHROPIC_ADMIN_KEY (an sk-ant-admin key from the Console; it can read the
+// organisation, not send messages). Only the owner's yard; kept for ten minutes.
+// The cycle (the owner asked on 2026-12-13 that the page switch to a new grant by itself): each grant comes on the 10th
+// at 13:05 UTC (21:05 Taiwan time) and expires a month later at that moment (Console → Billing, read with the owner on 2026-12-13: granted
+// 2026-12-10, expires 2027-01-10 21:05). The Admin API has no endpoint for the grants, so this rule is what switches to
+// the next one by itself; if the Billing page ever shows another day or time, GRANT is the one line to change. The cost
+// report counts whole UTC days, so the whole 10th goes to the new grant, though what ran before 13:05 UTC (the serial at
+// 16:00, the reserve at 17:30, the sweep at 18:30 Taiwan time) drew the old one: on a sweep day that is well over ten
+// dollars counted against the new grant. Who the 10th belongs to is settled with scripts/api_shift.py, which still
+// counts the 13th to the 13th (its cycle()[0] must come to this from: 2026-12-13, then 2027-01-10). The grant of 12-10 is
+// counted from 12-13 00:00 UTC, when the first one (11-10, an odd 33 days) expired: until then the old one was drawn
+// (Billing: 0.12 of the new one used by the evening of 12-13).
+const GRANT = { day: 10, h: 13, m: 5 };
+function creditCycle(now) {
+  const at = (y, mo) => new Date(Date.UTC(y, mo, GRANT.day, GRANT.h, GRANT.m));
+  let start = at(now.getUTCFullYear(), now.getUTCMonth());
+  if (start > now) start = at(now.getUTCFullYear(), now.getUTCMonth() - 1);
+  const ends = at(start.getUTCFullYear(), start.getUTCMonth() + 1);
+  const first = new Date("2026-12-13T00:00:00Z");
+  return { from: start < first ? first : start, ends };
+}
 async function credits(req, env, code) {
   const no = notOwner(env, code, "credits"); if (no) return no;
   if (!(await reader(req, env, code))) return json({ error: "not in this yard" }, 403);
   const AK = env.ANTHROPIC_ADMIN_KEY;
   if (!AK) return json({ error: "not set up" }, 503);
   const ck = `credits:${code}`, kept = await env.NEST.get(ck, "json");
-  if (kept && Date.now() - kept.at < 600e3) return json(kept);
-  const now = new Date(), iso = (d) => d.toISOString().slice(0, 10);
-  let from = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - (now.getUTCDate() < 13 ? 1 : 0), 13));
-  let until = new Date(Date.UTC(from.getUTCFullYear(), from.getUTCMonth() + 1, 13));
-  if (now < new Date("2026-12-13T00:00:00Z")) { from = new Date("2026-11-10T00:00:00Z"); until = new Date("2026-12-13T00:00:00Z"); }
+  if (kept && Date.now() - kept.at < 600e3 && !(Date.parse(kept.ends) <= Date.now())) return json(kept);
+  const now = new Date(), iso = (d) => d.toISOString().slice(0, 10), { from, ends } = creditCycle(now);
   const start = `${iso(from)}T00:00:00Z`, days = [];
   let page = "", cents = 0;
-  for (let i = 0; i < 4; i++) {
+  // on the cycle's first UTC day no day has ended yet: the report has nothing for it, and nothing is asked
+  for (let i = 0; i < 4 && iso(from) < iso(now); i++) {
     const u = new URL("https://api.anthropic.com/v1/organizations/cost_report");
     u.searchParams.set("starting_at", start); u.searchParams.set("limit", "31"); if (page) u.searchParams.set("page", page);
     const r = await fetch(u, { headers: { "x-api-key": AK, "anthropic-version": "2026-10-21" } });
@@ -377,7 +392,7 @@ async function credits(req, env, code) {
     if (!d.has_more || !d.next_page) break;
     page = d.next_page;
   }
-  const used = Math.round(cents) / 100, out = { at: Date.now(), month: iso(now).slice(0, 7), from: iso(from), until: iso(until), used, budget: 200, left: Math.max(0, Math.round((200 - used) * 100) / 100), days };
+  const used = Math.round(cents) / 100, out = { at: Date.now(), month: iso(now).slice(0, 7), from: iso(from), until: iso(ends), ends: ends.toISOString(), used, budget: 200, left: Math.max(0, Math.round((200 - used) * 100) / 100), days };
   await env.NEST.put(ck, JSON.stringify(out), { expirationTtl: 3600 });
   return json(out);
 }
