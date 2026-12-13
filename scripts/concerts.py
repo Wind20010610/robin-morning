@@ -58,6 +58,14 @@ WISH_PRESETS = os.path.join(CONTENT, "wish-presets.json")
 WISH_PER_DAY = 3
 WISH_MARKS = set(" 《》〈〉「」（）().,，、・．·'’&：-")  # with letters, digits and combining marks of any script: the Worker's WISH
 WISH_EXTRA = 6  # a day's feed rows matching a wish that the list would not take as they are (concerts.md 許願清單)
+# The programmes of OPENTIX pages, for the 許願清單 (wish_pages): {"v": opentix.PROGRAM_V, "pages": {id: [the day it was
+# read, opentix.program()]}, "tries": {id: [the last day it could not be read, how often]}}. Kept as text, so that a new
+# wish or spelling is matched the next morning against every page read before.
+PROGRAMS = os.path.join(ROOT, "state", "concerts", "programs.json")
+WISH_PAGES = 40  # OPENTIX pages a fetch reads for their programme (wish_pages), in the time left; the rest the next mornings
+WISH_REREAD = 30  # days: a page read this long ago is read again (the programme often comes months after the page)
+WISH_TRIES = 5  # a page unreadable this many mornings is left for WISH_REREAD days
+PROG_SPLIT = r"[；;\n]"  # a programme's pieces are its lines: 「貝多芬：升C小調第14號鋼琴奏鳴曲，作品27之2《月光》」 is one
 FETCHED = os.path.join(ROOT, "state", "concerts", "fetch.json")  # the last fetch: was the feed whole, what the filters dropped
 PROGRAM_EVERY = 7  # days: a listed event not over yet without a programme is named again this often (program_due; the owner's 甲, 2026-12-07)
 # A turned-away show whose reason says it was not judged yet (no date or programme found, not on sale yet: 下次再看) is named
@@ -567,24 +575,32 @@ def fetch(a):
     cands, known, info, dropped, filled, fate = [], 0, {}, {}, False, {}
     wish_names, wish_problem = wish_read()  # 許願清單: read once, so that every row rated today is matched too (wish_lines)
     wish_pre, wish_rows = (wish_presets() if wish_names else {}), {}
+    wish_maybe, wish_read_today = {}, {}  # wish_pages: OPENTIX id → [(uid, title, row)] to read; id → 節目介紹 read today
 
-    def wish_row(uid, title, e):
+    def wish_row(uid, title, e, ws=None):
         """A row matching a wish, with every show it has to come, anywhere in Taiwan, in any hall, on any date: a wish is
-        followed past the window, the halls and the four cities (concerts.md 收什麼). Kept in wish_rows."""
+        followed past the window, the halls and the four cities (concerts.md 收什麼). Kept in wish_rows. ws given: the
+        wishes its 節目介紹 matched (wish_pages); else its own words are matched, and its OPENTIX page is noted for
+        wish_pages (the open data has no programme: 2026-12-13, 沙瓦爾's 《回到貝多芬》 of 2027-06-18/19)."""
         try:
-            units = e.get("masterUnit")
-            units = "、".join(str(u) for u in units) if isinstance(units, list) else str(units or "")
-            desc = re.sub(r"\s+", " ", e.get("descriptionFilterHtml") or "").strip()[:400]
-            ws = [w for w in wish_names if wish_hit(w, wish_pre, title, units, e.get("showUnit"), desc)]
-            if not ws:
-                return
             shows = set()
             for s in e.get("showInfo") or []:
                 date, time, _, venue, _ = show_of(s)
                 where = where_of(s)
                 if where and DATE_RE.match(date) and day <= date:
                     shows.add((date, time, where, venue))
-            if shows:
+            if ws is None:
+                units = e.get("masterUnit")
+                units = "、".join(str(u) for u in units) if isinstance(units, list) else str(units or "")
+                desc = re.sub(r"\s+", " ", e.get("descriptionFilterHtml") or "").strip()[:400]
+                ws = [w for w in wish_names if wish_hit(w, wish_pre, title, units, e.get("showUnit"), desc)
+                      or wish_hit(w, wish_pre, e.get("programText"), split=PROG_SPLIT)]
+                if shows and isinstance(e.get("programText"), str):  # an OPENTIX page read today (opentix.row)
+                    wish_read_today[uid] = e["programText"]
+                elif shows:
+                    for i in opentix.ids_in("%s %s" % (e.get("webSales"), e.get("sourceWebPromote"))):
+                        wish_maybe.setdefault(i, []).append((uid, title, e))
+            if ws and shows:
                 r = wish_rows.setdefault(uid, {"title": title, "wishes": [], "shows": [], "url": e.get("sourceWebPromote") or e.get("webSales") or ""})
                 r["wishes"] += [w for w in ws if w not in r["wishes"]]
                 r["shows"] = sorted(set(r["shows"]) | shows)
@@ -838,6 +854,18 @@ def fetch(a):
         for k, v in recheck:
             lines.append("- %s｜%s｜上次理由：%s（%s）" % (v["title"], v["from"] + ("，%s" % k if not k.startswith("sweep:") else ""), v["why"], v["seen"]))
             lines.append("  - 開：%s" % (" 和 ".join(v["urls"]) or "沒有現成的頁面，用標題搜尋一次"))
+    if wish_names:  # the 節目介紹 after everything else fetch reads, in the time left (wish_pages)
+        try:
+            got_ws, n_read, n_left, n_blank = wish_pages(day, wish_maybe, wish_read_today, wish_names, wish_pre, start,
+                                                         not feed_err and not partial, ot["ok"])
+            for i, rows in wish_maybe.items():
+                for uid, title, e in rows:
+                    if got_ws.get(i):
+                        wish_row(uid, title, e, got_ws[i])
+            print("許願清單：讀了 %d 頁節目介紹%s%s" % (n_read, "（%d 頁找不到曲目）" % n_blank if n_blank else "",
+                                                 "，還有 %d 頁明天接著讀" % n_left if n_left else ""))
+        except Exception as e:  # noqa: BLE001 — the rows' own words are matched as before
+            print("許願清單：節目介紹這次沒讀（%s），明天再讀" % str(e)[:120])
     try:  # the wishes are extra: whatever goes wrong there, the candidates file is written as before
         lines += wish_lines(day, cands, wish_names, wish_problem, wish_pre, wish_rows, data.get("events", []), data.get("checked"))
     except Exception as e:  # noqa: BLE001
@@ -1561,11 +1589,12 @@ def wish_presets():
             for x in v if isinstance(x, dict) and isinstance(x.get("t"), str)}
 
 
-def wish_hit(name, pre, *texts):
+def wish_hit(name, pre, *texts, split=r"[、，,；;\n]"):
     """Whether one wish matches: every word of one of its spellings in one piece of the texts (split at 、，；) — the
-    App's wishHits, so that 貝多芬 in one work and 第九 in another are not 貝九."""
+    App's wishHits, so that 貝多芬 in one work and 第九 in another are not 貝九. A programme is split at its lines
+    alone (split=PROG_SPLIT)."""
     pats = pre.get(name) or [re.sub(r"[《》〈〉「」（）()]", " ", name)]
-    bits = [wish_norm(b) for b in re.split(r"[、，,；;\n]", "、".join(t or "" for t in texts))]
+    bits = [wish_norm(b) for b in re.split(split, "\n".join(t or "" for t in texts))]
     return any(ws and all(w in b for w in ws) for ws in ([wish_norm(x) for x in str(p).split() if wish_norm(x)] for p in pats) for b in bits)
 
 
@@ -1604,6 +1633,69 @@ def wish_pick(names, day, st):
         looked[keys[w]] = day
     st.update(date=day, today=[keys[w] for w in picks], looked=looked)
     return picks, {w: looked.get(keys[w]) for w in names}
+
+
+def wish_pages(day, maybe, read_today, names, pre, start, prune, reading=True):
+    """The 許願清單 against the programmes on OPENTIX's pages (opentix.program). The open data's description is empty
+    for nearly every programme (426 of 431 on 2026-12-13) and the title seldom names the works: 《回到貝多芬》
+    (2027-06-18/19, the 3rd, 5th, 6th and 7th) matched none of the four wishes it plays. maybe: {OPENTIX id: [(uid,
+    title, row)]}, rows to come anywhere in Taiwan, not listed; read_today: {id: programme} of the pages read_opentix
+    read today. PROGRAMS keeps each programme; a page is read when it was never read or WISH_REREAD days ago, those
+    read longest ago first (never first), then by their first show, WISH_PAGES a fetch in the time fetch has left;
+    one that cannot be read waits behind the rest until the next morning, and after WISH_TRIES mornings for
+    WISH_REREAD days, a programme kept never taken away by a page that fails or comes back without one (a maintenance
+    page is NotProgramme: a failure, not a page gone; only 400, 404 and 410 are). prune: the feed was whole, so an id
+    not in maybe is over or listed. reading: OPENTIX could be read today (no page is asked for otherwise). Every
+    programme kept is matched with today's wishes. Returns ({id: wishes}, pages read, pages left for the next
+    mornings, pages read without a programme)."""
+    try:
+        st = load(PROGRAMS, {})
+    except Exception as x:  # noqa: BLE001 — a file cut short or broken: every page read again, never a fetch without the programmes for good
+        print("許願清單：%s 讀不出來（%s），曲目從頭讀起" % (os.path.basename(PROGRAMS), str(x)[:80]))
+        st = {}
+    st = st if isinstance(st, dict) and st.get("v") == opentix.PROGRAM_V else {}  # another opentix.program: all read again
+    ok = lambda v, kind: isinstance(v, list) and len(v) == 2 and isinstance(v[0], str) and isinstance(v[1], kind)  # noqa: E731
+    pages = {i: v for i, v in (st.get("pages") or {}).items() if ok(v, str)} if isinstance(st.get("pages"), dict) else {}
+    tries = {i: v for i, v in (st.get("tries") or {}).items() if ok(v, int)} if isinstance(st.get("tries"), dict) else {}
+    kept = lambda i: pages[i][1] if i in pages else ""  # noqa: E731
+    for i, text in read_today.items():
+        pages[i] = [day, text or kept(i)]
+        tries.pop(i, None)
+    old = (dt.date.fromisoformat(day) - dt.timedelta(days=WISH_REREAD)).isoformat()
+    due = lambda i: i not in pages or pages[i][0] <= old  # noqa: E731
+    last = lambda i: max(pages[i][0] if i in pages else "", tries[i][0] if i in tries else "")  # noqa: E731
+    first = {i: min([d for _, _, e in rows for d in (show_of(s)[0] for s in e.get("showInfo") or []) if DATE_RE.match(d) and d >= day] or ["9999"])
+             for i, rows in maybe.items()}
+    todo = sorted((i for i in maybe if due(i)), key=lambda i: (last(i), first[i], i))
+    read = run = bad = blank = 0
+    for i in todo:
+        if not reading or read >= WISH_PAGES or run >= STOP_AFTER or read >= ALL_AFTER and bad == read or \
+                not room(start, opentix.PAGE_TIMEOUT, 0, opentix.PAUSE):
+            break
+        read += 1
+        try:
+            p = opentix.page(i)
+        except Exception as x:  # noqa: BLE001 — not read: behind the rest tomorrow; gone, or WISH_TRIES mornings: in WISH_REREAD days
+            bad += 1
+            gone = getattr(x, "code", None) in (400, 404, 410)
+            run = 0 if gone else run + 1  # the host failing, blocking us or in maintenance: STOP_AFTER in a row and no more today
+            n = (tries.get(i) or [day, 0])[1] + 1
+            if gone or n >= WISH_TRIES:
+                pages[i] = [day, kept(i)]
+                tries.pop(i, None)
+            else:
+                tries[i] = [day, n]
+            continue
+        run = 0
+        blank += not p.get("program")
+        pages[i] = [day, p.get("program") or kept(i)]
+        tries.pop(i, None)
+    if prune:
+        keep = set(maybe) | set(read_today)
+        pages, tries = {i: v for i, v in pages.items() if i in keep}, {i: v for i, v in tries.items() if i in keep}
+    save(PROGRAMS, {"v": opentix.PROGRAM_V, "pages": pages, "tries": tries})
+    got = {i: [w for w in names if wish_hit(w, pre, pages[i][1], split=PROG_SPLIT)] for i in maybe if i in pages and pages[i][1]}
+    return got, read, sum(1 for i in maybe if due(i)), blank
 
 
 def wish_lines(day, cands, names, problem, pre, rows, events, checked=None):
