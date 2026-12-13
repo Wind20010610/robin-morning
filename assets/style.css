@@ -3041,6 +3041,57 @@ details.band .svl { margin: 0 0 10px; }
 .nest-page .nest-together b { font: 700 34px/1 var(--serif); color: var(--ink); font-variant-numeric: lining-nums; }
 .nest-page .nest-together small { font: 500 14px/1 var(--serif); color: var(--ink-2); margin: 0 4px; }
 .nest-page .nest-together small:last-child { margin-right: 0; }
+/* 在一起的大日子 (nest.js togetherDay, feteArt): a gold seal in the count's place, pressed into the paper; the flower in
+   the bird's beak, on the branch once it is told goodnight; a small seal on the travelling bird's postcard; three small
+   fireworks over the yard after dark. Drawn with the page's first draw, moved by transform and opacity only. */
+.nest-page .nest-together.nest-fete-seal { right: 0; bottom: -12px; width: 92px; height: 92px; transform: rotate(-9deg); }
+.nest-fete-seal svg { display: block; width: 100%; height: 100%; overflow: visible; mix-blend-mode: multiply; }
+.nest-fete-seal .nest-fete-ink { color: #B3802A; }
+.nest-fete-seal .nest-fete-o { fill: none; stroke: currentColor; stroke-width: 3.4; }
+.nest-fete-seal .nest-fete-i { fill: none; stroke: currentColor; stroke-width: 1.2; }
+.nest-fete-seal .nest-fete-t { fill: currentColor; font: 600 11px/1 var(--sans); letter-spacing: .1em; }
+.nest-fete-seal .nest-fete-n { fill: currentColor; font: 700 33px/1 var(--serif); font-variant-numeric: lining-nums; }
+.nest-fete-seal .nest-fete-y { fill: currentColor; font: 700 25px/1 var(--serif); letter-spacing: .04em; }
+.nest-fete-seal .nest-fete-d { fill: currentColor; font: 600 12px/1 var(--sans); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .nest-fete-seal svg { mix-blend-mode: screen; } :root:not([data-theme="light"]) .nest-fete-seal .nest-fete-ink { color: #D9B45A; } }
+:root[data-theme="dark"] .nest-fete-seal svg { mix-blend-mode: screen; } :root[data-theme="dark"] .nest-fete-seal .nest-fete-ink { color: #D9B45A; }
+.nest-fete-flower .nest-fete-stem { fill: none; stroke: #6E7F4A; stroke-width: .7; stroke-linecap: round; }
+.nest-fete-flower .nest-fete-leaf { fill: #8A9A5B; }
+.nest-fete-flower .nest-fete-petal { fill: #E9A3B0; stroke: #C76E80; stroke-width: .3; }
+.nest-fete-flower .nest-fete-heart { fill: #E8B84E; }
+.bird.sick .nest-fete-beak .nest-fete-petal { fill: #F06C8C; } /* under the cold's paler colours (.bird.sick svg.robin) it still reads pink */
+.bird .nest-fete-flower { transition: opacity .4s ease; }
+.bird .nest-fete-twig, .bird.napping .nest-fete-beak { opacity: 0; }
+.bird.napping .nest-fete-twig { opacity: 1; }
+.nest-fete-mini .nest-fete-o { fill: none; stroke: #B3802A; stroke-width: .5; }
+.nest-fete-mini .nest-fete-i { fill: none; stroke: #B3802A; stroke-width: .2; }
+.nest-fete-mini .nest-fete-n { fill: #B3802A; font-family: var(--serif); font-weight: 700; }
+.nest-fete-burst, .nest-fete-rise { transform-box: view-box; }
+.nest-fete-burst { opacity: .9; }
+.nest-fete-burst .nest-fete-ray { fill: none; stroke-width: 1.15; stroke-linecap: round; }
+.nest-fete-burst.a .nest-fete-ray { stroke: #F4D27A; } .nest-fete-burst.a :is(.nest-fete-dot, .nest-fete-core) { fill: #FFE7A6; }
+.nest-fete-burst.b .nest-fete-ray { stroke: #F2A6B6; } .nest-fete-burst.b :is(.nest-fete-dot, .nest-fete-core) { fill: #FFD0DA; }
+.nest-fete-burst.c .nest-fete-ray { stroke: #FFF1CF; } .nest-fete-burst.c :is(.nest-fete-dot, .nest-fete-core) { fill: #FFFFFF; }
+.nest-fete-rise { fill: none; stroke: #F4D27A; stroke-width: 1.3; stroke-linecap: round; opacity: 0; }
+.nest-fete-rise.b { stroke: #F2A6B6; } .nest-fete-rise.c { stroke: #FFF1CF; }
+.nest-fete-stars path { fill: #FFE7A6; opacity: .85; }
+@media (prefers-reduced-motion: no-preference) {
+  .nest-page .nest-fete-seal { animation: nest-fete-press 1.1s cubic-bezier(.5, 0, .3, 1) both; }
+  .nest-fete-burst { animation: nest-fete-burst 2.4s ease-out both; }
+  .nest-fete-rise { animation: nest-fete-rise .6s ease-out both; }
+  .nest-fete-stars { animation: nest-fete-stars .9s ease-out both; }
+  /* it flies in with the flower from the top left and lands on its branch (nest.js renderNest FLY_IN; 樣張甲), wings beating, feet out at the end */
+  .nest-stage .bird.nest-fete-in .robin { animation: nest-fete-in 2.6s cubic-bezier(.3, .7, .3, 1) var(--fete-in) both; }
+  .nest-stage .bird.nest-fete-in .r-wingg { transform-box: view-box; transform-origin: 31px 32px; animation: nest-flap .16s ease-in-out var(--fete-in) 14 alternate; }
+  .nest-stage .bird.nest-fete-in .r-leg { animation: nest-fete-legs 2.6s linear var(--fete-in) both; }
+  .nest-stage .bird.nest-fete-in .note { animation: none; } /* the singer's notes hang on .bird, not on the flying svg.robin: none by the empty branch until it lands */
+}
+@keyframes nest-fete-press { 0% { transform: translate(-14px, -22px) rotate(-16deg) scale(1.3); opacity: 0; } 50% { opacity: 1; } 72% { transform: rotate(-9deg) scale(.95); } 100% { transform: rotate(-9deg); } }
+@keyframes nest-fete-burst { 0% { transform: scale(.2); opacity: 0; } 10% { opacity: 1; } 32% { transform: scale(1); } 65% { opacity: .85; } 100% { transform: scale(1.14); opacity: 0; } }
+@keyframes nest-fete-rise { 0% { transform: translateY(var(--rise)); opacity: 0; } 20% { opacity: 1; } 85% { opacity: 1; } 100% { transform: none; opacity: 0; } }
+@keyframes nest-fete-stars { from { opacity: 0; } to { opacity: 1; } }
+@keyframes nest-fete-in { 0% { transform: translate(-140%, -60%) rotate(-14deg) scale(.85); opacity: 0; } 8% { opacity: 1; } 60% { transform: translate(-20%, -13%) rotate(-5deg); } 100% { transform: none; opacity: 1; } }
+@keyframes nest-fete-legs { 0%, 82% { opacity: 0; } 94%, 100% { opacity: 1; } }
 
 /* 餵食通知 (nest.js feedNotice): a card above the nav when a piece just read fed the bird — the robin hopping in at the
    left, the name, one line, what the next bite is for. Paper-2 on a hairline, a gold rule on top like the shelf cards;

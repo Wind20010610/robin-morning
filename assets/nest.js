@@ -412,7 +412,8 @@ const MOOD_PROPS = {
   snowman: `<g class="sc-snowman"><circle cx="9" cy="58" r="4.2"/><circle cx="9" cy="51.6" r="2.9"/><path class="arm" d="M5 55.6 l-3 -2 M13 55.6 l3 -2"/><path class="nose" d="M9.6 51.6 l2 .4 l-2 .4 Z"/></g>`,
   out: `<path class="sc-feather" d="M28 52.4 q4 -3 8 -1.4 q-4 1 -8 1.4 Z"/>`,
 };
-export const birdSvg = (st) => `<div class="bird s${st.si}${st.full ? " full" : ""}${moodOf(st)} season-${st.story?.season || "none"}" style="--g:${st.grow.toFixed(3)};--m:${st.mature.toFixed(3)}" aria-hidden="true"><svg class="scene" viewBox="0 0 64 64">${st.si ? PERCH(st.story?.mate) + (st.story?.mate ? mateSvg(st) : "") + sceneSvg(st.items, st.story) + (st.away ? POSTCARD : "") + (st.hiding === "cat" ? CAT : "") + (MOOD_PROPS[st.mood] || "") : EGG_SCENE}</svg><svg class="robin" viewBox="0 0 64 64"><g class="body">${st.si ? robinSvg(st, { perch: false }) : EGG}</g></svg>${st.si >= 5 ? `<i class="note">♪</i><i class="note two">♫</i>${st.songs >= 3 ? '<i class="note three">♬</i>' : ""}` : ""}</div>`;
+// `x` (only the 後院 page and the front page's flight pass it, on a 在一起 day: feteArt) adds to the still scene and to the bird.
+export const birdSvg = (st, x = {}) => `<div class="bird s${st.si}${st.full ? " full" : ""}${moodOf(st)} season-${st.story?.season || "none"}" style="--g:${st.grow.toFixed(3)};--m:${st.mature.toFixed(3)}" aria-hidden="true"><svg class="scene" viewBox="0 0 64 64">${st.si ? PERCH(st.story?.mate) + (st.story?.mate ? mateSvg(st) : "") + sceneSvg(st.items, st.story) + (st.away ? POSTCARD : "") + (st.hiding === "cat" ? CAT : "") + (MOOD_PROPS[st.mood] || "") : EGG_SCENE}${x.scene || ""}</svg><svg class="robin" viewBox="0 0 64 64"><g class="body">${st.si ? robinSvg(st, { perch: false }) : EGG}${x.beak || ""}</g></svg>${st.si >= 5 ? `<i class="note">♪</i><i class="note two">♫</i>${st.songs >= 3 ? '<i class="note three">♬</i>' : ""}` : ""}</div>`;
 // The yard itself (the owner, 2026-11-10: 收藏裡的後院格子和後院本身的畫面要有後院的樣子): the bird's branch is the low
 // bough of a tree at the right; behind it a picket fence with a hedge over it, the corner of the house at the left with
 // its window, window box and back door, a step and stepping stones across the grass, a flower bed along the fence. It
@@ -559,12 +560,13 @@ function momentArt(id, L, sea) {
 }
 const yardOf = (st) => st?.story?.season || SEASON(Number(twNow().date.slice(5, 7)));
 // the bird in its yard: the drawing behind, the bird's own box placed on it in the drawing's proportions
-const inYard = (kind, sea, bird, m = null, sky = null) => { const L = YARD[kind], pc = (a, b) => `${(a / b * 100).toFixed(3)}%`, art = m ? momentArt(m.id, L, sea) : { sky: "", bg: "", fg: "", html: "" };
+// (`up`: more for the sky behind the hedge — a 在一起 night's fireworks, feteFire)
+const inYard = (kind, sea, bird, m = null, sky = null, up = "") => { const L = YARD[kind], pc = (a, b) => `${(a / b * 100).toFixed(3)}%`, art = m ? momentArt(m.id, L, sea) : { sky: "", bg: "", fg: "", html: "" };
   const wx = sky ? skyArt(sky, L, sea) : { sky: "", fg: "" };
   if (m?.cls) bird = bird.replace('class="bird ', `class="bird ${m.cls} `);
   else if (sky?.cold) bird = bird.replace('class="bird ', 'class="bird fluffed ');
   const fg = wx.fg + art.fg;
-  return `<div class="yard yard-${kind} yard-${sea}${m ? ` moment-${m.id}` : ""}${sky?.night ? " yard-night" : ""}${sky?.kind ? ` wx-${sky.kind}` : ""}" style="aspect-ratio:300/${L.h}"><svg class="yard-bg" viewBox="0 0 300 ${L.h}" aria-hidden="true">${yardSvg(L, sea, wx.sky + art.sky)}${art.bg}</svg><div class="yard-spot" style="left:${pc(L.x, 300)};top:${pc(L.y, L.h)};width:${pc(L.s, 300)};height:${pc(L.s, L.h)}">${bird}${art.html}</div>${fg ? `<svg class="yard-fg" viewBox="0 0 300 ${L.h}" aria-hidden="true">${fg}</svg>` : ""}</div>`; };
+  return `<div class="yard yard-${kind} yard-${sea}${m ? ` moment-${m.id}` : ""}${sky?.night ? " yard-night" : ""}${sky?.kind ? ` wx-${sky.kind}` : ""}" style="aspect-ratio:300/${L.h}"><svg class="yard-bg" viewBox="0 0 300 ${L.h}" aria-hidden="true">${yardSvg(L, sea, wx.sky + art.sky + up)}${art.bg}</svg><div class="yard-spot" style="left:${pc(L.x, 300)};top:${pc(L.y, L.h)};width:${pc(L.s, 300)};height:${pc(L.s, L.h)}">${bird}${art.html}</div>${fg ? `<svg class="yard-fg" viewBox="0 0 300 ${L.h}" aria-hidden="true">${fg}</svg>` : ""}</div>`; };
 // ——— The real sky (the owner, 2026-11-10, from my list of ideas: 5, 天氣跟著你們家) ———
 // The yard has Taichung's weather of the hour, out of the forecast the front page's 今日氣象 keeps (rm.wx; nothing is
 // fetched for it here): rain or a thunderstorm comes down in the yard, fog hangs over it, a cold hour (14° or less)
@@ -605,6 +607,69 @@ function skyArt(sky, L, sea) {
   if (sky.kind === "cloud" || sky.kind === "rain" || sky.kind === "storm") out.sky += `<rect class="w-overcast" x="0" y="0" width="300" height="${hy}"/>`;
   return out;
 }
+// ——— 在一起的大日子 (the owner's pick from the samples, 2026-12-14: 甲 and 乙 together) ———
+// Every hundredth day of 在一起 — the count at the head's right — and each anniversary of the day itself (same month and
+// day; day 1 is that day, so a year on is about day 366). All day, on every phone of the yard: a gold seal takes the
+// count's place at the head, the bird holds a small pink flower, one line goes under the yard, and after dark (realSky)
+// three small fireworks go up over it. Each opening of the yard plays the seal coming down, and at night the fireworks,
+// once; the redraw after a sync carries on where they are, it does not start them again. Ill, the same;
+// away, the postcard on the empty perch gets a small seal of the same kind; told goodnight, it sleeps with the flower
+// on the branch beside it (編輯部自訂). The front page's hint: feteFlyBy. Everything here is drawn with the page's first
+// draw and moves by transform and opacity only, so the page is as tall at every moment (iPhone Safari has no scroll anchoring).
+// A start on 29 February keeps its anniversary on the 28th in the other years; a day that is both a hundredth and an
+// anniversary is the anniversary (編輯部自訂).
+const leapYear = (y) => y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+export function togetherDay(together, today = twNow().date) {
+  const days = /^\d{4}-\d{2}-\d{2}$/.test(together || "") && together <= today ? daysTo(together, today) + 1 : 0;
+  if (!(days > 0)) return { days: 0, fete: null }; // no day kept, a day still to come, or not a real date
+  const y = Number(today.slice(0, 4)), years = y - Number(together.slice(0, 4)), md = together.slice(5);
+  const on = md === "02-29" && !leapYear(y) ? "02-28" : md;
+  return { days, fete: years > 0 && today.slice(5) === on ? { days, years } : days % 100 === 0 ? { days, years: 0 } : null };
+}
+const feteWord = (f) => `${f.years === 1 ? "一" : qty(f.years)}年`; // the seal's 一年、兩年 (編輯部自訂)
+// the flower, held by its stem in the beak; asleep, laid on the branch at the bird's breast
+const FLOWER = `<path class="nest-fete-stem" d="M12.4 31.4 C11.2 33.6 9.4 35.8 7.4 37.6"/><path class="nest-fete-leaf" d="M10.2 34.6 q2.8 0 3.6 2.6 q-2.8 .2 -3.6 -2.6 Z"/>${[0, 72, 144, 216, 288].map((a) => `<ellipse class="nest-fete-petal" cx="6.8" cy="36.3" rx="1.35" ry="2" transform="rotate(${a} 6.8 38.4)"/>`).join("")}<circle class="nest-fete-heart" cx="6.8" cy="38.4" r="1"/>`;
+const FETE_BEAK = `<g class="nest-fete-flower nest-fete-beak">${FLOWER}</g>`;
+const FETE_TWIG = `<g class="nest-fete-flower nest-fete-twig" transform="translate(8.7 12.8) rotate(59 6.8 38.4)">${FLOWER}</g>`;
+// the seal at the head: 在一起 round the top, the count (or 一年) in the middle — gold, pressed into the paper, its
+// edge a little rough and its ink uneven. One on the page (the ids).
+function feteSeal(f, since) {
+  const mid = f.years ? feteWord(f) : String(f.days), ink = [[30, 22, 2.2], [70, 30, 1.6], [24, 64, 1.8], [76, 72, 2.4], [52, 86, 1.4], [62, 16, 1.2], [40, 44, 1], [66, 54, 1.3], [18, 44, 1.1], [84, 48, 1.5]];
+  const middle = f.years ? `<text class="nest-fete-y" x="50" y="${mid.length > 2 ? 66 : 68}" text-anchor="middle"${mid.length > 2 ? ' style="font-size:19px"' : ""}>${mid}</text>`
+    : `<text class="nest-fete-n" x="50" y="68" text-anchor="middle"${mid.length > 3 ? ` style="font-size:${mid.length > 4 ? 21 : 26}px"` : ""}>${mid}</text><text class="nest-fete-d" x="50" y="85" text-anchor="middle">天</text>`;
+  return `<p class="nest-together nest-fete-seal" role="img" aria-label="在一起${f.years ? `滿${mid}，` : ""}第 ${f.days} 天" style="animation-delay:${250 - since}ms"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="nest-fete-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><mask id="nest-fete-blot"><rect width="100" height="100" fill="#fff"/><g fill="#000" fill-opacity=".6">${ink.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/>`).join("")}</g><rect x="0" y="58" width="100" height="42" fill="#000" fill-opacity=".12"/></mask><path id="nest-fete-arc" d="M21 52 A29 29 0 0 1 79 52"/></defs><g class="nest-fete-ink" filter="url(#nest-fete-rough)" mask="url(#nest-fete-blot)"><circle class="nest-fete-o" cx="50" cy="50" r="46"/><circle class="nest-fete-i" cx="50" cy="50" r="40.5"/><text class="nest-fete-t"><textPath href="#nest-fete-arc" startOffset="50%" text-anchor="middle">在 一 起</textPath></text>${middle}</g></svg></p>`;
+}
+// away: the same seal, small, on the corner of the postcard on the perch (POSTCARD's own tilt)
+const feteMini = (f) => { const mid = f.years ? feteWord(f) : String(f.days), fs = f.years ? (mid.length > 2 ? 1.7 : 2.3) : mid.length > 3 ? 1.9 : 2.5;
+  return `<g class="nest-fete-mini" transform="rotate(-8 30 47)"><g transform="translate(35.6 50.6) rotate(-14)"><circle class="nest-fete-o" r="3.7"/><circle class="nest-fete-i" r="3.1"/><text class="nest-fete-n" y="${(fs * .36).toFixed(2)}" text-anchor="middle" style="font-size:${fs}px">${mid}</text></g></g>`; };
+// the fireworks, in the sky between the roof and the tree, either side of the moon: three bursts (gold, pink, cream),
+// each after a spark rising from behind the hedge; when they have faded a few small stars stay. `since`: how far into
+// this visit the page is drawn, so the show goes on from there.
+function feteFire(L, since) {
+  const { f, hy } = geoOf(L), at = (ms) => `animation-delay:${Math.round(ms - since)}ms`;
+  const burst = (cx, cy, r, cls, ms) => {
+    const ray = [], dot = [];
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6 + (cls === "b" ? .26 : 0), c = Math.cos(a), s = Math.sin(a), a2 = a + Math.PI / 12;
+      ray.push(`M${f(cx + c * r * .36)} ${f(cy + s * r * .36)} L${f(cx + c * r)} ${f(cy + s * r)}`);
+      dot.push(`<circle cx="${f(cx + Math.cos(a2) * r * 1.1)}" cy="${f(cy + Math.sin(a2) * r * 1.1)}" r="${f(.5 + r * .035)}"/>`);
+    }
+    return `<path class="nest-fete-rise ${cls}" d="M${cx} ${cy} v7" style="--rise:${f(hy - cy)}px;${at(ms - 600)}"/>`
+      + `<g class="nest-fete-burst ${cls}" style="transform-origin:${cx}px ${cy}px;${at(ms)}"><path class="nest-fete-ray" d="${ray.join(" ")}"/><g class="nest-fete-dot">${dot.join("")}</g><circle class="nest-fete-core" cx="${cx}" cy="${cy}" r="${f(.7 + r * .06)}"/></g>`;
+  };
+  const stars = [[150, hy - 52, 1], [118, hy - 70, .7], [240, hy - 60, .8], [184, hy - 84, .6]].map(([x, y, k]) => `<path transform="translate(${f(x)} ${f(y)}) scale(${k})" d="M0 -4 L1 -1 L4 0 L1 1 L0 4 L-1 1 L-4 0 L-1 -1 Z"/>`).join("");
+  return `<g class="nest-fete-fire">${burst(96, 36, 23, "a", 1000)}${burst(206, 34, 17, "b", 2100)}${burst(146, 58, 11, "c", 3000)}<g class="nest-fete-stars" style="${at(3900)}">${stars}</g></g>`;
+}
+// The day's pieces for renderNest: what the bird holds (or the postcard wears), the fireworks after dark, the line
+// under the yard, and the line for a goodnight said on the page (sayGoodnight).
+function feteArt(f, st, pet, night, asleep, since) {
+  const N = pet.name, on = f.years ? `滿${feteWord(f)}` : `滿 ${f.days} 天`, bird = st.si > 0 && !st.away && st.mood !== "out"; // on its perch
+  const nap = `${on}了。${N}把花放在枝上，睡了。`;
+  const line = st.away ? `${N}在${st.away.place}，寄回一張明信片：在一起${f.years ? on : `第 ${f.days} 天`}。`
+    : !bird ? `${on}了。${night ? "院子上空放起小煙火。" : ""}`
+    : asleep ? nap : night ? `${on}了。院子上空放起小煙火，${N}叼來一朵花。` : `${on}。${N}叼著一朵花，在枝上等你們。`;
+  return { line, nap: bird ? nap : "", beak: bird ? FETE_BEAK : "", scene: bird ? FETE_TWIG : st.away ? feteMini(f) : "", up: night ? feteFire(YARD.page, since) : "" };
+}
 const nextLine = (st) => (st.away ? `${st.back <= 1 ? "明天" : `${qty(st.back)}天後`}從${st.away.place}回來` : st.sick ? `再 ${st.sick.left} 口藥就會好` : `再 ${st.toNext} 口就${st.next.zh}`);
 const bar = (st) => { const w = st.away ? 1 - st.back / Math.max(1, daysTo(st.away.from, st.away.until) + 1) : st.sick ? 1 - st.sick.left / st.sick.need : (st.total - st.from) / Math.max(1, st.next.at - st.from);
   return `<span class="bar${st.sick ? " sick" : st.away ? " away" : ""}"><i style="width:${Math.round(Math.max(0, Math.min(1, w)) * 100)}%"></i></span><span class="next">${esc(nextLine(st))}</span>`; };
@@ -640,7 +705,7 @@ export function nestSeen() { const n = nest(); if (n) { n.seen = n.feeds.filter(
 // back on its perch. `fly: false` (the plate on 收藏) keeps it to the small things. Reduced motion: it only sits.
 const between = (a, b) => a + Math.random() * (b - a);
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-export function liveBird(root, { fly = true } = {}) {
+export function liveBird(root, { fly = true, after = 0 } = {}) {
   const bird = root?.querySelector(".bird"), robin = bird?.querySelector(".robin");
   if (!bird || !robin || calm()) return;
   const si = Number((bird.className.match(/\bs(\d)\b/) || [])[1] || 0);
@@ -687,7 +752,7 @@ export function liveBird(root, { fly = true } = {}) {
   if (bird._live) return;
   bird._live = true;
   (async () => {
-    await wait(between(800, 2000));
+    await wait(between(800, 2000) + after);
     while (bird.isConnected) {
       if (bird.classList.contains("napping")) { await wait(1000); continue; }
       await pick()(); await wait(between(1800, 6000));
@@ -766,11 +831,11 @@ function freshPick(names, key) {
   store.set(key, [k, ...last].slice(0, Math.min(3, names.length - 1)));
   return k;
 }
-export function flyBy() {
+export function flyBy({ flower = false } = {}) {
   const n = nest();
   if (!n || calm() || document.querySelector(".flyby")) return false;
   const st = nestState(n);
-  if (st.si === 0 || st.sick || st.away || st.hiding || st.mood === "out") return false; // ill, away, hiding or lost, it does not come out of 收藏
+  if (st.si === 0 || (st.sick && !flower) || st.away || st.hiding || st.mood === "out") return false; // ill, away, hiding or lost, it does not come out of 收藏 — ill, it still brings a 在一起 day's flower
   const W = innerWidth, H = innerHeight, s = Math.random() < .5 ? 1 : -1;
   // the room between the bar at the top (an article's or a page's, if any) and the nav at the foot
   const top = Math.max(0, document.querySelector(".topbar")?.getBoundingClientRect().bottom || 0);
@@ -785,7 +850,7 @@ export function flyBy() {
   back.innerHTML = NEST_BACK; front.innerHTML = nestFront(st.items?.moss);
   for (const el of [back, front]) el.style.cssText = `left:${nx}px;top:${ny}px`;
   bird.href = "#/nest"; bird.className = "flyby"; bird.setAttribute("aria-label", `${st.pet.name}從收藏飛出來了，到後院看${st.pet.p}`);
-  bird.innerHTML = birdSvg(st);
+  bird.innerHTML = birdSvg(st, flower ? { beak: FETE_BEAK } : {});
   document.body.append(back, bird, front);
   // frames: the bird's box, facing (1 = left, the drawing's way; -1 = right), a tilt into the climb or the dive, its size
   const F = (x, y, face, rot = 0, k = 1) => ({ transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scaleX(${face}) rotate(${rot.toFixed(1)}deg) scale(${k})`, opacity: k < .5 ? 0 : 1 });
@@ -849,18 +914,32 @@ export function flyBy() {
 }
 // The front page's scroll handler (app.js viewFront): a first fly-by after a little scrolling, then now and then — a
 // good scroll since the last one, half a minute at least, and a coin toss — so it stays a surprise.
+let flyLast = 0, flyTimes = 0; // the pacing across the pages: when the last bird flew and how many have, the day's flower too (feteFlyBy)
+const flew = () => { flyLast = Date.now(); flyTimes++; };
 export function scrollFlyer() {
-  let acc = 0, last = 0, lastY = window.scrollY, times = 0;
+  let acc = 0, lastY = window.scrollY;
   return () => {
     // A jump of the page (a route restoring its place, 接著讀, a tap on the tab) is not the reader scrolling: a finger moves
     // the page well under a screen between two scroll events, so a bigger step is left out of the count.
     const y = window.scrollY, step = Math.abs(y - lastY); lastY = y;
     if (step < 1200) acc += step;
-    if (document.hidden || acc < (times ? 900 : 320) || Date.now() - last < (times ? 35000 : 0)) return;
+    if (document.hidden || acc < (flyTimes ? 900 : 320) || Date.now() - flyLast < (flyTimes ? 35000 : 0)) return;
     acc = 0;
-    if (times && Math.random() < .45) return;
-    if (flyBy()) { last = Date.now(); times++; }
+    if ((location.hash || "#/") === "#/" && feteFlyBy()) return; // on the front page, a 在一起 day's flight with the flower first
+    if (flyTimes && Math.random() < .45) return;
+    if (flyBy()) flew();
   };
+}
+// On a 在一起 day (togetherDay) the front page's first opening has the bird fly across once with its flower: flyBy's own
+// flight, floating over the page. Once a day on each phone (rm.nest-fete-fly, the day it flew); a flight that could not
+// go (reduced motion, away, another one in the air) is tried at the next opening, or at the next scroll there (scrollFlyer).
+export function feteFlyBy() {
+  const today = twNow().date;
+  if (document.hidden || store.get("nest-fete-fly") === today) return false;
+  const n = nest();
+  if (!n || !togetherDay(n.together, today).fete || !flyBy({ flower: true })) return false;
+  store.set("nest-fete-fly", today); flew();
+  return true;
 }
 
 // ——— The feed notice ———
@@ -1076,6 +1155,12 @@ export function jupiterTap(root, st) {
 // moment stays — through the redraw after a sync, the paper's 下拉更新, and a reload of the page itself (the owner,
 // 2026-11-10: 同一次進去重新整理不要換新場景), which keeps it in sessionStorage for the tab.
 let visitMoment = null, inVisit = false;
+// A 在一起 day (togetherDay) as this draw of the page has it: visitAt, when its seal, fireworks and flight began (a fresh
+// draw — opened, come back to after a while, 下拉更新 — starts them again, a sync's redraw carries on); visitFete, the day
+// itself, kept through the visit's redraws; visitLine, whether the fresh draw had a line under the yard; feteLate, the
+// day came only with a sync (this phone's first): seal and flower then, but no flight, and its line only in a moment's place.
+let visitAt = 0, visitFete = null, visitDay = "", visitLine = false, feteLate = false, visitFly = false; // visitFly: the fresh draw sent it flying in
+const FLY_IN = { at: 200, ms: 2600 }; // the flight in with the flower (style.css nest-fete-in): its start and length
 const VISIT_KEY = "rm-nest-visit", bootHash = location.hash;
 let bootKeep = (() => { try { return performance.getEntriesByType("navigation")[0]?.type === "reload"; } catch { return false; } })();
 addEventListener("hashchange", () => { if (location.hash !== "#/nest") { inVisit = false; bootKeep = false; } });
@@ -1087,17 +1172,35 @@ export function renderNest(el, api, afterSync = false) {
   const st = nestState(n), today = twNow().date, pet = st.pet, sea = yardOf(st), sky = yardSky(st), gn = gnState(n);
   // 在一起第幾天 (2026-11-25): the day the store hands the owner's yard (nest-worker.js TOGETHER), counted in Taiwan days with
   // that day itself the first; at the head's right, out of the flow, so the page is as tall with it as without
-  const days = /^\d{4}-\d{2}-\d{2}$/.test(n.together || "") && n.together <= today ? Math.round((Date.parse(today) - Date.parse(n.together)) / 864e5) + 1 : 0;
-  const head = `<header class="page-title"><h1>後院</h1><span class="de">Hinterhof</span>${days ? `<p class="nest-together"><span>在一起</span><b><small>第</small>${days}<small>天</small></b></p>` : ""}</header>`;
+  const { days, fete: dayFete } = togetherDay(n.together, today);
+  if (visitDay !== today) visitFete = null; // past midnight on an open page: yesterday's day is over
+  if (!afterSync) { visitAt = performance.now(); visitFete = dayFete; visitDay = today; feteLate = false; }
+  else if (dayFete && !visitFete) { visitAt = performance.now(); visitFete = dayFete; visitDay = today; feteLate = true; }
+  // a store that drops the day in the middle of a visit: the visit keeps it, so its line does not go and the page shrink
+  const fete = dayFete || visitFete;
   const mc = { si: st.si, sea, sick: Boolean(st.sick), away: Boolean(st.away), hiding: st.hiding || "", mood: st.mood || "", night: sky.night, wet: ["rain", "storm", "fog"].includes(sky.kind) };
   if (!inVisit) { // a new visit — unless the page was reloaded right here, on #/nest
     const kept = bootKeep && bootHash === "#/nest" ? keptVisit() : undefined;
-    visitMoment = kept !== undefined ? kept : pickMoment(mc); inVisit = true; bootKeep = false;
+    visitMoment = kept !== undefined ? kept : fete ? null : pickMoment(mc); inVisit = true; bootKeep = false;
   }
   if (visitMoment && !momentFits(visitMoment, mc)) visitMoment = null; // the day changed under it (fell ill, a cat came)
   keepVisit(visitMoment);
   // said goodnight here tonight: asleep on its branch for the rest of the night, whatever the visit's moment was
-  const moment = gn.asleep && st.si > 0 && !st.away && !st.hiding && !st.mood ? NAP : visitMoment;
+  const asleep = gn.asleep && st.si > 0 && !st.away && !st.hiding && !st.mood;
+  // a 在一起 day is the yard's one thing today: no moment of the visit beside it (its line is the one under the yard)
+  const moment = asleep ? NAP : fete ? null : visitMoment, since = Math.round(performance.now() - visitAt);
+  const fx = fete ? feteArt(fete, st, pet, sky.night, asleep, since) : null;
+  if (!afterSync) visitLine = Boolean(fx || moment);
+  const fxLine = fx && (!feteLate || visitLine); // a line that came with a sync only where one already was: nothing below it moves
+  // 樣張甲: it flies in with the flower from the top left and lands on its branch, ill or in the rain too (the front page's
+  // flight with the flower goes when it is ill). Not (編輯部自訂): too young to fly in the yard (liveBird), hiding, asleep,
+  // or the day only came with a sync, the bird already on its branch; reduced motion: on its branch from the start
+  // A sync's redraw only keeps or ends the fresh draw's flight (asleep, hiding now): never a flight begun again in mid-air
+  if (!afterSync) visitFly = Boolean(fx?.beak) && !feteLate && !asleep && st.si >= 3 && !st.hiding && !calm();
+  const flyIn = visitFly && Boolean(fx?.beak) && !asleep && !st.hiding && since < FLY_IN.at + FLY_IN.ms;
+  let birdHtml = birdSvg(st, fx || {});
+  if (flyIn) birdHtml = birdHtml.replace('class="bird ', 'class="bird nest-fete-in ').replace('style="', `style="--fete-in:${FLY_IN.at - since}ms;`);
+  const head = `<header class="page-title"><h1>後院</h1><span class="de">Hinterhof</span>${fete ? feteSeal(fete, since) : days ? `<p class="nest-together"><span>在一起</span><b><small>第</small>${days}<small>天</small></b></p>` : ""}</header>`;
   const names = Object.entries(n.members || {}).map(([id, name]) => `<li><span>${id === n.me ? `${esc(name)}（你）` : esc(name)}</span><b>${st.members[id] || 0} 口</b></li>`).join("");
   // the bars against the week's fullest day (eight bites at least, so a quiet week is not drawn tall): at 14% a bite
   // every day from eight bites up was the same full bar, and two readers pass that most days (audit 2026-11-11)
@@ -1111,7 +1214,7 @@ export function renderNest(el, api, afterSync = false) {
   const synced = n.synced ? `上次同步 ${syncDay === today ? "" : `${mdZh(syncDay)} `}${hhmm(new Date(n.synced).toISOString())}${waiting ? `。有 ${waiting} 口還沒送到院子，連上網路會自己補上` : ""}` : waiting ? `還沒同步過；有 ${waiting} 口等連上網路再送` : "";
   const got = Object.entries(st.items).map(([k, c]) => `${qty(c)}${THINGS[k]}`);
   el.innerHTML = `${head}
-    <div class="nest-stage">${inYard("page", sea, birdSvg(st), moment, sky)}${moment ? `<p class="moment">${esc(moment === NAP && gn.asleep ? `${pet.name}把頭埋進羽毛裡，睡了。` : moment.say(st.si > 0 && !st.away ? pet.name : "", mc))}</p>` : ""}<p class="poke-line" aria-live="polite"></p>
+    <div class="nest-stage">${inYard("page", sea, birdHtml, moment, sky, fx?.up)}${fx ? (fxLine ? `<p class="moment"${fx.nap ? ` data-nap="${esc(fx.nap)}"` : ""}>${esc(fx.line)}</p>` : "") : moment ? `<p class="moment">${esc(moment === NAP && gn.asleep ? `${pet.name}把頭埋進羽毛裡，睡了。` : moment.say(st.si > 0 && !st.away ? pet.name : "", mc))}</p>` : ""}<p class="poke-line" aria-live="polite"></p>
       ${st.si > 0 && !st.away ? gnHtml(gn, pet) : ""}
       <b>${esc(pet.name)}</b>${stageLine(st)}
       <p class="say">${st.away || st.sick ? lifeLine(st) : st.songs > 1 ? `又學會了一首，現在會唱${qty(st.songs)}首歌；每首都比上一首長一點。` : esc(st.stage.say(pet.p))}</p>
@@ -1131,7 +1234,9 @@ export function renderNest(el, api, afterSync = false) {
     <section class="set"><h2>院子裡的人</h2><ul class="nest-members">${names}</ul>
       ${api ? `<p class="small">${synced || "還沒同步過"}。</p>` : `<p class="small nest-note">共用儲存還沒接上：現在只有這支手機的紀錄，接上以後會把大家的餵食和名字同步過來。</p>`}</section>
     <p class="nest-to-set"><a href="#/nest/settings">後院設定<span class="de">Einstellungen</span> →</a></p>`;
-  liveBird(el.querySelector(".nest-stage"));
+  const landed = FLY_IN.at + FLY_IN.ms - since; // flying in: the bird's own life begins once it is on its branch
+  liveBird(el.querySelector(".nest-stage"), { after: flyIn ? landed : 0 });
+  if (flyIn) { const b = el.querySelector(".nest-stage .bird"); setTimeout(() => b?.classList.remove("nest-fete-in"), landed); }
   el.querySelectorAll("[data-pc]").forEach((b) => b.addEventListener("click", () => openPostcard(st.life.postcards[Number(b.dataset.pc)], pet, b)));
   fillCards(el);
   const stageEl = el.querySelector(".nest-stage"), birdEl = stageEl.querySelector(".bird");
@@ -1204,7 +1309,7 @@ function sayGoodnight(root, api, pet) {
   if (bird && !root.querySelector(".zz")) bird.insertAdjacentHTML("afterend", `<i class="zz">z</i><i class="zz two">z</i>`);
   const g = root.querySelector(".gn");
   if (g) g.outerHTML = gnHtml(gnState(nest()), pet);
-  const line = root.querySelector(".moment"); if (line) line.textContent = `${pet.name}把頭埋進羽毛裡，睡了。`;
+  const line = root.querySelector(".moment"); if (line) line.textContent = line.dataset.nap || `${pet.name}把頭埋進羽毛裡，睡了。`; // a 在一起 day's own line (feteArt)
   sendGoodnight(api);
 }
 async function loadGoodnights(api) {

@@ -30,7 +30,7 @@ const lensFrame = () => {
   return `<div class="bl-lens-row"><a class="bl-lens-a" href="#/bailing" aria-label="百靈誌觀測鏡"><span class="bl-lens-face">${svg}</span></a></div>`;
 };
 import { worldState, drawGlobe } from "./world.js";
-import { renderNest, renderNestSettings, renderNestAlbum, feedNest, syncNest, nestUnseen, nestSeen, liveBird, scrollFlyer, nest, setLookup, nestState, feedNotice } from "./nest.js";
+import { renderNest, renderNestSettings, renderNestAlbum, feedNest, syncNest, nestUnseen, nestSeen, liveBird, scrollFlyer, feteFlyBy, nest, setLookup, nestState, feedNotice } from "./nest.js";
 import { codaHtml, codaVoices, playCoda } from "./jupiter.js";
 import { shelf, shelved, shelve, markShown, shelfHtml, bookHtml, openBook, marksHtml, shelfBookView, shelfNotebook } from "./shelf.js";
 import { crateHtml, wireCrate, deckHtml, fillPlate, playRecord, boxBusy, workName, spreadHtml, wireSpread, toFront, frontRecord } from "./records.js";
@@ -194,6 +194,8 @@ const readSet = () => { const s = new Set(store.get("read", [])); for (const k o
 // entered the code in 設定 — today the nest. config.json `sonder.hash` is the SHA-256 of the code (upper case, letters
 // and digits only); the phone keeps only that it is one (rm.sonder). The code itself is never in the repository.
 const sonder = () => store.get("sonder") === true;
+// 在一起的日子（nest.js feteFlyBy）：首頁畫好、或回到前景時停在首頁，小瓜叼著花飛過一次（每支手機每天一次，飛過就不再飛）
+const feteHint = () => { if (sonder()) setTimeout(() => { if ((location.hash || "#/") === "#/") feteFlyBy(); }, 1200); };
 const normSonder = (s) => String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 async function sonderHash(code) {
   const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(normSonder(code)));
@@ -3506,7 +3508,7 @@ async function drawRoute(h, art, my) {
   else if (h.startsWith("#/bailing/try")) { const mod = await import("./bailing/try.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountTry(); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌樣張：30 秒遭遇頁（全螢幕，掛在 body 上；#main 有 translate，fixed 會跟著它走）
   else if (h.startsWith("#/bailing/guide")) { const mod = await import("./bailing/guide.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountGuide({ back: cameFrom }); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌抓寶說明（三、15：觀測鏡右下角問號點進來；全螢幕，掛在 body 上；#/bailing/guide/<段> 直接捲到那段）
   else if (h.startsWith("#/bailing/book")) { const mod = await import("./bailing/book.js"); if (my === routeSeq) { main.innerHTML = ""; cleanup = mod.mountBook(h.split("/")[3], { back: efStation(cameFrom) ? cameFrom : "" }); document.title = `百靈誌｜${S.cfg.title}`; } } // 百靈誌三隻圖鑑頁（全螢幕，掛在 body 上；#/bailing/book/<id> 直接開那一隻）
-  else viewFront();
+  else { viewFront(); if (h === "#/") feteHint(); }
 }
 
 // ——— Updates ———
@@ -3706,7 +3708,7 @@ async function boot() {
     // a walk under way short.)
     const yard = hiddenAt && Date.now() - hiddenAt > 10 * 60 * 1000 && (location.hash === "#/nest" || (location.hash === "#/saved" && sonder() && nest() && !efMounted())) && !typing();
     if (yard) { const y = scrollY; route().then(() => window.scrollTo(0, y)); }
-    else if (replay && (location.hash || "#/") === "#/" && scrollY < 400 && !typing()) route(); else refreshFront();
+    else if (replay && (location.hash || "#/") === "#/" && scrollY < 400 && !typing()) route(); else { refreshFront(); feteHint(); } // route() draws the front page through drawRoute, which asks feteHint itself
     if (stale) runAutoAdd();
     tellBailing(S.cfg?.nest?.api, S.index?.push); // a new day, or slots gone by: today's 百靈誌 notices again (notify.js)
   });
