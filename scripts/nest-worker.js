@@ -305,6 +305,32 @@ async function goodnight(req, env, code) {
   return json({ goodnights: all.slice(-400) });
 }
 
+// 早安開窗 (the owner, 2026-12-14, picked 乙 from the samples in 流程盤點/修改包/早安開窗_1214): GET /{code}/window →
+// {windows: [{w, d, at}]}, the answer always under `windows` (the Worker before it answers this address with the yard's
+// feeds or 404, and the phone tells the two apart by that); POST {member} opens the yard's window this morning. From
+// 05:00 to noon, Taiwan time by this Worker's clock, the first member to open it is kept for the day with the time
+// stamped here; a time the phone sends is never taken (editorial: a phone without signal does not open it afterwards).
+// One a day, the last 400; written only while the day has none — once a day, twice when two phones open it in the same
+// moment. KV has no write-if-absent: the list is read back after the write and that is the answer (two phones at once
+// both draw whoever stayed); a read-back still without today's opening (KV does not promise a write is read at once)
+// is not taken, the list as written is answered instead. The phones draw only what this answers. Any yard; a GET
+// writes nothing.
+async function morningWindow(req, env, code) {
+  const key = `win:${code}`, all = (await env.NEST.get(key, "json")) || [];
+  if (req.method === "GET") return json({ windows: all });
+  if (req.method !== "POST") return json({ error: "GET or POST only" }, 405);
+  let body;
+  try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
+  if (!(await member(env, code, body?.member))) return json({ error: "not in this yard" }, 403);
+  const now = Date.now(), tw = new Date(now + 8 * 3600e3), d = tw.toISOString().slice(0, 10), h = tw.getUTCHours();
+  if (h < 5 || h >= 12) return json({ error: "from 05:00 to noon only" }, 409);
+  if (all.some((x) => x.d === d)) return json({ windows: all });
+  all.push({ w: body.member, d, at: new Date(now).toISOString() });
+  await env.NEST.put(key, JSON.stringify(all.slice(-400)));
+  const back = await env.NEST.get(key, "json");
+  return json({ windows: Array.isArray(back) && back.some((x) => x.d === d) ? back : all.slice(-400) });
+}
+
 // 小瓜的日記 (the owner, 2026-11-10): GET /{code}/diary → {entries: [{d, from, to, text}]}; POST {member, from, facts}
 // writes today's entry, once a day, in the bird's own voice, about the days from `from` (at most four back) to yesterday.
 // The phone sends what happened (its own lifeOf: who fed, what was read, the bird's day — facts, as text); the Worker
@@ -552,6 +578,7 @@ async function route(req, env) {
     if (parts[1] === "ask") return ask(req, env, code);
     if (parts[1] === "bl-ask") return blAsk(req, env, code); // 三、13 問博物學家
     if (parts[1] === "goodnight") return goodnight(req, env, code);
+    if (parts[1] === "window") return morningWindow(req, env, code); // 早安開窗
     if (parts[1] === "diary") return diary(req, env, code);
     if (parts[1] === "credits") return credits(req, env, code);
     if (parts[1] === "wishes") return wishes(req, env, code);

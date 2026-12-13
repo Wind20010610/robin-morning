@@ -3045,6 +3045,7 @@ details.band .svl { margin: 0 0 10px; }
    the bird's beak, on the branch once it is told goodnight; a small seal on the travelling bird's postcard; three small
    fireworks over the yard after dark. Drawn with the page's first draw, moved by transform and opacity only. */
 .nest-page .nest-together.nest-fete-seal { right: 0; bottom: -12px; width: 92px; height: 92px; transform: rotate(-9deg); }
+.nest-page .page-title:has(+ .nest-win-line) .nest-together.nest-fete-seal { bottom: 6px; }
 .nest-fete-seal svg { display: block; width: 100%; height: 100%; overflow: visible; mix-blend-mode: multiply; }
 .nest-fete-seal .nest-fete-ink { color: #B3802A; }
 .nest-fete-seal .nest-fete-o { fill: none; stroke: currentColor; stroke-width: 3.4; }
@@ -3148,6 +3149,33 @@ details.band .svl { margin: 0 0 10px; }
 .nest-stage .gn-moon { width: 15px; height: 15px; vertical-align: -2px; margin-right: 6px; }
 .nest-stage .gn-btn .gn-moon { margin-right: 0; }
 .nest-stage .gn-moon path { fill: var(--gold-soft); stroke: var(--gold); stroke-width: 3; }
+/* 早安開窗 (nest.js drawWindow, showWindow): from 05:00 to noon one line under the 後院 head — a fixed height, there from
+   the first draw, so the store's answer only changes its words — and curtains in the yard's window, drawn back by the
+   bird (its double, .nest-win-bird, flies to the sill) or by themselves; before sunrise (.yard-night) the room is lamp-lit */
+.nest-page .nest-win-line { height: 20px; margin: -2px 0 2px; font: 12.5px/20px var(--sans); letter-spacing: .06em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nest-page .nest-win-ico { width: 13px; height: 13px; vertical-align: -2px; margin-right: 6px; }
+.nest-page .nest-win-ico rect { fill: color-mix(in srgb, var(--gold-soft) 60%, transparent); stroke: var(--gold); stroke-width: 1.6; }
+.nest-page .nest-win-ico path { fill: none; stroke: var(--gold); stroke-width: 1.4; }
+.yard .nest-win-glass { fill: color-mix(in srgb, var(--m-glow) 80%, var(--y-win)); }
+.yard.yard-night .nest-win-glass { fill: #F2D58A; } /* the night palette's lit window, in the dark theme too (its --y-win stays dark) */
+.yard .nest-win-cur { fill: var(--y-fl-a); opacity: .9; stroke: color-mix(in srgb, var(--y-fl-a) 70%, var(--nest-dark)); stroke-width: .35; }
+.yard.yard-night .nest-win-cur { fill: color-mix(in srgb, var(--y-fl-a) 70%, #F2D58A); }
+.yard .nest-win-fold { fill: none; stroke: color-mix(in srgb, var(--y-fl-a) 60%, var(--nest-dark)); stroke-width: .35; }
+.yard .nest-win-tie { fill: none; stroke: var(--gold); stroke-width: .8; opacity: 0; }
+.yard :is(.nest-win-l, .nest-win-r) { transform-box: fill-box; transform-origin: 0 50%; }
+.yard .nest-win-r { transform-origin: 100% 50%; }
+.yard .nest-win.open :is(.nest-win-l, .nest-win-r) { transform: scaleX(.3); }
+.yard .nest-win.open .nest-win-tie { opacity: 1; }
+.yard .nest-win.anim :is(.nest-win-l, .nest-win-r) { transition: transform .9s ease-in-out; }
+.yard .nest-win.anim .nest-win-l { transition-delay: .25s; }
+.yard .nest-win.anim .nest-win-tie { transition: opacity .4s ease .9s; }
+.yard .nest-win-hit { position: absolute; z-index: 3; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.yard .nest-win-hit:focus-visible { outline: 1px dashed var(--gold); outline-offset: -10px; }
+.yard .nest-win-bird { position: absolute; z-index: 3; transform-origin: 0 0; pointer-events: none; }
+.yard .nest-win-bird .bird { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.nest-stage .bird.nest-win-out { pointer-events: none; }
+.nest-stage .bird.nest-win-out :is(svg.robin, .note) { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .yard .nest-win.anim :is(.nest-win-l, .nest-win-r, .nest-win-tie) { transition: none; } }
 /* 小瓜的日記 (nest.js diaryHtml) and the album's copies */
 .nest-diary .diary-when { margin: 0 0 6px; font-family: var(--sans); font-size: 12.5px; letter-spacing: .06em; color: var(--muted); }
 .nest-diary .diary-text, .album-diary { font-family: var(--serif); font-size: 15.5px; line-height: 1.9; color: var(--ink); }

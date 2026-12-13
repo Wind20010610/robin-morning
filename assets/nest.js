@@ -521,7 +521,7 @@ const MOMENTS = [
 const MOMENT_KEY = "rm-nest-moment";
 // after dark, or under a real rain or fog (realSky), only what could happen then
 const NIGHT_OK = new Set(["cat", "nap", "window", "snail"]), WET_OK = new Set(["nap", "window", "snail", "worm"]);
-const momentFits = (m, c) => !c.hiding && !c.mood && (!m.when || m.when(c)) && (!m.bird || (c.si > 0 && !c.away)) && (!c.sick || m.calm) && (!c.night || NIGHT_OK.has(m.id)) && (!c.wet || WET_OK.has(m.id));
+const momentFits = (m, c) => !c.hiding && !c.mood && (!m.when || m.when(c)) && (!m.bird || (c.si > 0 && !c.away)) && (!c.sick || m.calm) && (!c.night || NIGHT_OK.has(m.id)) && (!c.wet || WET_OK.has(m.id)) && !(c.morning && m.id === "window"); // 早安開窗: the morning's window is the relay's
 function pickMoment(c) {
   if (Math.random() > .7) return null; // now and then nothing at all: a quiet yard
   let last = ""; try { last = localStorage.getItem(MOMENT_KEY) || ""; } catch { /* private mode */ }
@@ -754,7 +754,7 @@ export function liveBird(root, { fly = true, after = 0 } = {}) {
   (async () => {
     await wait(between(800, 2000) + after);
     while (bird.isConnected) {
-      if (bird.classList.contains("napping")) { await wait(1000); continue; }
+      if (bird.classList.contains("napping") || bird.classList.contains("nest-win-out")) { await wait(1000); continue; } // asleep, or at the window (早安開窗)
       await pick()(); await wait(between(1800, 6000));
     }
     timers.forEach(clearTimeout); bird._live = false;
@@ -1179,6 +1179,8 @@ export function renderNest(el, api, afterSync = false) {
   // a store that drops the day in the middle of a visit: the visit keeps it, so its line does not go and the page shrink
   const fete = dayFete || visitFete;
   const mc = { si: st.si, sea, sick: Boolean(st.sick), away: Boolean(st.away), hiding: st.hiding || "", mood: st.mood || "", night: sky.night, wet: ["rain", "storm", "fog"].includes(sky.kind) };
+  if (!inVisit || !afterSync) visitWin = Boolean(api) && winHours(); // 早安開窗: a morning visit; the redraws after a sync keep it (the line keeps its room), a visit, a reload, 下拉更新 and coming back after ten minutes ask again
+  mc.morning = visitWin;
   if (!inVisit) { // a new visit — unless the page was reloaded right here, on #/nest
     const kept = bootKeep && bootHash === "#/nest" ? keptVisit() : undefined;
     visitMoment = kept !== undefined ? kept : fete ? null : pickMoment(mc); inVisit = true; bootKeep = false;
@@ -1244,6 +1246,7 @@ export function renderNest(el, api, afterSync = false) {
   birdEl.addEventListener("click", () => pokeBird(stageEl, nestState()));
   birdEl.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pokeBird(stageEl, nestState()); } });
   el.querySelector("[data-gn]")?.addEventListener("click", () => sayGoodnight(stageEl, api, pet));
+  if (visitWin) drawWindow(el, api); // 早安開窗: the line under the head and the curtains, in this same draw
   // 木星: a button over the planet, on this page only (the 收藏 plate is a link); drawn again with the page after a sync
   const jup = stageEl.querySelector(".yard-bg .w-jup circle"), yardEl = stageEl.querySelector(".yard");
   if (jup && yardEl) {
@@ -1254,7 +1257,8 @@ export function renderNest(el, api, afterSync = false) {
     yardEl.append(b);
   }
   if (!afterSync) {
-    const again = () => { if (el.isConnected && location.hash === "#/nest") renderNest(el, api, true); };
+    let held = false; // 早安開窗: a redraw that comes while the bird draws the curtains waits for it, once, and goes ahead however it ends
+    const again = () => { if (winPlaying) { if (!held) { held = true; const go = () => { held = false; again(); }; winPlaying.then(go, go); } return; } if (el.isConnected && location.hash === "#/nest") renderNest(el, api, true); };
     syncNest(api).then((ok) => { if (ok) again(); return visitExtras(el, api, again, ok); });
   }
 }
@@ -1331,6 +1335,125 @@ async function loadGoodnights(api) {
   } catch { return false; }
 }
 
+// ——— 早安開窗 (the owner, 2026-12-14, picked 乙 「小瓜拉窗簾」 from the samples in 流程盤點/修改包/早安開窗_1214) ———
+// From 05:00 to noon the yard's window has its curtains drawn, and a line under the 後院 head says who opened it this
+// morning: 「早安。今天是你開的窗・07:12」 to the one who did, 「今天是○○開的窗・07:12」 to the others, 「窗還關著」
+// before anyone has. A tap on the window (a 48-point target round the 22-point window) asks the yard's store
+// (nest-worker.js /{code}/window); the first to ask is kept for the day, with the time the store stamps. Only when the
+// store answers this tap with this phone does the bird fly to the sill and draw the curtains — or they open by
+// themselves when the bird cannot fly (an egg, a nestling, away, ill, hiding, out, in the rain) or less motion is
+// asked for; any other answer is drawn as it is. Once the window is open nothing is sent again; no signal, or a store
+// not yet deployed: nothing is sent later on (editorial), and the line stays 窗還關著. The line is drawn with the page
+// from the last answer kept (rm.nest.win) and holds its room for the whole visit (visitWin), so the store's answer
+// only changes its words (no scroll anchoring on the iPhone). Before sunrise (.yard-night) the room behind is lamp-lit
+// instead of the morning light. Nothing else hangs on it: no growth, no events, no album, no reward for the first —
+// only the diary hears who opened the window (diaryFacts).
+let visitWin = false, winBusy = false, winPlaying = null;
+const winHours = () => { const m = twNow().minutes; return m >= 5 * 60 && m < 12 * 60; };
+const winList = (n) => (Array.isArray(n?.win) ? n.win.filter((x) => x && typeof x.w === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.d || "") && !Number.isNaN(Date.parse(x.at))) : []);
+const winToday = (n) => winList(n).find((x) => x.d === twNow().date) || null;
+const winWords = (n) => { const t = winToday(n); return !t ? "窗還關著" : t.w === n.me ? `早安。今天是你開的窗・${hhmm(t.at)}` : `今天是${n.members?.[t.w] || "朋友"}開的窗・${hhmm(t.at)}`; };
+const WIN_ICON = `<svg class="nest-win-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14"/><path d="M10 3v14M3 10h14"/></svg>`;
+// the curtains over the window yardSvg draws (the page's layout): two panels that gather to the sides, tied back once open
+function winArt(open) {
+  const { f, k, wt } = geoOf(YARD.page), x = 7 * k, y = wt + 14 * k, w = 18 * k, h = 17 * k, m = .5, half = w / 2;
+  const panel = (x0, cls) => `<g class="${cls}"><rect class="nest-win-cur" x="${f(x0)}" y="${f(y + m)}" width="${f(half - m)}" height="${f(h - 2 * m)}"/><path class="nest-win-fold" d="M${f(x0 + 2.8 * k)} ${f(y + 1)}v${f(h - 2)}M${f(x0 + 5.6 * k)} ${f(y + 1)}v${f(h - 2)}"/></g>`;
+  return `<g class="nest-win${open ? " open" : ""}"><rect class="nest-win-glass" x="${f(x + m)}" y="${f(y + m)}" width="${f(w - 2 * m)}" height="${f(h - 2 * m)}"/>${panel(x + m, "nest-win-l")}${panel(x + half, "nest-win-r")}`
+    + `<path class="nest-win-tie" d="M${f(x + m)} ${f(y + 10 * k)}h${f(2.8 * k)}M${f(x + w - m)} ${f(y + 10 * k)}h${f(-2.8 * k)}"/><path class="y-mull" d="M${f(x + half)} ${f(y)}v${f(h)}M${f(x)} ${f(y + h / 2)}h${f(w)}"/></g>`;
+}
+function drawWindow(el, api) {
+  const n = nest(), yard = el.querySelector(".nest-stage .yard"), svg = yard?.querySelector(".yard-bg");
+  if (!n || !svg) return;
+  const line = document.createElement("p");
+  line.className = "nest-win-line"; line.setAttribute("aria-live", "polite");
+  line.innerHTML = `${WIN_ICON}<span></span>`; line.lastChild.textContent = winWords(n);
+  el.querySelector(".page-title")?.after(line);
+  const open = Boolean(winToday(n)), mull = svg.querySelector(".y-mull"); // behind the window box and its flowers, as the window itself
+  if (mull) mull.insertAdjacentHTML("afterend", winArt(open)); else svg.insertAdjacentHTML("beforeend", winArt(open));
+  if (open || !winHours()) return; // open already, or the morning ended during the visit: nothing to tap
+  const { k, wt } = geoOf(YARD.page), L = YARD.page, b = document.createElement("button");
+  b.type = "button"; b.className = "nest-win-hit"; b.setAttribute("aria-label", "開窗");
+  b.style.left = `max(0px, calc(${((16 * k) / 300 * 100).toFixed(3)}% - 24px))`; b.style.top = `calc(${((wt + 22.5 * k) / L.h * 100).toFixed(3)}% - 24px)`;
+  b.addEventListener("click", (e) => { e.stopPropagation(); openWindow(el, api); });
+  yard.append(b);
+}
+async function openWindow(el, api) {
+  const n = nest();
+  if (!n || !api || winBusy || !winHours() || winToday(n)) return; // open already: nothing is sent again
+  winBusy = true;
+  let list = null;
+  try {
+    const r = await fetch(yardUrl(api, n, "window"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ member: n.me }), ...within(15000) });
+    const d = r.ok ? await r.json() : null;
+    if (Array.isArray(d?.windows)) list = d.windows; // a store without the window answers otherwise: nothing changes
+  } catch { /* no signal: nothing is sent later on */ } finally { winBusy = false; }
+  const cur = nest();
+  if (!list || !cur || cur.code !== n.code) return;
+  cur.win = list; save(cur);
+  const t = winToday(cur);
+  if (t && el.isConnected && location.hash === "#/nest") showWindow(el, cur, t.w === cur.me);
+}
+// a bird that can leave its branch now (as liveBird decides)
+const canFly = (bird) => Number((bird.className.match(/\bs(\d)\b/) || [])[1] || 0) >= 3 && !["away", "mood-out", "napping", "rainy", "watching", "mood-sun", "sick", "hiding", "nest-fete-in"].some((c) => bird.classList.contains(c)) && !bird.closest(".wx-rain, .wx-storm");
+function showWindow(el, n, mine) {
+  const yard = el.querySelector(".nest-stage .yard"), g = yard?.querySelector(".nest-win"), words = el.querySelector(".nest-win-line span");
+  if (words) words.textContent = winWords(n);
+  yard?.querySelector(".nest-win-hit")?.remove();
+  if (!g || g.classList.contains("open")) return;
+  if (!mine || calm()) { g.classList.add("open"); return; } // opened by someone else first: drawn as it is
+  g.classList.add("anim");
+  const bird = yard.querySelector(".yard-spot .bird"), robin = bird?.querySelector(".robin");
+  if (!bird || !robin || !canFly(bird)) { g.classList.add("open"); return; } // the curtains slide open by themselves
+  // the bird's double flies to the sill (after the bird itself, which every querySelector(".bird") of the page finds first)
+  const box = document.createElement("div"), c = bird.cloneNode(true);
+  box.className = "nest-win-bird"; box.setAttribute("aria-hidden", "true"); box.style.cssText = bird.parentElement.style.cssText;
+  c.classList.remove("napping", "watching", "rainy", "flying"); ["role", "tabindex", "aria-label"].forEach((a) => c.removeAttribute(a));
+  c.querySelectorAll(".scene, .note, .poke-note").forEach((x) => x.remove());
+  box.append(c); yard.append(box);
+  robin.getAnimations().forEach((a) => a.cancel());
+  bird.classList.add("nest-win-out");
+  const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms)), cr = c.querySelector(".robin");
+  const fly = (frames) => box.animate(frames.map((transform) => ({ transform })), { duration: 1300, easing: "ease-in-out", fill: "forwards" }).finished.catch(() => {});
+  // the bird's box (120 units, at 162, 50 in the yard) to a quarter of it standing on the sill, its beak at the right curtain
+  const HOME = "translate(0, 0) scale(1)", SILL = "translate(-124.17%, 4.47%) scale(.25)";
+  const play = (async () => {
+    c.classList.add("flying");
+    await fly([HOME, "translate(-40%, -30%) scale(.7)", "translate(-95%, -22%) scale(.42)", SILL]);
+    c.classList.remove("flying");
+    await sleep(200);
+    g.classList.add("open");
+    await cr.animate([{ transform: "translate(0, 0)" }, { transform: "translate(9px, 1px) rotate(-8deg)" }, { transform: "translate(0, 0)" }, { transform: "translate(9px, 1px) rotate(-8deg)" }, { transform: "translate(0, 0)" }], { duration: 900, easing: "ease-in-out" }).finished.catch(() => {});
+    await sleep(700);
+    cr.style.transform = "scaleX(-1)"; c.classList.add("flying");
+    await fly([SILL, "translate(-95%, -40%) scale(.42)", "translate(-40%, -36%) scale(.7)", HOME]);
+  })();
+  // about four and a half seconds; an animation that stalls (a page the system stopped painting) or fails is finished here
+  // all the same, so the curtains end open and the page's redraws are not held back for ever
+  const done = () => { box.remove(); bird.classList.remove("nest-win-out"); g.classList.add("open"); winPlaying = null; };
+  winPlaying = Promise.race([play, sleep(6500)]).catch(() => {}).then(done);
+}
+// who opened the window: read on a morning visit (one begun before noon still asks, back from its sync after twelve),
+// and before the day's diary is written (it tells who opened it the day before); a read only, and the page is drawn
+// again only when the answer is not the one kept
+async function loadWindow(api) {
+  const n = nest();
+  if (!n || !api || (!visitWin && (diaryOff || diaryList(n).some((e) => e.d === twNow().date)))) return false;
+  try {
+    const r = await fetch(yardUrl(api, n, "window"), { cache: "no-store", ...within(15000) });
+    const d = r.ok ? await r.json() : null, cur = nest();
+    if (!cur || cur.code !== n.code || !Array.isArray(d?.windows)) return false; // a store without the window answers otherwise
+    // a tap still on its way: its answer is the newer one, and a page drawn now with the window open would leave the
+    // one who opened it without the bird drawing the curtains
+    if (winBusy) return false;
+    // an open window never closes again: a read that left before this phone's tap was written, and comes back after its
+    // answer, must not take today's opening away (it drew 窗還關著 again and offered the tap a second time)
+    const kept = winToday(cur), next = kept && !d.windows.some((x) => x.d === kept.d) ? [...d.windows, kept] : d.windows;
+    if (JSON.stringify(next) === JSON.stringify(cur.win || [])) return false;
+    cur.win = next; save(cur);
+    return true;
+  } catch { return false; }
+}
+
 // ——— 小瓜的日記 (Tagebuch; the owner, 2026-11-10, from my list of ideas: 4) ———
 // Every morning the bird writes a few lines about the day before, in its own voice, out of what the yard really did:
 // who fed it and with what (the articles' titles), what happened to it (lifeOf), the goodnights, the morning's weather.
@@ -1354,6 +1477,8 @@ function diaryFacts(n, from, to) {
     if (day.away) lines.push(`我在${day.away}旅行，他們讀的每一篇都變成寄到路上的信。`);
     else if (day.sick) lines.push("我在生病，讀的先當藥吃。");
     for (const e of life.events.filter((x) => x.d === d && x.kind !== "card")) lines.push(`發生的事：${plain(e.text)}`);
+    const wn = winList(n).find((x) => x.d === d); // 早安開窗
+    if (wn) lines.push(`早上替我開窗的：${name(wn.w)}（${hhmm(wn.at)}）`);
     const gns = gnList(n).filter((g) => g.n === d);
     if (gns.length) lines.push(`晚上跟我說晚安的：${gns.map((g) => `${name(g.w)}（${hhmm(g.at)}）`).join("、")}`);
     out.push(lines.join("\n"));
@@ -1415,7 +1540,7 @@ function diaryHtml(n, pet) {
 // What a visit to the yard fetches besides the sync, once (not on the redraw after it): the goodnights, the diary, and
 // the morning's entry if nobody has written it yet. Each says whether the page should be drawn again.
 async function visitExtras(el, api, again, synced = true) {
-  const a = await Promise.all([loadGoodnights(api), loadDiary(api)]);
+  const a = await Promise.all([loadGoodnights(api), loadDiary(api), loadWindow(api)]);
   if (a.some(Boolean)) again();
   // The day's one entry is written out of this phone's copy of the yard: only after a sync that worked, or the others'
   // bites of last evening are missing from it and the entry, written once, says nobody came (audit 2026-11-11).
