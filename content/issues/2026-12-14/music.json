@@ -2,10 +2,10 @@
   "column": "music",
   "date": "2026-12-14",
   "title": "趕工到首演前夕，獨奏家據說見譜就拉",
-  "dek": "貝多芬這首小提琴協奏曲，首演時被評「前後連貫像被撕開」，之後冷了約三十年。是誰把它救回來的？",
-  "brief": "貝多芬《D 大調小提琴協奏曲》的首演，這個月滿 220 年。據說獨奏家沒排練就上台，樂評還嫌它前後連貫像被撕開。這首後來冷了約三十年，要等一個 12 歲的男孩在倫敦拉它，才站穩。",
+  "dek": "貝多芬這首小提琴協奏曲，首演時被評「前後連貫像被撕開」，之後冷了三十多年。是誰把它救回來的？",
+  "brief": "貝多芬《D 大調小提琴協奏曲》的首演，這個月滿 220 年。據說獨奏家沒排練就上台，樂評還嫌它前後連貫像被撕開。這首後來冷了三十多年，要等一個 12 歲的男孩在倫敦拉它，才站穩。",
   "topic_key": "music:beethoven-op61",
-  "updated_at": "2026-12-14T00:53:40+08:00",
+  "updated_at": "2026-12-14T00:59:44+08:00",
   "spoiler": null,
   "disclaimer": null,
   "form": "qa",
@@ -29,7 +29,7 @@
   "body": [
     {
       "type": "p",
-      "text": "1806 年 12 月 23 日，維也納一家劇院裡，小提琴家 **Franz Clement** 走上台，要拉貝多芬剛寫好的新曲子。據當時在 Lichnowsky 親王身邊的 Bertolini 說，Clement 沒有事先排練，是見譜就拉。這種拿到譜直接演奏的拉法，叫視奏。"
+      "text": "再過九天，12 月 23 日，就是這首曲子首演滿 **220 年**。1806 年的那一天，維也納一家劇院裡，小提琴家 **Franz Clement** 走上台，要拉貝多芬剛寫好的新曲子。據當時待在一位親王身邊的 Bertolini 說，Clement 沒有事先排練，是見譜就拉。這種拿到譜直接演奏的拉法，叫視奏。"
     },
     {
       "type": "p",
@@ -55,10 +55,6 @@
       "made": "1810（Commons 標示）"
     },
     {
-      "type": "p",
-      "text": "今天講它，是因為 12 月 23 日，首演剛好滿 **220 年**，離今天九天。"
-    },
-    {
       "type": "h",
       "text": "這首是為誰寫的？"
     },
@@ -68,7 +64,7 @@
     },
     {
       "type": "p",
-      "text": "那天的演出是 Clement 的受益音樂會，也就是為他本人辦的音樂會。貝多芬早就認識他。1794 年 Clement 才 13 歲，貝多芬在他的紀念冊上寫：「親愛的 Clement，請繼續走你至今走得這麼美、這麼了不起的路。……祝你幸福，親愛的孩子，早點回來，讓我再聽你那美好的演奏。」"
+      "text": "那天的演出是 Clement 的受益音樂會，也就是為他本人辦的音樂會。貝多芬早就認識他。1794 年 Clement 還是個少年，貝多芬在他的紀念冊上寫：「親愛的 Clement，請繼續走你至今走得這麼美、這麼了不起的路。……祝你幸福，親愛的孩子，早點回來，讓我再聽你那美好的演奏。」"
     },
     {
       "type": "p",
@@ -103,21 +99,17 @@
     },
     {
       "type": "p",
-      "text": "能找到的當時報導只有一篇，是 Johann Nepomuk Möser 在維也納一份戲劇音樂報上寫的短評，1807 年刊出。樂評把貝多芬拼成 Beethhofen，Clement 拼成 Klement。"
+      "text": "能找到的當時報導只有一篇，是 Johann Nepomuk Möser 在維也納一份戲劇音樂報上寫的短評，1807 年刊出。短評先誇 Clement 技巧好、力道穩，說這首曲子因為原創性和多變的段落，受到格外熱烈的喝采，接著才寫行家的看法。報上把貝多芬拼成 Beethhofen，下面照錄。"
     },
     {
       "type": "quote",
-      "text": "這位出色的小提琴家 Klement，在好幾首精彩的曲子之外，也演奏了一首貝多芬的小提琴協奏曲；它因為原創性和多變的段落，受到格外熱烈的喝采。大家特別對 Klement 一向精湛的技巧與優雅，對他在琴上的力道和穩定（琴在他手下像奴隸一樣聽話），報以吵鬧的喝采。[…] 行家對貝多芬這首協奏曲的看法一致：承認它有不少美好之處，但也不得不說，前後的連貫常常像被撕開，一些平庸段落沒完沒了地重複，容易讓人厭倦。",
-      "original": "Der vortreffliche Violinspieler Klement spielte unter andern vorzüglichen Stücken, auch ein Violinconcert von Beethhofen, das seiner Originalität und mannigfaltigen Stellen wegen mit ausnehmenden Beifall aufgenommen wurde. Man empfieng besonders Klements bewährte Kunst und Anmuth, seine Stärke und Sicherheit auf der Violin, die sein Sclave ist, mit lärmenden Bravo. […] Ueber Beethhofens Concert ist das Urtheil von Kennern ungetheilt, es gesteht demselben manche Schönheit zu, bekennt aber, daß der Zusammenhang oft ganz zerrissen scheine, und daß die unendlichen Wiederholungen einiger gemeiner Stellen leicht ermüden könnten.",
-      "cite": "Johann Nepomuk Möser，《Wiener Zeitung für Theater, Musik und Poesie》第 2 年（1807）第 27 頁；轉引自 Breitkopf & Härtel 版前言（Clive Brown 編），原文拼法照錄（Klement、Beethhofen），本文自譯"
+      "text": "行家對貝多芬這首協奏曲的看法一致：承認它有不少美好之處，但也不得不說，前後的連貫常常像被撕開，一些平庸段落沒完沒了地重複，容易讓人厭倦。",
+      "original": "Ueber Beethhofens Concert ist das Urtheil von Kennern ungetheilt, es gesteht demselben manche Schönheit zu, bekennt aber, daß der Zusammenhang oft ganz zerrissen scheine, und daß die unendlichen Wiederholungen einiger gemeiner Stellen leicht ermüden könnten.",
+      "cite": "Johann Nepomuk Möser，《Wiener Zeitung für Theater, Musik und Poesie》第 2 年（1807）第 27 頁，節錄後半；轉引自 Breitkopf & Härtel 版前言（Clive Brown 編），原文拼法照錄（Beethhofen），本文自譯"
     },
     {
       "type": "p",
-      "text": "這是兩面話。Clement 拉得好，曲子有美的地方；但行家嫌它前後連貫像被撕開，平庸的段落沒完沒了地重複。"
-    },
-    {
-      "type": "p",
-      "text": "編者推測，原因可能出在首演版的獨奏部。它不太順小提琴的手，用了很多八度音和和弦，相同或相近的音型一再反覆。這只是編者的推測。",
+      "text": "編者引用學者 Kojima 的研究，認為原因可能出在首演版的獨奏部。它不太順小提琴的手：用了很多碎八度（高低兩個同名的音輪流快拉）和和弦，同一小段花樣（行話叫音型）一再重複。這是研究者的推測，編者同意。",
       "tag": "推論"
     },
     {
@@ -146,7 +138,7 @@
     },
     {
       "type": "p",
-      "text": "Clement 之後確知演過這首的，只有兩次：1815 年的布拉格，和 1833 年的維也納。首演後約三十年，這首的演出紀錄很少，要等到 1844 年才站穩。"
+      "text": "Clement 之後確知演過這首的，只有兩次：1815 年的布拉格，和 1833 年的維也納。首演後三十多年，這首的演出紀錄很少，要等到 1844 年才站穩。"
     },
     {
       "type": "p",
@@ -154,7 +146,7 @@
     },
     {
       "type": "p",
-      "text": "維基百科轉引了當時的報導。《The Musical World》寫：最偉大的小提琴家，對這首協奏曲都是敬畏的。《Illustrated London News》稱 Joachim「也許是第一把小提琴，不只在他的年代，而是在他的世紀」。孟德爾頌的信裡寫，Joachim 一走到樂團前面，瘋狂的掌聲就響起來了。"
+      "text": "維基百科轉引了當時的報導。《The Musical World》寫：最偉大的小提琴家，對這首協奏曲都是敬畏的。《Illustrated London News》稱 Joachim「也許是第一把小提琴，不只在他的年代，而是在他的世紀」。孟德爾頌寫道，Joachim 一走到樂團前面，瘋狂的掌聲就響起來了。"
     },
     {
       "type": "figure",
@@ -173,7 +165,7 @@
     },
     {
       "type": "p",
-      "text": "華彩，是協奏曲裡樂團停下來、獨奏家一個人表演的一段。樂譜常留空讓演奏者自己填，所以有很多人寫過不同版本。這首的首演缺了華彩，印第安納波利斯交響樂團的解說說，Clement 多半是當場即興。Joachim 後來自己寫了一版，今天偶爾還聽得到。用得最多的，是 Fritz Kreisler 那一版。"
+      "text": "華彩，是協奏曲裡樂團停下來、獨奏家一個人表演的一段。樂譜常留空讓演奏者自己填，所以有很多人寫過不同版本。印第安納波利斯交響樂團的解說說，這首首演時缺了華彩，Clement 多半是當場即興。Joachim 後來自己寫了一版，今天偶爾還聽得到。據維基百科，大概最常用的是 Fritz Kreisler 那一版。"
     },
     {
       "type": "h",
@@ -261,7 +253,7 @@
       "publisher": "納許維爾交響樂團",
       "date": "未註明",
       "url": "https://www.nashvillesymphony.org/classical-program-notes/ludwig-van-beethoven-violin-concerto-in-d-major-op-61/",
-      "note": "首演後約三十年演出紀錄很少；2026-12-13 查閱"
+      "note": "首演後三十年左右（three decades or so）演出紀錄很少；2026-12-13 查閱"
     },
     {
       "title": "Franz Clement",
@@ -282,7 +274,7 @@
       "publisher": "英文維基百科",
       "date": "未註明",
       "url": "https://en.wikipedia.org/wiki/Joseph_Joachim",
-      "note": "二手。1831 年 6 月 28 日出生、1844 年倫敦演出時的樂評與孟德爾頌的信（維基轉引，未讀原報）；2026-12-13 查閱"
+      "note": "二手。1831 年 6 月 28 日出生、1844 年倫敦演出時的樂評與孟德爾頌的話（維基轉引，未讀原報）；2026-12-13 查閱"
     },
     {
       "title": "Beethoven: Violin Concerto / Mendelssohn: Violin Concerto（Heifetz／Munch，RCA Living Stereo SACD 評論）",
