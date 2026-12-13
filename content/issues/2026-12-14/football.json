@@ -1,11 +1,11 @@
 {
   "column": "football",
   "date": "2026-12-14",
-  "title": "巴薩榜首 48 分，Atlético 又掉兩分",
-  "dek": "Pedri 和 Xavi Espart 預計今天回到全隊訓練（Goal 引 AS 的報導），不過兩人都不會上週三凌晨的國王盃。",
-  "brief": "巴薩西甲 17 場 48 分，領先 Real Madrid 11 分，Real Madrid 還少踢一場，對 Osasuna 在台灣今天凌晨 4 點開球，這一版沒有結果；Atlético Madrid 昨晚主場 2–2 被 Valencia 追平，西甲已經三場沒贏。Pedri 和 Xavi Espart 傳出今天加入全隊訓練，但兩人都不會踢國王盃。下一場是國王盃 32 強客場對 Real Zaragoza，台灣時間 12 月 16 日週三凌晨 4 點。",
+  "title": "Real Madrid 5–0 Osasuna，離巴薩剩 8 分",
+  "dek": "Real Madrid 補完少踢的那一場，40 分，巴薩 48 分。Goal 引的裁判專家說，第一球的十二碼看來不該判。",
+  "brief": "Real Madrid 主場 5–0 贏 Osasuna，積分 40 分，離巴薩 48 分只差 8 分，開球前是 11 分。第一球是 Mbappé 第 23 分鐘的十二碼，Goal 引的裁判專家說看來不該判。巴薩下一場是台灣週三凌晨 4 點的國王盃，客場對 Real Zaragoza。",
   "topic_key": "football:2026-12-14",
-  "updated_at": "2026-12-14T02:57:00+08:00",
+  "updated_at": "2026-12-14T06:03:00+08:00",
   "form": "timeline",
   "voice": "fan",
   "spoiler": null,
@@ -34,11 +34,23 @@
   "body": [
     {
       "type": "p",
-      "text": "巴薩西甲踢了 17 場，拿 **48 分**，第二名 Real Madrid 是 37 分，差 11 分。Real Madrid 還少踢一場，對 Osasuna 在台灣今天凌晨 4 點開球，這一版沒有那場的結果，表上是開球前的數字；贏球差 8 分，平手差 10 分，輸球還是 11 分。第三名 Atlético Madrid 昨晚主場 2–2 被 Valencia 追平，西甲已經三場沒贏（輸巴薩、輸 Betis、這場平），35 分，離巴薩 13 分。"
+      "text": "今天凌晨 4 點，Real Madrid 在自己的主場 Santiago Bernabéu 以 **5–0** 贏了 Osasuna。Real Madrid 賽前比巴薩少踢一場，這場補上之後，西甲積分榜變成巴薩 17 場 48 分，Real Madrid 17 場 40 分，差 **8 分**，不到三場勝場。開球前差的是 11 分。Osasuna 輸完是 16 場 19 分，巴薩 1 月 10 日客場就是去踢他們。"
+    },
+    {
+      "type": "p",
+      "text": "先講最有話題的一球。Kylian Mbappé 第 23 分鐘主罰十二碼，右腳射向左下角，Osasuna 門將 Sergio Herrera 碰到球，沒擋住，1–0。Goal 寫，是 Osasuna 後衛 Manu Herrando 在禁區裡對 Mbappé 犯規，主裁 Quintero González 立刻判了十二碼。可是 Goal 找來的裁判專家 González Fuertes 說：「It seems it was not a penalty.」（看來這不是十二碼。）Radio Marca 的裁判分析員也說，後衛有手上的動作，但看來不構成十二碼。"
+    },
+    {
+      "type": "p",
+      "text": "下半場 Real Madrid 一路進球。Bernardo Silva 第 51 分鐘左腳近距離射門，Arda Güler 助攻，2–0。Güler 第 69 分鐘在禁區外左腳射向右下角，Jude Bellingham 助攻，3–0。Vinícius Júnior 第 77 分鐘禁區外右腳射向右上角，又是 Bellingham 助攻，4–0。最後一球是替補上場的 Carlos Espí 第 87 分鐘進的，禁區中央右腳射向左下角，經 VAR（影像助理裁判）檢視後判進球，5–0。"
+    },
+    {
+      "type": "p",
+      "text": "全場三張黃牌，沒有紅牌：Osasuna 的 Raúl Moro、Valentin Rosier，Real Madrid 的 Álvaro Carreras。Real Madrid 的主帥是 Mourinho，Goal 週六的賽前稿說他少了 Rodrygo 和 Asencio，Tchouaméni 停賽。Mourinho 和 Osasuna 教練的賽後談話，目前還沒有出來。"
     },
     {
       "type": "table",
-      "title": "西甲積分榜前段（Atlético 與 Valencia 賽後）",
+      "title": "西甲積分榜前段（Real Madrid 對 Osasuna 賽後）",
       "head": [
         "名次",
         "球隊",
@@ -59,10 +71,10 @@
         [
           "2",
           "Real Madrid",
-          "16",
-          "12–1–3",
-          "+25",
-          "37"
+          "17",
+          "13–1–3",
+          "+30",
+          "40"
         ],
         [
           "3",
@@ -89,7 +101,7 @@
           "26"
         ]
       ],
-      "caption": "資料：LaLiga 官網積分榜與 Sky Sports 積分榜（2026-12-14 查閱），前五名數字相同。這張表是今天凌晨 2 點半前後查的，那時 Real Madrid 對 Osasuna（台灣今天 04:00 開球）還沒踢，第 6 名以下不列。"
+      "caption": "資料：LaLiga 官網積分榜與 Sky Sports 積分榜（Sky 標 13 December 9:49pm 英國時間，即台灣 2026-12-14 05:49 更新；兩邊 2026-12-14 06:00 前後查閱），前五名數字相同，已含 Real Madrid 5–0 Osasuna。ESPN 積分榜 API 同時段 Real Madrid 仍是 16 場 37 分，尚未更新，本表不採用；用 ESPN 舊數字加 5–0 自己推算（17 場 13–1–3、進 44 失 14、+30、40 分）與官網、Sky 一致。第 6 名以下不列。"
     },
     {
       "type": "h",
@@ -118,7 +130,7 @@
     },
     {
       "type": "p",
-      "text": "再來是一個數字。Goal 說，巴薩西甲已經連續 **52 場沒有平手**，破了 Aston Villa 在 1890 到 1892 年的 51 場，Goal 稱這是歐洲五大聯賽最長的連續不平手紀錄，維持了 134 年。這是 Goal 一家的說法。巴薩上一次西甲平手是 2025 年 8 月 31 日的 1–1 Rayo Vallecano，這 52 場是 45 勝 7 負。"
+      "text": "再來是一個數字。Goal 說，巴薩西甲已經連續 52 場沒有平手，破了 Aston Villa 在 1890 到 1892 年的 51 場，Goal 稱這是歐洲五大聯賽最長的連續不平手紀錄，維持了 134 年。這是 Goal 一家的說法。巴薩上一次西甲平手是 2025 年 8 月 31 日的 1–1 Rayo Vallecano，這 52 場是 45 勝 7 負。"
     },
     {
       "type": "p",
@@ -133,56 +145,56 @@
       "title": "歐洲足壇速覽",
       "items": [
         {
-          "headline": "Atlético 主場被 Valencia 追平，西甲三場沒贏",
-          "summary": "Valencia 的 José Copete 第 18 分鐘烏龍，Umar Sadiq 先扳平，Alejandro Grimaldo 第 34 分鐘一記自由球讓 Atlético 2–1，Arnaut Danjuma 在中場休息前又扳平，四球都在上半場。Valencia 的 Hugo Duro 第 87 分鐘吃紅牌，Goal 西語版說是他對 Marc Pubill 的危險鏟球，Atlético 多一人還是沒贏。Atlético 缺了受傷的 Julián Álvarez，現在 35 分排第 3，離巴薩 13 分。",
+          "headline": "Atlético 主場 2–2 被 Valencia 追平，西甲三場沒贏",
+          "summary": "四球都在上半場：Valencia 的 José Copete 第 18 分鐘烏龍，Alejandro Grimaldo 第 34 分鐘自由球讓 Atlético 2–1，Arnaut Danjuma 中場休息前又扳平。Valencia 的 Hugo Duro 第 87 分鐘吃紅牌。Atlético 西甲已經三場沒贏（輸巴薩、輸 Betis、這場平），35 分排第 3，離巴薩 13 分。",
           "source": "Goal",
           "url": "https://www.goal.com/en/news/simeone-sinking-atletico-madrid-keep-dropping-points-with-another-slip-up/blt88fb13dee1632d7e",
           "when": "12 月 13 日",
           "place": "ES"
         },
         {
-          "headline": "Arsenal 4–1 贏 Bournemouth，終止六場不勝",
-          "summary": "Arsenal 是英超衛冕冠軍，也是現在的榜首。Kai Havertz 第 9 分鐘十二碼先進，Bournemouth 的 James Hill 第 32 分鐘頭球扳平，之後 Martin Ødegaard 第 52 分鐘十二碼、第 75 分鐘又進一球，Bruno Guimarães 第 56 分鐘也進了。這場結束了 Arteta 任內最長的六場不勝，Arsenal 領先第二名六分，因為 Man City 3–3 Chelsea、Liverpool 0–0 Leeds 都掉分；Arteta 賽後說球員「自己扛起了責任」（Sky 的引文）。",
+          "headline": "Arsenal 4–1 贏 Bournemouth，英超領先六分",
+          "summary": "Kai Havertz 第 9 分鐘十二碼先進球，Bournemouth 的 James Hill 第 32 分鐘頭球扳平，Martin Ødegaard 第 52 分鐘十二碼、第 75 分鐘再進，Bruno Guimarães 第 56 分鐘也進一球。Arsenal 結束了 Arteta 任內最長的六場不勝，領先第二名 Man City 六分。Arteta 賽後說，球員自己扛起了責任。",
           "source": "Sky Sports",
           "url": "https://skysports.com/football/news/13622325/arsenal-4-1-bournemouth-martin-odegaard-scores-twice-as-gunners-go-six-points-clear-at-top-of-premier-league",
           "when": "12 月 13 日",
           "place": "GB"
         },
         {
-          "headline": "Aston Villa 客場 6–0 打垮 Coventry",
-          "summary": "Nicolas Jackson 帽子戲法，進球時間是第 13、49、89 分鐘，Johan Manzambi 第 18 分鐘進球，替補上場的 Alysson 在第 78、80 分鐘連進兩球。ESPN 說 Coventry 全場沒有一腳射正，Villa 英超已經 11 場不敗。Sky 說 Villa 升到第 8，Coventry 排第 15，只領先降級區 3 分；Sky 還提到 Villa 主帥 Emery 兩天前才簽了新的五年合約。",
+          "headline": "Aston Villa 客場 6–0 贏 Coventry，Jackson 帽子戲法",
+          "summary": "Nicolas Jackson 第 13、49、89 分鐘各進一球，Johan Manzambi 第 18 分鐘進球，替補上場的 Alysson 第 78、80 分鐘連進兩球。ESPN 寫 Coventry 全場沒有一腳射正，Villa 英超 11 場不敗。Sky 說 Villa 升到第 8，Coventry 第 15，只領先降級區 3 分。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50745694/nicolas-jackson-hits-hat-trick-as-aston-villa-romp-to-victory-at-sorry-coventry",
           "when": "12 月 13 日",
           "place": "GB"
         },
         {
-          "headline": "Lazio 贏羅馬德比，坐上義甲榜首",
-          "summary": "Lazio 2–1 Roma：Tijjani Noslin 第 4 分鐘先進球，Roma 的 Donyell Malen 第 31 分鐘頭球扳平，Mattia Zaccagni 下半場十二碼決勝。Roma 主帥 Gasperini 上半場補時 45+4 分鐘因為跟主裁 Fabio Maresca 吵，被罰上看台；Matías Soulé 上半場尾聲的進球，也因為 Paulo Dybala 起點手球被 VAR 取消。Lazio 15 輪 39 分排第一，Roma 33 分第二；Lazio 主帥 Gattuso 說球員今天非常勇敢，功勞是他們的，他不談爭冠，只說離保級還差一分。",
+          "headline": "Lazio 2–1 贏 Roma，Gasperini 被罰上看台",
+          "summary": "Lazio 的 Tijjani Noslin 第 4 分鐘先進球，Roma 的 Donyell Malen 第 31 分鐘頭球扳平，Mattia Zaccagni 下半場十二碼定了勝負。Roma 主帥 Gasperini 在上半場補時 45+4 分鐘跟主裁 Fabio Maresca 吵起來，被罰上看台；Matías Soulé 上半場尾聲的進球，因為 Paulo Dybala 起點手球被 VAR 取消。Lazio 39 分排第 1，主帥 Gattuso 賽後說功勞是球員的，不談爭冠，只說離保級還差一分。",
           "source": "Goal",
           "url": "https://www.goal.com/en/news/video-lazio-beat-roma-to-move-clear-at-the-top-of-serie-a/blt800af846833be770",
           "when": "12 月 13 日",
           "place": "IT"
         },
         {
-          "headline": "Inter 3–3 Torino，Lautaro 第 89 分鐘救回一分",
-          "summary": "Torino 靠 Adams（第 8 分鐘）、Mandragora（第 29 分鐘）和替補上場的 Giovanni Simeone（第 60 分鐘）三度領先，Inter 靠 Nicolò Barella（第 14 分鐘）和 Lautaro Martínez（第 50、89 分鐘）一路追平。Torino 的 Comuzzo 最後階段吃到第二張黃牌退場。Inter 這季 15 場裡有 7 場至少丟兩球。",
+          "headline": "Inter 3–3 Torino，Lautaro 第 89 分鐘才追平",
+          "summary": "Torino 靠 Adams（第 8 分鐘）、Mandragora（第 29 分鐘）和替補的 Giovanni Simeone（第 60 分鐘）三度領先，Inter 靠 Nicolò Barella（第 14 分鐘）和 Lautaro Martínez（第 50、89 分鐘）三度追平。Torino 的 Comuzzo 最後階段吃第二張黃牌退場。Inter 這季 15 場裡，有 7 場至少丟兩球。",
           "source": "Goal",
           "url": "https://goal.com/it/notizie/inter-torino-3-3-pagelle-e-tabellino-lautaro-martinez-firma-l-ennesima-pazza-rimonta-ma-la-difesa-e-un-problema-simeone-illude-comuzzo-rovina-la-serata-granata/blt49f8df802697106b",
           "when": "12 月 13 日",
           "place": "IT"
         },
         {
-          "headline": "Bayern 客場 1–3 輸 Hoffenheim，五天內第二場敗仗",
-          "summary": "Bayern 12 月 8 日歐冠主場 3–5 輸給 Slavia Prague，週日客場又輸 Hoffenheim 3–1，Goal 的頁面沒有給進球者。Bayern 26 分排第 3，落後 Freiburg 一分。主帥 Kompany 賽前被問到 Slavia 那場，說「我們輸了、丟了五球，必須變好，沒有藉口」，這場他換了三名先發；Kane、Musiala、Laimer 缺陣，Olise 腳痛，Goal 引 Kicker 的報導，說 Kane 復健順利，可能 2 月中回來。",
+          "headline": "Bayern 客場 1–3 輸 Hoffenheim，掉到德甲第 4",
+          "summary": "Bayern 12 月 8 日歐冠主場 3–5 輸給 Slavia Prague，主帥 Kompany 賽前說：「我們輸了，丟了五球，一定要變好，也沒有藉口。」這場他換了三名先發，結果又輸了。Kane、Musiala、Laimer 缺陣，Olise 腳痛；Goal 引 Kicker 說 Kane 復健順利，可能 2 月中回來。Leverkusen 在 Bremen 3–0 贏球之後，德甲榜變成 Dortmund 30 分、Leverkusen 28 分、Freiburg 27 分、Bayern 26 分，Bayern 排第 4。",
           "source": "Goal",
           "url": "https://www.goal.com/en-us/team/bayrn-mywnkh/apoawtpvac4zqlancmvw4nk4o",
           "when": "12 月 13 日",
           "place": "DE"
         },
         {
-          "headline": "Fenerbahçe 逆轉 Trabzonspor，Greenwood 補上第三球",
-          "summary": "Mohamed Salah（今年夏天加入 Trabzonspor）第 10 分鐘先進球，Fenerbahçe 靠 Milan Škriniar（上半場尾聲）、Vedat Muriqi（下半場剛開始）和 Mason Greenwood（第 51 分鐘）連進三球，3–1 逆轉；Muriqi 第 29 分鐘有一個十二碼被撲出。Trabzonspor 九連勝中斷，仍排第 2，領先第 5 名的 Fenerbahçe 七分。Greenwood 是 7 月從 Marseille 轉來的，ESPN 當時報導轉會費 3,900 萬歐元、四年合約。",
+          "headline": "Fenerbahçe 3–1 贏 Trabzonspor，Salah 先進球仍輸",
+          "summary": "前 Liverpool 球星 Mohamed Salah 今年夏天轉到土耳其的 Trabzonspor，第 10 分鐘先進球。Fenerbahçe 靠 Milan Škriniar（上半場尾聲）、Vedat Muriqi（下半場剛開始）和 7 月從 Marseille 轉來的 Mason Greenwood（第 51 分鐘）連進三球逆轉；Muriqi 第 29 分鐘的十二碼被撲出。Trabzonspor 九連勝中斷，仍排第 2，領先第 5 名的 Fenerbahçe 七分。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50770695/mason-greenwood-mohamed-salah-fenerbahce-trabzonspor",
           "when": "12 月 13 日",
@@ -200,7 +212,7 @@
     },
     {
       "type": "p",
-      "text": "Zaragoza 現在在西班牙第三級的 Primera RFEF，官網說他們去年球季末降級。官網 12 月 4 日的資料是：B 組領先，31 分，領先第二名 4 分，現在數字可能已經變了。他們贏過 6 次國王盃，歐洲盃賽冠軍盃和博覽會盃各 1 次，2013 年從西甲降級。Ander Herrera 回到球隊，Tachi 和 Sangalli 打過西班牙頂級聯賽，頭號射手 Jaume Jardí 是巴薩青訓學校 La Masia 出身。官網順帶提一句：巴薩贏過 32 次國王盃，是紀錄。"
+      "text": "Zaragoza 現在在西班牙第三級的 Primera RFEF，官網說他們去年球季末降級。官網 12 月 4 日的資料是：B 組領先，31 分，領先第二名 4 分，現在數字可能已經變了。他們贏過 6 次國王盃，歐洲盃賽冠軍盃和博覽會盃各 1 次，2013 年從西甲降級。Ander Herrera 回到球隊，Tachi 和 Sangalli 打過西班牙頂級聯賽，頭號射手 Jaume Jardí 是巴薩青訓學校 La Masia 出身。官網還提了一句：巴薩贏過 32 次國王盃，是紀錄。"
     },
     {
       "type": "p",
@@ -227,12 +239,12 @@
         {
           "when": "12.14 01:30",
           "label": "Real Sociedad 對 Getafe 開球",
-          "note": "LaLiga 官網標英國時間 17:30；最後查到的比分是 Sociedad 1–0 領先，當時比賽進行中，這一版沒有終場結果"
+          "note": "LaLiga 官網標英國時間 17:30；終場 2–0"
         },
         {
           "when": "12.14 04:00",
           "label": "Real Madrid 對 Osasuna 開球",
-          "note": "LaLiga 官網標英國時間 20:00，Santiago Bernabéu；這一版沒有結果"
+          "note": "LaLiga 官網標英國時間 20:00，Santiago Bernabéu；終場 5–0"
         },
         {
           "when": "12.14 18:00",
@@ -266,7 +278,7 @@
     },
     {
       "type": "p",
-      "text": "Real Sociedad 對 Getafe 是台灣今天凌晨 1 點半開球，這一版沒有終場結果，最後查到的比分是 Sociedad 1–0 領先，當時比賽進行中。他們就是巴薩下週六的對手。"
+      "text": "Real Sociedad 今天凌晨 1 點半開球，以 2–0 贏了 Getafe。Carlos Soler 第 36 分鐘進球，Orri Óskarsson 助攻；Mikel Oyarzabal 第 63 分鐘十二碼進球；Getafe 的 Davinchi 第 88 分鐘經 VAR 檢視後吃了紅牌。Real Sociedad 現在 25 分排第 6，就是巴薩 12 月 19 日週六的對手。"
     }
   ],
   "sources": [
@@ -338,21 +350,21 @@
       "publisher": "LaLiga",
       "date": "2026-12-14",
       "url": "https://www.laliga.com/en-GB/laliga-easports/results",
-      "note": "Atlético 2–2 Valencia、Deportivo 1–1 Athletic；Real Sociedad 對 Getafe 進行中；Real Madrid 對 Osasuna 12 月 13 日 20:00（英國時間）＝台灣 12 月 14 日 04:00"
+      "note": "Atlético 2–2 Valencia、Deportivo 1–1 Athletic、Real Sociedad 2–0 Getafe；Real Madrid 對 Osasuna 12 月 13 日 20:00（英國時間）＝台灣 12 月 14 日 04:00；該頁讀到的 Real Madrid 比分仍是 4–0 進行中，是舊頁面，終場比分用 ESPN"
     },
     {
       "title": "LaLiga 積分榜",
       "publisher": "LaLiga",
       "date": "2026-12-14",
       "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
-      "note": "巴薩 17 場 48 分；Real Madrid 16 場 37 分；Atlético 17 場 35 分；與 Sky Sports 積分榜前六名相同"
+      "note": "巴薩 17 場 48 分；Real Madrid 17 場 40 分（已含對 Osasuna 的 5–0）；Atlético 17 場 35 分；與 Sky Sports 積分榜前六名相同（2026-12-14 約 06:00 查閱）"
     },
     {
       "title": "La Liga Table",
       "publisher": "Sky Sports",
       "date": "2026-12-13",
       "url": "https://www.skysports.com/la-liga-table",
-      "note": "與 LaLiga 官網互相核對的前六名數字，頁面標示 last updated 13 December"
+      "note": "與 LaLiga 官網互相核對的前六名數字，頁面標示 Last updated 13 December, 9:49pm（英國時間，＝台灣 12 月 14 日 05:49）；Real Madrid 17 場 40 分"
     },
     {
       "title": "Simeone sinking: Atletico Madrid keep dropping points with another slip-up",
@@ -457,7 +469,7 @@
       "publisher": "Goal",
       "date": "2026-12-13",
       "url": "https://www.goal.com/en-us/team/bayrn-mywnkh/apoawtpvac4zqlancmvw4nk4o",
-      "note": "Hoffenheim 3–1 Bayern（full time）；Bayern 第 3、26 分；傷兵名單；Kane 可能 2 月中回來（Goal 引 Kicker）；下一場 12 月 18 日對 Bremen"
+      "note": "Hoffenheim 3–1 Bayern（full time）；傷兵名單；Kane 可能 2 月中回來（Goal 引 Kicker）；下一場 12 月 18 日對 Bremen；頁面上的名次已過時，現在是第 4"
     },
     {
       "title": "Vincent Kompany: Bayern Munich crisis after Slavia Prague humiliation",
@@ -471,7 +483,7 @@
       "publisher": "Sky Sports",
       "date": "2026-12-13",
       "url": "https://www.skysports.com/bundesliga-scores-fixtures",
-      "note": "TSG Hoffenheim 3–1 Bayern Munich（full time）；Mainz 1–4 Freiburg；Bremen 對 Leverkusen 進行中"
+      "note": "TSG Hoffenheim 3–1 Bayern Munich（full time）；Mainz 1–4 Freiburg；Bremen 0–3 Leverkusen（full time）"
     },
     {
       "title": "Mason Greenwood has final say after Mo Salah stunner as Fenerbahce beat Trabzonspor",
@@ -493,6 +505,48 @@
       "date": "2026-07-19",
       "url": "https://commons.wikimedia.org/wiki/File:Pedri_Argentina_v_Spain_19_July_2026-197.jpg",
       "note": "Bryan Berlin 攝，CC BY-SA 4.0；Commons 標拍攝時間 2026-07-19 17:01:37，說明為 Pedri during Argentina vs Spain at the 2026 FIFA World Cup Final"
+    },
+    {
+      "title": "Real Madrid 對 Osasuna 比賽紀錄（event 401882769）",
+      "publisher": "ESPN",
+      "date": "2026-12-14",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882769",
+      "note": "Full Time 5–0；Mbappé 23'（十二碼）、Bernardo Silva 51'、Güler 69'、Vinícius 77'、Espí 87'（VAR 檢視後判進球）；換人與黃牌；2026-12-14 05:55 讀"
+    },
+    {
+      "title": "La Liga Scores & Fixtures",
+      "publisher": "Sky Sports",
+      "date": "2026-12-14",
+      "url": "https://www.skysports.com/la-liga-scores-fixtures",
+      "note": "Real Madrid 5–0 Osasuna（full time）、Real Sociedad 2–0 Getafe；沒有進球者"
+    },
+    {
+      "title": "Real Sociedad 對 Getafe 比賽紀錄（event 401882768）",
+      "publisher": "ESPN",
+      "date": "2026-12-14",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882768",
+      "note": "2–0 終場：Soler 36'（Óskarsson 助攻）、Oyarzabal 63'（十二碼）；Getafe 的 Davinchi 88' 紅牌（VAR 檢視後）"
+    },
+    {
+      "title": "Refereeing expert delivers decisive verdict on Mbappe penalty against Osasuna",
+      "publisher": "Goal",
+      "date": "2026-12-14",
+      "url": "https://www.goal.com/en-in/news/refereeing-expert-delivers-decisive-verdict-on-mbappe-penalty-against-osasuna/bltb8214021b5c7a29f",
+      "note": "十二碼經過、González Fuertes 與 Radio Marca 裁判分析員的說法；頁面只標「57 minutes ago」，沒有最終比分"
+    },
+    {
+      "title": "Bundesliga Table",
+      "publisher": "Sky Sports",
+      "date": "2026-12-13",
+      "url": "https://www.skysports.com/bundesliga-table",
+      "note": "Dortmund 13 場 30 分、Leverkusen 28 分、Freiburg 27 分、Bayern 26 分（第 4）；頁面標 last updated 13 December 8:19pm（英國時間）；ESPN 德甲榜一致"
+    },
+    {
+      "title": "Bundesliga 比賽紀錄（Bremen 對 Leverkusen，event 401884702）",
+      "publisher": "ESPN",
+      "date": "2026-12-14",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ger.1/summary?event=401884702",
+      "note": "Bremen 0–3 Leverkusen：Kofane 26'、Moreira 51'、Tillman 88'；Friedl 74' 第二張黃牌"
     }
   ]
 }
