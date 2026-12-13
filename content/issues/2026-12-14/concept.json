@@ -1,0 +1,371 @@
+{
+  "column": "concept",
+  "date": "2026-12-14",
+  "title": "掌心大的泥板，藏著一個寫不成分數的數",
+  "dek": "A4 紙長邊除以短邊，和一塊巴比倫學生泥板上刻的，是同一個數。它離分數那麼近，為什麼永遠寫不成分數？",
+  "brief": "無理數是寫不成兩個整數相除的數，最有名的是 √2，就是正方形對角線和邊的比。巴比倫的見習書吏把它抄到小數第五位都對，A4 紙的長寬比也是它。但古希臘人證明了：不管尺刻得多細，都找不到一把能同時把邊和對角線量成整數格的尺。",
+  "topic_key": "concept:irrational-number",
+  "form": "flow",
+  "voice": "tutor",
+  "updated_at": "2026-12-14T01:52:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f1",
+    "kind": "document",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/YBC-7289-OBV-labeled.jpg/1280px-YBC-7289-OBV-labeled.jpg",
+    "width": 1280,
+    "height": 858,
+    "alt": "黑底上一塊圓形的土紅色泥板，右上角缺損龜裂。泥板上刻著一個斜放的正方形和兩條對角線，線旁有楔形刻痕。照片上用粗黑的阿拉伯數字標出刻痕的讀法：左上邊旁是 30，橫向對角線上方是 1、24、51、10，下方是 42、25、35。左側有「YBC7289 - Obverse」字樣、灰階色卡與 10 毫米比例尺。",
+    "caption": "耶魯大學巴比倫典藏的泥板 YBC 7289，學者估計是公元前 1800 到 1600 年間美索不達米亞南部一名見習書吏的練習，大約 8 公分寬。正方形邊上寫 30，對角線上寫 1 24 51 10，下面是 42 25 35，都是六十進位。1;24 51 10 換成十進位是 1.41421296，√2 是 1.41421356；30 乘上它，就是 42;25 35。黑色阿拉伯數字是後人加上的標示，不是泥板原有。",
+    "credit": "A. Urcia／Yale Peabody Museum of Natural History（YPM BC 021354）；數字標示：Theodor Langhorne Franklin（Wikimedia Commons）",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_url": "https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-labeled.jpg",
+    "made": "約公元前 1800–1600 年（泥板）；2019 年發布加標示的照片"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "先看上面這塊土紅色的泥板。它大約 8 公分見方，剛好握在掌心，是古巴比倫一個見習書吏的練習作業。見習書吏，就是還在學寫字、學算數的抄寫員。它的年代大約在公元前 1800 到 1600 年之間。上面畫了一個正方形和兩條對角線，對角線上刻著一串數字，換成我們的寫法是 1.41421296。真正的 √2 是 1.41421356。兩個只差大約 0.0000006。"
+    },
+    {
+      "type": "p",
+      "text": "這塊泥板編號 YBC 7289，現在收在美國耶魯大學。它出自今天的伊拉克南部，確切是在哪裡挖出來的，已經沒人知道。√2 又是什麼？畫一個邊長 1 的正方形，它的對角線長度就是 √2。我們要講的**無理數**，就從這條對角線開始。"
+    },
+    {
+      "type": "p",
+      "text": "社長手邊其實就有一個 √2。**A4 紙**是 210 × 297 毫米，297 除以 210 是 1.4142857，跟 √2 只差一點點。這是故意的：國際標準紙張的長寬比全都定成 √2，好處是沿短邊對半裁，小張的長寬比不會變。"
+    },
+    {
+      "type": "h",
+      "text": "先把泥板讀懂"
+    },
+    {
+      "type": "p",
+      "text": "巴比倫人用六十進位，每滿 60 進一位，跟時鐘的分和秒一樣。泥板上的 1 24 51 10，可以讀成 1 小時 24 分 51 秒，最後再加 10 個六十分之一秒。換算回來，就是剛才那個 1.41421296。"
+    },
+    {
+      "type": "p",
+      "text": "正方形的一條邊旁邊寫著 30，對角線下方寫著 42 25 35。拿 30 乘以 1.41421296，照同樣的六十進位寫出來，剛好就是 42 25 35。所以這塊泥板在說一條規則：正方形的對角線，是邊的這麼多倍。"
+    },
+    {
+      "type": "p",
+      "text": "這不是學生拿尺量出來的。加拿大英屬哥倫比亞大學的 Bill Casselman 在介紹這塊泥板的網頁上說，用尺和鉛筆量不出這種精確度。另一塊泥板 YBC 7243 上有一行寫著「1 24 51 10，正方形的對角線」，那是一張係數表。寫過專文研究這塊泥板的 Fowler 和 Robson 認為，學生的數字最可能是從這種表抄來的。泥板上的字還特別大，大約 8 毫米高；書吏越練，字寫得越小，這是判斷它出自學生之手的線索之一。"
+    },
+    {
+      "type": "h",
+      "text": "一把找不到的尺"
+    },
+    {
+      "type": "p",
+      "text": "社長可能會想：只差 0.0000006，那多算幾位，總有一天會剛好吧？古希臘人證明了：不會，算到哪裡都不會剛好。要講清楚這件事，我們得換一個角度看那個正方形。"
+    },
+    {
+      "type": "p",
+      "text": "想像你在找一把尺。這把尺的刻度要剛好，讓正方形的邊是整數格，對角線也是整數格。比如邊量出來 5 格、對角線 7 格，那對角線就是邊的 7/5 倍。兩段長度找得到這樣一把共同的尺，古希臘數學家歐幾里得叫它們**可公度**；怎樣都找不到，就叫不可公度。"
+    },
+    {
+      "type": "p",
+      "text": "這個比喻有一個地方不準。真的尺有刻度粗細，量久了也會有誤差；我們說的是想像中的尺，刻度要多細就有多細。所以問題不在工具不夠好，而是這把尺根本不存在。"
+    },
+    {
+      "type": "p",
+      "text": "先停一下，確認一件事。「找得到共同的尺」和「對角線除以邊能寫成分數」，是同一件事：邊 b 格、對角線 a 格，比就是 a/b。能寫成兩個整數相除的數，叫有理數，像 7/5 或 0.5。所以問題變成：√2 是不是有理數？"
+    },
+    {
+      "type": "h",
+      "text": "希臘人怎麼知道"
+    },
+    {
+      "type": "p",
+      "text": "柏拉圖的對話錄《泰阿泰德篇》大約寫於公元前 369 年。裡面有個年輕人泰阿泰德，說起他的數學老師泰奧多羅斯做過的一件事。"
+    },
+    {
+      "type": "quote",
+      "text": "泰奧多羅斯在替我們寫一些關於平方根的東西，像是三和五的平方根，證明它們和單位長不可公度；他又挑了別的例子，一直做到十七，就停在那裡。",
+      "original": "Theodorus was writing out for us something about roots, such as the roots of three or five, showing that they are incommensurable by the unit: he selected other examples up to seventeen--there he stopped.",
+      "cite": "柏拉圖《泰阿泰德篇》，泰阿泰德的話（Benjamin Jowett 英譯）；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "亞里斯多德講到一種證明方法時，舉的例子就是正方形的對角線和邊。"
+    },
+    {
+      "type": "quote",
+      "text": "例如證明正方形的對角線和邊不可公度：因為假如它們可公度，奇數就會等於偶數。",
+      "original": "e.g. that the diagonal of the square is incommensurate with the side, because odd numbers are equal to evens if it is supposed to be commensurate.",
+      "cite": "亞里斯多德《前分析篇》第一卷第 23 節（A. J. Jenkinson 英譯）；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "「奇數會等於偶數」聽起來很怪，但它正是整個證明的骨幹。這種證法叫歸謬法：先假設你要推翻的那件事是對的，一路推下去，推出矛盾，就證明它錯了。"
+    },
+    {
+      "type": "h",
+      "text": "五步證明"
+    },
+    {
+      "type": "p",
+      "text": "英國數學家哈代在 1940 年出版的《一個數學家的辯白》裡，挑了兩個希臘定理當「第一流」數學的例子，這個證明就是其中之一。他說任何聰明的讀者，數學底子再薄，一個小時就能弄懂；還說兩千年沒在它們身上留下一條皺紋。我們一步一步來，每一步只用到奇數和偶數。"
+    },
+    {
+      "type": "p",
+      "text": "第一步，假設 √2 能寫成分數 a/b，而且已經約到最簡，a 和 b 沒有公因數。就像 14/10 要先約成 7/5。"
+    },
+    {
+      "type": "p",
+      "text": "第二步，兩邊平方，得到 a² = 2b²。右邊是 2 的倍數，所以 a² 是偶數。"
+    },
+    {
+      "type": "p",
+      "text": "第三步，奇數的平方一定是奇數，像 7² = 49。既然 a² 是偶數，a 就一定是偶數，可以寫成 a = 2c。"
+    },
+    {
+      "type": "p",
+      "text": "第四步，把 a = 2c 代回去，得到 4c² = 2b²，整理成 b² = 2c²。同樣的道理，b 也是偶數。"
+    },
+    {
+      "type": "p",
+      "text": "第五步，a 和 b 都是偶數，都還能再約掉一個 2。可是第一步說它們已經約到最簡了。這就是矛盾，所以一開始的假設錯了：**√2 寫不成任何分數**。"
+    },
+    {
+      "type": "svg",
+      "title": "√2 寫不成分數的五步證明",
+      "svg": "<svg viewBox=\"0 0 640 600\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"五步證明的流程圖：一、假設根號2等於a除以b且已約到最簡；二、兩邊平方得a平方等於2倍b平方，a平方是偶數；三、奇數平方是奇數，所以a是偶數，寫成2c；四、代回得b平方等於2倍c平方，b也是偶數；五、a、b都是偶數，和沒有公因數矛盾。最下方結論：根號2寫不成任何分數，正方形的對角線和邊找不到共同的尺。\"><text x=\"320\" y=\"30\" font-size=\"17\" text-anchor=\"middle\" class=\"ink\">√2 為什麼寫不成分數：五步走回原點</text><rect x=\"60\" y=\"52\" width=\"490\" height=\"70\" rx=\"10\" class=\"soft\"/><circle cx=\"96\" cy=\"87\" r=\"18\" class=\"gold\"/><text x=\"96\" y=\"93\" font-size=\"17\" text-anchor=\"middle\" class=\"ink\">1</text><text x=\"130\" y=\"82\" font-size=\"16\" class=\"ink\">假設 √2 = a ÷ b，而且已經約到最簡</text><text x=\"130\" y=\"106\" font-size=\"13.5\" class=\"muted\">a、b 沒有公因數，例如 7/5，不是 14/10</text><line x1=\"305\" y1=\"122\" x2=\"305\" y2=\"140\" class=\"muted\" stroke-width=\"2\"/><path d=\"M298 134 L305 144 L312 134\" class=\"muted line\" stroke-width=\"2\"/><rect x=\"60\" y=\"144\" width=\"490\" height=\"70\" rx=\"10\" class=\"soft\"/><circle cx=\"96\" cy=\"179\" r=\"18\" class=\"gold\"/><text x=\"96\" y=\"185\" font-size=\"17\" text-anchor=\"middle\" class=\"ink\">2</text><text x=\"130\" y=\"174\" font-size=\"16\" class=\"ink\">兩邊平方：a² = 2b²</text><text x=\"130\" y=\"198\" font-size=\"13.5\" class=\"muted\">等號右邊是 2 的倍數，所以 a² 是偶數</text><line x1=\"305\" y1=\"214\" x2=\"305\" y2=\"232\" class=\"muted\" stroke-width=\"2\"/><path d=\"M298 226 L305 236 L312 226\" class=\"muted line\" stroke-width=\"2\"/><rect x=\"60\" y=\"236\" width=\"490\" height=\"70\" rx=\"10\" class=\"soft\"/><circle cx=\"96\" cy=\"271\" r=\"18\" class=\"gold\"/><text x=\"96\" y=\"277\" font-size=\"17\" text-anchor=\"middle\" class=\"ink\">3</text><text x=\"130\" y=\"266\" font-size=\"16\" class=\"ink\">奇數的平方還是奇數，所以 a 是偶數</text><text x=\"130\" y=\"290\" font-size=\"13.5\" class=\"muted\">寫成 a = 2c</text><line x1=\"305\" y1=\"306\" x2=\"305\" y2=\"324\" class=\"muted\" stroke-width=\"2\"/><path d=\"M298 318 L305 328 L312 318\" class=\"muted line\" stroke-width=\"2\"/><rect x=\"60\" y=\"328\" width=\"490\" height=\"70\" rx=\"10\" class=\"soft\"/><circle cx=\"96\" cy=\"363\" r=\"18\" class=\"gold\"/><text x=\"96\" y=\"369\" font-size=\"17\" text-anchor=\"middle\" class=\"ink\">4</text><text x=\"130\" y=\"358\" font-size=\"16\" class=\"ink\">代回去：4c² = 2b²，也就是 b² = 2c²</text><text x=\"130\" y=\"382\" font-size=\"13.5\" class=\"muted\">同樣的道理，b 也是偶數</text><line x1=\"305\" y1=\"398\" x2=\"305\" y2=\"416\" class=\"muted\" stroke-width=\"2\"/><path d=\"M298 410 L305 420 L312 410\" class=\"muted line\" stroke-width=\"2\"/><rect x=\"60\" y=\"420\" width=\"490\" height=\"70\" rx=\"10\" class=\"soft\"/><circle cx=\"96\" cy=\"455\" r=\"18\" class=\"gold\"/><text x=\"96\" y=\"461\" font-size=\"17\" text-anchor=\"middle\" class=\"ink\">5</text><text x=\"130\" y=\"450\" font-size=\"16\" class=\"ink\">a、b 都是偶數，都能被 2 整除</text><text x=\"130\" y=\"474\" font-size=\"13.5\" class=\"accent\">和第 1 步「沒有公因數」矛盾</text><path d=\"M550 455 C 592 455, 592 87, 550 87\" class=\"accent line\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><path d=\"M560 80 L550 87 L560 94\" class=\"accent line\" stroke-width=\"2\"/><text x=\"612\" y=\"271\" font-size=\"13\" text-anchor=\"middle\" class=\"accent\" transform=\"rotate(90 612 271)\">矛盾：假設不成立</text><rect x=\"60\" y=\"520\" width=\"490\" height=\"60\" rx=\"10\" class=\"paper\" stroke-width=\"1.5\"/><text x=\"305\" y=\"546\" font-size=\"16\" text-anchor=\"middle\" class=\"ink\">結論：√2 寫不成任何分數</text><text x=\"305\" y=\"568\" font-size=\"13.5\" text-anchor=\"middle\" class=\"muted\">也就是說，正方形的對角線和邊，找不到一把共同的尺</text></svg>",
+      "caption": "證明步驟依哈代《一個數學家的辯白》（1940）；流程圖為本文繪製。"
+    },
+    {
+      "type": "p",
+      "text": "回到正方形。邊長 1，照畢氏定理，對角線的平方是 1² + 1² = 2，所以對角線就是 √2。√2 寫不成分數，代表對角線和邊找不到共同的尺。哈代說歸謬法比任何西洋棋的棄子都漂亮：棋手棄的是一個兵，數學家棄的是整盤棋。這個比喻也不全準：數學家不是真的輸掉什麼，他只是先假設對方是對的，再讓這個假設自己推出矛盾。"
+    },
+    {
+      "type": "h",
+      "text": "越來越近，永遠差 1"
+    },
+    {
+      "type": "p",
+      "text": "證明說寫不成分數，可沒說不能靠近。公元一、二世紀有位作者叫斯米爾納的西翁，寫過一本給讀柏拉圖的人看的數學書。他記下一個做法，從邊 1、對角線 1 開始：下一個邊等於邊加對角線，下一個對角線等於兩個邊加對角線。"
+    },
+    {
+      "type": "p",
+      "text": "照這規則算出來的數對是 (1,1)、(2,3)、(5,7)、(12,17)、(29,41)、(70,99)。每一組拿「邊的平方乘 2」去比「對角線的平方」，不是多 1 就是少 1。看第六組：2 × 70² = 9800，99² = 9801。99 除以 70 是 1.4142857，眼熟嗎？這就是剛才 A4 紙的 297 除以 210。"
+    },
+    {
+      "type": "table",
+      "title": "邊和對角線：越來越近，永遠差 1",
+      "head": [
+        "邊 b",
+        "對角線 a",
+        "2 × b²",
+        "a²",
+        "a² 比 2b²",
+        "a ÷ b"
+      ],
+      "rows": [
+        [
+          "1",
+          "1",
+          "2",
+          "1",
+          "少 1",
+          "1"
+        ],
+        [
+          "2",
+          "3",
+          "8",
+          "9",
+          "多 1",
+          "1.5"
+        ],
+        [
+          "5",
+          "7",
+          "50",
+          "49",
+          "少 1",
+          "1.4"
+        ],
+        [
+          "12",
+          "17",
+          "288",
+          "289",
+          "多 1",
+          "1.4166667"
+        ],
+        [
+          "29",
+          "41",
+          "1,682",
+          "1,681",
+          "少 1",
+          "1.4137931"
+        ],
+        [
+          "70",
+          "99",
+          "9,800",
+          "9,801",
+          "多 1",
+          "1.4142857"
+        ],
+        [
+          "169",
+          "239",
+          "57,122",
+          "57,121",
+          "少 1",
+          "1.4142012"
+        ]
+      ],
+      "caption": "成對的「邊與對角線數」和每組差 1 的規律，是斯米爾納的西翁（約公元 70–135 年）記下的，依 D'Arcy Thompson〈Excess and Defect〉（1928）轉述；平方、比值為本文計算。√2 = 1.4142136…。A4 紙是 210 × 297 毫米，297 ÷ 210 正好等於 99 ÷ 70，就是表裡的第六組。"
+    },
+    {
+      "type": "p",
+      "text": "一路算到第十組，邊 2378、對角線 3363，比值已經和 √2 一樣準到小數點後六位。可是那個「差 1」永遠不會變成「差 0」。哪天真的差 0，就等於找到 a² = 2b² 的整數解，剛剛的證明說這件事不可能。"
+    },
+    {
+      "type": "h",
+      "text": "三個常見誤解"
+    },
+    {
+      "type": "list",
+      "items": [
+        "「無理數就是小數無限長」：1/3 = 0.3333… 也無限長，差別在有理數的小數不是會結束、就是會循環，像 1/11 = 0.0909…，無理數兩樣都不會。",
+        "「π 就是 3.14 或 22/7」：那只是近似值，π 是無理數，數學家蘭伯特在 1768 年第一個嚴格證明了這件事。",
+        "「希帕索斯發現無理數，被丟進海裡淹死」：沒有任何古代來源把希帕索斯和發現無理數連在一起，淹死的傳說原本講的是他公開了十二面體。"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "最後才給定義"
+    },
+    {
+      "type": "p",
+      "text": "中文的「無理」不是不講道理，英文 irrational 的意思是「不是比」，寫不成兩個整數的比。正式的說法是：**無理數是不能寫成 p/q 的實數，p、q 是整數，q 不是 0。**"
+    },
+    {
+      "type": "callout",
+      "label": "用一句話說",
+      "items": [
+        "無理數就是寫不成兩個整數相除的數：像正方形的對角線和邊，不管把尺刻得多細，都找不到一個單位能把兩邊同時量成整數格，所以對角線除以邊的 √2 永遠只能逼近，寫不成分數。"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Square Root Approximations in Old Babylonian Mathematics: YBC 7289 in Context",
+      "publisher": "David Fowler、Eleanor Robson，Historia Mathematica 25:366–378（doi:10.1006/hmat.1998.2209）；Eastern Illinois University 課程網頁存的 PDF 本",
+      "date": "1998",
+      "url": "https://www.ux1.eiu.edu/~cidelman/Classes/4900/Class%20Notes/Babylonian%20Approximations.pdf",
+      "note": "第 366–370 頁：出處與年代不明、見習書吏的學校練習、30／1 24 51 10／42 25 35、楔形文字無法標示絕對大小、手板 IM.ŠU 直徑 8–12 公分、字高約 8 毫米、係數表 YBC 7243 第 10 行「1;24 51 10, the diagonal of a square」、已知 8 份係數表。"
+    },
+    {
+      "title": "YBC 7289（照片頁與 Analysis 頁）",
+      "publisher": "Bill Casselman，University of British Columbia",
+      "date": "",
+      "url": "https://personal.math.ubc.ca/~cass/Euclid/ybc/ybc.html",
+      "note": "照片頁：約公元前 1800–1600 年、出處不明、約 1912 年經 J. P. Morgan 的代理人購入捐給耶魯、約 8 公分見方。Analysis 頁（https://personal.math.ubc.ca/~cass/Euclid/ybc/analysis.html）：六十進位、1.41421296 與 1.41421356、「You can't get such accuracy with measurements by rulers and a pencil」。"
+    },
+    {
+      "title": "Pythagoras's theorem in Babylonian mathematics",
+      "publisher": "J J O'Connor、E F Robertson，MacTutor History of Mathematics（St Andrews）",
+      "date": "2000-12",
+      "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_Pythagoras/",
+      "note": "YBC 7289：邊長 30 的正方形與對角線、1;24,51,10 = 1.414212963、30 × 1;24,51,10 = 42;25,35。"
+    },
+    {
+      "title": "File:YBC-7289-OBV-labeled.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "2019-01-29",
+      "url": "https://commons.wikimedia.org/wiki/File:YBC-7289-OBV-labeled.jpg",
+      "note": "頭圖：A. Urcia／Yale Peabody Museum（YPM BC 021354）攝影，Theodor Langhorne Franklin 加數字標示，CC0；館方描述「Round tablet. Obv drawing of square with diagonal and inscribed numbers」。"
+    },
+    {
+      "title": "Prior Analytics",
+      "publisher": "Aristotle，A. J. Jenkinson 英譯；The Internet Classics Archive（MIT）",
+      "date": "",
+      "url": "http://classics.mit.edu/Aristotle/prior.html",
+      "note": "第一卷第 23 節：歸謬法的例子「the diagonal of the square is incommensurate with the side」。"
+    },
+    {
+      "title": "Theaetetus",
+      "publisher": "Plato，Benjamin Jowett 英譯；Project Gutenberg #1726",
+      "date": "",
+      "url": "https://www.gutenberg.org/ebooks/1726",
+      "note": "泰阿泰德談泰奧多羅斯證明 3、5 到 17 的平方根不可公度。"
+    },
+    {
+      "title": "Plato on Knowledge in the Theaetetus",
+      "publisher": "Sophie-Grace Chappell、Francesco Verde，Stanford Encyclopedia of Philosophy",
+      "date": "2005-05-07",
+      "url": "https://plato.stanford.edu/entries/plato-theaetetus/",
+      "note": "2025-02-07 實質修訂版。成書約公元前 369 年、對話設定於公元前 399 年、泰奧多羅斯是泰阿泰德的數學老師。"
+    },
+    {
+      "title": "Euclid's Elements, Book X: Definitions I",
+      "publisher": "D. E. Joyce，Clark University",
+      "date": "",
+      "url": "https://mathcs.clarku.edu/~djoyce/elements/bookX/defX.I.html",
+      "note": "定義 1：可公度與不可公度；導讀：歐幾里得的 rational／irrational 用法與前後的數學家不同。"
+    },
+    {
+      "title": "A Mathematician's Apology",
+      "publisher": "G. H. Hardy，Cambridge University Press 1940；University of Alberta Mathematical Sciences Society 電子版（Rutgers 大學存檔 PDF）",
+      "date": "1940-11",
+      "url": "https://sites.math.rutgers.edu/~zeilberg/akherim/HardyApology.pdf",
+      "note": "電子版第 17–20 頁：兩個希臘定理、「two thousand years have not written a wrinkle」、歸謬法與棋局比喻、√2 無理性的證明、對角線與邊不可公度、註 6（傳統歸給畢達哥拉斯，見《幾何原本》X 9）。"
+    },
+    {
+      "title": "Pythagoreanism",
+      "publisher": "Carl Huffman，Stanford Encyclopedia of Philosophy",
+      "date": "2006-03-29",
+      "url": "https://plato.stanford.edu/entries/pythagoreanism/",
+      "note": "2024-03-05 實質修訂版。第 3.4 節：希帕索斯因公開十二面體而淹死的傳說、普魯塔克與帕普斯的版本、「neither does any ancient source connect Hippasus to the discovery of the irrational」。"
+    },
+    {
+      "title": "Excess and Defect; or the little more and the little less",
+      "publisher": "D'Arcy Wentworth Thompson，Mind 38(149)；MacTutor History of Mathematics 轉載",
+      "date": "1928",
+      "url": "https://mathshistory.st-andrews.ac.uk/Extras/Thompson_irrationals/",
+      "note": "西翁的邊與對角線數、成對數表、每組差 1、算到第十組準到小數六位。"
+    },
+    {
+      "title": "Theon of Smyrna",
+      "publisher": "J J O'Connor、E F Robertson，MacTutor History of Mathematics（St Andrews）",
+      "date": "1999-04",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Theon_of_Smyrna/",
+      "note": "生卒約公元 70–135 年、著作名。"
+    },
+    {
+      "title": "International standard paper sizes",
+      "publisher": "Markus Kuhn，University of Cambridge Computer Laboratory",
+      "date": "2025-12-08",
+      "url": "https://www.cl.cam.ac.uk/~mgk25/iso-paper.html",
+      "note": "長寬比 √2、對半裁比例不變、A0 面積 1 平方公尺、A4 210 × 297 毫米、利希滕貝格 1786 年、DIN 476（1922）、ISO 216（1975）。日期為頁面最後修改日。"
+    },
+    {
+      "title": "Irrational Number",
+      "publisher": "Eric W. Weisstein，MathWorld（Wolfram）",
+      "date": "",
+      "url": "https://mathworld.wolfram.com/IrrationalNumber.html",
+      "note": "定義：不能表示成分數 p/q 的實數；小數既不結束也不循環。"
+    },
+    {
+      "title": "Repeating Decimal",
+      "publisher": "Eric W. Weisstein，MathWorld（Wolfram）",
+      "date": "",
+      "url": "https://mathworld.wolfram.com/RepeatingDecimal.html",
+      "note": "有理數的小數有盡或循環（1/2 = 0.5、1/11 = 0.0909…）；π 既不結束也不循環。"
+    },
+    {
+      "title": "Johann Heinrich Lambert",
+      "publisher": "J J O'Connor、E F Robertson，MacTutor History of Mathematics（St Andrews）",
+      "date": "2004-06",
+      "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Lambert/",
+      "note": "1768 年提交柏林科學院的論文，第一個嚴格證明 π 是無理數。"
+    }
+  ]
+}
