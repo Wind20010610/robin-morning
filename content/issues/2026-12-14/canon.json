@@ -3,9 +3,9 @@
   "date": "2026-12-14",
   "title": "把黑螢幕換成藍天的那片卡匣",
   "dek": "同一個瑪利歐、同一個設計者，1983 年還關在一個黑底螢幕裡，1985 年就一路往右跑進藍天。這兩年改掉的東西，就是它成為經典的原因。",
-  "brief": "任天堂 1985 年的《超級瑪利歐兄弟》，把電視遊戲從一個不會動的黑底畫面，變成一路往右捲的藍天世界，第一關還不用說明書就教會你怎麼玩。拿它跟兩年前的《瑪利歐兄弟》並排看，就看得出宮本茂改了什麼。後來的橫向捲軸遊戲都照這個樣子做，它進了美國的遊戲名人堂，主題曲也進了國會圖書館。",
+  "brief": "任天堂 1985 年的《超級瑪利歐兄弟》，把宮本茂兩年前那款黑底、畫面不動的《瑪利歐兄弟》，變成一路往右捲的藍天世界，第一關還設計成玩一下就自然學會。把這兩款並排看，就看得出他改了什麼。美國的遊戲博物館說它是史上最有影響力的遊戲之一，選進名人堂；主題曲也進了國會圖書館的錄音名單。",
   "topic_key": "canon:super-mario-bros",
-  "updated_at": "2026-12-14T02:50:44+08:00",
+  "updated_at": "2026-12-14T03:01:00+08:00",
   "form": "compare",
   "voice": "critic",
   "spoiler": null,
@@ -16,7 +16,7 @@
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/HVC-001_with_HVC-SM_20200913.jpg/1280px-HVC-001_with_HVC-SM_20200913.jpg",
     "width": 1280,
     "height": 960,
-    "alt": "黑色鐵網架上放著一台米白色的遊戲主機，前方一條暗紅色飾條印著 FAMILY COMPUTER 和 Nintendo，上面有暗紅色的退卡桿和兩顆方形按鈕。主機後方插著一片黃色卡匣，標籤寫著 HVC-SM、スーパーマリオブラザーズ、SUPER MARIO BROS. 和 © 1985 Nintendo，右半邊是一群卡通角色的彩色插畫。",
+    "alt": "黑色鐵網架上放著一台米白色的遊戲主機，前方一條暗紅色飾條印著 FAMILY COMPUTER 和 Nintendo，上面有暗紅色的退卡桿、一顆方形按鈕和一個滑動電源開關。主機後方插著一片黃色卡匣，標籤寫著 HVC-SM、スーパーマリオブラザーズ、SUPER MARIO BROS. 和 © 1985 Nintendo，右半邊是一群卡通角色的彩色插畫。",
     "caption": "插著《超級瑪利歐兄弟》卡匣的任天堂 Family Computer，也就是台灣說的紅白機。2020 年 9 月攝於「華泰行 懷舊電玩小賣店」光華快閃店的櫃台，開放遊客試玩。",
     "credit": "Solomon203，Wikimedia Commons",
     "license": "CC BY-SA 4.0",
@@ -27,15 +27,15 @@
   "body": [
     {
       "type": "p",
-      "text": "社長，答案先講。**《超級瑪利歐兄弟》是經典，因為它把電視遊戲從一個黑底、不會動的畫面，變成一個可以一直往右跑下去的藍天世界。**它還有第二個本事：第一關不用看說明書，玩一下就會了。後來的橫向捲軸動作遊戲，就是角色往旁邊跑、跳上跳下平台的那種，連瑪利歐自己的續作在內，都照這個樣子做。"
+      "text": "社長，答案先講。**《超級瑪利歐兄弟》是經典，因為它把同一位設計者兩年前做的《瑪利歐兄弟》，從黑底、畫面不動的遊戲，變成一個可以一直往右跑下去的藍天世界。**它還有第二個本事：照設計的人的說法，第一關是故意做成玩一下就自然學會的。"
     },
     {
       "type": "p",
-      "text": "這不是我一個人說的。美國的 The Strong 國家遊戲博物館 2015 年選出第一屆世界電子遊戲名人堂，它就在裡面。美國國會圖書館 2023 年把它的〈地上關主題曲〉收進國家錄音登記，那是**第一首被收進去的電子遊戲音樂**。"
+      "text": "這不是我一個人說的。美國的 The Strong 國家遊戲博物館有個世界電子遊戲名人堂，等於遊戲的榮譽榜，2015 年第一屆它就入選。博物館說它是史上最受歡迎、最有影響力的電子遊戲之一。美國國會圖書館有一份挑選錄音的名單，叫國家錄音登記；2023 年它的〈地上關主題曲〉被收進去，是**第一首進這份名單的電子遊戲音樂**。"
     },
     {
       "type": "p",
-      "text": "它是任天堂 1985 年 9 月 13 日在日本推出的遊戲卡匣，插在家用主機 Famicom 上玩，Famicom 台灣叫紅白機。玩家操作留鬍子的水管工人瑪利歐，一路往右跑、跳、踩敵人，去救被庫巴抓走的公主。設計的人是任天堂的**宮本茂**，瑪利歐最早出現在他 1981 年的《大金剛》，那時還叫 Jumpman。"
+      "text": "它是任天堂 1985 年 9 月 13 日在日本推出的遊戲卡匣，插在家用主機 Famicom 上玩，Famicom 台灣叫紅白機。玩家操作留鬍子的水管工人瑪利歐，一路往右跑、跳、踩敵人，去救被庫巴抓走的公主。設計的人是任天堂的遊戲設計師**宮本茂**。瑪利歐最早出現在他的第一款作品、1981 年的《大金剛》，那時名字還叫 Jumpman。"
     },
     {
       "type": "facts",
@@ -118,10 +118,10 @@
         [
           "宮本茂怎麼說",
           "「畫面不捲動，背景是黑的，有點單調」",
-          "「其他遊戲的集大成」：《大金剛》《大金剛 Jr.》《瑪利歐兄弟》《越野機車》《氣球大戰》的東西都放進來"
+          "「其他遊戲的集大成」"
         ]
       ],
-      "caption": "資料：Iwata Asks《超級瑪利歐兄弟 25 週年》第 3、5 集，《New Super Mario Bros. Wii》第 1 集（任天堂官網）；金氏世界紀錄 2025 年 9 月 12 日報導。"
+      "caption": "資料：發售日見金氏世界紀錄 2025 年 9 月 12 日報導；其餘見 Iwata Asks《超級瑪利歐兄弟 25 週年》第 5 集第 1、3、4 章與第 3 集第 2 章、《New Super Mario Bros. Wii》第 1 集第 4 章（任天堂官網）。"
     },
     {
       "type": "h",
@@ -139,7 +139,7 @@
       "width": 1280,
       "height": 1920,
       "alt": "一台直立的大型遊戲機台，橘色側板上畫著戴藍帽的瑪利歐、戴綠帽的路易吉、一隻烏龜和綠色水管，頂端招牌寫 MARIO BROS.。螢幕是黑底，上面橫著幾層白色平台；下方控制台左右各一根黑色搖桿，分別標著 1 和 2。機台上照著紅綠色的雷射光點。",
-      "caption": "1983 年《瑪利歐兄弟》的大型機台，2014 年在 PAX East 遊戲展上展出。整關就在這一個黑底螢幕裡；控制台左右兩根搖桿，給兩個人同時玩。",
+      "caption": "《瑪利歐兄弟》（1983）的大型機台，2014 年在 PAX East 遊戲展上展出。整關就在這一個黑底螢幕裡；控制台左右兩根搖桿，給兩個人同時玩。",
       "credit": "Nick S.，Wikimedia Commons",
       "license": "CC BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
@@ -152,7 +152,7 @@
     },
     {
       "type": "p",
-      "text": "代價是兩個人不能同時玩了，宮本說他們為了捲動，只好放棄。當時的任天堂社長岩田聰說，《瑪利歐兄弟》能兩人一起玩，正是因為它不捲；要讓好幾個角色擠在同一個捲動的畫面上，當年的技術做不到。"
+      "text": "代價是兩個人不能同時玩了，宮本說他們為了捲動，只好放棄。訪談時擔任任天堂社長的岩田聰說，《瑪利歐兄弟》能兩人一起玩，正是因為它不捲；要讓好幾個角色擠在同一個捲動的畫面上，當年的技術做不到。"
     },
     {
       "type": "h",
@@ -164,7 +164,7 @@
     },
     {
       "type": "p",
-      "text": "藍天上的白雲和地上的草叢，其實是同一組圖塊，只換了顏色。宮本說，要把一個比誰都大的遊戲塞進容量很小的卡匣，就得想這種辦法。"
+      "text": "藍天上的白雲和地上的草叢，其實是同一組圖塊，只換了顏色。宮本說，要在容量很小的卡匣裡塞進一個比當時任何遊戲都大的遊戲，就得想這種辦法。"
     },
     {
       "type": "h",
@@ -190,7 +190,7 @@
     },
     {
       "type": "p",
-      "text": "連「變大」都是後來才加的。最早的試作版只有大瑪利歐，他們發現玩到一半才變大更過癮，才又做了小瑪利歐。全部關卡只有宮本和剛進公司的手塚卓志兩個人畫，那時畫好的地圖一天只能在機器上看一次，所以要在紙上先想好玩家會怎麼走。"
+      "text": "連「變大」都是後來才加的。最早的試作版只有大瑪利歐，他們發現玩到一半才變大更過癮，才又做了小瑪利歐。全部關卡只有宮本和剛進公司的手塚卓志兩個人畫。關卡先畫在紙上，畫好後一天只能在機器上試玩一次，所以得盡量在紙上就畫好。"
     },
     {
       "type": "h",
@@ -198,7 +198,7 @@
     },
     {
       "type": "p",
-      "text": "《超級瑪利歐兄弟》的規格書上寫著，要把《大金剛》的斜坡和梯子、《大金剛 Jr.》的繩子和彈簧、《瑪利歐兄弟》的敵人和 POW 磚，全拿來改良。宮本說：「它真的是其他遊戲的集大成。」作曲的近藤浩治為了省記憶體，讓瑪利歐縮小和鑽水管用同一個音效。片尾音樂只用 40 位元組，剩下 20 位元組，宮本說「來做個皇冠吧」，送給拿到十條命以上的人。"
+      "text": "《超級瑪利歐兄弟》的規格書上寫著，要把《大金剛》的斜坡和梯子、《大金剛 Jr.》的繩子和彈簧、《瑪利歐兄弟》的敵人和 POW 磚，全拿來改良。宮本說：「它真的是其他遊戲的集大成。」作曲的近藤浩治為了省記憶體，讓瑪利歐縮小和鑽水管用同一個音效。記憶體緊到要一塊磚一塊磚算：中鄉說，空出 20 位元組只夠多放 10 塊磚。近藤的片尾音樂用 40 位元組就能循環；最後剩下 20 位元組，宮本說「來做個皇冠吧」，送給額外拿到十條命以上的人。"
     },
     {
       "type": "h",
@@ -224,7 +224,7 @@
     },
     {
       "type": "p",
-      "text": "不轟動的問題，四個月就解決了。1986 年 1 月，朝日新聞社的《朝日 Graph》出了一篇給大人看的攻略特輯，店家貼出告示說它賣完了，不再進貨。"
+      "text": "至於不轟動，發售四個月後的 1986 年 1 月，朝日新聞社的《朝日 Graph》已經做了給大人看的攻略特輯。當年還有店家貼出告示：賣完了，不再進貨。"
     },
     {
       "type": "p",
@@ -232,15 +232,15 @@
     },
     {
       "type": "h",
-      "text": "後來的瑪利歐，終點都要抓旗竿"
+      "text": "「往右走」一直沒改"
     },
     {
       "type": "p",
-      "text": "任天堂後來的製作人木村說，系列裡有兩件事從沒改過：一開始就往右跑，關卡終點要抓旗竿。另一位開發者江口說，「往右走」讓玩家安心，不用想太多就能開始玩。"
+      "text": "後來負責 New Super Mario Bros. 系列的製作人木村說，有件事沒改：瑪利歐一開場就要一直往右跑。另一位開發者江口說，「往右走」讓玩家安心，不用想太多就能開始玩。"
     },
     {
       "type": "p",
-      "text": "對手也拿它當目標。Game Developer 網站轉述過一篇日文訪談：世嘉公司做《音速小子》的中裕司寫了一張「下一款想做的遊戲」清單，上司挑中最後一項「挑戰瑪利歐的動作遊戲」。《音速小子 2》的美術總監山口康講得更乾脆：目標就是「打敗你知道是誰」。"
+      "text": "對手也拿它當目標。Game Developer 網站轉述過一組日文開發者訪談：世嘉公司做《音速小子》的中裕司寫了一張「下一款想做的遊戲」清單，上司挑中最後一項「挑戰瑪利歐的動作遊戲」。《音速小子 2》的美術總監山口康講得更乾脆：目標就是「打敗你知道是誰」。"
     },
     {
       "type": "p",
@@ -251,58 +251,58 @@
     {
       "title": "Iwata Asks：Super Mario Bros. 25th Anniversary — Vol. 5: 1. Using the D-pad to Jump",
       "publisher": "Nintendo（歐洲官網）",
-      "date": "2010-09-13",
+      "date": "2010",
       "url": "https://www.nintendo.com/en-gb/Iwata-Asks/Super-Mario-Bros-25th-Anniversary/Vol-5-Original-Super-Mario-Developers/1-Using-the-D-pad-to-Jump/1-Using-the-D-pad-to-Jump-212727.html",
-      "note": "任天堂官方社長訪談；頁面編者註寫系列 2010 年 9 月 13 日首刊。1984 年 12 月測試版、兩倍大的瑪利歐、1985 年 2 月 20 日規格書、六個月燒進 ROM、天空原本全黑；註腳：《瑪利歐兄弟》1983 年機台與同年 9 月紅白機版、SRD 公司。"
+      "note": "任天堂官方社長訪談；頁面未標日期。1984 年 12 月測試版、兩倍大的瑪利歐、1985 年 2 月 20 日規格書、六個月燒進 ROM、天空原本全黑；註腳：《瑪利歐兄弟》1983 年機台與同年 9 月紅白機版、SRD 公司。"
     },
     {
       "title": "Iwata Asks：Super Mario Bros. 25th Anniversary — Vol. 5: 3. The Grand Culmination",
       "publisher": "Nintendo（歐洲官網）",
-      "date": "2010-09-13",
+      "date": "2010",
       "url": "https://www.nintendo.com/en-gb/Iwata-Asks/Super-Mario-Bros-25th-Anniversary/Vol-5-Original-Super-Mario-Developers/3-The-Grand-Culmination/3-The-Grand-Culmination-212856.html",
-      "note": "任天堂官方社長訪談；頁面編者註寫系列 2010 年 9 月 13 日首刊。宮本談《瑪利歐兄弟》不捲動、黑背景；為捲動放棄雙人；《越野機車》局部捲動與跳關、《Devil World》大角色；規格書列出的各遊戲元素；最後一款卡匣、256 千位元、40 位元組片尾曲與皇冠。"
+      "note": "任天堂官方社長訪談；頁面未標日期。宮本談《瑪利歐兄弟》不捲動、黑背景；為捲動放棄雙人；《越野機車》局部捲動與跳關、《Devil World》大角色；規格書列出的各遊戲元素；最後一款卡匣、256 千位元、40 位元組片尾曲與皇冠。"
     },
     {
       "title": "Iwata Asks：Super Mario Bros. 25th Anniversary — Vol. 5: 4. Designing Levels Together",
       "publisher": "Nintendo（歐洲官網）",
-      "date": "2010-09-13",
+      "date": "2010",
       "url": "https://www.nintendo.com/en-gb/Iwata-Asks/Super-Mario-Bros-25th-Anniversary/Vol-5-Original-Super-Mario-Developers/4-Designing-Levels-Together/4-Designing-Levels-Together-212908.html",
-      "note": "任天堂官方社長訪談；頁面編者註寫系列 2010 年 9 月 13 日首刊。同一座城堡、黑變藍天、雲與草叢同一組圖塊、關卡只由宮本與手塚畫、一天只能看一次實機。"
+      "note": "任天堂官方社長訪談；頁面未標日期。同一座城堡、黑變藍天、雲與草叢同一組圖塊、關卡只由宮本與手塚畫、一天只能看一次實機。"
     },
     {
       "title": "Iwata Asks：Super Mario Bros. 25th Anniversary — Vol. 5: 5. To Save Memory",
       "publisher": "Nintendo（歐洲官網）",
-      "date": "2010-09-13",
+      "date": "2010",
       "url": "https://www.nintendo.com/en-gb/Iwata-Asks/Super-Mario-Bros-25th-Anniversary/Vol-5-Original-Super-Mario-Developers/5-To-Save-Memory/5-To-Save-Memory-212974.html",
-      "note": "任天堂官方社長訪談；頁面編者註寫系列 2010 年 9 月 13 日首刊。近藤談第一版地上曲被退、試作版沒有小瑪利歐、共用音效省記憶體。"
+      "note": "任天堂官方社長訪談；頁面未標日期。近藤談第一版地上曲被退、試作版沒有小瑪利歐、共用音效省記憶體。"
     },
     {
       "title": "Iwata Asks：Super Mario Bros. 25th Anniversary — Vol. 5: 6. The Super Mario Preservation Society",
       "publisher": "Nintendo（歐洲官網）",
-      "date": "2010-09-13",
+      "date": "2010",
       "url": "https://www.nintendo.com/en-gb/Iwata-Asks/Super-Mario-Bros-25th-Anniversary/Vol-5-Original-Super-Mario-Developers/6-The-Super-Mario-Preservation-Society/6-The-Super-Mario-Preservation-Society-213038.html",
-      "note": "任天堂官方社長訪談；頁面編者註寫系列 2010 年 9 月 13 日首刊。中鄉「自成一個類型」、宮本「發現了以前沒有的類型」；上村雅之身分註腳。"
+      "note": "任天堂官方社長訪談；頁面未標日期。中鄉「自成一個類型」、宮本「發現了以前沒有的類型」；上村雅之身分註腳。"
     },
     {
       "title": "Iwata Asks：Super Mario Bros. 25th Anniversary — Vol. 2: 4. The Grand Culmination of Cartridges",
       "publisher": "Nintendo（歐洲官網）",
-      "date": "2010-09-13",
+      "date": "2010",
       "url": "https://www.nintendo.com/en-gb/Iwata-Asks/Super-Mario-Bros-25th-Anniversary/Vol-2-NES-Mario/4-The-Grand-Culmination-of-Cartridges/4-The-Grand-Culmination-of-Cartridges-216138.html",
-      "note": "任天堂官方社長訪談；頁面編者註寫系列 2010 年 9 月 13 日首刊。發售時不轟動、售完告示、1986 年 1 月《朝日 Graph》攻略、今西談國會與負面報導、上村「第一個把好東西確定下來」。"
+      "note": "任天堂官方社長訪談；頁面未標日期。發售時不轟動、售完告示、1986 年 1 月《朝日 Graph》攻略、今西談國會與負面報導、上村「第一個把好東西確定下來」。"
     },
     {
       "title": "Iwata Asks：Super Mario Bros. 25th Anniversary — Vol. 3: 5. Keep Moving Right to Reach the Goal",
       "publisher": "Nintendo（歐洲官網）",
-      "date": "2010-09-13",
+      "date": "2010",
       "url": "https://www.nintendo.com/en-gb/Iwata-Asks/Super-Mario-Bros-25th-Anniversary/Vol-3-The-Developers-1-/5-Keep-Moving-Right-to-Reach-the-Goal/5-Keep-Moving-Right-to-Reach-the-Goal-222252.html",
-      "note": "任天堂官方社長訪談；頁面編者註寫系列 2010 年 9 月 13 日首刊。木村談抓旗竿與往右走沒改、江口談「往右走」讓玩家安心。"
+      "note": "任天堂官方社長訪談；頁面未標日期。木村談抓旗竿與往右走沒改、江口談「往右走」讓玩家安心。"
     },
     {
       "title": "Iwata Asks：Super Mario Bros. 25th Anniversary — Vol. 3: 2. First Encounters with Super Mario",
       "publisher": "Nintendo（歐洲官網）",
-      "date": "2010-09-13",
+      "date": "2010",
       "url": "https://www.nintendo.com/en-gb/Iwata-Asks/Super-Mario-Bros-25th-Anniversary/Vol-3-The-Developers-1-/2-First-Encounters-with-Super-Mario/2-First-Encounters-with-Super-Mario-222084.html",
-      "note": "任天堂官方社長訪談；頁面編者註寫系列 2010 年 9 月 13 日首刊。今野、木村第一次玩到的感想；註腳：紅白機 1983 年 7 月發售。"
+      "note": "任天堂官方社長訪談；頁面未標日期。今野、木村第一次玩到的感想；註腳：紅白機 1983 年 7 月發售。"
     },
     {
       "title": "Iwata Asks：New Super Mario Bros. Wii — Volume 1: 4. Letting Everyone Know It Was A Good Mushroom",
@@ -370,9 +370,9 @@
     {
       "title": "Iwata Asks：Super Mario Bros. 25th Anniversary — Vol. 2: 3. The Troubled Early Days of Famicom",
       "publisher": "Nintendo（歐洲官網）",
-      "date": "2010-09-13",
+      "date": "2010",
       "url": "https://www.nintendo.com/en-gb/Iwata-Asks/Super-Mario-Bros-25th-Anniversary/Vol-2-NES-Mario/3-The-Troubled-Early-Days-of-Famicom/3-The-Troubled-Early-Days-of-Famicom-216092.html",
-      "note": "任天堂官方社長訪談；頁面編者註寫系列 2010 年 9 月 13 日首刊。註腳 Atari Debacle：1982 年年底美國遊戲市場急速萎縮。"
+      "note": "任天堂官方社長訪談；頁面未標日期。註腳 Atari Debacle：1982 年年底美國遊戲市場急速萎縮。"
     }
   ]
 }
