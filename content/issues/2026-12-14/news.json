@@ -1,0 +1,198 @@
+{
+  "column": "news",
+  "date": "2026-12-14",
+  "title": "G20 在邁阿密開幕，川習今年第 4 度見面",
+  "dek": "普亭視訊參加、烏克蘭沒被邀；以色列要查 10 月 7 日的疏失，印度煤礦約 40 人受困。",
+  "brief": "G20 領袖峰會今天在美國邁阿密開幕，川普說普亭會用視訊參加，烏克蘭沒被邀。以色列新政府預計今天在內閣表決，成立國家調查委員會，查哈瑪斯攻擊前的疏失。印度西孟加拉邦一座煤礦爆炸，據法新社報導，約 40 名礦工被認為受困。",
+  "topic_key": "news:2026-12-14",
+  "form": "list",
+  "voice": "wire",
+  "updated_at": "2026-12-14T05:27:16+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "**G20 領袖峰會**今天在美國邁阿密開幕，連開兩天，東道主**川普**把場地選在自家的高爾夫球場。**習近平**已經抵達；川普說，**普亭**會用視訊參加。"
+    },
+    {
+      "type": "timeline",
+      "title": "接下來幾個日子",
+      "items": [
+        {
+          "when": "12.14",
+          "label": "以色列內閣預計表決成立國家調查委員會"
+        },
+        {
+          "when": "12.15",
+          "label": "G20 峰會第二天，川普與習近平晚宴"
+        },
+        {
+          "when": "12.19",
+          "label": "鋒面下午通過，開始降溫"
+        },
+        {
+          "when": "12.20",
+          "label": "北部晚間降到約 14 度"
+        },
+        {
+          "when": "2027.1.10",
+          "label": "美中貿易休戰協議到期"
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "G20 在邁阿密開幕，普亭視訊",
+          "summary": "G20 是二十個大經濟體的領袖會，今年由川普主辦，在他的 Doral 高爾夫球場，12 月 14、15 日舉行。莫斯科還沒確認普亭視訊；**烏克蘭**沒被邀。川普與習近平 12 月 15 日有小型晚宴，是兩人今年第 4 次見面，白宮說預期不會有任何宣布。接下來看 2027 年 1 月 10 日到期的美中貿易休戰，會不會延長。",
+          "source": "半島電視台、法國 24 電視台、中央社",
+          "url": "https://www.aljazeera.com/news/2026/12/13/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi-amid-global-tensions",
+          "when": "12 月 14、15 日，美國邁阿密",
+          "place": "US"
+        },
+        {
+          "headline": "以色列要查 10 月 7 日疏失",
+          "summary": "新總理**艾森科特**是前軍方參謀長，12 月 10 日接替納坦雅胡。他的政府宣布，內閣 12 月 14 日（週一）表決成立**國家調查委員會**，查 2023 年 10 月 7 日哈瑪斯攻擊前的疏失。納坦雅胡一直拒絕，另推的調查被批評者說政治化；人質家屬要求獨立調查。接下來看表決結果。",
+          "source": "法國 24 電視台、中央社",
+          "url": "https://www.france24.com/en/israel-to-probe-october-7-failures",
+          "when": "12 月 13 日，以色列",
+          "place": "IL"
+        },
+        {
+          "headline": "印度煤礦爆炸，約 40 人受困",
+          "summary": "據法新社報導，12 月 13 日（週日）印度東部**西孟加拉邦**阿散索爾附近一座地下煤礦爆炸，約 40 名礦工被認為受困。印度煤炭部長說他們還在井下等著撤出，官員說救援正在進行。目前報導沒有死傷數字，爆炸原因也還在查。接下來看有多少人獲救。",
+          "source": "法國 24 電視台（法新社）",
+          "url": "https://www.france24.com/en/asia-pacific/20261213-about-40-indian-miners-trapped-after-explosion-in-coal-mine",
+          "when": "12 月 13 日，印度",
+          "place": "IN"
+        },
+        {
+          "headline": "法國綠黨支持梅蘭雄參選",
+          "summary": "法國綠黨 12 月 13 日公布，**67%** 黨員同意與強硬左派政黨「不屈法國」結盟，支持其領袖**梅蘭雄**角逐 2027 年總統大選；黨魁 Marine Tondelier 本來也要參選，現在退出。前綠黨總統候選人 Jadot 說她背叛了法國生態人士。本月 Ipsos 民調，第一輪極右的勒朋 29.5%，梅蘭雄 17.5%。接下來看其他左翼候選人怎麼回應。",
+          "source": "法國 24 電視台、半島電視台",
+          "url": "https://www.france24.com/en/france/20261213-french-green-party-members-approve-alliance-with-far-left-m%C3%A9lenchon",
+          "when": "12 月 13 日，法國",
+          "place": "FR"
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "川習會前夕，對台軍售受關注",
+          "summary": "前美國外交官**唐偉康**說，川普與習近平 12 月 15 日見面，可能談到價值 140 億美元的對台軍售案。他說習近平一定會提，也預期川普會履行承諾，美方可能拆成小批次，2027 年第 1 季分批出售。這是他個人的看法，白宮說預期晚宴不會有任何宣布。接下來看晚宴後雙方怎麼說。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/aipl/202612140004.aspx",
+          "when": "12 月 14 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "週一有雨降溫，週日更冷",
+          "summary": "氣象署預報員賴欣國說，12 月 14、15 日中部以北有雨降溫，北部高溫約 20 度。16 日東北季風減弱，是未來一週最穩定的一天。19 日鋒面下午通過、開始降溫，20 日北部晚間降到約 14 度，冷空氣預計持續到 22 日清晨。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/ahel/202612130141.aspx",
+          "when": "12 月 13 日，台灣時間",
+          "place": "TW"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Trump says Putin to join G20 via video; Zelenskyy slams Ukraine's exclusion",
+      "publisher": "半島電視台",
+      "date": "2026-12-13",
+      "url": "https://www.aljazeera.com/news/2026/12/13/trumps-g20-to-feature-putin-on-zoom-dinner-with-xi-amid-global-tensions",
+      "note": "W1：普亭視訊、烏克蘭未受邀、川習晚餐"
+    },
+    {
+      "title": "Trump to host G20 in Florida on Monday",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-13",
+      "url": "https://www.france24.com/en/trump-to-host-g20-in-florida-on-monday",
+      "note": "W1：峰會週一、川普自家球場、越南協議"
+    },
+    {
+      "title": "G20峰會川習將共進晚餐　席間恐難有重大突破",
+      "publisher": "中央社",
+      "date": "2026-12-13",
+      "url": "https://www.cna.com.tw/news/aopl/202612130068.aspx",
+      "note": "W1：12 月 14–15 日、15 日晚宴、白宮說法"
+    },
+    {
+      "title": "中國官媒：習近平抵達邁阿密　準備出席G20峰會",
+      "publisher": "中央社",
+      "date": "2026-12-14",
+      "url": "https://www.cna.com.tw/news/aopl/202612140002.aspx",
+      "note": "W1：習近平抵達、隨行人員"
+    },
+    {
+      "title": "白宮：越南將取消多項美農工產品關稅　預計G20場邊簽協議",
+      "publisher": "中央社",
+      "date": "2026-12-14",
+      "url": "https://www.cna.com.tw/news/aopl/202612140005.aspx",
+      "note": "W1：Greer 說法、越南關稅"
+    },
+    {
+      "title": "Israel to probe October 7 failures",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-13",
+      "url": "https://www.france24.com/en/israel-to-probe-october-7-failures",
+      "note": "W2：內閣週一表決、納坦雅胡過去的立場"
+    },
+    {
+      "title": "以色列新政府將啟動調查　追究3年前哈瑪斯恐攻維安疏失",
+      "publisher": "中央社",
+      "date": "2026-12-13",
+      "url": "https://www.cna.com.tw/news/aopl/202612130150.aspx",
+      "note": "W2：總理辦公室聲明、最高法院院長"
+    },
+    {
+      "title": "Gadi Eisenkot becomes Israel's new prime minister, replacing Netanyahu",
+      "publisher": "半島電視台",
+      "date": "2026-12-10",
+      "url": "https://www.aljazeera.com/news/2026/12/10/israels-gadi-eisenkot-wins-confidence-vote-ousting-netanyahu-as-pm",
+      "note": "W2：背景，58 比 50、內閣名單"
+    },
+    {
+      "title": "About 40 Indian miners trapped after explosion in coal mine",
+      "publisher": "法國 24 電視台（法新社）",
+      "date": "2026-12-13",
+      "url": "https://www.france24.com/en/asia-pacific/20261213-about-40-indian-miners-trapped-after-explosion-in-coal-mine",
+      "note": "W3：約 40 人受困、官員說法"
+    },
+    {
+      "title": "France's Greens vote to back Melenchon for president",
+      "publisher": "半島電視台",
+      "date": "2026-12-13",
+      "url": "https://www.aljazeera.com/news/2026/12/13/frances-greens-vote-to-back-melenchon-for-president",
+      "note": "W4：67%、民調、各方說法"
+    },
+    {
+      "title": "French Green Party members approve alliance with far-left Mélenchon",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-13",
+      "url": "https://www.france24.com/en/france/20261213-french-green-party-members-approve-alliance-with-far-left-m%C3%A9lenchon",
+      "note": "W4：結盟內容、Tondelier 引文、內部異議"
+    },
+    {
+      "title": "美前外交官預期川習會提及對台軍售　看好川普兌現承諾",
+      "publisher": "中央社",
+      "date": "2026-12-14",
+      "url": "https://www.cna.com.tw/news/aipl/202612140004.aspx",
+      "note": "T1：唐偉康說法、140 億美元、貿易休戰 1 月 10 日到期"
+    },
+    {
+      "title": "中部以北14日有雨降溫　北部20日晚間低溫探14度",
+      "publisher": "中央社",
+      "date": "2026-12-13",
+      "url": "https://www.cna.com.tw/news/ahel/202612130141.aspx",
+      "note": "T2：氣象署預報員賴欣國的一週預報"
+    }
+  ]
+}
