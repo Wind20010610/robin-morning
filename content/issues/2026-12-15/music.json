@@ -1,0 +1,303 @@
+{
+  "column": "music",
+  "date": "2026-12-15",
+  "title": "布拉姆斯的第一號交響曲，拖了十四年才寫完",
+  "dek": "別人封它「貝多芬第十號」，作曲家自己說它「長，而且不太討人喜歡」。這首曲子到底是怎麼熬出來的。",
+  "brief": "布拉姆斯的《第一號交響曲》，從第一樂章給朋友看到完成，隔了 14 年；終樂章開場的法國號旋律，八年前就寫在一張給克拉拉・舒曼的生日卡上。首演只有 49 位樂手，第二樂章後來還被大改。它被叫作「貝多芬第十號」，作曲家自己的評語卻是「長，而且不太討人喜歡」。",
+  "topic_key": "music:brahms-op68",
+  "updated_at": "2026-12-15T01:01:38+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "document",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "portrait",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/3/35/Johannes_Brahms%2C_1876.jpg",
+    "width": 860,
+    "height": 1398,
+    "alt": "褐色調的老照片：一位年輕男子的半身像，留著齊頸的深色長髮，沒有鬍子，臉轉向右側、視線看向畫外；穿深色外套與背心、白襯衫，繫著黑色小領結；右下角有攝影師的簽名。",
+    "caption": "布拉姆斯，Fritz Luckhardt 攝，Commons 標示 1876 年；影像出處是 Bonhams 拍賣目錄。",
+    "credit": "Fritz Luckhardt（維也納攝影師）；影像出處 Bonhams（拍賣 14011，lot 3270）；經 Wikimedia Commons 上傳",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Johannes_Brahms,_1876.jpg",
+    "made": "1876（Commons 標示）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1868 年 9 月 12 日，19 世紀德國作曲家**布拉姆斯**寄了一張音樂生日卡給鋼琴家**克拉拉・舒曼**。克拉拉是作曲家羅伯特・舒曼的遺孀，生日是隔天 9 月 13 日。卡上寫的不是祝福的話，而是一段法國號的旋律，旁邊多了一行字。"
+    },
+    {
+      "type": "quote",
+      "text": "今天阿爾卑斯長號是這樣吹的。",
+      "original": "Also blus das Alphorn heut",
+      "cite": "布拉姆斯，1868 年 9 月 12 日寄給克拉拉・舒曼的音樂生日卡上的題字；手稿現藏柏林國家圖書館（Staatsbibliothek zu Berlin）；照 Henle 版前言（Robert Pascall）與該版版本說明轉錄，本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "阿爾卑斯長號是瑞士山區牧人吹的長木管，聲音可以傳得很遠。這段旋律八年後改了一點點，成了布拉姆斯**《第一號交響曲》**最後一個樂章的開場。交響曲是給整個管弦樂團演奏的大型曲子，這是他寫的第一首，也就是後來被人叫作「貝多芬第十號」的那一首。至於那段旋律是不是真的牧人調子，Henle 出版社樂譜版的前言說，看起來多半是他自己編的。"
+    },
+    {
+      "type": "p",
+      "text": "交響曲通常分四個樂章，這首也是四個。1876 年 9、10 月，布拉姆斯在德國巴登巴登附近的利希滕塔爾把它寫完，那年他 43 歲。"
+    },
+    {
+      "type": "p",
+      "text": "今天講它，是因為 1877 年 12 月 15 日，也就是 149 年前的今天，這首曲子在紐約的 Steinway Hall 第一次在美國演出，指揮是利奧波德・達姆羅施。"
+    },
+    {
+      "type": "h",
+      "text": "拖了十四年"
+    },
+    {
+      "type": "p",
+      "text": "貝多芬 1827 年過世，六年後的 1833 年，布拉姆斯才出生。1853 年，羅伯特・舒曼在雜誌上寫文章，稱布拉姆斯早期的鋼琴奏鳴曲是「蒙著面紗的交響曲」，等於鼓勵他寫給整個樂團。"
+    },
+    {
+      "type": "p",
+      "text": "1862 年夏天，布拉姆斯把這首曲子的第一樂章拿給克拉拉和作曲家朋友迪特里希看。那時它**還沒有開頭那段慢速的引子**。之後又過了 14 年才完成。這 14 年怎麼寫的，留下的文件很少，前言的說法是幾乎一片空白。"
+    },
+    {
+      "type": "timeline",
+      "title": "從第一樂章草稿到出版",
+      "caption": "原創時間線，依 Henle 版前言（Robert Pascall）整理。",
+      "items": [
+        {
+          "when": "1853.10.28",
+          "label": "舒曼鼓勵布拉姆斯寫交響曲",
+          "note": "羅伯特・舒曼在《新音樂雜誌》稱他的鋼琴奏鳴曲是「蒙著面紗的交響曲」。"
+        },
+        {
+          "when": "1862 年夏",
+          "label": "第一樂章給克拉拉・舒曼看",
+          "note": "和作曲家迪特里希一起看；那時還沒有開頭那段慢速的引子。"
+        },
+        {
+          "when": "1868.9.12",
+          "label": "生日卡上的法國號旋律",
+          "note": "寄給克拉拉的音樂生日卡，寫著「Also blus das Alphorn heut」。"
+        },
+        {
+          "when": "1876.9–10",
+          "label": "在利希滕塔爾完成",
+          "note": "終樂章手稿末尾寫「Lichtenthal Sept: 76」。"
+        },
+        {
+          "when": "1876.11.4",
+          "label": "卡爾斯魯厄首演",
+          "note": "戴索夫指揮宮廷樂團，共 49 位樂手。"
+        },
+        {
+          "when": "1877.3.8",
+          "label": "英國首演",
+          "note": "約阿希姆在劍橋指揮。"
+        },
+        {
+          "when": "1877.5",
+          "label": "第二樂章大改",
+          "note": "五段式迴旋曲式改成三段式歌曲形式，準備送印。"
+        },
+        {
+          "when": "1877.10",
+          "label": "出版",
+          "note": "西姆羅克在柏林出版總譜、分譜與四手聯彈鋼琴版。"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "這中間有一句話常被引用。據傳，布拉姆斯在 1870 年代初，對指揮家朋友赫爾曼・列維說過這樣一句話。"
+    },
+    {
+      "type": "quote",
+      "text": "我永遠不會寫交響曲！你不會懂我們這種人是什麼感覺：身後老是聽見這樣一個巨人（貝多芬）在邁步。",
+      "original": "Ich werde nie eine Symphonie komponieren! Du hast keinen Begriff davon, wie es unsereinem zu Mute ist, wenn er immer so einen Riesen (Beethoven) hinter sich marschieren hört",
+      "cite": "據傳布拉姆斯對指揮家赫爾曼・列維（Hermann Levi）所說，1870 年代初；照 Henle 版前言（Robert Pascall，德文原文，括號為前言所加）轉引，本文自譯；Styra Avins（2021）指出這句話的出處是 Kalbeck 的傳記，找不到其他證據"
+    },
+    {
+      "type": "p",
+      "text": "這句話要打折扣來聽。它出自 Max Kalbeck 寫的布拉姆斯傳記裡。學者 Styra Avins 2021 年的論文摘要說，找不到其他證據顯示布拉姆斯說過這句話，還認為 Kalbeck 有扭曲甚至捏造事實的證據。所以它只能當成一個據傳的故事。"
+    },
+    {
+      "type": "h",
+      "text": "首演只有 49 個人"
+    },
+    {
+      "type": "p",
+      "text": "1876 年 11 月 4 日，德國卡爾斯魯厄，宮廷樂團的第一場訂閱音樂會。指揮是布拉姆斯的長年朋友奧托・戴索夫。當時這個樂團的木管、銅管每個聲部都只用一個人，沒有加倍，弦樂共 30 人，演奏這首曲子的**總共 49 人**。據前言記錄，卡爾斯魯厄和曼海姆前兩場演出的長度是：第一樂章 14 分鐘、第二樂章 9 分鐘（那時還是改版前的）、第三樂章 4 分鐘、第四樂章 16 分鐘。"
+    },
+    {
+      "type": "p",
+      "text": "不尋常的是，布拉姆斯在總譜寫完之前，就先把首演日期訂下來了。Henle 版前言推測，他可能是在和華格納較勁的壓力下完成這首曲子的，因為華格納剛在拜魯特開了自己的劇院。",
+      "tag": "推論"
+    },
+    {
+      "type": "p",
+      "text": "那年 10 月，布拉姆斯寫信給戴索夫，暗示想在「有好朋友、好指揮、好樂團的小城」首演。據 Avins，戴索夫看了非常高興。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "photo",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/6/60/Brahms_Erste_Sinfonie_Urauffuehrung.jpg",
+      "width": 585,
+      "height": 425,
+      "alt": "一面長方形的淺色石牌，釘在石砌牆面上，樹影落在牌面上；牌面刻著德文，中間幾行字較大：「HIER WURDE AM 4. NOVEMBER 1876 DIE ERSTE SINFONIE VON JOHANNES BRAHMS URAUFGEFÜHRT」，上下各有較小的字。",
+      "caption": "卡爾斯魯厄 Kaiserstraße 90 銀行大樓外牆的紀念牌，2007 年拍攝。牌上寫：1813–1814 年 Friedrich Weinbrenner 在此蓋了博物館協會（Museumsgesellschaft）的建築；1876 年 11 月 4 日布拉姆斯的第一號交響曲在此首演；1918 年該建築被火燒毀，後來由這棟銀行大樓取代。",
+      "credit": "Klara Rosa（自己的作品，釋出為公版）；經 Wikimedia Commons 上傳",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Brahms_Erste_Sinfonie_Urauffuehrung.jpg",
+      "made": "2007"
+    },
+    {
+      "type": "p",
+      "text": "當年的音樂廳 1918 年燒毀了，原址現在是一棟銀行大樓，外牆有這麼一塊牌子。"
+    },
+    {
+      "type": "p",
+      "text": "首演之後，到 1877 年 1 月底，布拉姆斯自己又指揮了五場；3 月 8 日，小提琴家約阿希姆在劍橋指揮了英國首演；1881 年，波士頓交響樂團在創團第一季也演了它。"
+    },
+    {
+      "type": "h",
+      "text": "第二樂章被大改"
+    },
+    {
+      "type": "p",
+      "text": "首演時的第二樂章，跟你現在在唱片裡聽到的不一樣。原本是五個段落輪流出現的結構，1877 年 5 月，布拉姆斯為了出版把它大幅改寫，改成三段。同年 5 月 30 日，他把送印的總譜寄給柏林的出版商西姆羅克，10 月底出版，稿費要了 5000 塔勒。"
+    },
+    {
+      "type": "h",
+      "text": "貝多芬第十號"
+    },
+    {
+      "type": "p",
+      "text": "這首曲子有個外號，叫「貝多芬第十號」。常見的說法是指揮家漢斯・馮・畢羅取的，但各處講的時間不一樣，所以這裡只說有這個稱呼。"
+    },
+    {
+      "type": "p",
+      "text": "外號怎麼來的？終樂章的大旋律，常被拿來和貝多芬第九號交響曲終樂章的〈快樂頌〉旋律比較。據說有人問起，布拉姆斯回的大意是：連驢子都看得出來。據波士頓交響樂團的曲目解說，除了〈快樂頌〉的相似，貝多芬的影子還在 c 小調一路走到 C 大調的路線，以及節奏的衝勁和緊湊的動機結構。"
+    },
+    {
+      "type": "p",
+      "text": "布拉姆斯自己形容這首曲子「長，而且不太討人喜歡」。同一份解說還收了幾個人的評語：克拉拉覺得結尾音樂上有點平；列維覺得中間兩個樂章不太搭，但說終樂章大概是布拉姆斯在器樂上最了不起的東西；維也納樂評家漢斯立克則稱讚它技巧驚人，聽了馬上就能打動人。"
+    },
+    {
+      "type": "h",
+      "text": "按下播放之後"
+    },
+    {
+      "type": "p",
+      "text": "第一樂章一開始，是一段慢速的引子：**定音鼓**在低音一直敲著，像脈搏，上面弦樂一路往上爬，管樂往下走，三件事同時發生。定音鼓是一種銅鍋形、能調音的鼓，敲出來是低沉的「咚、咚」。這段引子是最後才加上去的，1862 年給克拉拉看的版本裡沒有它。"
+    },
+    {
+      "type": "p",
+      "text": "終樂章先是很慢、很暗的引子，然後法國號吹出一段 C 大調的長音旋律，就是 1868 年那張生日卡的變體。接著弦樂唱出寬廣的大旋律，那就是被拿去和〈快樂頌〉比的那一段。"
+    },
+    {
+      "type": "p",
+      "text": "社長如果要找一個版本，可以聽卡拉揚指揮柏林愛樂、Deutsche Grammophon 1978 年的錄音。全曲約 45 分鐘上下。"
+    },
+    {
+      "type": "music",
+      "composer": "布拉姆斯（Johannes Brahms）",
+      "work": "c 小調第一號交響曲，作品 68",
+      "work_original": "Symphony No. 1 in C minor, Op. 68",
+      "composed": "1862–1876",
+      "performers": "赫伯特・馮・卡拉揚（Herbert von Karajan）指揮 柏林愛樂（Berliner Philharmoniker）",
+      "recording": "Deutsche Grammophon，1978 年錄音",
+      "duration": "約 45 分鐘",
+      "movements": [
+        "I. Un poco sostenuto – Allegro – Meno allegro",
+        "II. Andante sostenuto",
+        "III. Un poco allegretto e grazioso",
+        "IV. Adagio – Più andante – Allegro non troppo, ma con brio – Più allegro"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Brahms Symphony No. 1 Karajan Berliner Philharmoniker 1978",
+        "artist_hint": "Karajan",
+        "track_filter": [
+          "Symphony No. 1",
+          "C minor"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Brahms, Symphony No. 1 in C minor op. 68, Urtext HN 9851：版前言（Preface，Robert Pascall，Nottingham，1997）",
+      "publisher": "G. Henle Verlag",
+      "date": "1997",
+      "url": "https://www.henle.de/media/97/5d/49/1690899702/9851-1690899702-sync.pdf",
+      "note": "德英法對照，讀了全部前言：1853 年〈Neue Bahnen〉、1862 年給克拉拉・舒曼與迪特里希看第一樂章、1868 年生日卡、與列維的那句話、1876 年 9–10 月完成、首演場地與編制、各樂章首演時長、第二樂章改版、出版與稿費、手稿下落；2026-12-14 查閱"
+    },
+    {
+      "title": "Brahms, Symphony No. 1 in C minor op. 68, Urtext HN 9851：版本說明（Bemerkungen／Comments）",
+      "publisher": "G. Henle Verlag",
+      "date": "2020",
+      "url": "https://www.henle.de/media/93/7a/91/1697725640/9851-1697725640-sync.pdf",
+      "note": "讀了「Zu den Quellen」與各項修訂：生日卡的館藏與日期（1868 年 9 月 12 日）、終樂章手稿結尾題字「Lichtenthal Sept: 76」、手稿館藏、第一版 1877 年 10 月、第 416–418 小節的擴充；2026-12-14 查閱"
+    },
+    {
+      "title": "Symphony No. 1 in C minor（曲目解說，Marc Mandel）",
+      "publisher": "Boston Symphony Orchestra",
+      "date": "未註明",
+      "url": "https://bso.org/works/symphony-no-1-in-c-minor",
+      "note": "讀了全頁：編制、完成月份與年齡、首批演出（紐約、波士頓）、布拉姆斯與克拉拉・舒曼、列維、比爾羅特、漢斯立克的評語、與〈快樂頌〉的相似；2026-12-14 查閱"
+    },
+    {
+      "title": "Symphony No. 1 (Brahms)",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._1_(Brahms)",
+      "note": "二手；讀了作曲背景、首演、畢羅「貝多芬第十」、與〈快樂頌〉的相似及布拉姆斯的回應、各樂章說明、編制；2026-12-14 查閱"
+    },
+    {
+      "title": "Brahms, Beethoven, and a reassessment of the famous footsteps（Styra Avins）",
+      "publisher": "Nineteenth-Century Music Review 18（特刊 2），第 269–282 頁",
+      "date": "2021-01-13",
+      "url": "https://www.cambridge.org/core/journals/nineteenth-century-music-review/article/brahms-beethoven-and-a-reassessment-of-the-famous-footsteps/43049CBAA530FA3FF0FB1167EB9D9AF5",
+      "note": "只讀到摘要：「巨人腳步」那句話的出處與可信度；2026-12-14 查閱"
+    },
+    {
+      "title": "Otto Dessoff",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Otto_Dessoff",
+      "note": "二手；讀了生平、到卡爾斯魯厄的經過、與布拉姆斯的交情、1876 年 10 月的暗示（轉引 Avins）；2026-12-14 查閱"
+    },
+    {
+      "title": "BRAHMS Symphonien 1 + 3 Karajan (1978)",
+      "publisher": "Deutsche Grammophon",
+      "date": "2012-07-02",
+      "url": "https://www.deutschegrammophon.com/en/catalogue/products/brahms-symphonien-1-3-karajan-1978-7466",
+      "note": "讀了錄音年份、樂團、指揮、發行資料；2026-12-14 查閱"
+    },
+    {
+      "title": "Symphony No. 1 in C minor, Op. 68（曲目解說，Orrin Howard）",
+      "publisher": "Hollywood Bowl／洛杉磯愛樂",
+      "date": "未註明",
+      "url": "https://www.hollywoodbowl.com/works/symphony-no-1-in-c-minor-op-68",
+      "note": "讀了全頁；只用於舒曼夫婦與布拉姆斯的關係；2026-12-14 查閱"
+    },
+    {
+      "title": "Brahms Symphony No. 1（Concert Notes，Olivia Chaikin）",
+      "publisher": "TŌN（Bard）",
+      "date": "2024-02-03",
+      "url": "https://ton.bard.edu/brahms-symphony-no-1",
+      "note": "讀了全頁；只用於布拉姆斯生於 1833 年、貝多芬過世六年後；2026-12-14 查閱"
+    },
+    {
+      "title": "Brahms' First Symphony: Walking in the Footsteps of a Giant（Timothy Judd）",
+      "publisher": "The Listeners' Club",
+      "date": "2017-05-08",
+      "url": "https://thelistenersclub.com/2017/05/08/brahms-first-symphony-walking-in-the-footsteps-of-a-giant/",
+      "note": "讀了全頁；只用於開頭定音鼓與終樂章法國號的聽感描述；2026-12-14 查閱"
+    }
+  ]
+}
