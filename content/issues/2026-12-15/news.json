@@ -1,0 +1,256 @@
+{
+  "column": "news",
+  "date": "2026-12-15",
+  "title": "普亭在 G20 說俄軍沒入侵烏克蘭，俄國證實三段假期停火",
+  "dek": "美國邁阿密的 G20 峰會上，普亭用視訊否認入侵，烏克蘭外長說那是謊話；同一天甘肅地震死亡增至 61 人。",
+  "brief": "普亭在 G20 峰會視訊發言，說俄軍不是入侵烏克蘭，烏克蘭外長說那是謊話，俄國防部也證實聖誕與新年共三段假期停火。甘肅會寧地震至少 61 人死亡，災區天寒下雪。以色列內閣一致通過成立國家調查委員會，要查哈瑪斯攻擊的失誤，前總理納坦雅胡說那是政治粉飾。",
+  "topic_key": "news:2026-12-15",
+  "form": "flow",
+  "voice": "wire",
+  "status": "update",
+  "updated_at": "2026-12-15T05:27:30+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "timeline",
+      "title": "接下來幾個日子",
+      "items": [
+        {
+          "when": "12.19",
+          "label": "花蓮縣長選舉無效之訴的法定遞狀期限"
+        },
+        {
+          "when": "12.24",
+          "label": "俄軍第一段假期停火開始（莫斯科時間 00:01）"
+        },
+        {
+          "when": "12.25",
+          "label": "游淑貞就任花蓮縣長"
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "text": "12 月 14 日最大的一件事在美國邁阿密：二十國集團（G20）峰會上，俄羅斯總統普亭用視訊發言，說俄軍不是入侵烏克蘭。"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "普亭對 G20 否認入侵烏克蘭",
+          "summary": "普亭 12 月 14 日在 G20 視訊發言，說俄軍不是入侵，是讓人民行使「自決權」；烏克蘭外長西比哈說這是荒謬連篇的謊話。俄國防部同日證實**三段假期停火**，12 月 24 日起，條件是烏克蘭也照做。",
+          "source": "中央社、半島電視台、法國 24 電視台",
+          "url": "https://www.cna.com.tw/news/aopl/202612150008.aspx",
+          "when": "12 月 14 日，美國邁阿密；停火 12 月 24 日起，莫斯科時間",
+          "place": [
+            "US",
+            "RU",
+            "UA"
+          ]
+        },
+        {
+          "headline": "甘肅會寧地震　61 人死亡",
+          "summary": "12 月 14 日清晨，甘肅會寧發生規模 5.8 地震，**至少 61 人死亡**、121 人受傷。甘肅地震局說震源淺，又正逢多數人還在睡。災區降雪，公視引預報說 16 日最低零下 15 度。",
+          "source": "中央社、半島電視台",
+          "url": "https://www.cna.com.tw/news/acn/202612140132.aspx",
+          "when": "12 月 14 日，中國甘肅",
+          "place": "CN"
+        },
+        {
+          "headline": "以色列通過 10 月 7 日調查",
+          "summary": "以色列內閣 12 月 14 日一致通過成立**國家調查委員會**，查 2023 年 10 月 7 日哈瑪斯攻擊的失誤。總理艾森科特說要負起責任；前總理納坦雅胡說這是結論早已預定的政治粉飾。",
+          "source": "半島電視台、中央社",
+          "url": "https://www.aljazeera.com/news/2026/12/14/israeli-cabinet-approves-state-inquiry-into-october-7-attack-failures",
+          "when": "12 月 14 日，以色列",
+          "place": "IL"
+        },
+        {
+          "headline": "伊朗稱打科威特空軍基地",
+          "summary": "伊朗革命衛隊 12 月 14 日說，用飛彈和無人機打了科威特的 **Ali Al Salem 空軍基地**，報復美方空襲。科威特外交部譴責，美方未評論。伊朗海軍另說 4 艘油輪在荷莫茲海峽觸雷起火，美軍 13 日說水雷已清除。",
+          "source": "半島電視台、中央社",
+          "url": "https://www.aljazeera.com/news/2026/12/14/why-has-iran-struck-kuwaits-airbase-again",
+          "when": "12 月 14 日，科威特與荷莫茲海峽",
+          "place": [
+            "IR",
+            "KW"
+          ]
+        },
+        {
+          "headline": "印度煤礦爆炸　受困人數上修",
+          "summary": "12 月 13 日晚，印度西孟加拉邦一座煤礦爆炸，初步判斷是甲烷積聚。受困人數半島電視台報 48 人，BBC 引邦首席部長說 58 人。一氧化碳太濃，救援隊下不去第 13 層。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/14/indias-latest-coal-tragedy-why-do-its-miners-keep-getting-trapped",
+          "when": "12 月 13 日起，印度",
+          "place": "IN"
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "花蓮驗票　游淑貞仍贏 238 票",
+          "summary": "花蓮地方法院 12 月 14 日公布重新計票結果，國民黨游淑貞贏無黨籍張峻 **238 票**，原本是 357 票。張峻陣營說會在 12 月 19 日前提選舉無效之訴；游淑貞陣營說會依法面對，她 12 月 25 日就任。",
+          "source": "中央社、公視",
+          "url": "https://www.cna.com.tw/news/aipl/202612140212.aspx",
+          "when": "12 月 14 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "教召改一年一次　部長研議補償",
+          "summary": "教召（後備軍人回營受訓）2027 年起改成每年一次、每次 14 天。國防部長顧立雄 12 月 14 日說會全面檢討、研議補償。國民黨立委徐巧芯問 7 天為何不行；民進黨團幹事長莊瑞雄說要專業評估。",
+          "source": "公視、中央社",
+          "url": "https://news.pts.org.tw/article/839918",
+          "when": "12 月 14 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "17、18 日雨增　20 日晚最冷",
+          "summary": "氣象署預報員說，今天基隆北海岸、大台北、東半部有短暫雨，17、18 日雨區擴大。19 日晚鋒面過後轉冷，20 日晚到 21 日清晨最冷，中部以北、宜花低溫約 13 至 15 度。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/ahel/202612140217.aspx",
+          "when": "12 月 14 日，台灣時間",
+          "place": "TW"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "普丁G20否認俄羅斯侵略　烏克蘭抨擊謊話連篇",
+      "publisher": "中央社",
+      "date": "2026-12-15",
+      "url": "https://www.cna.com.tw/news/aopl/202612150008.aspx",
+      "note": "W1：普亭視訊發言、西比哈回應"
+    },
+    {
+      "title": "Russia agrees additional holiday pause in hostilities against Ukraine",
+      "publisher": "半島電視台",
+      "date": "2026-12-14",
+      "url": "https://www.aljazeera.com/news/2026/12/14/russia-agrees-additional-holiday-pause-in-hostilities-against-ukraine",
+      "note": "W1：三段假期停火、新增 12 月 24 日"
+    },
+    {
+      "title": "Russia confirms three holiday ceasefires in Ukraine",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-14",
+      "url": "https://www.france24.com/en/europe/20261214-russia-pledges-three-holiday-ceasefires-in-ukraine",
+      "note": "W1：停火的確切起訖時刻（莫斯科時間）"
+    },
+    {
+      "title": "俄軍證實　耶誕與新年假期將在烏克蘭停火",
+      "publisher": "中央社",
+      "date": "2026-12-14",
+      "url": "https://www.cna.com.tw/news/aopl/202612140275.aspx",
+      "note": "W1：俄國防部原話"
+    },
+    {
+      "title": "甘肅會寧5.8規模地震　增至61人罹難121人受傷",
+      "publisher": "中央社",
+      "date": "2026-12-14",
+      "url": "https://www.cna.com.tw/news/acn/202612140132.aspx",
+      "note": "W2：死傷數字"
+    },
+    {
+      "title": "甘肅地震局：會寧地震規模5.8　破壞力大有3原因",
+      "publisher": "中央社",
+      "date": "2026-12-14",
+      "url": "https://www.cna.com.tw/news/acn/202612140285.aspx",
+      "note": "W2：三個原因"
+    },
+    {
+      "title": "中國甘肅規模5.8強震　已知61死、逾百人傷",
+      "publisher": "公視新聞",
+      "date": "2026-12-14",
+      "url": "https://news.pts.org.tw/article/840021",
+      "note": "W2：救援、安置、低溫、陸委會"
+    },
+    {
+      "title": "China earthquake kills at least 61: Why Gansu region is so vulnerable",
+      "publisher": "半島電視台",
+      "date": "2026-12-14",
+      "url": "https://www.aljazeera.com/news/2026/12/14/china-earthquake-kills-at-least-61-why-gansu-region-is-so-vulnerable",
+      "note": "W2：USGS 規模、歷史地震"
+    },
+    {
+      "title": "Israeli cabinet approves state inquiry into October 7 attack failures",
+      "publisher": "半島電視台",
+      "date": "2026-12-14",
+      "url": "https://www.aljazeera.com/news/2026/12/14/israeli-cabinet-approves-state-inquiry-into-october-7-attack-failures",
+      "note": "W3：內閣通過、Likud 說法"
+    },
+    {
+      "title": "以色列通過成立調查委員會 追查哈瑪斯恐攻維安疏失",
+      "publisher": "中央社",
+      "date": "2026-12-14",
+      "url": "https://www.cna.com.tw/news/aopl/202612140222.aspx",
+      "note": "W3：一致通過、艾森科特引文"
+    },
+    {
+      "title": "Why has Iran struck Kuwait's airbase again?",
+      "publisher": "半島電視台",
+      "date": "2026-12-14",
+      "url": "https://www.aljazeera.com/news/2026/12/14/why-has-iran-struck-kuwaits-airbase-again",
+      "note": "W4：科威特基地、荷莫茲、背景"
+    },
+    {
+      "title": "荷莫茲海峽東部4油輪起火　伊朗稱水雷所致",
+      "publisher": "中央社",
+      "date": "2026-12-14",
+      "url": "https://www.cna.com.tw/news/aopl/202612140265.aspx",
+      "note": "W4：4 艘油輪、伊朗海軍說法"
+    },
+    {
+      "title": "India's latest coal tragedy: Why do its miners keep getting trapped?",
+      "publisher": "半島電視台",
+      "date": "2026-12-14",
+      "url": "https://www.aljazeera.com/news/2026/12/14/indias-latest-coal-tragedy-why-do-its-miners-keep-getting-trapped",
+      "note": "W5：48 人受困、甲烷、一氧化碳"
+    },
+    {
+      "title": "花蓮地院公布重新計票結果　游淑貞勝張峻238票",
+      "publisher": "中央社",
+      "date": "2026-12-14",
+      "url": "https://www.cna.com.tw/news/aipl/202612140212.aspx",
+      "note": "T1：238 票、驗票經過"
+    },
+    {
+      "title": "花蓮縣長選舉重新計票結果出爐 無黨籍候選人張峻未能翻盤",
+      "publisher": "公視新聞",
+      "date": "2026-12-14",
+      "url": "https://news.pts.org.tw/article/840017",
+      "note": "T1：選舉無效之訴、25 日就任"
+    },
+    {
+      "title": "張峻指花蓮縣長選務4大違失　12/19前提選舉無效之訴",
+      "publisher": "中央社",
+      "date": "2026-12-13",
+      "url": "https://www.cna.com.tw/news/aipl/202612130100.aspx",
+      "note": "T1：四項指控"
+    },
+    {
+      "title": "教召明年起改1年1次、每次14天 國防部長顧立雄允研議補償機制",
+      "publisher": "公視新聞",
+      "date": "2026-12-14",
+      "url": "https://news.pts.org.tw/article/839918",
+      "note": "T2：新制、各方反應"
+    },
+    {
+      "title": "教召1年1次14天　顧立雄：研議補償機制",
+      "publisher": "中央社",
+      "date": "2026-12-14",
+      "url": "https://www.cna.com.tw/news/aipl/202612140043.aspx",
+      "note": "T2：顧立雄原話"
+    },
+    {
+      "title": "15日大台北地區、東半部有短暫雨　20日愈晚愈冷中部以北低溫探13度",
+      "publisher": "中央社",
+      "date": "2026-12-14",
+      "url": "https://www.cna.com.tw/news/ahel/202612140217.aspx",
+      "note": "T3：氣象署預報員黃恩鴻一週預報"
+    }
+  ]
+}
