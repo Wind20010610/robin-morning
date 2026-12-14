@@ -490,6 +490,26 @@ def validate_file(cfg, d, col, path, check_urls=False, used_images=None, used_to
     return errs, warns
 
 
+def motif_marks_ok(toks):
+    """The staff's marks in a motif (assets/puli.js), its tokens already well formed: each [ closed by a ] before the next
+    [ and none left open; a ~ only before the same note (letter, # or b, octave), never before a rest or at the end."""
+    def name(t):
+        return t.strip("[]").split(":")[0].rstrip("~")
+    inside = False
+    for i, t in enumerate(toks):
+        if t.startswith("["):
+            if inside:
+                return False
+            inside = True
+        if t.endswith("]"):
+            if not inside:
+                return False
+            inside = False
+        if t.rstrip("]").endswith("~") and (i + 1 == len(toks) or name(toks[i + 1]) != name(t)):
+            return False
+    return not inside
+
+
 def check_article(cfg, d, col, art, check_urls, used_images, used_topics, E, W):
     # A day's article and a reserve written at the same time can pick the same topic or picture. The day's article
     # stands; the reserve gives way (reserve.py lists it as needing a fix, and the reserve shift fixes those first).
@@ -809,8 +829,11 @@ def check_article(cfg, d, col, art, check_urls, used_images, used_topics, E, W):
         toks = mo.split() if isinstance(mo, str) else []
         if col != "music":
             E("motif 只有古典欄用")
-        elif not 4 <= len(toks) <= 16 or not all(re.fullmatch(r"(?:[A-G](?:#|b)?[1-7]|R)(?::\d+(?:\.\d+)?)?", t) for t in toks):
+        # the staff's optional [ ] (beamed together) and ~ (tied to the next): assets/puli.js
+        elif not 4 <= len(toks) <= 16 or not all(re.fullmatch(r"\[?(?:[A-G](?:#|b)?[1-7](?::\d+(?:\.\d+)?)?~?|R(?::\d+(?:\.\d+)?)?)\]?", t) for t in toks):
             E("motif 格式不對：4–16 個音，像 G4:1 G4:1 G4:1 Eb4:4（columns/music.md）")
+        elif not motif_marks_ok(toks):
+            E("motif 的記號不對：[ ] 要成對、不能套 [ ]；~ 後面要接同名同八度的音（assets/puli.js）")
     # spot (SCHEMA.md): the place a geography piece is about, one point per article, kept for the map room to come
     sp = art.get("spot")
     if sp is not None and col != "geography":

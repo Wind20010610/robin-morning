@@ -949,6 +949,16 @@ blockquote.orig-q cite::before { content: "— "; color: var(--gold-ink); }
 .body ul, .body ol { padding-left: 1.3em; margin: 0 0 1.2em; }
 .body li { margin: .25em 0; }
 .body li::marker { color: var(--gold); }
+/* 譜例會響 (the owner's pick of 2026-12-14, 甲「銅版譜」): the motif's line between two gold double rules, the music box at its
+   right turning wine while it plays (puli.js; app.js viewArticle). The whole block is the button. Its height is fixed
+   (on the element too), and it clears the drop cap's float, so the page is laid out once. */
+.puli { clear: both; display: flex; align-items: center; gap: 8px; height: 76px; box-sizing: border-box; margin: 6px 0 26px; padding: 9px 0;
+  border-top: 3px double var(--gold); border-bottom: 3px double var(--gold); color: var(--ink); cursor: pointer;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.puli:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.puli-staff { flex: 1 1 auto; min-width: 0; height: 46px; overflow: visible; }
+.puli-box { flex: 0 0 30px; width: 30px; height: 26px; color: var(--gold-ink); transition: color .2s; }
+.puli.playing .puli-box { color: var(--wine); }
 
 /* The small gold label over a block (fact box, timeline, table, figure, news, exercise, sources, next, take-away, pitch):
    one face everywhere; each block below keeps only its own spacing. */

@@ -45,6 +45,7 @@ import { tuckJiabao } from "./jiabao.js"; // 夾報
 import { spotsRead as worldSpots, mapsHtml as worldMapsHtml, wireMaps as wireWorldMaps, sheetOf as worldSheetOf } from "./rooms/kartenzimmer.js"; // 宮殿穿堂 三、1：地圖室 kartenzimmer 的掛毯近看（#/world 底下）
 import { enfiladeHtml, wireEnfilade, walk as efWalk, station as efStation, mounted as efMounted, rushHome as efRushHome, homeFrom as efHomeFrom } from "./enfilade.js"; // sample 丙 (宮殿穿堂)
 import { recordsCrateView, recordsSpreadView, recordsDeckView } from "./records.js"; // 宮殿穿堂 二、2：音樂廳三個子畫面（records.js 檔尾）
+import { puliHtml } from "./puli.js"; // 譜例會響：古典欄文章第一段後的一行譜
 import { vorzimmerLetters } from "./palace/vorzimmer.letters.js"; // 宮殿穿堂 二、5：前廳信插 #/saved/list（vorzimmer.letters.js）
 
 const S = { cfg: null, index: null, articles: new Map() };
@@ -1854,6 +1855,20 @@ async function viewArticle(date, column, my) {
   }
   const body = main.querySelector(".body");
   body.append(renderBody(a));
+  // 譜例會響 (the owner's pick of 2026-12-14): a music piece's motif as one engraved line after its first paragraph
+  // (puli.js), put in now at its fixed height — before the bird, the pencil lines and the search's hits are placed, so they
+  // measure the page as it stays; iPhone has no scroll anchoring. A tap plays it once on the music box, as 唱片櫃 does
+  // without Spotify (records.js playRecord, which ignores a tap while it still sounds).
+  const motif = column === "music" ? a.motif || me?.motif : "";
+  let puli = "";
+  try { if (motif) puli = puliHtml(motif); } catch { /* a motif the staff trips on: the article opens without its line */ }
+  if (puli) {
+    const p1 = [...body.children].find((n) => n.tagName === "P");
+    if (p1) p1.insertAdjacentHTML("afterend", puli); else body.insertAdjacentHTML("afterbegin", puli);
+    const box = body.querySelector(".puli");
+    box.addEventListener("click", () => playRecord(box, motif));
+    box.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playRecord(box, motif); } });
+  }
   // 連載: a chapter, a 卷 or the book closing with this installment is said at the foot of the text (the owner, 2026-11-07).
   const ende = serialEnde(a.serial);
   if (ende) body.insertAdjacentHTML("beforeend", `<p class="ende" role="note"><span>${esc(ende)}</span></p>`);

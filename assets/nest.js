@@ -947,15 +947,21 @@ export function chirp(kind) {
 // as that piece's opening — the column's `motif` (columns/music.md: notes like "G4:1 G4:1 G4:1 Eb4:4", beats after the
 // colon, R a rest) — whistled two octaves up, where a robin sings, each note with a little lift at its start. A song
 // with no motif (a piece read before the column wrote them, or 第幾首) is the bird's own warble as before.
-const NOTE = /^([A-G])(#|b)?(\d)(?::(\d+(?:\.\d+)?))?$|^R(?::(\d+(?:\.\d+)?))?$/;
+// The printed staff's two optional marks (puli.js, where the grammar is written down) are read past: [ ] round beamed
+// notes change nothing here, and a note marked ~ before the same pitch is sung as one note, its beats added.
+const NOTE = /^\[?(?:([A-G])(#|b)?(\d)(?::(\d+(?:\.\d+)?))?(~)?|R(?::(\d+(?:\.\d+)?))?)\]?$/;
 const STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 export function parseMotif(str) {
   const out = [];
+  let tied = ""; // the note just marked ~, as written
   for (const tok of String(str || "").trim().split(/\s+/).slice(0, 32)) {
     const m = tok.match(NOTE);
     if (!m) return null;
-    if (tok[0] === "R") out.push({ f: 0, b: Number(m[5] || 1) });
-    else out.push({ f: 440 * 2 ** ((12 * (Number(m[3]) + 1) + STEP[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) - 69) / 12), b: Number(m[4] || 1) });
+    if (!m[1]) { out.push({ f: 0, b: Number(m[6] || 1) }); tied = ""; continue; }
+    const name = m[1] + (m[2] || "") + m[3], b = Number(m[4] || 1);
+    if (tied === name) out[out.length - 1].b += b;
+    else out.push({ f: 440 * 2 ** ((12 * (Number(m[3]) + 1) + STEP[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) - 69) / 12), b });
+    tied = m[5] ? name : "";
   }
   return out.length ? out : null;
 }
