@@ -1,0 +1,15 @@
+{
+  "column": {
+    "finished_at": "2026-12-14T22:47:05+08:00",
+    "missing": [
+      "football",
+      "news",
+      "music",
+      "devotion",
+      "architecture",
+      "philosophy",
+      "geography"
+    ],
+    "note": "精簡：perio、list 文體（Harks 2015 ABPARO 試驗）"
+  }
+}
