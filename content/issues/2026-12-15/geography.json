@@ -1,0 +1,324 @@
+{
+  "column": "geography",
+  "date": "2026-12-15",
+  "title": "湖面小一半，水卻多一倍的湖",
+  "dek": "蘇必略湖是全世界湖面最大的淡水湖，裝水最多的卻是面積不到它一半的貝加爾湖。差在哪裡？差在湖底。",
+  "brief": "貝加爾湖在俄羅斯西伯利亞南部、蒙古北邊，湖面不到美加之間的蘇必略湖一半，裝的水卻是它的兩倍。原因在湖底：貝加爾湖底下是一道到今天還在拉開的裂谷，最深超過 1,600 公尺。蘇必略湖底下那道裂谷十一億年前就停了，後來是冰河把它挖開、融冰把它灌滿。",
+  "topic_key": "geography:extreme-asia-baikal",
+  "form": "compare",
+  "voice": "cartographer",
+  "spot": {
+    "name": "貝加爾湖",
+    "lat": 53.6167,
+    "lon": 108.1307,
+    "country": "RU"
+  },
+  "updated_at": "2026-12-15T01:51:41+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Baikal.A2001296.0420.250m-NASA.jpg/1280px-Baikal.A2001296.0420.250m-NASA.jpg",
+    "width": 1280,
+    "height": 1656,
+    "alt": "從太空往下看的衛星影像，直立的長方形畫面。右半邊一條深藍色、細長彎曲的湖，從右上斜斜彎到中下方，像一彎新月。湖的兩側是白色的積雪山脈，其餘的地面是褐色與暗綠色。湖的左下端有一條細細的深色河道往上（往北）伸出去，中途幾段變寬。畫面左上角有一片白雲，左下角還有另一座小一些的深藍色長湖。",
+    "caption": "2001 年 10 月 23 日，NASA 的 Terra 衛星拍下的貝加爾湖，上方是北。整座湖長 636 公里，比台灣南北還長一半多；兩岸是積雪的山，湖底是一道到今天還在拉開的裂谷。從湖西南端往北流出的細長水道是安加拉河，貝加爾湖唯一流出去的河。",
+    "credit": "Jacques Descloitres，MODIS Land Rapid Response Team，NASA／GSFC，Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Baikal.A2001296.0420.250m-NASA.jpg",
+    "made": "2001"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，先看兩個數字。**蘇必略湖**的湖面大約 82,100 平方公里，是全世界湖面最大的淡水湖。**貝加爾湖**的湖面大約 31,500 平方公里，還不到蘇必略湖的一半。可是要比裝了多少水，小的這一座贏，而且差不多多一倍。"
+    },
+    {
+      "type": "p",
+      "text": "貝加爾湖大約裝了 23,600 立方公里的水，蘇必略湖大約 12,100。美國政府研究地質的單位叫美國地質調查所，他們講得更乾脆：貝加爾湖一座湖的淡水，跟北美五大湖全部加起來一樣多。"
+    },
+    {
+      "type": "p",
+      "text": "它在亞洲，俄羅斯西伯利亞的南部，就在蒙古國界的北邊。從衛星圖上看，它是一彎細長的新月，長 636 公里，比台灣從北到南還長六成。湖面差不多是台灣的九成。西伯利亞鐵路就是繞著它的南端過去的。"
+    },
+    {
+      "type": "facts",
+      "title": "貝加爾湖",
+      "items": [
+        [
+          "位置",
+          "俄羅斯西伯利亞南部，蒙古國界以北（亞洲）"
+        ],
+        [
+          "湖面",
+          "約 31,500 平方公里，長 636 公里"
+        ],
+        [
+          "最深",
+          "1,642 公尺"
+        ],
+        [
+          "水量",
+          "約 23,600 立方公里，約占全球沒結冰淡水的五分之一"
+        ],
+        [
+          "年齡",
+          "約 2,500 萬年"
+        ],
+        [
+          "世界遺產",
+          "1996 年列入"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "拿來比的蘇必略湖在北美，是五大湖裡最大的一座，北岸是加拿大，西岸和南岸是美國。它的湖面大約是 2.3 個台灣。"
+    },
+    {
+      "type": "p",
+      "text": "一座比較大，一座裝得比較多。地圖上大家看的是湖面，水有多少，要看湖底。"
+    },
+    {
+      "type": "table",
+      "title": "貝加爾湖和蘇必略湖，並排看",
+      "head": [
+        "",
+        "貝加爾湖",
+        "蘇必略湖"
+      ],
+      "rows": [
+        [
+          "在哪裡",
+          "亞洲，俄羅斯西伯利亞南部",
+          "北美，美國與加拿大之間"
+        ],
+        [
+          "湖面面積",
+          "約 31,500 平方公里（台灣的近九成）",
+          "約 82,100 平方公里（約 2.3 個台灣）"
+        ],
+        [
+          "最深處",
+          "1,642 公尺",
+          "約 406 公尺"
+        ],
+        [
+          "水量",
+          "約 23,600 立方公里",
+          "約 12,100 立方公里"
+        ],
+        [
+          "湖底怎麼來的",
+          "還在拉開的裂谷",
+          "約 11 億年前停下的裂谷，後來被冰河挖過"
+        ],
+        [
+          "湖有多老",
+          "約 2,500 萬年",
+          "冰河退去後近一萬年"
+        ],
+        [
+          "湖水換一輪",
+          "約 400 年",
+          "191 年"
+        ],
+        [
+          "湖裡的生物",
+          "動物至少 2,640 種，約 56% 別處沒有；魚 61 種，39 種特有",
+          "原生魚類（含支流）70 多種"
+        ]
+      ],
+      "caption": "貝加爾湖：面積、長度、水量、水換一輪、物種數取自 IUCN 世界遺產展望 2025 年評估；最深處取自 Moore 等人 2009 年的論文（各來源 1,620 到 1,700 公尺不等）；年齡取自 USGS 與 Moore 等人。蘇必略湖：面積、最深、水量、水換一輪取自美國環保署（EPA），英制換算成公制；成因取自 USGS 與美國國家公園署；魚類取自五大湖漁業委員會 2003 年報告。台灣面積以本島加附屬島嶼 35,887 平方公里計（行政院《國情簡介》），倍數為本文自算。"
+    },
+    {
+      "type": "h",
+      "text": "一座比另一座深四倍"
+    },
+    {
+      "type": "p",
+      "text": "蘇必略湖最深大約 406 公尺。貝加爾湖最深是 1,642 公尺，是它的四倍，差不多有玉山的四成高。這個數字各家寫的不太一樣，最穩的講法是「超過 1,600 公尺」。"
+    },
+    {
+      "type": "p",
+      "text": "威斯康辛大學介紹五大湖的網頁很老實，剛說完蘇必略湖面積世界第一，下一句就補上：只有西伯利亞的貝加爾湖比它深，所以裝的水比它多。"
+    },
+    {
+      "type": "h",
+      "text": "兩道裂谷，一道還在拉"
+    },
+    {
+      "type": "p",
+      "text": "兩座湖底下，其實都是**裂谷**。裂谷就是地殼被往兩邊拉開，中間塌下去的一條長溝；一直拉下去，有可能裂成一片海。差別在於：貝加爾湖那一道到今天還在拉，蘇必略湖那一道十一億年前就停了。"
+    },
+    {
+      "type": "p",
+      "text": "貝加爾湖躺在貝加爾裂谷帶的正中間，這一帶到現在還有地震。湖水下面還壓著超過 7 公里厚的泥沙，整道裂谷的谷底可能深到 8 到 9 公里，大約兩個玉山那麼高。美國地質調查所的研究員 Deborah Hutchinson 打過一個比方：大陸怎麼分家、最後長成大西洋那樣的海洋，這個故事的第一章，就攤在這裡。"
+    },
+    {
+      "type": "p",
+      "text": "蘇必略湖底下那一道，叫中大陸裂谷。大約 11 億年前，北美大陸的中心開始被拉開，可是拉了一千五百萬到兩千萬年就停了。地殼沒有裂到變成海，只留下一個盆地。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Lake_Superior_%28MODIS_2019-08-01%29.jpg/1280px-Lake_Superior_%28MODIS_2019-08-01%29.jpg",
+      "width": 1280,
+      "height": 926,
+      "alt": "從太空往下看的衛星影像，橫的長方形畫面。中間一座很大的深藍近黑色湖泊，左邊尖細、往右越來越寬，像一顆斜躺的水滴；湖中偏上有一座細長的綠色島，湖的南岸有一根細長的半島伸進湖裡。四周是深綠色的森林地，散布著許多小湖。右下角有一大片白雲。",
+      "caption": "2019 年 7 月 30 日，NASA 的 Aqua 衛星拍下的蘇必略湖，上方是北。北岸是加拿大，南岸是美國。它的湖面是貝加爾湖的 2.6 倍，水量卻只有貝加爾湖的一半左右。這張和頭圖的比例尺不同，兩張圖裡的湖不能直接比大小。",
+      "credit": "MODIS Land Rapid Response Team，NASA／GSFC，Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lake_Superior_(MODIS_2019-08-01).jpg",
+      "made": "2019"
+    },
+    {
+      "type": "p",
+      "text": "接下來輪到冰河。過去 250 萬年，冰期一次又一次回來。那時蓋在北美北部的冰層厚達一英里，換算約 1.6 公里，把地面一遍一遍刮過去。冰化了，融水灌滿這個舊盆地，才有了蘇必略湖。五大湖要到大約 3,000 年前，才定成今天地圖上的形狀。"
+    },
+    {
+      "type": "p",
+      "text": "貝加爾湖剛好相反，湖底從來沒被大陸冰蓋刮過，這在高緯度的大湖裡是獨一份。泥沙一層一層原封不動留著，研究人員從湖底鑽出長條的泥柱，已經讀出過去 25 萬年的氣候變化。"
+    },
+    {
+      "type": "h",
+      "text": "一座很老，一座很年輕"
+    },
+    {
+      "type": "p",
+      "text": "貝加爾湖大約 2,500 萬年，是世界上最老的湖。蘇必略湖現在這一湖水，是冰河退去之後才有的，大約一萬年。"
+    },
+    {
+      "type": "p",
+      "text": "湖水換一輪也看得出差別。把湖裡的水全部換成新流進來的水，蘇必略湖要 191 年，貝加爾湖大約要 400 年。貝加爾湖只有一條河流出去，就是頭圖裡往北伸出去的安加拉河。"
+    },
+    {
+      "type": "p",
+      "text": "還有一件怪事。貝加爾湖這麼深，一路到最底下都有氧氣。這一點跟海洋一樣，在超過 800 公尺深的湖裡，只有它是這樣。所以最深的地方也有動物住。"
+    },
+    {
+      "type": "h",
+      "text": "湖裡住了誰"
+    },
+    {
+      "type": "p",
+      "text": "研究貝加爾湖的學者 Marianne Moore 和同事，在 2009 年的一篇論文裡說，這座湖的物種比世界上任何一座湖都多，一部分原因就是它很老、深處又有氧氣。湖裡至少有 2,640 種動物，大約 56% 只住在這裡、別處都找不到。魚有 61 種，39 種是別處沒有的。"
+    },
+    {
+      "type": "p",
+      "text": "最有名的是**貝加爾海豹**，全世界唯一只住在淡水裡的海豹。牠們在冰上生寶寶，小海豹躲在雪和冰圍成的洞裡避開掠食者。湖裡還有一種叫油魚的魚，開闊水域裡所有魚的總重量，九成五是牠們。到了夜裡，牠們從 300 到 1,600 公尺的深處，游到靠近水面的地方找東西吃。"
+    },
+    {
+      "type": "p",
+      "text": "蘇必略湖這邊，連同支流，原生的魚有 70 多種。牠們有將近一萬年可以演化。"
+    },
+    {
+      "type": "h",
+      "text": "冬天，還有人"
+    },
+    {
+      "type": "p",
+      "text": "貝加爾湖的冬天可以冷到攝氏零下 37 到 40 度，湖面每年結冰四到五個月。1996 年，它列入世界遺產。2006 年 3 月，有一條輸油管計畫要從離湖岸 800 公尺的地方經過，俄羅斯城市伊爾庫次克大約 5,000 人上街抗議。幾天之內，**普丁**宣布輸油管改道，繞到所有會流進這座湖的水都碰不到的範圍以外。"
+    },
+    {
+      "type": "p",
+      "text": "美國地質調查所說，貝加爾湖之於俄羅斯，就像大峽谷之於美國。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lake Baikal – A Touchstone for Global Change and Rift Studies（USGS Fact Sheet）",
+      "publisher": "U.S. Geological Survey（美國地質調查所）",
+      "date": "",
+      "url": "https://pubs.usgs.gov/fs/baikal/",
+      "note": "[S1] 2026-12-15 讀全頁（頁面未標日期）。23,000 km³ 與約 20% 地表淡水、與五大湖合計相當、超過 1,600 m 最深、也許超過 2,500 萬年、沉積物超過 7 km、裂谷谷底 8–9 km、最深的活躍裂谷之一、沉積物沒被大陸冰蓋刮過、全水體含氧、25 萬年氣候紀錄、1993 年冰上鑽探；Hutchinson 與 Colman 的引言；「貝加爾湖之於俄羅斯，就像大峽谷之於美國」。"
+    },
+    {
+      "title": "Lake Baikal – 2025 Conservation Outlook Assessment",
+      "publisher": "IUCN World Heritage Outlook（世界自然保護聯盟）",
+      "date": "2025-10-11",
+      "url": "https://worldheritageoutlook.iucn.org/explore-sites/wdpaid/124386",
+      "note": "[S2] 讀該頁 PDF 版全文。UNESCO 簡介（315 萬公頃、2,500 萬年、20% 未結冰淡水）、1996 年列入、1,638 m 與 1,620 m、23,600 km³、2,640 種動物約 56% 特有、1,000 種植物約 15% 特有、61 種魚 39 種特有、杜父魚 33 種、貝加爾海豹、裂谷湖位於仍活躍的貝加爾裂谷帶中央、沉積層約 7.5 km、Mats 的三階段、湖長 636 km、透明度 40 m、約 400 年換水。"
+    },
+    {
+      "title": "Climate Change and the World’s “Sacred Sea”—Lake Baikal, Siberia",
+      "publisher": "BioScience 59(5):405–417（Marianne V. Moore、Stephanie E. Hampton 等）",
+      "date": "2009-05",
+      "url": "https://s3.wp.wsu.edu/uploads/sites/95/2014/11/Moore_Baikal_BioScience2009.pdf",
+      "note": "[S3] doi:10.1525/bio.2009.59.5.8；讀華盛頓州立大學存放的全文 PDF。約 2,500 萬年、最深 1,642 m 且到底都有氧、20% 液態淡水相當於五大湖合計、物種數全球湖泊之最、全球唯一只住淡水的海豹、冬季 −37 到 −40°C、每年結冰四到五個月、安加拉河是唯一出口、色楞格河占地表流入一半以上、西伯利亞鐵路繞過南端、北緯 52–56 度、2006 年伊爾庫次克抗議輸油管、1996 年世界遺產。"
+    },
+    {
+      "title": "Lake Superior",
+      "publisher": "U.S. Environmental Protection Agency（美國環保署）",
+      "date": "2026-05-05",
+      "url": "https://www.epa.gov/greatlakes/lake-superior",
+      "note": "[S4] 2026-12-15 讀全頁。滯留時間 191 年、平均深度 483 ft、最深 1,332 ft、水量 2,900 立方英里（低水位時測）、水面 31,700 平方英里。換算：1 sq mi＝2.589988 km²、1 cu mi＝4.168182 km³、1 ft＝0.3048 m。"
+    },
+    {
+      "title": "The formation of the Great Lakes",
+      "publisher": "Wisconsin Sea Grant（威斯康辛大學海洋補助計畫）",
+      "date": "",
+      "url": "https://seagrant.wisc.edu/about/resources/the-formation-of-the-great-lakes/",
+      "note": "[S5] 2026-12-15 讀全頁（頁面未標日期）。五大湖是威斯康辛冰期冰河留下的、約 9,000 年前的杜魯斯湖、約 3,000 年前定形；蘇必略湖是面積最大的淡水湖、「只有西伯利亞的貝加爾湖因為更深而裝了更多水」、長 350 英里寬 160 英里、四周的省與州、191 年換水、東南角流入聖瑪麗河。"
+    },
+    {
+      "title": "Geology of Pictured Rocks National Lakeshore",
+      "publisher": "U.S. Geological Survey（美國地質調查所）",
+      "date": "",
+      "url": "https://www.usgs.gov/geology-and-ecology-of-national-parks/geology-pictured-rocks-national-lakeshore",
+      "note": "[S6] 2026-12-15 讀全頁。11 億年前北美大陸核心開始裂開形成中大陸裂谷；裂谷開始後約 1,500 萬到 2,000 萬年失敗，留下今天裝著蘇必略湖的盆地。"
+    },
+    {
+      "title": "Understanding the Mineral Resources of the Midcontinent Rift",
+      "publisher": "U.S. Geological Survey（美國地質調查所）",
+      "date": "2018-01-25",
+      "url": "https://www.usgs.gov/news/science-snippet/understanding-mineral-resources-midcontinent-rift",
+      "note": "[S7] 2026-12-15 讀全頁。裂谷約 11 億年前開始，在地殼完全裂開成新海洋之前結束；侵蝕與冰河作用讓裂谷岩石在蘇必略湖一帶露出。"
+    },
+    {
+      "title": "The Midcontinent Rift（Keweenaw National Historical Park）",
+      "publisher": "U.S. National Park Service（美國國家公園署）",
+      "date": "2023-01-21",
+      "url": "https://www.nps.gov/kewe/learn/nature/the-mid-continent-rift.htm",
+      "note": "[S12] 2026-12-15 讀全頁。約 11 億年前開始分裂、最長時超過 3,000 km；現在的地景大多是過去 250 萬年反覆冰期刮出來的。"
+    },
+    {
+      "title": "Lake Superior Geology",
+      "publisher": "U.S. National Park Service（美國國家公園署）",
+      "date": "2024-03-06",
+      "url": "https://www.nps.gov/articles/000/lake-superior-geology.htm",
+      "note": "[S12b] 2026-12-15 讀全頁。冰河在塑造蘇必略湖盆上扮演重要角色；融冰灌滿了後來成為蘇必略湖的盆地。"
+    },
+    {
+      "title": "Fish-community objectives for Lake Superior（Special Publication 03-01）",
+      "publisher": "Great Lakes Fishery Commission（五大湖漁業委員會；W.H. Horns 等）",
+      "date": "2003-03",
+      "url": "https://www.glfc.org/pubs/SpecialPubs/Sp03_1.pdf",
+      "note": "[S8] 讀第 10–11 頁「Prior to European Settlement」。冰河退去近一萬年間魚類群落在無明顯人為影響下演化；湖與支流的原生魚類超過 70 種。"
+    },
+    {
+      "title": "國情簡介：土地；地文",
+      "publisher": "行政院（資料來源：內政部等）",
+      "date": "2025-05-28",
+      "url": "https://www.ey.gov.tw/state/4447F4A951A1EC45/094b1d53-de8d-4393-bde6-ab092969cce4",
+      "note": "[S9] 土地頁：台灣本島南北縱長 394 公里、本島及 21 個附屬島嶼面積 35,887.1325 平方公里。[S9b] 地文頁（https://www.ey.gov.tw/state/4447F4A951A1EC45/52515c49-bcc0-45f5-bd5f-78c22c9d3f45，2025-05-28）：玉山主峰 3,952 公尺。日期為地文頁標示日期。"
+    },
+    {
+      "title": "Lake Baikal from space, the largest, oldest, and deepest lake",
+      "publisher": "U.S. Geological Survey Water Science School（美國地質調查所）",
+      "date": "1999-10-03",
+      "url": "https://www.usgs.gov/media/images/lake-baikal-space-largest-oldest-and-deepest-lake",
+      "note": "[S10] 圖片頁說明：湖在西伯利亞東南部、蒙古國界以北，彎曲將近 400 英里。只拿來交代位置。"
+    },
+    {
+      "title": "озеро Байкал（relation 555716）",
+      "publisher": "OpenStreetMap／Nominatim",
+      "date": "",
+      "url": "https://www.openstreetmap.org/relation/555716",
+      "note": "[S11] 只用於 spot：Nominatim 給的湖面代表點 53.6167, 108.1307，2026-12-15 反查落在俄羅斯伊爾庫次克州（country_code ru）。"
+    }
+  ]
+}
