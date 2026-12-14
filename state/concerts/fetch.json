@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "complete": true,
   "note": "",
   "incomplete_since": null,
@@ -150,7 +150,7 @@
     }
   },
   "program_asked": {
-    "zimerman-recital-2027": "2026-12-08"
+    "zimerman-recital-2027": "2026-12-15"
   },
   "recheck": {
     "sweep:newaspect:博赫丹盧茨小提琴": {
@@ -199,7 +199,7 @@
       "from": "補查 news",
       "urls": [],
       "seen": "2026-12-13",
-      "asked": "2026-12-08"
+      "asked": "2026-12-15"
     },
     "sweep:news:或有幸福結局來台": {
       "title": "《或有幸福結局》來台",
@@ -207,7 +207,7 @@
       "from": "補查 news",
       "urls": [],
       "seen": "2026-12-07",
-      "asked": "2026-12-08"
+      "asked": "2026-12-15"
     },
     "sweep:news:王羽佳5月訪台": {
       "title": "王羽佳 5 月訪台",
@@ -215,7 +215,7 @@
       "from": "補查 news",
       "urls": [],
       "seen": "2026-12-05",
-      "asked": "2026-12-08"
+      "asked": "2026-12-15"
     },
     "sweep:pbc:周善祥鋼琴獨奏會67": {
       "title": "周善祥鋼琴獨奏會 6/7",
@@ -246,8 +246,8 @@
     "opentix": {
       "ok": true,
       "note": "",
-      "new": 1,
-      "pages": 71,
+      "new": 9,
+      "pages": 77,
       "left": 0,
       "newest": "2026-12-09"
     },
@@ -257,17 +257,17 @@
       "read": {
         "ntch": {
           "ok": true,
-          "n": 131,
+          "n": 129,
           "note": ""
         },
         "wwy": {
           "ok": true,
-          "n": 115,
+          "n": 114,
           "note": ""
         },
         "ntt": {
           "ok": true,
-          "n": 37,
+          "n": 36,
           "note": ""
         },
         "bach": {
@@ -279,12 +279,6 @@
     }
   },
   "log": [
-    {
-      "date": "2026-12-01",
-      "feed": true,
-      "opentix": true,
-      "venues": true
-    },
     {
       "date": "2026-12-02",
       "feed": true,
@@ -359,6 +353,12 @@
     },
     {
       "date": "2026-12-14",
+      "feed": true,
+      "opentix": true,
+      "venues": true
+    },
+    {
+      "date": "2026-12-15",
       "feed": true,
       "opentix": true,
       "venues": true
