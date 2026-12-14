@@ -19,7 +19,7 @@ const IMAGE_HOSTS = new Set(["upload.wikimedia.org", "thumb.wikimedia.org", "til
 const SHELL = ["index.html", "assets/style.css", "assets/app.js", "assets/games.js", "assets/lessons.js", "assets/opening.js", "assets/util.js", "assets/blocks.js", "assets/stamps.js",
   "assets/feasts.js", "assets/advent.js", "assets/vespers.js", "assets/masthead.js", "assets/pitch.js", "assets/pull.js", "assets/spotify.js", "assets/speak.js", "assets/notify.js", "assets/motion.js",
   "assets/cat.js", "assets/marks.js", "assets/press.js", "assets/wetter.js", "assets/outdoor.js", "assets/outdoor-card.js", "assets/rainbag.js", "assets/almanac.js", "assets/market.js",
-  "assets/boerse.js", "assets/world.js", "assets/nest.js", "assets/jupiter.js", "assets/shelf.js", "assets/records.js", "assets/puli.js", "assets/cabinet.js", "assets/phono.js", "assets/medals.js",
+  "assets/boerse.js", "assets/world.js", "assets/nest.js", "assets/jupiter.js", "assets/shelf.js", "assets/records.js", "assets/puli.js", "assets/cabinet.js", "assets/phono.js", "assets/medals.js", "assets/radetzky.js", "assets/radetzky-art.js",
   "assets/prints.js", "assets/poems.js", "assets/museum.js", "assets/salon.js", "assets/cities.js", "assets/yueling.js", "assets/jiabao.js", "assets/jiabao-data.js", "assets/jiabao.css",
   "assets/robin.svg", "assets/world.svg", "assets/globe.json", "manifest.webmanifest", "assets/enfilade.js", "assets/palace/suite.js", "assets/palace/rooms.js", "assets/palace/walkgl.js",
   "assets/palace/subview.js", "assets/rooms/vorzimmer.js", "assets/rooms/vorzimmer.css", "assets/rooms/bibliothek.js", "assets/rooms/bibliothek.css", "assets/rooms/musikzimmer.js",
@@ -59,7 +59,8 @@ async function cacheFirst(req) {
   const c = await caches.open(CACHE);
   // A page answered in place of a script or a picture (a captive portal's 200 text/html) is not kept: it would stand
   // for that file until the next deploy (the postcard drawings and the month pictures, assets/yueling/, are fetched here
-  // on first use, not precached, and so are 夾報's pictures, assets/jb/; so are 每日一課's lesson files, assets/lessons-NN.js, half a megabyte in all, and 每日開局's assets/openings-data.js).
+  // on first use, not precached, and so are 夾報's pictures, assets/jb/; so are 每日一課's lesson files, assets/lessons-NN.js, half a megabyte in all, and 每日開局's assets/openings-data.js; 新年拍手's
+  // recording, assets/radetzky/, is fetched whole by radetzky.js on 01-01 and handed to the player as a blob, so no Range request comes here).
   const page = (r) => /text\/html/.test(r.headers.get("content-type") || "") && !/\.html(\?|$)/.test(req.url);
   // A lesson file (or the openings file) is kept under its whole URL (its ?v=, and the ?r= of a try after a failed one) and asked past the HTTP cache, so a copy from
   // another deploy never stands for it; the other shell files are matched without their query, as precached.

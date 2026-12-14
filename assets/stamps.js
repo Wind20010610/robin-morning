@@ -11,6 +11,7 @@
 import { esc, fmtDate, roman, ROBIN_PATHS, MON_DE, issueNr } from "./util.js";
 import { feastOf } from "./feasts.js";
 import { calm, tiltGrant, shine } from "./motion.js";
+import { rzMarked, rzPostmark } from "./radetzky.js"; // 新年拍手的小金戳（規格 12-14）
 
 // Which picture the day's stamp carries (the owner, 2026-11-08: 所有郵票要挑那期好看的照片，不要足球那類的): a painting
 // first, then an engraving, a portrait, a photograph — and never the sports, news and clinical columns, whose pictures
@@ -97,9 +98,11 @@ export function stampHtml(issue, { earned = false, open = false, href = null, i 
   // straight like the first issue's.
   const fest = erst || ms ? null : feastOf(date);
   const gala = erst || Boolean(fest);
+  // 新年拍手（radetzky.js）：那年整首拍完、指揮至少點過一次頭，元旦郵票的畫面右上多蓋一個小金戳 Radetzky <年>；郵票本身不變
+  const rz = earned && fest?.key === "newyear" && rzMarked(y);
   const h = hash(date), frame = gala ? 4 : h % 6, tint = erst ? 5 : fest ? 0 : (h >>> 8) % 5, tilt = gala || ms ? 0 : (((h >>> 16) % 5) - 2) * .6;
   const day = Number.isFinite(d) ? `${d}. ${roman(m)}.` : "", wd = date ? fmtDate(date, "de").split(",")[0] : "";
-  const label = [date && fmtDate(date, "short"), issue?.no && `第 ${issue.no} 期`, fest && `${fest.zh}紀念郵票`, ms && `${ms.zh}紀念郵票`, earned ? "已蓋郵票" : open ? "今天還沒讀完" : "錯過，留白"].filter(Boolean).join("・");
+  const label = [date && fmtDate(date, "short"), issue?.no && `第 ${issue.no} 期`, fest && `${fest.zh}紀念郵票`, ms && `${ms.zh}紀念郵票`, rz && `蓋了 Radetzky ${y} 金戳`, earned ? "已蓋郵票" : open ? "今天還沒讀完" : "錯過，留白"].filter(Boolean).join("・");
   const style = `--i:${i}${earned ? `;--tilt:${tilt}deg` : ""}${size > 0 ? `;width:${size}px` : ""}`;
   const tag = href ? `a href="${esc(href)}"` : `span role="img"`; // a role, or the span's aria-label is not read out
   let inner;
@@ -110,7 +113,7 @@ export function stampHtml(issue, { earned = false, open = false, href = null, i 
       : `<svg class="bird" viewBox="0 0 64 64" aria-hidden="true">${ROBIN_PATHS}</svg>`;
     const seal = ms ? `<span class="ms-seal" aria-hidden="true"><b>${ms.no}</b><i>Jubiläum</i></span>` : "";
     inner = `<span class="no">No. ${esc(issue?.no ?? "")}</span><span class="yr">${esc(Number.isFinite(y) ? y : "")}</span>
-      <span class="fr">${art}<svg class="bd" viewBox="0 0 ${W} ${H}" aria-hidden="true">${gala ? ERST_FRAME() : FRAMES[frame]()}</svg></span>${seal}
+      <span class="fr">${art}<svg class="bd" viewBox="0 0 ${W} ${H}" aria-hidden="true">${gala ? ERST_FRAME() : FRAMES[frame]()}</svg></span>${seal}${rz ? rzPostmark(y) : ""}
       <span class="name">${erst ? "Erstausgabe" : ms ? esc(ms.name) : fest ? esc(fest.name) : "Rotkehlchens Morgenblatt"}</span>
       <span class="foot"><i>${gala || ms ? "Rotkehlchens Morgenblatt" : esc(wd)}</i><b>${esc(day)}</b></span>${bird ? `<svg class="perch" viewBox="0 0 64 64" aria-hidden="true">${ROBIN_PATHS}</svg>` : ""}`;
   } else {

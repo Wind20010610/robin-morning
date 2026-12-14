@@ -48,6 +48,7 @@ import { enfiladeHtml, wireEnfilade, walk as efWalk, station as efStation, mount
 import { recordsCrateView, recordsSpreadView, recordsDeckView } from "./records.js"; // 宮殿穿堂 二、2：音樂廳三個子畫面（records.js 檔尾）
 import { puliHtml } from "./puli.js"; // 譜例會響：古典欄文章第一段後的一行譜
 import { vorzimmerLetters } from "./palace/vorzimmer.letters.js"; // 宮殿穿堂 二、5：前廳信插 #/saved/list（vorzimmer.letters.js）
+import { rzOn, rzDay, rzEntryHtml, openRadetzky, closeRadetzky } from "./radetzky.js"; // 新年拍手（規格 12-14）：01-01 出刊到隔天 07:30，紀念郵票卡下面
 
 const S = { cfg: null, index: null, articles: new Map() };
 const main = $("#main");
@@ -1082,7 +1083,7 @@ const nightHours = () => {
   const m = twNow().minutes; return m >= 21 * 60 || m < 5 * 60;
 };
 // 比賽日球衣 (masthead.js trikotOf) too: put on at 18:00 or the issue, the score struck, taken off at the issue — drawn afresh, as at 07:30.
-const frontKey = (issue) => JSON.stringify([twNow().date, Boolean(issue) && issueOpen(issue.date), issue || null, nightHours(), trikotOf(S.extra, Date.now(), publishMin())?.key || ""]);
+const frontKey = (issue) => JSON.stringify([twNow().date, Boolean(issue) && issueOpen(issue.date), issue || null, nightHours(), trikotOf(S.extra, Date.now(), publishMin())?.key || "", rzOn(twNow(), publishMin())]); // 新年拍手的入口在 07:30 出現、隔天 07:30 收起，也跟著重畫
 const frontState = () => [frontKey(publishedIssues()[0]), frontStatus()];
 // The masthead drawn at 11:59 holds until noon only. On the minute tick (refreshFront) what goes by the hour is put right
 // in place, none of it moving anything: the time word after the day (at 12:00 and 18:00), the window light (it only ever
@@ -1188,6 +1189,7 @@ function viewFront(dateParam, tick = false) {
     ${lateNote(issue.date)}
     ${yuelingHtml(issue.date)}
     ${festBox(issue)}
+    ${!dateParam && rzOn(twNow(), publishMin()) && issue.date === rzDay(twNow()) ? rzEntryHtml() : ""}
     ${vesper ? vesperHtml(vesper, vesperPlay) : ""}
     ${prayerBox(issue)}
     ${adventHtml(issue.date)}
@@ -1238,6 +1240,7 @@ function viewFront(dateParam, tick = false) {
   fillOpening(main); // 每日開局: only when no card is kept for this version (the first time, or the first front page after a deploy)
   fillWire();
   wireExtra(); // 號外: drawn above with the page; only its tap is wired here
+  main.querySelector(".wrap > .rz-entry")?.addEventListener("click", () => { const day = rzDay(twNow()); openRadetzky({ day, earned: () => digestDone().has(day) }); }); // 新年拍手: drawn above with the page (radetzky.js)
   fillBoerse(main, S.cfg?.nest?.api); // 市場行情 under the wires (assets/boerse.js): drawn already, from the kept figures or empty; filled in place
   const wx = fillWeather(); // also on every redraw of the front page (refreshFront at 07:30, a visibility replay), which redraws the box
   if (evening) letterForm(main.querySelector(".night-letter-slot"), true);
@@ -3408,6 +3411,7 @@ async function route(ev) {
   if ($("#sheet")?.open) $("#sheet").close(); // the contents sheet (or any other) does not outlive the page it was raised from
   if ($("#viewer")?.open) $("#viewer").close(); // nor a picture opened large (blocks.js openViewer): a step back left it standing over the page before
   closeOutdoor(); // nor the 出門前 card
+  closeRadetzky(); // nor 新年拍手 (radetzky.js), its music stopped with it
   candle(); // 平安夜燭光: lit or put out as the page is drawn
   document.title = S.cfg.title;
   const h = location.hash || "#/";
