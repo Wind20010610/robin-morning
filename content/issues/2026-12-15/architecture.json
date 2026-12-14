@@ -1,0 +1,285 @@
+{
+  "column": "architecture",
+  "date": "2026-12-15",
+  "title": "站了 427 年的石橋，被打進河裡又砌回來",
+  "dek": "一座 16 世紀的石橋被砲彈打進河裡，十一年後用 1,088 塊編了號的石頭，照原樣砌回來。",
+  "brief": "莫斯塔爾的舊橋在 1566 年前後建成，1993 年被砲擊掉進河裡，2004 年重開。重建時用同一個採石場的石頭，一共 1,088 塊，編號後用金屬夾件和熔鉛接合，裡面沒有混凝土。這篇照時間講它的建造、被打掉和重蓋，也交代後來海牙法庭怎麼判。",
+  "topic_key": "architecture:stari-most",
+  "name_zh": "莫斯塔爾舊橋",
+  "updated_at": "2026-12-15T01:46:15+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "timeline",
+  "voice": "walker",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Mostar_Stari_Most_BW_2024-10-01_12-58-38.jpg/1280px-Mostar_Stari_Most_BW_2024-10-01_12-58-38.jpg",
+    "width": 1280,
+    "height": 851,
+    "alt": "晴天下的一條碧綠河流，河邊有一座白灰色的石拱橋，橋的左半從綠樹後伸出，弧形的拱高高跨在水面上；橋的右端連著石砌的高牆和一座方形石塔，旁邊是一棟黃綠色的樓房，背後是灰色、幾乎沒有樹的山坡。河灘上聚著一群人，旁邊停了三艘橡皮艇。",
+    "caption": "莫斯塔爾舊橋（Stari Most）和內瑞特瓦河，2024 年 10 月 1 日拍攝，Commons 標示的日期。拱下方的河灘上聚著一群人和三艘橡皮艇。",
+    "credit": "Berthold Werner／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mostar_Stari_Most_BW_2024-10-01_12-58-38.jpg",
+    "made": "2024"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1993 年 11 月 9 日上午 10 點 16 分，一發砲彈打中莫斯塔爾的老橋，橋掉進河裡。當時 17 歲的 **Eldin Palata** 正拿著相機拍，把橋塌的那一刻拍了下來。他後來說：「從相機的觀景窗看出去，什麼都是黑白的。」"
+    },
+    {
+      "type": "p",
+      "text": "這座橋叫 **Stari Most**，意思就是「老橋」。它在波士尼亞與赫塞哥維納南部的城市莫斯塔爾，跨在內瑞特瓦河上。它是單拱橋，也就是一個拱撐起整座橋，河中間沒有橋墩。16 世紀的時候，那一帶屬於鄂圖曼帝國，一個以今天土耳其為中心的穆斯林大帝國。1993 年它被打掉，2004 年又照原樣蓋了回來。"
+    },
+    {
+      "type": "p",
+      "text": "先看頭圖。一個白灰色的拱高高跨在碧綠的河上，左半邊從樹後伸出來。右邊橋頭連著石砌的高牆和一座方形的石塔。橋兩頭各有一座塔，當地人叫它們「看橋的人」。橋身是空心的，兩頭直接立在兩岸的岩壁上。"
+    },
+    {
+      "type": "timeline",
+      "title": "莫斯塔爾舊橋：從動工到重開",
+      "items": [
+        {
+          "when": "1557 年",
+          "label": "蘇萊曼大帝下令建橋",
+          "note": "設計施工的是錫南的學生 Mimar Hayruddin；之前河上是一座用鐵鏈吊著的木橋"
+        },
+        {
+          "when": "1566 年",
+          "label": "完工",
+          "note": "橋上銘文記的是伊斯蘭曆 974 年，約 1566 到 1567 年；約九年"
+        },
+        {
+          "when": "1968 年",
+          "label": "正式的跳水比賽開辦",
+          "note": "本地年輕人從橋上跳進內瑞特瓦河的做法更早，比賽之後每年夏天舉行"
+        },
+        {
+          "when": "1993.11.8–9",
+          "label": "砲擊，橋掉進河裡",
+          "note": "11 月 8 日一輛戰車朝橋打了約 50 發；9 日上午 10 點 16 分一發擊中，橋塌了"
+        },
+        {
+          "when": "1993.12.30",
+          "label": "臨時橋啟用",
+          "note": "西班牙工兵三天搭成"
+        },
+        {
+          "when": "2001.6.7",
+          "label": "開工重建",
+          "note": "UNESCO 在 1998 年 10 月成立專家委員會；撈殘石、拆臨時橋、用同一座採石場的石頭照舊工法砌"
+        },
+        {
+          "when": "2003.8",
+          "label": "拱心石吊放就位",
+          "note": "全橋用了 1,088 塊石頭，金屬夾件與熔鉛接合"
+        },
+        {
+          "when": "2004.7.23",
+          "label": "重新開放",
+          "note": "煙火、〈歡樂頌〉、九名跳水者持火把入河；造價約 1,550 萬美元"
+        },
+        {
+          "when": "2005 年",
+          "label": "列入世界遺產",
+          "note": "名稱是「莫斯塔爾舊城古橋區」"
+        },
+        {
+          "when": "2017.11.29",
+          "label": "海牙上訴庭推翻一審",
+          "note": "認定橋是軍事目標，毀橋不算「沒有軍事必要的任意破壞」"
+        }
+      ],
+      "caption": "依 Wikipedia、AramcoWorld、RFE/RL、JusticeInfo 與愛爾蘭時報整理；各來源的橋長、橋高與跳水高度數字不一，本圖不列。"
+    },
+    {
+      "type": "h",
+      "text": "1557 到 1566：一座牢一點的橋"
+    },
+    {
+      "type": "p",
+      "text": "1557 年，鄂圖曼的蘇丹（皇帝）蘇萊曼大帝下令在這裡蓋一座石橋。設計施工的是 Mimar Hayruddin。錫南是鄂圖曼最有名的建築師，主持過許多清真寺，Hayruddin 是他的學生。"
+    },
+    {
+      "type": "p",
+      "text": "在這之前，河上是一座木橋，用鐵鏈吊著。鄂圖曼的地理學家 Katip Çelebi 寫它「是木頭做的，用鐵鏈吊著」，搖得很厲害，過橋的人會怕。這句是別人轉引的。當時莫斯塔爾的經濟和行政地位在上升，需要一座更牢的橋。"
+    },
+    {
+      "type": "p",
+      "text": "工程約九年。橋上的銘文記的完工年是伊斯蘭曆 974 年，換成西曆大約是 1566 到 1567 年，所以記成約 1566 年。"
+    },
+    {
+      "type": "p",
+      "text": "灰漿有個傳說：原橋的灰漿摻了蛋白和馬毛。考古調查沒有辦法證實。戰時有目擊者說橋在「流血」，其實那是防水用的紅色灰漿，被砲彈打了以後滲了出來。"
+    },
+    {
+      "type": "h",
+      "text": "1968：從橋上跳進河裡"
+    },
+    {
+      "type": "p",
+      "text": "本地年輕人從橋上跳進冰冷的河水，比 1968 年早得多。1968 年開始有正式的跳水比賽，之後每年夏天，七月底舉行。2015 年起，Red Bull 懸崖跳水世界系列賽把這座橋列為一站。"
+    },
+    {
+      "type": "h",
+      "text": "1993：五十發加一發"
+    },
+    {
+      "type": "p",
+      "text": "1990 年代南斯拉夫解體，波士尼亞在 1992 到 1995 年打了一場內戰。莫斯塔爾住著穆斯林（波士尼亞克人）和天主教的克羅埃西亞人，戰爭裡兩邊在這座城裡互打。波士尼亞政府軍把橋當成補給線，另一邊，波士尼亞境內克羅埃西亞人的武裝 HVO，就砲擊它。"
+    },
+    {
+      "type": "p",
+      "text": "橋被打之前，橋身包了輪胎、蓋了木板，想擋住迫擊砲和戰車砲。沒擋住。1993 年 11 月 8 日，一輛戰車朝橋打了五十發上下，山頭上的克羅埃西亞士兵在歡呼。隔天上午 10 點 16 分，又一發砲彈打中，橋掉進內瑞特瓦河。本地記者 Zlatko Serdarević 算過，它站了 **427 年**。"
+    },
+    {
+      "type": "p",
+      "text": "同年 12 月 30 日，隨聯合國保護部隊駐紮的西班牙軍事工兵三天搭好一座臨時橋。"
+    },
+    {
+      "type": "h",
+      "text": "1998 到 2003：1,088 塊石頭"
+    },
+    {
+      "type": "p",
+      "text": "UNESCO（聯合國教科文組織，管世界遺產名單）在 1998 年 10 月成立國際專家委員會，方針是盡可能照原樣，用同樣的技術和材料。"
+    },
+    {
+      "type": "p",
+      "text": "城裡還在被砲轟的 1990 年代初，莫斯塔爾的建築師 Amir Pašić 就從國外發起了一個叫「Mostar 2004」的計畫。RFE/RL 的報導說，他 1993 年就發出請帖，請大家 2004 年來參加橋的重開典禮，聽的人笑他。"
+    },
+    {
+      "type": "p",
+      "text": "匈牙利陸軍工兵先把殘石從河底撈上來，多數損毀太重，不能再用。西班牙陸軍工兵拆掉臨時橋。領頭重蓋的是土耳其公司 Er-Bu，用鄂圖曼的工法。2001 年 6 月 7 日開工。"
+    },
+    {
+      "type": "p",
+      "text": "新石頭從當地採，是同一個採石場、同一種叫 tenelija 的細粒石灰岩，和當年蓋原橋的石頭同源。機器先把石頭切到離最終尺寸差約 5 公分，剩下的由工匠用手修到位。粗活交給機器，最後那 5 公分留給手。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Bosnia%2C_Mostar%2C_old_bridge_2.JPG/1280px-Bosnia%2C_Mostar%2C_old_bridge_2.JPG",
+      "width": 1280,
+      "height": 960,
+      "alt": "河谷裡的施工現場：一座鋼桁架的臨時人行橋橫過畫面中段，橋上有幾個人在走；後方是藍色鋼柱和腳手架撐起的拱形施工架，右上方立著一台黃色塔式起重機，右側橋頭殘存一座石塔，外面圍著鷹架；河水碧綠，岸上的山坡長滿綠樹。",
+      "caption": "重建中的舊橋，2003 年 6 月 10 日拍攝（Commons 依相機 Exif 資料標示）。前景是臨時鋼橋，後方藍色鋼架撐著正在砌的拱，右上是起重機。",
+      "credit": "Donar Reiskoffer／Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bosnia,_Mostar,_old_bridge_2.JPG",
+      "made": "2003"
+    },
+    {
+      "type": "p",
+      "text": "看這張 2003 年 6 月的照片。前景是臨時的鋼橋，後面藍色的鋼架撐著一個拱形的施工架，石頭砌完才拆。右上角是起重機，右邊橋頭的石塔外面圍著鷹架。"
+    },
+    {
+      "type": "p",
+      "text": "石塊一共 **1,088 塊**，每塊編號、排好，用金屬夾件和熔鉛接起來。砌的時候石頭先泡過水，接縫處要用類似吹風機的設備預熱，免得熔鉛碰到濕氣冒出蒸氣。重建團隊的 Tihomir Rozić 說，裡面沒有混凝土。灰漿的每一項決定，都要經過 UNESCO 專家批准，會議常開到凌晨。"
+    },
+    {
+      "type": "p",
+      "text": "最後放進去的是拱頂的**拱心石**，2003 年 8 月吊上去就位。新切的石灰岩是白的，時間久了會轉成灰色。"
+    },
+    {
+      "type": "h",
+      "text": "2004 年 7 月 23 日：重新開放"
+    },
+    {
+      "type": "p",
+      "text": "橋重新開放那天，典禮上放煙火、奏貝多芬的〈歡樂頌〉，九名跳水者手持火把跳進河裡。超過 2,000 人到場，兩岸的合唱團和銅管樂隊都來了。造價約 1,550 萬美元。"
+    },
+    {
+      "type": "p",
+      "text": "Pašić 在典禮上說：「典禮進行到一半，一切都很順利的時候，我才能放鬆。」重建時在場的人說，這座橋被當成和解的象徵。"
+    },
+    {
+      "type": "h",
+      "text": "之後：登錄與法庭"
+    },
+    {
+      "type": "p",
+      "text": "2005 年，「莫斯塔爾舊城古橋區」列入世界遺產。毀橋的事後來也上了法庭。海牙的前南斯拉夫問題國際刑事法庭（ICTY）審了戰時的指揮官，毀橋是其中一項罪名。2013 年一審認為，橋是軍事目標，但毀橋「與取得的軍事利益不成比例」，構成戰爭罪和危害人類罪。"
+    },
+    {
+      "type": "p",
+      "text": "2017 年 11 月 29 日，上訴庭推翻了一審。上訴庭認定橋是軍事目標，毀橋帶來「明確的軍事利益」，不能算「沒有軍事必要的任意破壞」。法官 Fausto Pocar 提出不同意見。"
+    },
+    {
+      "type": "facts",
+      "title": "莫斯塔爾舊橋（Stari Most）",
+      "items": [
+        [
+          "所在",
+          "波士尼亞與赫塞哥維納，莫斯塔爾，內瑞特瓦河（Neretva）上"
+        ],
+        [
+          "年代",
+          "1557 年動工，約 1566 年完工；1993 年被砲擊塌毀，2004 年重建重開"
+        ],
+        [
+          "設計者",
+          "Mimar Hayruddin（錫南的學生）；奉蘇萊曼大帝之命"
+        ],
+        [
+          "形式",
+          "單孔石拱橋，白色石灰岩"
+        ],
+        [
+          "世界遺產",
+          "2005 年登錄「莫斯塔爾舊城古橋區」"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Stari Most",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Stari_Most",
+      "note": "2026-12-14 讀前約 10 萬字元（之後為參考文獻）。用到：1557 動工、Hayruddin、1566 完工、原木橋、1993 毀橋、臨時橋、2001–2004 重建、2005 登錄、跳水比賽 1968。"
+    },
+    {
+      "title": "The Bridge of Meanings",
+      "publisher": "AramcoWorld",
+      "date": "2024-09-01",
+      "url": "https://www.aramcoworld.com/articles/2024/september-october/the-bridge-of-meanings",
+      "note": "2026-12-14 讀全文。用到：1,088 塊石頭、金屬夾件與熔鉛、石匠、機器切到差約 5 公分、灰漿由 UNESCO 專家批准、Pašić 與 Mostar 2004、殘石多數損毀。"
+    },
+    {
+      "title": "Over Troubled Water: The Fall And Rise Of Mostar's Bridge",
+      "publisher": "Radio Free Europe/Radio Liberty",
+      "date": "",
+      "url": "https://www.rferl.org/a/mostar-bridge-30-years-destroyed-restored/32677921.html",
+      "note": "2026-12-14 讀全文。用到：1993 年 11 月 8–9 日砲擊與 10 點 16 分塌橋、Palata 拍攝、包輪胎與木板、拱心石 2003 年 8 月、重開與造價、Pašić 的話。"
+    },
+    {
+      "title": "Was the destruction of Old Mostar bridge a war crime?",
+      "publisher": "JusticeInfo.net",
+      "date": "",
+      "url": "https://www.justiceinfo.net/en/35714-was-the-destruction-of-old-mostar-bridge-a-war-crime.html",
+      "note": "2026-12-14 讀全文。用到：ICTY 2013 一審與 2017-11-29 上訴庭對毀橋的認定。"
+    },
+    {
+      "title": "Mostar's 'Old Bridge' gets spectacular reopening",
+      "publisher": "The Irish Times",
+      "date": "",
+      "url": "https://www.irishtimes.com/news/mostar-s-old-bridge-gets-spectacular-reopening-1.985774",
+      "note": "2026-12-14 讀全文。用到：2004-07-23 重開典禮的內容；新石與舊石來源。"
+    },
+    {
+      "title": "Mostar: the Old One, twenty years later",
+      "publisher": "Osservatorio Balcani e Caucaso Transeuropa",
+      "date": "",
+      "url": "https://www.balcanicaucaso.org/en/cp_article/mostar-the-old-one-twenty-years-later/",
+      "note": "2026-12-14 讀全文。用到：Mukoša 採石場、tenelija 石材、兩座塔的名稱。"
+    }
+  ]
+}
