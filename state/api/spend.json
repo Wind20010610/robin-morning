@@ -714,6 +714,12 @@
    "shift": "concerts",
    "usd": 0.599,
    "status": "success"
+  },
+  {
+   "at": "2026-12-14T16:01+08:00",
+   "shift": "serial",
+   "usd": 0.06,
+   "status": "success"
   }
  ]
 }
