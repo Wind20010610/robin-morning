@@ -1392,9 +1392,9 @@ a.kicker:hover { text-decoration: underline; text-decoration-color: var(--gold-s
 /* At night a paper-2 block gets a dark-gold hairline along its top edge, the way a card catches the lamp. :where() keeps
    the ancestor out of the specificity, so .finish.done's own frame still wins. */
 @media (prefers-color-scheme: dark) {
-  :where(:root:not([data-theme="light"])) :is(.status, .prayer-box, .advent, .finish, .music, .scripture, .paper-card, .gig-key, .takeaway, .random .card) { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gold) 35%, transparent); }
+  :where(:root:not([data-theme="light"])) :is(.status, .prayer-box, .vp-card, .advent, .finish, .music, .scripture, .paper-card, .gig-key, .takeaway, .random .card) { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gold) 35%, transparent); }
 }
-:where(:root[data-theme="dark"]) :is(.status, .prayer-box, .advent, .finish, .music, .scripture, .paper-card, .gig-key, .takeaway, .random .card) { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gold) 35%, transparent); }
+:where(:root[data-theme="dark"]) :is(.status, .prayer-box, .vp-card, .advent, .finish, .music, .scripture, .paper-card, .gig-key, .takeaway, .random .card) { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--gold) 35%, transparent); }
 @media print {
   .nav, .dock, .topbar, .resume, .share, .next, .related, .toc { display: none !important; }
   body { padding: 0; background: #fff; color: #000; }
@@ -1897,6 +1897,41 @@ button.chip { cursor: pointer; font-family: var(--sans); }
 .prayer-box .verses sup:first-child { margin-left: 0; }
 .prayer-box .verses cite { display: block; margin-top: 4px; font-family: var(--sans); font-style: normal; font-size: 11.5px; letter-spacing: .1em; color: var(--gold-ink); }
 .prayer-box .prayer { margin: 4px 14px 14px; font-size: 16px; color: var(--ink); }
+
+/* ——— 主日晚禱 (vespers.js): Sunday 18:00–24:00, above 今日禱告 — a card of the prayer box's family with one line of a
+   Bach chorale on a grand staff. Its height is fixed (the head line's box, the score's 336 × 102 frame): drawn with the
+   page, it never changes the page's height. Played, each note turns gold at its moment (--t), brightest as it sounds;
+   only the notes' colour moves, and the bell's opacity. Drawn as played (.done): all gold, the bell there. ——— */
+.vp-card { --vp-lit: var(--foil); margin: 18px 0 0; padding: 9px 12px 3px; border: 1px solid var(--rule); background: var(--paper-2); }
+.vp-head { display: flex; align-items: baseline; gap: 8px; height: 20px; line-height: 20px; white-space: nowrap; overflow: hidden; font-family: var(--sans); }
+.vp-head .lbl { flex: none; font-size: 13px; font-weight: 600; letter-spacing: .16em; color: var(--ink); }
+.vp-head .t { flex: none; font-family: var(--serif); font-size: 14px; letter-spacing: .04em; color: var(--ink); }
+.vp-head .de { margin-left: auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-family: var(--latin); font-style: italic; font-size: 13.5px; color: var(--gold-ink); }
+.vp-score { display: block; width: 100%; height: auto; aspect-ratio: 336 / 102; margin-top: 2px; overflow: visible; }
+.vp-sl { fill: none; stroke: var(--ink); stroke-width: .5; opacity: .6; }
+.vp-bar { stroke: var(--ink); stroke-width: .65; opacity: .8; }
+.vp-bar.fin { stroke-width: 1.9; }
+.vp-brace { fill: var(--ink); opacity: .75; }
+.vp-clef { fill: var(--ink); stroke: var(--ink); }
+.vp-clef circle { stroke: none; }
+.vp-led { stroke: var(--ink); stroke-width: .55; opacity: .8; }
+.vp-key .vp-ac { fill: none; stroke: var(--ink); stroke-width: .55; }
+.vp-key .vp-acf { fill: var(--ink); }
+.vp-n { color: var(--ink); }
+.vp-n :is(.vp-hd, .vp-fl, .vp-dot, .vp-tie, .vp-bm, .vp-fer, .vp-acf) { fill: currentColor; }
+.vp-n .vp-st { fill: none; stroke: currentColor; stroke-width: .75; }
+.vp-n .vp-ac { fill: none; stroke: currentColor; stroke-width: .55; }
+.vp-card.done .vp-n { color: var(--gold); }
+.vp-card.go .vp-n { animation: vp-gild .9s ease-out var(--t) both; }
+@keyframes vp-gild { 0% { color: var(--ink); } 10% { color: var(--vp-lit); } 100% { color: var(--gold); } }
+.vp-bell { opacity: 0; }
+.vp-bell .b { fill: var(--gold-soft); stroke: var(--gold); stroke-width: 1.1; stroke-linejoin: round; }
+.vp-bell .h { fill: none; stroke: var(--gold); stroke-width: .7; stroke-linecap: round; }
+.vp-bell .rim { stroke: var(--gold); stroke-width: 1.3; stroke-linecap: round; }
+.vp-bell .cl, .vp-bell .top { fill: var(--gold); }
+.vp-card.done .vp-bell { opacity: 1; }
+.vp-card.go .vp-bell { animation: vp-bell 1.4s ease-out var(--t) both; }
+@keyframes vp-bell { 0% { opacity: 0; } 30%, 100% { opacity: 1; } }
 
 /* ——— 降臨節月曆 (advent.js): 1–24 December, under 今日禱告 — a card of the prayer box's family, one row of 40 px
    shut (the door, the name, the four candles); opened, the day's piece with the music card's own type ——— */

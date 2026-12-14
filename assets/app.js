@@ -19,6 +19,7 @@ import { stampHtml, milestoneOf, keepsakeOf, stampsAlbumHtml, wireStampsAlbum, s
 import { feastOf, churchSeason } from "./feasts.js";
 import { redDay, weekendDay, dayPart, topFit, carryOf, carried, goldOf, moonPhase, moonSvg, windowSun, lightWindow, creaseHtml, paperAge, tintPaper, paperTone, trikotOf, trikotHtml } from "./masthead.js";
 import { adventHtml, wireAdvent } from "./advent.js";
+import { vesperOf, vesperHtml, playVesper, holdVesper } from "./vespers.js"; // 主日晚禱
 import { yuelingHtml } from "./yueling.js";
 import { napCat } from "./cat.js"; // 報上的貓
 // 百靈誌首頁的小黃銅觀測鏡（三、10，bailing/lens.js）：不靜態 import（lens.js 不見了首頁照開，主線 12-08）。這裡同步畫固定大小的鏡位
@@ -1122,7 +1123,22 @@ async function keptCards(date, column) {
 }
 
 // ——— Views ———
-function viewFront(dateParam) {
+// 主日晚禱 (vespers.js): whether its card is on the front page is settled only when the page is drawn from scratch —
+// opened, back from the background, back from an article or another page, 下拉更新. A redraw by the clock (refreshFront,
+// `tick`) keeps what was drawn: the card does not come in at 18:00 nor go at midnight under the reader (the iPhone keeps
+// no scroll anchor); kept past midnight, it goes with that issue, when the next one comes out at 07:30.
+// `vesperOpen`: this draw is the app being opened — the first page at start, or the front page on coming back from the
+// background (the spec settled 2026-12-14: once each time the app is opened, not on coming back from an article; what
+// counts as opened is the paper's own reading) — and the card plays; any other draw shows it as played.
+let vesperShown = null, vesperOpen = false;
+// The front page's place kept by route(), put back on coming back from an article: when the card came or went since
+// the page was last drawn (18:00 or midnight passed meanwhile), the place below the card's top moves by the card.
+function vesperPlace(h, place, before) {
+  const now = vesperShown, c = now || before;
+  if (h !== "#/" || place == null || Boolean(before) === Boolean(now) || !Number.isFinite(c.h) || place <= c.top) return place;
+  return Math.max(0, place + (now ? c.h : -c.h));
+}
+function viewFront(dateParam, tick = false) {
   // A redraw in place (refreshFront, 下拉更新) does not pass through route(): take down the last draw's
   // seal watcher and ring first, or each redraw leaves one more watcher behind (audit c1).
   cleanup(); cleanup = () => {};
@@ -1160,6 +1176,9 @@ function viewFront(dateParam) {
     && arts.some((a) => !["watch", "serial"].includes(col(a.column, issue.date).group)); // not spent on a morning whose paper has not come yet (only the serial written ahead)
   if (fresh) store.set("opened", [...store.get("opened", []), issue.date].slice(-60));
   const evening = !dateParam && nightHours() && Boolean(letterYard()); // 晚上寫信: the folded letter at the top
+  const vesper = dateParam ? null : tick ? (vesperShown?.date === issue.date ? vesperShown.key : null) : vesperOf(twNow());
+  const vesperPlay = Boolean(vesper) && vesperOpen && Boolean(vesperOf(twNow())); // kept past midnight, it is not played again
+  if (!dateParam) { vesperShown = vesper ? { date: issue.date, key: vesper } : null; vesperOpen = false; }
   const erst = Number(issue.no) === 1; // 創刊號: its own contents page and gold hairlines (inhaltBox, style.css .erst-issue)
   main.innerHTML = `${masthead(issue, fresh, !dateParam, todays(issue) ? ferienLine(twNow().date) : "")}
   <div class="wrap${erst ? " erst-issue" : ""}">
@@ -1169,6 +1188,7 @@ function viewFront(dateParam) {
     ${lateNote(issue.date)}
     ${yuelingHtml(issue.date)}
     ${festBox(issue)}
+    ${vesper ? vesperHtml(vesper, vesperPlay) : ""}
     ${prayerBox(issue)}
     ${adventHtml(issue.date)}
     ${erst ? inhaltBox(issue, arts) : ""}
@@ -1209,6 +1229,11 @@ function viewFront(dateParam) {
   wireDigest(issue);
   if (!dateParam) import("./bailing/lens.js").then((m) => m.wireLens(main)).catch(() => {}); // 百靈誌小觀測鏡：鏡位換成活的；載不到就留著上次的鏡子
   wireAdvent(main); // 降臨節月曆 (advent.js): 1–24 December, drawn above with the page, under 今日禱告
+  if (vesper) { // 主日晚禱: where the card stands and how far it pushes the page down (route() keeps a place by it)
+    const c = main.querySelector(".wrap > .vp-card"), r = c?.getBoundingClientRect(), nr = c?.nextElementSibling?.getBoundingClientRect();
+    if (r && nr) Object.assign(vesperShown, { top: r.top + scrollY, h: nr.top - r.top });
+    if (vesperPlay) playVesper(c);
+  }
   fillReveal();
   fillOpening(main); // 每日開局: only when no card is kept for this version (the first time, or the first front page after a deploy)
   fillWire();
@@ -3410,6 +3435,7 @@ async function route(ev) {
   if (tapped) places.delete(h);
   if (tapped && h.startsWith("#/archive")) { archiveQ = ""; archiveKept = null; } // the tab starts 往期 clean, its search too
   const place = !detail && !tapped && (back || backTo === h) ? places.get(h) : undefined;
+  const vesperBefore = vesperShown; // 主日晚禱: the card as the front page was last drawn (vesperPlace)
   const active = tabOf(detail && fromList ? fromList : h);
   $("#nav").innerHTML = NAV.map(([href, label, icon]) => `<a href="${href}" ${href === active ? 'aria-current="page"' : ""}${(href === "#/serial" && serialUnread()) || (href === "#/saved" && sonder() && nestUnseen()) ? ' class="ear"' : ""}>${ICON[icon]}<span>${label}</span></a>`).join("");
   $(".nav .in")?.style.setProperty("--i", NAV.findIndex(([href]) => href === active));
@@ -3452,7 +3478,7 @@ async function route(ev) {
       console.warn("view failed", h, e);
       if (my === routeSeq) { main.innerHTML = `<div class="wrap">${errorCard({ text: "這一頁印壞了，請再試一次；還是不行的話，先回到今日。", offline: false })}</div>`; main.querySelector("[data-retry]").onclick = () => route(); }
     }
-    if (my === routeSeq && !lensZ) window.scrollTo(0, place ?? landTop ?? 0);
+    if (my === routeSeq && !lensZ) window.scrollTo(0, vesperPlace(h, place, vesperBefore) ?? landTop ?? 0);
     landTop = null;
   };
   if (rm?.run) await rm.run(draw); else if (morph) await transition(draw, morph); else await draw();
@@ -3605,7 +3631,9 @@ async function boot() {
   const onFly = scrollFlyer();
   // (No nest() here: it parses the whole yard out of storage, and this runs at every scroll event of every page; flyBy asks for the yard itself, on the rare scroll that lets a bird out.)
   window.addEventListener("scroll", () => { if (sonder() && !/^#\/(nest|saved)/.test(location.hash || "")) onFly(); }, { passive: true });
+  vesperOpen = true; // 主日晚禱: the app opened (reload or cold start), if it opens on the front page
   try { await route(); } catch (e) { console.warn("route failed", e); }
+  vesperOpen = false;
   runAutoAdd();
   // While the front page stays open: keep the countdown and the day change current, flip to the new issue at 07:30,
   // and pick up late articles. Nothing changed: leave the page alone. Only the countdown moved: rewrite that line
@@ -3629,7 +3657,7 @@ async function boot() {
       // and the opened strip stays on 足球 if that is what it showed (only closing it goes back to 外電), before the place
       // below is put back, so the redraw does not move the page on the iPhone
       const fbView = main.querySelector(".wrap > .wire .tk[open]") ? main.querySelector(".wrap > .wire").dataset.view : "";
-      enteredFront = false; viewFront();
+      enteredFront = false; viewFront(undefined, true);
       for (const cls of opened) { const d = [...main.querySelectorAll("details")].find((x) => x.className === cls); if (d) d.open = true; }
       const wire = fbView ? main.querySelector(".wrap > .wire") : null; // "" && … would be "", and ""?.querySelector throws
       if (wire?.querySelector(".tk").open) { wire.dataset.view = fbView; drawWire(wire, lastWire); }
@@ -3686,7 +3714,7 @@ async function boot() {
   // iOS keeps a home-screen app's page alive in the background, so opening it again shows the page as it was left;
   // back on the front page after a while, still near the top, it is drawn afresh so the masthead and the cards play again.
   document.addEventListener("visibilitychange", async () => {
-    if (document.hidden) { hiddenAt = Date.now(); dropBag(); tellBailing(S.cfg?.nest?.api, S.index?.push); return; } // a rain bag left unopened is not there when the reader comes back (rainbag.js)
+    if (document.hidden) { hiddenAt = Date.now(); dropBag(); holdVesper(main); tellBailing(S.cfg?.nest?.api, S.index?.push); return; } // a rain bag left unopened is not there when the reader comes back (rainbag.js)
     agePaper();
     clearNotices();
     const replay = hiddenAt && Date.now() - hiddenAt > 30 * 1000 && (location.hash || "#/") === "#/" && scrollY < 400 && !typing();
@@ -3707,8 +3735,16 @@ async function boot() {
     // plate, its light it paints itself on coming back (enfilade.js), and drawn again it let go of its pictures on the GPU and cut
     // a walk under way short.)
     const yard = hiddenAt && Date.now() - hiddenAt > 10 * 60 * 1000 && (location.hash === "#/nest" || (location.hash === "#/saved" && sonder() && nest() && !efMounted())) && !typing();
+    // 主日晚禱: back in front on the front page is the app opened — the card plays, drawn afresh or, where nothing is
+    // drawn again, in place (holdVesper put it back to ink as the app went away)
+    vesperOpen = (location.hash || "#/") === "#/";
     if (yard) { const y = scrollY; route().then(() => window.scrollTo(0, y)); }
-    else if (replay && (location.hash || "#/") === "#/" && scrollY < 400 && !typing()) route(); else { refreshFront(); feteHint(); } // route() draws the front page through drawRoute, which asks feteHint itself
+    else if (replay && (location.hash || "#/") === "#/" && scrollY < 400 && !typing()) route().then(() => { vesperOpen = false; }); // route() draws the front page through drawRoute, which asks feteHint itself
+    else {
+      refreshFront(); feteHint();
+      if (vesperOpen) { const c = main.querySelector(".wrap > .vp-card"); if (vesperOf(twNow())) playVesper(c); else c?.classList.add("done"); } // past midnight: as played, not again
+      vesperOpen = false;
+    }
     if (stale) runAutoAdd();
     tellBailing(S.cfg?.nest?.api, S.index?.push); // a new day, or slots gone by: today's 百靈誌 notices again (notify.js)
   });
