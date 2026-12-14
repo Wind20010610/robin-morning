@@ -20,6 +20,7 @@ import { feastOf, churchSeason } from "./feasts.js";
 import { redDay, weekendDay, dayPart, topFit, carryOf, carried, goldOf, moonPhase, moonSvg, windowSun, lightWindow, creaseHtml, paperAge, tintPaper, paperTone, trikotOf, trikotHtml } from "./masthead.js";
 import { adventHtml, wireAdvent } from "./advent.js";
 import { vesperOf, vesperHtml, playVesper, holdVesper } from "./vespers.js"; // 主日晚禱
+import { wachsHtml, wireWachs, closeWachs } from "./wachs.js"; // 跨年倒蠟
 import { yuelingHtml } from "./yueling.js";
 import { napCat } from "./cat.js"; // 報上的貓
 // 百靈誌首頁的小黃銅觀測鏡（三、10，bailing/lens.js）：不靜態 import（lens.js 不見了首頁照開，主線 12-08）。這裡同步畫固定大小的鏡位
@@ -1192,6 +1193,7 @@ function viewFront(dateParam, tick = false) {
     ${!dateParam && rzOn(twNow(), publishMin()) && issue.date === rzDay(twNow()) ? rzEntryHtml() : ""}
     ${vesper ? vesperHtml(vesper, vesperPlay) : ""}
     ${prayerBox(issue)}
+    ${dateParam ? "" : wachsHtml(issue)}
     ${adventHtml(issue.date)}
     ${erst ? inhaltBox(issue, arts) : ""}
     ${weatherBox(issue)}
@@ -1231,6 +1233,7 @@ function viewFront(dateParam, tick = false) {
   wireDigest(issue);
   if (!dateParam) import("./bailing/lens.js").then((m) => m.wireLens(main)).catch(() => {}); // 百靈誌小觀測鏡：鏡位換成活的；載不到就留著上次的鏡子
   wireAdvent(main); // 降臨節月曆 (advent.js): 1–24 December, drawn above with the page, under 今日禱告
+  wireWachs(main, isPreview()); // 跨年倒蠟 (wachs.js): the 12-31 paper on the front page, drawn above with the page, under 今日禱告
   if (vesper) { // 主日晚禱: where the card stands and how far it pushes the page down (route() keeps a place by it)
     const c = main.querySelector(".wrap > .vp-card"), r = c?.getBoundingClientRect(), nr = c?.nextElementSibling?.getBoundingClientRect();
     if (r && nr) Object.assign(vesperShown, { top: r.top + scrollY, h: nr.top - r.top });
@@ -3412,6 +3415,7 @@ async function route(ev) {
   if ($("#viewer")?.open) $("#viewer").close(); // nor a picture opened large (blocks.js openViewer): a step back left it standing over the page before
   closeOutdoor(); // nor the 出門前 card
   closeRadetzky(); // nor 新年拍手 (radetzky.js), its music stopped with it
+  closeWachs(); // nor the 跨年倒蠟 page
   candle(); // 平安夜燭光: lit or put out as the page is drawn
   document.title = S.cfg.title;
   const h = location.hash || "#/";

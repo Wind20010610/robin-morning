@@ -1982,6 +1982,117 @@ button.chip { cursor: pointer; font-family: var(--sans); }
 .advent .inside .orig { font-family: var(--latin); font-style: italic; font-size: 16px; color: var(--ink-2); line-height: 1.4; }
 .advent .inside p { margin: 8px 0 12px; font-size: 15.5px; line-height: 1.8; color: var(--ink-2); }
 
+/* ——— 跨年倒蠟 (wachs.js): the 12-31 paper, under 今日禱告 — the card at a fixed 96 px before and after the pour; the
+   page over the front page (a <dialog>: only transform and opacity move, each part a layer of its own); the result; and
+   the oval on the 12-31 stamp (stamps.js stampHtml). The engravings draw in the gold on the paper, both themes alike ——— */
+.wx-svg { --wx-line: var(--gold); --wx-paper: var(--paper-2); display: block; overflow: visible; }
+.wx-svg .wx-s { stroke: var(--wx-line); }
+.wx-svg .wx-p { fill: var(--wx-paper); }
+.wx-svg .wx-ps { fill: none; stroke: var(--wx-paper); }
+.wx-svg .wx-o { fill: var(--wx-paper); stroke: var(--wx-line); stroke-width: 1.7px; stroke-linejoin: round; }
+.wx-svg .wx-d { fill: none; stroke: var(--wx-line); stroke-width: 1.1px; stroke-linecap: round; stroke-linejoin: round; }
+.wx-svg .wx-e { fill: var(--wx-line); }
+.wx-svg .wx-h { stroke: var(--wx-line); stroke-width: .9px; opacity: .5; }
+.wx-svg .wx-h2 { stroke: var(--wx-line); stroke-width: .9px; opacity: .9; }
+/* the card: a ruled frame of the prayer box's family, the picture, three lines that never wrap */
+.wx-entry { display: flex; align-items: center; gap: 10px; box-sizing: border-box; width: 100%; height: 96px; margin: 14px 0 0; padding: 0 12px 0 6px; overflow: hidden;
+  border: 1px solid var(--gold); border-radius: 0; background: var(--paper-2); box-shadow: inset 0 0 0 3px var(--paper-2), inset 0 0 0 3.6px var(--rule);
+  color: var(--ink); font: inherit; text-align: left; cursor: pointer; -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
+.wx-entry .wx-vig, .wx-entry .wx-got { position: relative; flex: none; width: 88px; height: 67px; }
+.wx-got .wx-oval { width: 100%; height: 100%; }
+.wx-got .wx-gs { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -24px 0 0 -23px; }
+.wx-got .wx-gs .wx-o { stroke-width: 3.4px; }
+.wx-got .wx-gs .wx-d { stroke-width: 2.6px; }
+.wx-tx { display: flex; flex: 1; flex-direction: column; min-width: 0; line-height: 1.35; }
+.wx-tx > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wx-tx .k { font-family: var(--latin); font-size: 11.5px; font-weight: 600; letter-spacing: .16em; color: var(--gold-ink); }
+.wx-tx .h { margin-top: 2px; font-family: var(--serif); font-size: 16.5px; font-weight: 600; letter-spacing: .05em; color: var(--ink); }
+.wx-tx .s { margin-top: 3px; font-family: var(--sans); font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+.wx-tx .s i { font-family: var(--latin); font-size: 14px; letter-spacing: .02em; color: var(--gold-ink); }
+.wx-entry .ar { flex: none; margin-left: auto; padding-left: 4px; font-size: 24px; line-height: 1; color: var(--gold-ink); }
+/* the page */
+dialog.wx-dlg { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: var(--paper-2); color: var(--ink);
+  overscroll-behavior: contain; touch-action: none; transition: opacity .2s ease-in; }
+dialog.wx-dlg[open] { display: flex; flex-direction: column; animation: wx-fade .3s ease-out backwards; }
+dialog.wx-dlg::backdrop { background: var(--paper-2); }
+dialog.wx-dlg.out { opacity: 0; }
+.wx-top { display: flex; flex: none; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 12px 4px; font-family: var(--sans); }
+.wx-top .x { width: 64px; height: 40px; padding: 0 8px; border: 0; background: none; font: inherit; font-size: 14px; letter-spacing: .1em; color: var(--gold-ink); text-align: left; cursor: pointer; }
+.wx-top .t { flex: 1; text-align: center; font-family: var(--latin); font-size: 15px; font-weight: 600; letter-spacing: .18em; color: var(--gold-ink); }
+.wx-top .n { width: 64px; padding-right: 8px; text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.wx-fold { position: relative; flex: 1; min-height: 0; }
+.wx-body { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: calc(28px + env(safe-area-inset-bottom)); transition: opacity .5s; }
+.wx-stage { position: relative; flex: none; width: min(calc(100% - 40px), calc((100dvh - 260px) * .8227)); aspect-ratio: 362 / 440; margin: 0 auto; }
+.wx-ly, .wx-spoon { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wx-caps { flex: none; text-align: center; transition: opacity .25s; }
+.wx-caps.swap { opacity: 0; }
+.wx-cap { margin: 20px 20px 0; font-family: var(--serif); font-size: 18px; line-height: 1.6; letter-spacing: .08em; }
+.wx-sub { margin: 4px 20px 0; font-family: var(--latin); font-style: italic; font-size: 15px; line-height: 1.4; color: var(--muted); }
+/* the scene by its step (data-st: melt → ready → pour → set → done) */
+.wx-melt, .wx-stream, .wx-drops, .wx-ring, .wx-wax, .wx-steam, .wx-heat { opacity: 0; }
+.wx-candle, .wx-flame, .wx-glow { transition: opacity .7s; }
+.wx-dlg:not([data-st="melt"]) :is(.wx-candle, .wx-flame, .wx-glow), .wx-dlg:not([data-st="melt"]) .wx-solid { opacity: 0; }
+.wx-flame { transform-origin: 19.34% 83.64%; }
+[data-st="melt"] .wx-flame { animation: wx-flick .45s ease-in-out infinite alternate; }
+[data-st="melt"] .wx-glow { animation: wx-glow 1.1s ease-in-out infinite alternate; }
+[data-st="melt"] .wx-heat { animation: wx-heat 1.5s ease-out .6s infinite; }
+[data-st="melt"] .wx-solid { animation: wx-out 2.6s .6s ease-in forwards; }
+[data-st="melt"] .wx-melt { animation: wx-in 2.6s .6s ease-in forwards; }
+[data-st="ready"] .wx-melt { opacity: 1; }
+[data-st="pour"] .wx-melt { transition: opacity .9s .35s; }
+.wx-spoon { transform-origin: 20.44% 71.82%; transition: transform 1s cubic-bezier(.45, 0, .2, 1), opacity .7s; }
+[data-st="ready"] .wx-spoon { transform: translate(38.674%, -37.727%) rotate(-8deg); }
+.wx-dlg.drag .wx-spoon { transition: none; }
+[data-st="pour"] .wx-spoon { transform: translate(38.674%, -37.727%) rotate(-34deg); transition-duration: .3s; }
+:is([data-st="set"], [data-st="done"]) .wx-spoon { transform: translate(38.674%, -46%) rotate(-14deg); opacity: 0; transition-duration: .9s; }
+.wx-stream { transform-origin: 52.76% 37.73%; }
+[data-st="pour"] .wx-stream { animation: wx-pour 1.4s .25s ease-out both; }
+.wx-drops, .wx-ring { transform-origin: 53.59% 58.64%; }
+[data-st="pour"] .wx-drops { animation: wx-pop .9s .5s ease-out both; }
+:is([data-st="pour"], [data-st="set"]) .wx-ring { animation: wx-ring 1.8s ease-out .45s infinite; }
+:is([data-st="pour"], [data-st="set"]) .wx-ring.r2 { animation-delay: 1.05s; }
+:is([data-st="pour"], [data-st="set"]) .wx-ring.r3 { animation-delay: 1.65s; }
+.wx-wax { transform-origin: 54.14% 56.82%; transform: scale(.8); transition: opacity 1.2s ease-out, transform 1.4s cubic-bezier(.2, .8, .2, 1); }
+:is([data-st="set"], [data-st="done"]) .wx-wax { opacity: 1; transform: none; }
+[data-st="set"] .wx-steam { animation: wx-steam 2.4s ease-out .5s infinite; }
+[data-st="set"] .wx-steam.s2 { animation-delay: 1.1s; }
+[data-st="set"] .wx-steam.s3 { animation-delay: 1.7s; }
+[data-st="done"] .wx-body { opacity: 0; pointer-events: none; }
+@keyframes wx-fade { from { opacity: 0; } }
+@keyframes wx-flick { from { transform: scale(.96, .9); } to { transform: scale(1.03, 1.07); } }
+@keyframes wx-glow { from { opacity: .3; } to { opacity: 1; } }
+@keyframes wx-heat { 0% { opacity: 0; transform: translateY(1%); } 35% { opacity: .9; } 100% { opacity: 0; transform: translateY(-3.5%); } }
+@keyframes wx-out { to { opacity: 0; } }
+@keyframes wx-in { to { opacity: 1; } }
+@keyframes wx-pour { 0% { opacity: 1; transform: scaleY(0); } 20% { transform: scaleY(1); } 72% { opacity: 1; } 100% { opacity: 0; transform: scaleY(1); } }
+@keyframes wx-pop { 0% { opacity: 0; transform: scale(.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.15); } }
+@keyframes wx-ring { 0% { opacity: .95; transform: scale(.16); } 100% { opacity: 0; transform: scale(1.18); } }
+@keyframes wx-steam { 0% { opacity: 0; transform: translateY(2%); } 30% { opacity: .85; } 100% { opacity: 0; transform: translateY(-6%); } }
+/* what it became */
+.wx-res { position: absolute; inset: 0; overflow-y: auto; padding: 0 30px calc(30px + env(safe-area-inset-bottom)); text-align: center; touch-action: pan-y;
+  opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .7s .3s, transform .9s .3s cubic-bezier(.2, .8, .2, 1); }
+[data-st="done"] .wx-res { opacity: 1; transform: none; pointer-events: auto; }
+.wx-kick { margin: 14px 0 0; font-family: var(--latin); font-style: italic; font-size: 16px; line-height: 1.4; color: var(--gold-ink); }
+.wx-art { width: 100%; height: auto; margin: 12px 0 4px; }
+.wx-name { margin: 0; font-weight: 400; }
+.wx-name .de { display: block; font-family: var(--latin); font-size: 23px; font-weight: 600; line-height: 1.3; letter-spacing: .12em; font-variant: small-caps; color: var(--gold-ink); }
+.wx-name .zh { display: block; margin-top: 2px; padding-left: .3em; font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.5; letter-spacing: .3em; color: var(--ink); }
+.wx-read { margin: 12px 0 0; font-family: var(--latin); font-style: italic; font-size: 18px; line-height: 1.35; color: var(--ink-2); }
+.wx-rule { display: block; width: 44px; height: 1px; margin: 16px auto; background: var(--gold); }
+.wx-bless { margin: 0; font-family: var(--serif); font-size: 18px; line-height: 1.75; letter-spacing: .04em; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { dialog.wx-dlg, dialog.wx-dlg * { animation: none !important; transition: none !important; } }
+/* the 12-31 stamp, poured: the oval on the picture's lower right, the shape in the stamp's ink cut with paper lines; the
+   shape's name on the ribbon and the issuer's along the foot, as on a jubilee stamp (.stamp.ms) */
+.stamp .wx-seal { position: absolute; right: 3.5cqw; top: 56cqw; z-index: 2; width: 29cqw; height: 32cqw; border-radius: 50%; rotate: -8deg; box-shadow: 0 .8cqw 2cqw rgba(40, 25, 5, .4); }
+.stamp .wx-seal .wx-svg { --wx-line: var(--s-ink); --wx-paper: color-mix(in srgb, var(--s-paper) 55%, #fff); width: 100%; height: 100%; }
+.stamp .wx-seal .wx-s { stroke: var(--s-gold); }
+.stamp .wx-seal .wx-o { fill: var(--wx-line); stroke: var(--wx-line); stroke-width: 3px; }
+.stamp .wx-seal .wx-d { stroke: var(--wx-paper); stroke-width: 3.4px; }
+.stamp .wx-seal .wx-e { fill: var(--wx-paper); }
+.stamp.wx .foot i { font-style: normal; font-size: 3.4cqw; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; overflow: visible; }
+.stamp.wx .foot b { font-size: 7cqw; }
+.stamp.wx .perch { right: 10cqw; bottom: 60cqw; z-index: 3; }
+
 /* ——— 隨手翻 (Zufallsfund, app.js viewRandom): a round stamp on the archive's title row, and the card it turns up ——— */
 .page-title { position: relative; }
 /* A rubber stamp, set a little askew: a gold ring with a second hairline inside, two words across the middle. */

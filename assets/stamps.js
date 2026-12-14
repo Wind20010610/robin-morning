@@ -10,6 +10,7 @@
 // a stamp on a dark album page.
 import { esc, fmtDate, roman, ROBIN_PATHS, MON_DE, issueNr } from "./util.js";
 import { feastOf } from "./feasts.js";
+import { wachsMark } from "./wachs.js";
 import { calm, tiltGrant, shine } from "./motion.js";
 import { rzMarked, rzPostmark } from "./radetzky.js"; // 新年拍手的小金戳（規格 12-14）
 
@@ -100,6 +101,9 @@ export function stampHtml(issue, { earned = false, open = false, href = null, i 
   const gala = erst || Boolean(fest);
   // 新年拍手（radetzky.js）：那年整首拍完、指揮至少點過一次頭，元旦郵票的畫面右上多蓋一個小金戳 Radetzky <年>；郵票本身不變
   const rz = earned && fest?.key === "newyear" && rzMarked(y);
+  // 跨年倒蠟 (wachs.js): the 12-31 stamp, once the wax was poured on this phone — the shape on an oval, its German name
+  // on the ribbon and the issuer's along the foot, as a jubilee stamp has them
+  const wx = erst || ms || fest ? null : wachsMark(date);
   const h = hash(date), frame = gala ? 4 : h % 6, tint = erst ? 5 : fest ? 0 : (h >>> 8) % 5, tilt = gala || ms ? 0 : (((h >>> 16) % 5) - 2) * .6;
   const day = Number.isFinite(d) ? `${d}. ${roman(m)}.` : "", wd = date ? fmtDate(date, "de").split(",")[0] : "";
   const label = [date && fmtDate(date, "short"), issue?.no && `第 ${issue.no} 期`, fest && `${fest.zh}紀念郵票`, ms && `${ms.zh}紀念郵票`, rz && `蓋了 Radetzky ${y} 金戳`, earned ? "已蓋郵票" : open ? "今天還沒讀完" : "錯過，留白"].filter(Boolean).join("・");
@@ -111,15 +115,15 @@ export function stampHtml(issue, { earned = false, open = false, href = null, i 
     const pos = fest?.pic?.position ? ` style="object-position:${esc(fest.pic.position)}"` : "";
     const art = hero?.src ? `<img src="${esc(hero.thumb || hero.src)}" alt=""${pos} loading="lazy" decoding="async" referrerpolicy="no-referrer">`
       : `<svg class="bird" viewBox="0 0 64 64" aria-hidden="true">${ROBIN_PATHS}</svg>`;
-    const seal = ms ? `<span class="ms-seal" aria-hidden="true"><b>${ms.no}</b><i>Jubiläum</i></span>` : "";
+    const seal = ms ? `<span class="ms-seal" aria-hidden="true"><b>${ms.no}</b><i>Jubiläum</i></span>` : wx ? wx.seal : "";
     inner = `<span class="no">No. ${esc(issue?.no ?? "")}</span><span class="yr">${esc(Number.isFinite(y) ? y : "")}</span>
       <span class="fr">${art}<svg class="bd" viewBox="0 0 ${W} ${H}" aria-hidden="true">${gala ? ERST_FRAME() : FRAMES[frame]()}</svg></span>${seal}${rz ? rzPostmark(y) : ""}
-      <span class="name">${erst ? "Erstausgabe" : ms ? esc(ms.name) : fest ? esc(fest.name) : "Rotkehlchens Morgenblatt"}</span>
-      <span class="foot"><i>${gala || ms ? "Rotkehlchens Morgenblatt" : esc(wd)}</i><b>${esc(day)}</b></span>${bird ? `<svg class="perch" viewBox="0 0 64 64" aria-hidden="true">${ROBIN_PATHS}</svg>` : ""}`;
+      <span class="name">${erst ? "Erstausgabe" : ms ? esc(ms.name) : fest ? esc(fest.name) : wx ? esc(wx.de) : "Rotkehlchens Morgenblatt"}</span>
+      <span class="foot"><i>${gala || ms || wx ? "Rotkehlchens Morgenblatt" : esc(wd)}</i><b>${esc(day)}</b></span>${bird ? `<svg class="perch" viewBox="0 0 64 64" aria-hidden="true">${ROBIN_PATHS}</svg>` : ""}`;
   } else {
     inner = `<span class="no">No. ${esc(issue?.no ?? "")}</span><span class="miss"><b>${esc(day)}</b>${fest ? `<small>${esc(fest.name)}</small>` : ms ? "<small>Jubiläum</small>" : open ? "<small>Heute</small>" : erst ? "<small>Erstausgabe</small>" : ""}</span>`;
   }
-  return `<${tag} class="stamp ${earned ? `earned f${frame} t${tint}` : `slot${open ? " open" : ""}`}${erst ? " erst" : ""}${ms ? " ms" : ""}${fest ? ` fest fest-${fest.key}` : ""}" style="${style}" aria-label="${esc(label)}${erst ? "・創刊紀念郵票" : ""}"><span class="sp">${inner}</span></${href ? "a" : "span"}>`;
+  return `<${tag} class="stamp ${earned ? `earned f${frame} t${tint}` : `slot${open ? " open" : ""}`}${erst ? " erst" : ""}${ms ? " ms" : ""}${wx && earned ? " wx" : ""}${fest ? ` fest fest-${fest.key}` : ""}" style="${style}" aria-label="${esc(label)}${erst ? "・創刊紀念郵票" : ""}"><span class="sp">${inner}</span></${href ? "a" : "span"}>`;
 }
 
 // ═══════ #/stamps/album and #/stamp/<date>: the album on the coin room's stand, taken up close (宮殿穿堂 一、7 完整版) ═══════
