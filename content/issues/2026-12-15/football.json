@@ -1,0 +1,413 @@
+{
+  "column": "football",
+  "date": "2026-12-15",
+  "title": "2.5 億沒賣，Laporta 重提 Yamal",
+  "dek": "Laporta 說 PSG 開過 2.5 億歐元要 Yamal，巴薩沒賣。價錢不新，這回連 Haaland 和 Lautaro 都被扯進來。",
+  "brief": "Laporta 在義大利報紙的訪問裡說，巴薩拒絕過 PSG 對 Yamal 開的 2.5 億歐元，夏天想買 Lautaro 則被 Inter 回絕。巴薩台灣時間週三凌晨 4 點客場打國王盃，對手是第三級的 Zaragoza，Pedri 要做 MRI。歐洲那邊，Galliani 當選義大利足協主席。",
+  "topic_key": "football:2026-12-15",
+  "updated_at": "2026-12-15T02:51:00+08:00",
+  "form": "number",
+  "voice": "fan",
+  "spoiler": null,
+  "disclaimer": null,
+  "next": {
+    "opponent": "Real Zaragoza",
+    "competition": "國王盃",
+    "kickoff": "2026-12-16T04:00+08:00",
+    "venue": "Ibercaja Estadio",
+    "home": false
+  },
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Lamine_Yamal_France_v_Spain_7.24.26-162.jpg/1280px-Lamine_Yamal_France_v_Spain_7.24.26-162.jpg",
+    "width": 1280,
+    "height": 1920,
+    "alt": "一名留著捲髮、綁淺色髮帶的年輕球員，穿白底、酒紅色領口與袖口、背號 19 的西班牙隊球衣，看向鏡頭左前方，嘴微張；背景是模糊的看台。",
+    "caption": "Lamine Yamal（巴薩右邊鋒），Bryan Berlin 拍攝，Commons 標示拍攝時間 2026 年 7 月 14 日，場合是世界盃法國對西班牙（Commons 說明）。資料照片，非當日比賽畫面。",
+    "credit": "Bryan Berlin／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_France_v_Spain_7.24.26-162.jpg",
+    "made": "2026"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "**2.5 億歐元**。這個數字，主席 Laporta 又拿出來講了：他說巴黎聖日耳曼（PSG，法國的冠軍球隊）曾經開這個價要買 Lamine Yamal，巴薩沒賣。"
+    },
+    {
+      "type": "p",
+      "text": "話是 12 月 14 日在義大利《Tuttosport》的訪問裡說的。這家報紙在都靈，也是 Golden Boy 這個 21 歲以下最佳球員獎的主辦單位，訪問是在頒獎禮之前給的。ESPN 在台灣時間昨晚 7 點多先發稿，Goal 跟著報。下面 Laporta 的話，是照 ESPN 的英文稿翻的。"
+    },
+    {
+      "type": "p",
+      "text": "記者問他，會不會擔心之後有俱樂部想把 Yamal 挖走。Laporta 說：「三、四年前，我們就已經拒絕過 PSG 2.5 億歐元的報價。」接著又說：「Lamine 對我們是戰略性的，他是無價的。你把這樣的球員賣掉，就得回轉會市場，找一個同等級的人來補。」"
+    },
+    {
+      "type": "p",
+      "text": "2.5 億到底多大？Goal 的算法是，真的成交，Yamal 會是史上最貴的球員，超過 2017 年 Neymar 從巴薩轉去 PSG 的 2.22 億歐元。ESPN 把 2.5 億換成約 2.69 億美元，也寫了 Yamal 現在 19 歲，2023 年 15 歲首次為巴薩出賽，到現在 170 場 64 球 60 助攻，最近還超過 Mbappé，成了歐冠史上進球最多的青少年。"
+    },
+    {
+      "type": "table",
+      "title": "2.5 億旁邊的幾個數字",
+      "head": [
+        "數字",
+        "是什麼",
+        "來源"
+      ],
+      "rows": [
+        [
+          "2.5 億歐元",
+          "PSG 對 Yamal 的出價，Laporta 說巴薩拒絕了",
+          "ESPN、Goal"
+        ],
+        [
+          "2.22 億歐元",
+          "Neymar 2017 年從巴薩轉去 PSG 的金額，Goal 說是目前的轉會費紀錄",
+          "Goal"
+        ],
+        [
+          "2.69 億美元",
+          "ESPN 對 2.5 億歐元的換算",
+          "ESPN"
+        ],
+        [
+          "170 場、64 球、60 助攻",
+          "Yamal 2023 年首次為巴薩出賽到現在",
+          "ESPN"
+        ],
+        [
+          "15 歲／19 歲",
+          "Yamal 2023 年首秀時的年齡／現在的年齡",
+          "ESPN"
+        ]
+      ],
+      "caption": "資料：ESPN、Goal 2026-12-14 報導，訪問原文在義大利《Tuttosport》，本報沒有讀到原文。"
+    },
+    {
+      "type": "h",
+      "text": "這個價錢不是第一次聽到"
+    },
+    {
+      "type": "p",
+      "text": "先講清楚，2.5 億這個數字，Laporta 之前就講過。Goal 2 月 24 日的稿子，轉述西班牙節目 Jijantes，說他在新書發表會上提過，原話是「他那時候 17 歲，有些人覺得我們瘋了」。Goal 10 月 19 日又有一篇，引他說過「PSG 開 2.5 億歐元要簽 Lamine Yamal，我們拒絕了」，稿子同樣寫當時 Yamal 17 歲。所以價錢本身不算新聞，新的是這次訪問多出來的那些話。"
+    },
+    {
+      "type": "p",
+      "text": "有意思的是，年份對不上。這次他說「三、四年前」，也就是 2022 年底到 2023 年底，那時 Yamal 才 15 歲上下。Yamal 是 2007 年 7 月生的，之前說的 17 歲，是 2024 年 7 月到 2025 年 7 月之間。兩個說法放在一起，誰記得準，現在沒有第三個來源可以判，只能分開記。另外 Goal 有一篇把這句寫成「三年前」，少了「或四年」；ESPN 和 Goal 的另一篇都是「三、四年前」。"
+    },
+    {
+      "type": "p",
+      "text": "訪問裡有一句話被媒體拿去放大。Laporta 說：「話說回來，球員要是想走，大門當然是敞開的。只有真心想投入巴薩這個計畫和理念的人，才會留下來。」這是泛指想走的球員，不是專指 Yamal。有媒體讀成他對賣人留了門，那是媒體的讀法。"
+    },
+    {
+      "type": "p",
+      "text": "被問到把 Yamal 叫做新 Messi 會不會太誇張，他說：「Lionel 永遠是足球史上最偉大的人，對 Cruyff 和 Maradona 恕我直言。Lamine 肯定是天才，是特別的球員，有很大的創造力和成熟度，個人天賦非凡。我們要讓他寫自己的故事，陪在他身邊，我們很高興他在這裡。」"
+    },
+    {
+      "type": "p",
+      "text": "然後是 **Haaland**。Laporta 說 2022 年巴薩真的想買他，那時他還在 Dortmund。巴薩談的對象是他當時的經紀人 Mino Raiola，談到最後，Laporta 的說法是巴薩的財務狀況「極為脆弱」，而 Man City 的財力「占了上風」。"
+    },
+    {
+      "type": "p",
+      "text": "今年夏天他想買的是 **Lautaro Martínez**。Laporta 說：「可惜跟 Inter 主席 Marotta 的電話講得很短，一問起他，Marotta 就道謝，說他不賣。」他接著講到 Raphinha，說 Raphinha 踢前鋒踢得很好，功勞歸 Flick。ESPN 寫 Raphinha 本季 21 場出賽 27 球。"
+    },
+    {
+      "type": "h",
+      "text": "國王盃前夜"
+    },
+    {
+      "type": "p",
+      "text": "回到巴薩自己的事。昨天沒有比賽，上一場是 12 月 12 日的 Málaga 0–6 Barça，上一篇報過了。下一場是國王盃 32 強對 **Real Zaragoza**，Flick 昨天在台灣時間晚上 8 點開了賽前記者會。"
+    },
+    {
+      "type": "p",
+      "text": "先說傷兵。**Pedri** 要做 MRI，也就是磁振造影，用來判斷他什麼時候能回來。Flick 說：「Pedri 這邊我們會等。我們會做 MRI，看他未來幾天是不是準備好了。」官網的說法是不冒風險。上一篇寫過他是右大腿內收肌的小傷，那是 Goal 引 AS 的說法，MRI 是這次新加的。"
+    },
+    {
+      "type": "p",
+      "text": "Xavi Espart 週一回到全隊訓練，他是 10 月底西甲對 Real Madrid 的 Clásico 受的傷。Flick 說：「我很高興 Espart 回到球場上，不過明天這場對他來說太早了。」官網寫 Flick 不預期有球員為這場回歸。同一堂訓練裡，還有 Barça Atlètic 的 Orian Goren、Àlex Campos 和 Jesse Bisiwu。"
+    },
+    {
+      "type": "p",
+      "text": "Flick 對這場球的調子，是不把對手當小的。他說：「對西甲球隊來說，面對第三、第四級的球隊永遠很難。」又說要有在 Málaga 那種拚勁，「我們會換一些人，看換幾個」，「要用準決賽的心態來踢」，「我們的目標是贏國王盃」。這幾句都是 Goal 從西班牙文翻成英文的版本。官網摘要裡，他還說了「踢巴薩，你永遠是熱門」，以及「最重要的是我們的態度，不管對手是誰」。"
+    },
+    {
+      "type": "p",
+      "text": "他也翻出 2006 年的舊帳：「2006 年他們贏了，雖然巴薩有 Ronaldinho 和 Messi 這樣的球員。」官網的賽前文章算得更細：國王盃兩隊交手 12 次，Zaragoza 淘汰巴薩 7 次；整體交手，巴薩 68 勝 27 和 23 負。上一次碰面是 2013 年 4 月 14 日 La Romareda 的西甲，巴薩 3–0，Cristian Tello 進兩球，Thiago Alcántara 進一球，Messi 傷缺，這次是睽違 13 年再碰面。2010 年 3 月 Messi 在同一個球場帽子戲法，4–2。這些數字只有官網一個來源。"
+    },
+    {
+      "type": "table",
+      "title": "巴薩對 Real Zaragoza 的紀錄",
+      "head": [
+        "項目",
+        "內容"
+      ],
+      "rows": [
+        [
+          "歷來交手",
+          "巴薩 68 勝 27 和 23 負"
+        ],
+        [
+          "國王盃",
+          "交手 12 次，Zaragoza 淘汰巴薩 7 次"
+        ],
+        [
+          "上一次交手",
+          "2013 年 4 月 14 日，西甲，La Romareda，巴薩 3–0"
+        ],
+        [
+          "這一場",
+          "西班牙時間 12 月 15 日 21:00，台灣時間 12 月 16 日 04:00，Ibercaja Estadio"
+        ]
+      ],
+      "caption": "資料：FC Barcelona 官網賽前文章與賽程頁，單一官方來源。"
+    },
+    {
+      "type": "p",
+      "text": "Flick 也被問到 Balde。他說：「這可能是一場適合他的比賽。就像我說過的，Balde 表現很好，我對他很滿意。」又說：「他訓練得很好，那是他的工作，而且做得非常出色。」這是 Goal 的版本，官網的譯法略有不同，意思一樣。官網摘要還寫到，Flick 稱讚 Cubarsí 是「非常全面的後衛」，說 Anthony Gordon「對我來說是很棒的簽約」。"
+    },
+    {
+      "type": "p",
+      "text": "對面的 Zaragoza 教練 Ibai Gómez 更敢講。Goal 引《馬卡報》，他說：「我可能瘋了，或者有些人覺得我瘋了，但我真的相信我們能晉級。當然相信。」Goal 的標題乾脆寫成「我沒瘋，我們會淘汰巴薩」。"
+    },
+    {
+      "type": "h",
+      "text": "Abdelkarim 的去向"
+    },
+    {
+      "type": "p",
+      "text": "前鋒 Hamza Abdelkarim（合約到 2030 年 6 月）肌肉受傷，預計 1 月才回來，說法是 1 月可能外租。這是埃及記者 Karim Ramzy 在 On Sport Max 節目上講的，他引西班牙《Sport》的報導，Goal 再轉述。Ajax 相對領先，Jordi Cruyff 參與那邊的體育管理；義大利的 Como（Cesc Fàbregas 執教）和 Lyon 也有意。他的原話是：「他向我們確認，義大利的 Como 還有一份報價，里昂也有一份。」巴薩要在租借協議裡寫明保證出賽時間。巴薩官方沒有說過這件事。",
+      "tag": "傳聞"
+    },
+    {
+      "type": "news",
+      "title": "歐洲足壇速覽",
+      "items": [
+        {
+          "headline": "82 歲的 Galliani 當選義大利足協主席",
+          "summary": "前 AC Milan 執行長 Galliani，在 Berlusconi 擁有 Milan 的那些年做過老總，12 月 14 日選上義大利足協主席，得票 61.9%，對手 Malagò 35.7%。前主席 Gravina 是因為義大利 3 月沒打進世界盃而辭職的，Galliani 接手後要籌備義大利和土耳其合辦的 2032 年歐洲盃。Goal 引他的話，說任期兩年，不會再參選。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50781146/ex-milan-ceo-galliani-president-italian-federation-82",
+          "when": "12 月 14 日",
+          "place": "IT"
+        },
+        {
+          "headline": "Man City 對財務不當判決的上訴聽證開始",
+          "summary": "英超獨立委員會認定 City 用「假」的贊助安排灌水收入，歷時九個球季；City 10 月 1 日提出上訴，聽證 12 月 14 日在倫敦的國際爭議解決中心開始。City 律師 Lord Pannick KC 說：「我永遠有信心。」裁決必須在 12 月 25 日前出來，若大致維持原判，原委員會再決定處罰。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50778535",
+          "when": "12 月 14 日",
+          "place": "GB"
+        },
+        {
+          "headline": "Mourinho 西甲第 100 勝，131 場就到",
+          "summary": "Real Madrid 12 月 13 日 5–0 贏 Osasuna，Mourinho 拿到他的西甲第 100 勝，只用了 131 場，破了 Guardiola 帶巴薩時 132 場的紀錄。Muñoz 和 Ancelotti 各用了 139 場，Zidane 用了 147 場。Mourinho 說：「本來可以更好」，又說輸過不該輸的比賽，有些是自己的失誤，「不過 131 場 100 勝是個好數字」。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50778902/jose-mourinho-la-liga-pep-guardiola-record-previously-held",
+          "when": "12 月 14 日",
+          "place": "ES"
+        },
+        {
+          "headline": "Rangers 傳奇邊鋒 Willie Johnston 過世，79 歲",
+          "summary": "Rangers 12 月 14 日宣布蘇格蘭邊鋒 Johnston 過世，沒有說明死因。1972 年歐洲盃賽冠軍盃決賽他進兩球，Rangers 3–2 贏 Dynamo Moscow，那是 Rangers 唯一的歐洲冠軍，地點在巴塞隆納。1978 年世界盃他在對 Peru 之後驗出禁藥，被送回家。這則出自 ESPN 轉 AP 的稿子。",
+          "source": "ESPN",
+          "url": "https://www.espn.com/soccer/story/_/id/50781426",
+          "when": "12 月 14 日",
+          "place": "GB"
+        },
+        {
+          "headline": "西乙轉播權漲 40%，五年 1.75 億歐元",
+          "summary": "LaLiga 官網 12 月 14 日公布，西乙 2027/28 到 2031/32 共五季的國內轉播權由 Movistar Plus 得標，平均每季 3,500 萬歐元，五年合計從上一輪的 1.25 億升到 1.75 億。聯賽主席 Tebas 稱這個 40% 的漲幅是「前所未有的成就」。官網說國內轉播總額超過 61.35 億歐元，比上一輪多 10%。",
+          "source": "LaLiga",
+          "url": "https://www.laliga.com/en-GB/news/laliga-hypermotion-broadcast-rights-value-to-rise-40percent-over-the-previous-cycle-and-10percent-compared-with-2025-26-the-last-season-marketed-by-laliga",
+          "when": "12 月 14 日",
+          "place": "ES"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "接下來"
+    },
+    {
+      "type": "p",
+      "text": "巴薩下一場就是國王盃 32 強對 Real Zaragoza，單場淘汰。西班牙時間 12 月 15 日週二 21:00，台灣時間 12 月 16 日週三凌晨 4 點，在 Ibercaja Estadio，客場。這是 Zaragoza 的臨時主場，上一篇提過 La Romareda 在整修。官網賽程頁和 ESPN 的賽程都是這個時間。"
+    },
+    {
+      "type": "p",
+      "text": "再下來：12 月 19 日週六 21:00 西甲主場對 Real Sociedad，台灣時間 12 月 20 日凌晨 4 點；1 月 2 日 21:00 客場 Espanyol，台灣時間 1 月 3 日凌晨 4 點；1 月 10 日客場 Osasuna，時間還沒公布。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Barcelona rejected €250m Lamine Yamal bid, tried to sign Erling Haaland - Laporta",
+      "publisher": "ESPN",
+      "date": "2026-12-14",
+      "url": "https://www.espn.com/soccer/story/_/id/50778783/joan-laporta-lamine-yamal-erling-haaland-barcelona",
+      "note": "Laporta 接受 Tuttosport 訪問的英文轉述（now.core API 讀全文，發稿 2026-12-14 11:08 UTC）；Tuttosport 原文不在可用網域，沒讀到"
+    },
+    {
+      "title": "Joan Laporta reveals Barcelona rejected €250m PSG bid for Lamine Yamal and explains failed Erling Haaland pursuit",
+      "publisher": "Goal",
+      "date": "2026-12-14",
+      "url": "https://www.goal.com/en/news/joan-laporta-barcelona-rejected-psg-bid-lamine-yamal-erling-haaland/blta0996051c9574532",
+      "note": "第二來源：同樣寫 'Three or four years ago'；頁面標 Last updated 14 Dec 2026 10:27"
+    },
+    {
+      "title": "FC Barcelona confirm record-breaking €250 million bid",
+      "publisher": "Goal",
+      "date": "2026-12-14",
+      "url": "https://www.goal.com/en/news/fc-barcelona-confirm-record-breaking-eur250-million-bid/blt2698f491654b0f88",
+      "note": "把同一句寫成 'Three years ago'（與 ESPN、另一篇 Goal 的 'three or four years' 不同）；寫 2.5 億會超過 Neymar 的 2.22 億歐元；頁面只顯示「11 minutes ago」"
+    },
+    {
+      "title": "After Laporta's admission: can Paris Saint-Germain snatch Lamine Yamal from Barcelona?",
+      "publisher": "Goal",
+      "date": "2026-10-19",
+      "url": "https://www.goal.com/en-in/news/after-laporta-s-admission-can-paris-saint-germain-snatch-lamine-yamal-from-barcelona/bltcbcced0ec8e2fe5a",
+      "note": "較早的說法：Laporta 說過拒絕 PSG 的 2.5 億，Goal 寫當時 Yamal 17 歲；合約到 2031、解約金 10 億歐元是 Goal 當時的寫法，未另行核對"
+    },
+    {
+      "title": "Barcelona received €250m transfer offer for Lamine Yamal from PSG, Joan Laporta confirms",
+      "publisher": "Goal",
+      "date": "2026-02-24",
+      "url": "https://www.goal.com/en-ca/lists/barcelona-250m-offer-lamine-yamal-psg-joan-laporta-confirms/blt4bda2d0913559b9b",
+      "note": "更早的說法：書的發表會上 Laporta 說 'he was 17 years old'（Goal 轉述 Jijantes；該稿把 Laporta 寫成前主席，有誤）"
+    },
+    {
+      "title": "Hansi Flick: 'Zaragoza are full of confidence and it's going to be a tough game'",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-14",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4623578/hansi-flick-zaragoza-are-full-of-confidence-and-its-going-to-be-a-tough-game",
+      "note": "Flick 賽前記者會：Pedri 做 MRI、Espart 太早、會換人；頁面只顯示「6 hrs ago」，讀的是頁面摘要"
+    },
+    {
+      "title": "Xavi Espart returns to training",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-14",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4623559/xavi-espart-returns-to-training",
+      "note": "Espart 週一回到全隊訓練；國王盃 9pm CET 週二；頁面只顯示「6 hrs ago」"
+    },
+    {
+      "title": "Barça face old foe Zaragoza",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-14",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4622215/barca-face-old-foe-zaragoza",
+      "note": "歷來交手 68 勝 27 和 23 負、國王盃 Zaragoza 淘汰巴薩 7 次（12 次交手）、上次交手 2013-04-14；頁面只顯示「9 hrs ago」"
+    },
+    {
+      "title": "FC Barcelona 賽程頁",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-15",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/matches",
+      "note": "台灣 12 月 15 日 02:40 前後查閱；頁面標示 all times in peninsular Spain time：12 月 15 日 21:00（西班牙）國王盃 32 強 Real Zaragoza 對 Barça，Ibercaja Estadio ＝台灣 12 月 16 日 04:00；12 月 19 日 21:00 主場 Real Sociedad；1 月 2 日 21:00 客場 Espanyol；1 月 10 日客場 Osasuna 時間未定"
+    },
+    {
+      "title": "Flick confirms Barcelona duo will miss Real Zaragoza clash",
+      "publisher": "Goal",
+      "date": "2026-12-14",
+      "url": "https://www.goal.com/en/news/flick-confirms-barcelona-duo-will-miss-real-zaragoza-clash/blt130611d845303767",
+      "note": "Goal 轉述 Sport：Pedri、Espart 缺陣與 Flick 引文；頁面只顯示「4 hours ago」"
+    },
+    {
+      "title": "Flick keeps uncertainty over Barcelona star's involvement against Zaragoza",
+      "publisher": "Goal",
+      "date": "2026-12-14",
+      "url": "https://www.goal.com/en/news/flick-keeps-uncertainty-over-barcelona-star-s-involvement-against-zaragoza/blt9ca98e5d723b8033",
+      "note": "Flick 談 Balde 的引文；頁面只顯示「5 hours ago」"
+    },
+    {
+      "title": "Flick warns Barcelona players: don't repeat the Ronaldinho and Messi scenario",
+      "publisher": "Goal",
+      "date": "2026-12-14",
+      "url": "https://www.goal.com/en-in/news/flick-warns-barcelona-players-don-t-repeat-the-ronaldinho-and-messi-scenario/blt01c9cf581b12524b",
+      "note": "Flick 記者會引文（2006 年 Zaragoza 淘汰巴薩、半決賽心態、換人）；頁面只顯示「5 hours ago」"
+    },
+    {
+      "title": "Zaragoza coach: I'm not crazy, we will knock Barcelona out",
+      "publisher": "Goal",
+      "date": "2026-12-14",
+      "url": "https://www.goal.com/en/news/zaragoza-coach-i-m-not-crazy-we-will-knock-barcelona-out/blt71dde4b66f2d1f5b",
+      "note": "Zaragoza 教練 Ibai Gómez 引自《馬卡報》；頁面標 Last updated 14 Dec 2026 11:46"
+    },
+    {
+      "title": "European battle for Hamza Abdelkarim as Barcelona set special conditions",
+      "publisher": "Goal",
+      "date": "2026-12-14",
+      "url": "https://www.goal.com/en/news/european-battle-for-hamza-abdelkarim-as-barcelona-set-special-conditions/blt50f48fab043f1039",
+      "note": "傳聞：埃及記者 Karim Ramzy 的說法，西班牙《Sport》報導；單一來源；頁面只顯示「1 hour ago」"
+    },
+    {
+      "title": "José Mourinho breaks LaLiga record previously held by Pep Guardiola after Real Madrid win",
+      "publisher": "ESPN",
+      "date": "2026-12-14",
+      "url": "https://www.espn.com/soccer/story/_/id/50778902/jose-mourinho-la-liga-pep-guardiola-record-previously-held",
+      "note": "131 場 100 勝、Guardiola 132 場；Mourinho 引文（now.core API 讀全文，發稿 2026-12-14 13:22 UTC）"
+    },
+    {
+      "title": "Jose Mourinho makes La Liga history! Real Madrid boss shatters Pep Guardiola's Barcelona record in emphatic Osasuna win",
+      "publisher": "Goal",
+      "date": "2026-12-14",
+      "url": "https://www.goal.com/en-us/news/jose-mourinho-la-liga-record-real-madrid-pep-guardiola-barcelona-osasuna/bltaefb8e997198eda2",
+      "note": "第二來源：131 場、132 場、139／139／147 場；頁面只顯示「9 hours ago」"
+    },
+    {
+      "title": "Former Milan CEO Galliani elected president of Italian federation at 82",
+      "publisher": "ESPN",
+      "date": "2026-12-14",
+      "url": "https://www.espn.com/soccer/story/_/id/50781146/ex-milan-ceo-galliani-president-italian-federation-82",
+      "note": "61.9% 對 35.7%；now.core API 讀全文，發稿 2026-12-14 16:47 UTC"
+    },
+    {
+      "title": "Galliani elected FIGC president ahead of Malagò: \"I'll serve two years and won't stand again\"",
+      "publisher": "Goal",
+      "date": "2026-12-14",
+      "url": "https://www.goal.com/en/news/galliani-elected-figc-president-ahead-of-malago-i-ll-serve-two-years-and-won-t-stand-again/bltd23df72ec1d624de",
+      "note": "第二來源：同樣 61.9%、35.7%；Galliani 任期說法；頁面標 Last updated 14 Dec 2026 08:22"
+    },
+    {
+      "title": "Man City lawyer 'confident' as appeal against guilty verdict begins in London",
+      "publisher": "ESPN",
+      "date": "2026-12-14",
+      "url": "https://www.espn.com/soccer/story/_/id/50778535",
+      "note": "上訴聽證開始、Pannick 引文、須在 12 月 25 日前裁決（now.core API 讀全文，發稿 2026-12-14 10:30 UTC）"
+    },
+    {
+      "title": "Man City lawyer Lord Pannick KC 'confident' club will win appeal as high-stakes appeal against financial misconduct verdict begins",
+      "publisher": "Goal",
+      "date": "2026-12-14",
+      "url": "https://www.goal.com/en/news/man-city-lawyer-confident-appeal-begins/blt963954aafc74cb80",
+      "note": "第二來源：IDRC、12 月 25 日前裁決、958 頁判決；頁面只顯示「6 hours ago」"
+    },
+    {
+      "title": "Willie Johnston, Scotland winger who failed drugs test at 1978 World Cup, dies aged 79",
+      "publisher": "ESPN",
+      "date": "2026-12-14",
+      "url": "https://www.espn.com/soccer/story/_/id/50781426",
+      "note": "AP 稿；Rangers 週一宣布、未說死因；1972 年冠軍盃決賽進兩球（now.core API 讀全文，發稿 2026-12-14 17:02 UTC）；Sky Sports 有同標題頁面但打不開，實質單一來源"
+    },
+    {
+      "title": "LALIGA HYPERMOTION broadcast rights value to rise 40% over the previous cycle",
+      "publisher": "LaLiga",
+      "date": "2026-12-14",
+      "url": "https://www.laliga.com/en-GB/news/laliga-hypermotion-broadcast-rights-value-to-rise-40percent-over-the-previous-cycle-and-10percent-compared-with-2025-26-the-last-season-marketed-by-laliga",
+      "note": "官方稿：Movistar Plus 得標 2027/28–2031/32，每季平均 3,500 萬歐元，五年 1.25 億升到 1.75 億；Tebas 引文"
+    },
+    {
+      "title": "Copa del Rey 賽程（2026-12-15）",
+      "publisher": "ESPN",
+      "date": "2026-12-15",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261215",
+      "note": "scoreboard API：Real Zaragoza 對 Barcelona，開球 2026-12-15T20:00Z（＝台灣 12 月 16 日 04:00），與官網一致；同日另有 Antequera 對 Villarreal 等"
+    },
+    {
+      "title": "Lamine Yamal France v Spain 7.24.26-162.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "2026-07-14",
+      "url": "https://commons.wikimedia.org/wiki/File:Lamine_Yamal_France_v_Spain_7.24.26-162.jpg",
+      "note": "Bryan Berlin 攝，CC BY-SA 4.0；Commons 標拍攝時間 2026-07-14 15:46:17，說明為 Lamine Yamal during France v Spain at the 2026 FIFA World Cup；球衣上印 14 July 2026 Dallas"
+    }
+  ]
+}
