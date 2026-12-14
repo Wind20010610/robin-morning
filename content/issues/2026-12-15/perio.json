@@ -1,0 +1,270 @@
+{
+  "column": "perio",
+  "date": "2026-12-15",
+  "title": "刮完加吃一週抗生素，兩年多後差多少？",
+  "dek": "德國八家大學醫院、506 位病人、追了 27.5 個月。抗生素組確實比較好，作者自己卻說：差距很小。那誰身上才差得多？",
+  "brief": "德國 ABPARO 試驗把 506 位牙周炎病人抽籤分組，清創後一半加吃一週阿莫西林＋甲硝唑，一半吃安慰劑。27.5 個月後，附著又流失的位置中位數是 5.3% 對 7.8%，作者說差距很小。差得多的是深口袋多、未滿 55 歲的人，但那是事後分組，還要新研究確認。",
+  "takeaway": "清創加每 3 個月維護，27.5 個月後附著又流失的位置比例中位數只有 7.8%；加吃一週阿莫西林＋甲硝唑降到 5.3%，差距小。深口袋多、未滿 55 歲的人差得多，但那是事後分組，不能當常規開藥的理由。",
+  "chairside": "您的牙周病，最重要的是把牙根上的牙結石和細菌清乾淨，之後每 3 個月回來保養。德國一個追了兩年多的大型研究發現，這樣做本身就很能防止牙周再變壞；加吃抗生素多出來的幫助不大，所以不是每個人都需要吃。",
+  "topic_key": "perio:doi:10.1111/jcpe.12441",
+  "form": "list",
+  "voice": "colleague",
+  "updated_at": "2026-12-14T22:46:00+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Amoxicillin_500mg_capsules_on_a_plate_%28Sandoz%29.jpg/1280px-Amoxicillin_500mg_capsules_on_a_plate_%28Sandoz%29.jpg",
+    "width": 1280,
+    "height": 1137,
+    "alt": "一個橘色透明塑膠藥瓶橫倒在白色盤子上，瓶口朝前，裡面還有幾顆膠囊；瓶口前散著六顆黃色膠囊，瓶口還探出一顆，膠囊上印著「AMOX 500」和「GG 849」。",
+    "caption": "阿莫西林 500 毫克膠囊（Sandoz 出品），2024 年攝。ABPARO 試驗用的是同劑量、另一家藥廠（ratiopharm）的阿莫西林，配甲硝唑 400 毫克，每天三次、吃 7 天。照片與研究受試者無關。",
+    "credit": "Henrysz／Wikimedia Commons",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Amoxicillin_500mg_capsules_on_a_plate_(Sandoz).jpg",
+    "made": "2024"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "德國一個試驗設計時預估：清創後只吃安慰劑的那組，會有 15% 的位置附著又流失 1.3 毫米以上。2011 年追完 27.5 個月，實際只有 7.8%。"
+    },
+    {
+      "type": "p",
+      "text": "試驗名叫 **ABPARO**，2015 年刊出，明斯特大學醫院牙周科的 Harks 和 Ehmke 帶頭，八家大學醫院一起做。問的是：清創完，加吃一週**阿莫西林＋甲硝唑**，兩年多後會不會比較少再壞？"
+    },
+    {
+      "type": "p",
+      "text": "歐洲牙周病學會 2020 年的指引說：抗生素不常規用，只留一條縫給「特定病人」。這篇和後來兩篇次分析，就在找縫裡是誰。"
+    },
+    {
+      "type": "timeline",
+      "title": "ABPARO 試驗：一位病人的 27.5 個月",
+      "items": [
+        {
+          "when": "2008.7",
+          "label": "開始收病人",
+          "note": "德國八家大學醫院；2009 年 10 月收完。篩檢 3,261 人，506 人隨機分組"
+        },
+        {
+          "when": "第 0 個月",
+          "label": "基線檢查、抽籤分組",
+          "note": "依牙周炎範圍（廣泛或局部）與抽菸與否分四層再抽籤"
+        },
+        {
+          "when": "1.5 個月內",
+          "label": "齦上與齦下清創",
+          "note": "最多分兩次，在連續兩天內做完；手動器械和／或機械洗牙機"
+        },
+        {
+          "when": "清創後",
+          "label": "吃藥 7 天",
+          "note": "阿莫西林 500 毫克＋甲硝唑 400 毫克，或外觀相同的安慰劑，每天三次；病人和治療者都不知道分到哪組"
+        },
+        {
+          "when": "3.5 個月",
+          "label": "再評估",
+          "note": ""
+        },
+        {
+          "when": "每 3 個月",
+          "label": "維護",
+          "note": "全口齦上與齦下清創、口腔衛生指導；探測深度 4 毫米以上的位置再清創一次"
+        },
+        {
+          "when": "27.5 個月",
+          "label": "最後一次量測",
+          "note": "看附著又流失 1.3 毫米以上的位置佔幾成；406 人進入意向治療分析"
+        },
+        {
+          "when": "2015.9",
+          "label": "刊出",
+          "note": "J Clin Periodontol 第 42 卷"
+        }
+      ],
+      "caption": "依 Harks 等 2015 年論文的研究方法與圖 1 整理，非原圖轉載。量測由不參與治療、不知分組的檢查者用電子壓力探針做，每顆牙六個點。"
+    },
+    {
+      "type": "p",
+      "text": "1. 證據夠硬。506 人抽籤分組，病人、治療的人、量的人都不知道誰吃真藥。錢主要來自德國研究基金會，藥廠沒出錢。主要指標是附著又流失 1.3 毫米以上的位置佔幾成。"
+    },
+    {
+      "type": "p",
+      "text": "2. 結果：安慰劑組 7.8%、抗生素組 5.3%。這是中位數，指每人身上幾成位置在流失，不是幾成病人。作者自己說，兩組都很有效，差距很小。"
+    },
+    {
+      "type": "p",
+      "text": "3. 換一把尺，差距就變大。口袋 5 毫米以上的位置，兩組剩 5.5% 對 2.1%；這種口袋不超過 4 個的病人，36.5% 對 63.1%。老觀念順便複習：**成功不成功，看你用什麼量**。口袋深度是掉牙的間接指標；作者看附著有沒有再流失，因為它跟掉牙有關。"
+    },
+    {
+      "type": "table",
+      "title": "附著又流失 1.3 毫米以上的位置比例（中位數）",
+      "head": [
+        "病人分組",
+        "人數（安慰劑／抗生素）",
+        "安慰劑組",
+        "抗生素組",
+        "p 值"
+      ],
+      "rows": [
+        [
+          "全部病人",
+          "200／206",
+          "7.8%",
+          "5.3%",
+          "<0.001"
+        ],
+        [
+          "起始 35% 以上位置口袋 ≥5 毫米",
+          "30／28",
+          "11.6%",
+          "4.5%",
+          "<0.001"
+        ],
+        [
+          "起始不到 35%",
+          "145／142",
+          "6.8%",
+          "5.7%",
+          "0.022"
+        ],
+        [
+          "未滿 55 歲",
+          "103／94",
+          "9.0%",
+          "5.2%",
+          "<0.001"
+        ],
+        [
+          "55 歲以上",
+          "71／76",
+          "6.5%",
+          "5.8%",
+          "0.194"
+        ],
+        [
+          "未滿 55 歲＋35% 以上",
+          "19／17",
+          "12.0%",
+          "4.0%",
+          "0.003"
+        ],
+        [
+          "55 歲以上＋不到 35%",
+          "60／65",
+          "6.2%",
+          "6.0%",
+          "0.730"
+        ],
+        [
+          "廣泛型第 III 期（2018 分類）",
+          "共 206",
+          "8.0%",
+          "4.7%",
+          "<0.001"
+        ],
+        [
+          "局部型第 III 期",
+          "共 49",
+          "5.7%",
+          "4.9%",
+          "0.749"
+        ],
+        [
+          "第 IV 期",
+          "共 150",
+          "8.5%",
+          "5.7%",
+          "0.008"
+        ],
+        [
+          "C 級",
+          "共 149",
+          "9.4%",
+          "4.8%",
+          "<0.001"
+        ],
+        [
+          "B 級",
+          "共 73",
+          "4.4%",
+          "3.6%",
+          "0.151"
+        ]
+      ],
+      "caption": "數字是每位病人身上「附著又流失 1.3 毫米以上」的位置佔全部位置的比例，取各組中位數，27.5 個月。第一列是主試驗的意向治療分析（Harks 等 2015，表 4）；年齡與口袋比例各列出自 Eickholz 等 2019 年的探索性次分析（依計畫分析 345 人，表 3）；分期分級各列出自 Eickholz 等 2023 年的探索性次分析（依摘要；因缺 X 光片，只有 222 人能分級）。次分析的分組是事後切的，作者說門檻需要新的獨立樣本確認。依原文數據整理，非原表轉載。"
+    },
+    {
+      "type": "p",
+      "text": "4. 差在誰身上。2019 年的次分析：一開始 **35% 以上位置口袋 5 毫米以上**的人，11.6% 對 4.5%，作者說砍了一半；不到 35% 的只差約 1 個百分點。單看年齡，未滿 55 歲差得明顯，55 歲以上看不出差別。2023 年用分期分級再切，廣泛型第 III 期和 C 級差得多。"
+    },
+    {
+      "type": "p",
+      "text": "5. 但這些都是事後切的探索性分析。35% 以上那組每組才三十人上下，作者自己說門檻要拿新樣本確認。現在只能當參考。"
+    },
+    {
+      "type": "quote",
+      "text": "因此，一位 40 歲、附著喪失 50%、28 顆牙中有 50% 的探測深度達 5 毫米以上的病人，和一位臨床表現與牙齒數都一樣的 65 歲病人，需要的治療範圍可能不同，因為兩人病情再惡化的風險可能不同。",
+      "original": "Therefore, the 40‐year‐old patient with 50% attachment loss and 50% PPDs ≥5 mm at 28 teeth may require a different extend of therapy than a 65‐year‐old patient with identical clinical signs and amount of teeth, because the risks of both patients for further disease progression may be different.",
+      "cite": "Harks 等 2015，討論；作者舉的假設例子，不是試驗數據；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "6. 代價：抗生素組 206 人裡有一例和藥有關的嚴重過敏。指引也說這個組合副作用最多；吃抗生素還會讓腸道菌的抗藥基因變多。"
+    },
+    {
+      "type": "quote",
+      "text": "考量病人健康與系統性抗生素對公共衛生的影響，不建議在牙周炎病人的齦下清創之外常規加用。特定的系統性抗生素，可考慮用於特定病人類別（例如年輕成人的廣泛型第 III 期牙周炎）。",
+      "original": "Due to concerns about patient's health and the impact of systemic antibiotic use to public health, its routine use as adjunct to subgingival debridement in patients with periodontitis is not recommended. The adjunctive use of specific systemic antibiotics may be considered for specific patient categories (e.g. generalized periodontitis Stage III in young adults).",
+      "cite": "Sanz 等 2020，歐洲牙周病學會（EFP）S3 臨床指引，建議 R2.16；前一句為 A 級（強建議不要），後一句為 0 級（開放）；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "下次看診，先把**清創和每 3 個月維護**做好。碰到未滿 55 歲、35% 以上位置口袋 5 毫米以上的病人，再把抗生素拿出來談。作者說，數 5 毫米以上的口袋，比量附著水準實際；出血多，不是開藥的理由。"
+    },
+    {
+      "type": "paper",
+      "citation": "Harks I, Koch R, Eickholz P, Hoffmann T, Kim TS, Kocher T, Meyle J, Kaner D, Schlagenhauf U, Doering S, Holtfreter B, Gravemeier M, Harmsen D, Ehmke B. Is progression of periodontitis relevantly influenced by systemic antibiotics? A clinical randomized trial. *J Clin Periodontol*. 2015;42(9):832–842.",
+      "doi": "10.1111/jcpe.12441",
+      "pmid": "26250060",
+      "link": "https://doi.org/10.1111/jcpe.12441",
+      "evidence": "多中心雙盲安慰劑對照隨機試驗：506 人隨機、406 人分析，追蹤 27.5 個月",
+      "design": "前瞻、隨機、分層、雙盲、安慰劑對照的多中心平行試驗（德國八家大學醫院，ABPARO）；清創後加吃阿莫西林 500 毫克＋甲硝唑 400 毫克或安慰劑，每天三次、7 天；之後每 3 個月維護",
+      "sample": "中度到重度牙周炎、至少四顆牙探測深度 ≥6 毫米的 506 人隨機分組；意向治療分析 406 人（安慰劑 200、抗生素 206），依計畫分析 345 人",
+      "question": "牙周炎病人在清創之外經驗性加吃阿莫西林＋甲硝唑，27.5 個月內附著再流失的位置會不會比安慰劑少？",
+      "access": "依全文（PMC 開放取用）；年齡與嚴重度門檻依 Eickholz 等 2019 年次分析全文；分期分級依 Eickholz 等 2023 年次分析的 PubMed 摘要"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Is progression of periodontitis relevantly influenced by systemic antibiotics? A clinical randomized trial",
+      "publisher": "Journal of Clinical Periodontology（Harks I、Koch R、Eickholz P 等）",
+      "date": "2015-09-22",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5054899/",
+      "note": "主角論文。讀 PMC 全文（E-utilities efetch XML）：研究方法、表 1–7、不良事件、討論與臨床意義段；書目以 PubMed efetch 與 Crossref 核對（2015;42(9):832–842）；date 為線上先行日。"
+    },
+    {
+      "title": "Clinical benefits of systemic amoxicillin/metronidazole may depend on periodontitis severity and patients' age: An exploratory sub-analysis of the ABPARO trial",
+      "publisher": "Journal of Clinical Periodontology（Eickholz P、Koch R、Kocher T 等）",
+      "date": "2019-04-12",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6594242/",
+      "note": "ABPARO 依計畫分析 345 人的探索性次分析。讀 PMC 全文：3.2 節、表 3、討論與限制；書目以 PubMed 與 Crossref 核對（2019;46(4):491–501）。"
+    },
+    {
+      "title": "Clinical benefits of systemic amoxicillin/metronidazole may depend on periodontitis stage and grade: An exploratory sub-analysis of the ABPARO trial",
+      "publisher": "Journal of Clinical Periodontology（Eickholz P、Koch R、Göde M 等）",
+      "date": "2023-06-09",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37293896/",
+      "note": "依 2018 分類重新分期分級的探索性次分析。只讀 PubMed 摘要（E-utilities efetch）；書目以 Crossref 核對（2023;50(9):1239–1252）。"
+    },
+    {
+      "title": "Treatment of stage I–III periodontitis—The EFP S3 level clinical practice guideline",
+      "publisher": "Journal of Clinical Periodontology（Sanz M、Herrera D、Kebschull M 等）",
+      "date": "2020-07-27",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/",
+      "note": "讀 PMC 全文第 6.7 節（建議 R2.16，系統性抗生素）：建議原文、推薦等級、依據的 Teughels 等 2020 回顧數據、效益與風險；書目以 Crossref 核對（2020;47 Suppl 22:4–60）。"
+    }
+  ]
+}
