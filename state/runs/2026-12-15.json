@@ -43,5 +43,10 @@
       "geography"
     ],
     "note": "精簡：perio、list 文體（Harks 2015 ABPARO 試驗）"
+  },
+  "concerts": {
+    "finished_at": "2026-12-15T05:37:25+08:00",
+    "missing": [],
+    "note": "新增 1（陳美安與長榮交響樂團 3 分）、更新 1（NSO 貝九補許願標記）；補查做完（tanart 逾時、kham 無古典、udn 429）；歷史上的今天 1791"
   }
 }
