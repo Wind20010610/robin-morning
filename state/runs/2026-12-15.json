@@ -26,6 +26,11 @@
     ],
     "note": "精簡：philosophy（qa，孟子荀子人性）、football（number，Laporta 2.5 億 Yamal）；非比賽夜，football 已走完整鏈；無重寫／修正篇數"
   },
+  "4": {
+    "finished_at": "2026-12-15T05:36:30+08:00",
+    "missing": [],
+    "note": "精簡：news、obituary；football 查過無新消息不動（next 與官方一致）；cosmere 靜默（來源受限）；訃聞 Pasqual Maragall；快訊實測可用 aljazeera、france24（WebFetch）、cna.com.tw、news.pts.org.tw、rti.org.tw（搜尋）、un.org，bbc/guardian/reuters/ap/dw/nhk 搜尋 400，focustaiwan 抓取 404"
+  },
   "column": {
     "finished_at": "2026-12-14T22:47:05+08:00",
     "missing": [
