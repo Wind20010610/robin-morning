@@ -447,5 +447,38 @@ console.log("時辰不擋出沒、條件全軟（2026-12-15）：每一種在每
   ok(qw > 0 && qw < qs, `${q.id}（夏有、冬沒有）：夏天抽 2 萬次中 ${qs} 次、冬天 ${qw} 次——季節不合也有，只是少`);
 }
 
+console.log("研究滿放寬（2026-12-15 深夜，rules.research.count；引擎規格_研究滿.md）：數字一律從 rules 讀");
+{
+  const C = D.rules.research.count, isFull = (o, st) => E.researchFull(W, st).includes(o.id);
+  const rars = [...new Set(W.sp.map((o) => o.rarity))];
+  ok(rars.every((r) => Number.isInteger(C[r]) && C[r] >= 1), `W.sp 出現的稀有度（${rars.join("、")}）每個都有次數（${rars.map((r) => r + C[r]).join(" ")}）；漏鍵會變成「次數永遠夠」`);
+  const mk = (o, n, wx, extra = {}) => { const st = E.newState(0); st.count[o.id] = n; st.seen[o.id] = wx.slice(); Object.assign(st, extra); return st; };
+  const finish = (o, st) => { for (const [k] of o.forms) st.forms[`${o.id}:${k}`] = 1; return st; };
+  for (const r of ["common", "uncommon", "rare"]) {
+    const o = W.sp.find((x) => x.rarity === r && !x.forms.length), n = C[r];
+    ok(isFull(o, mk(o, n, ["clear", "rain"])), `${r}（${o.id}）收到 ${n} 次、兩種天氣：研究滿（剛好在門檻上）`);
+    ok(n > 1 && !isFull(o, mk(o, n - 1, ["clear", "rain"])), `${r}：差一次（${n - 1}）不滿`);
+    ok(!isFull(o, mk(o, n, ["clear"])), `${r}：次數夠、只遇過一種天氣不滿`);
+    const f = W.sp.find((x) => x.rarity === r && x.forms.length);
+    if (f) ok(!isFull(f, mk(f, n, ["clear", "rain"])) && isFull(f, finish(f, mk(f, n, ["clear", "rain"]))), `${r}（${f.id}）有形態：沒收齊不滿、收齊才滿`);
+  }
+  const L = W.sp.filter((x) => x.rarity === "legendary");
+  ok(L.every((o) => isFull(o, mk(o, C.legendary, []))), `傳說 ${L.length} 隻：收到 ${C.legendary} 次就滿，不看天氣、不看蹤跡`);
+  ok(L.every((o) => !isFull(o, mk(o, C.legendary - 1, ["clear", "rain"], { traces: { [o.id]: 3 } }))), "傳說：沒收到（只有蹤跡、天氣）不滿");
+  const Am = W.sp.filter((x) => x.rarity === "amber"), a0 = Am.find((x) => !x.forms.length), na = C.amber;
+  ok(Am.every((o) => isFull(o, finish(o, mk(o, na, [])))), `古生靈 ${Am.length} 隻：收到 ${na} 次（形態有的收齊）、沒遇過任何天氣也滿`);
+  ok(!isFull(a0, mk(a0, na - 1, [])), "古生靈：差一次不滿");
+  const am = Am.find((x) => x.forms.length);
+  if (am) ok(!isFull(am, mk(am, na, [])), `古生靈（${am.id}）有形態：沒收齊不滿`);
+  // 舊存檔原本研究滿的不倒退：舊規則（收到 ≥3、兩種天氣、傳說要蹤跡、形態齊）判滿的，新規則一定也滿
+  const oldFull = (o, st) => (st.count[o.id] || 0) >= 3 && (st.seen[o.id] || []).length >= 2 && !(o.rarity === "legendary" && !(st.traces[o.id] > 0)) && !o.forms.some(([k]) => st.forms[`${o.id}:${k}`] === undefined);
+  let nOld = 0, back = 0;
+  for (const o of W.sp) for (const n of [0, 1, 2, 3, 4, 9]) for (const wx of [[], ["clear"], ["clear", "rain"]]) for (const tr of [0, 2]) for (const fm of [false, true]) {
+    const st = mk(o, n, wx, { traces: { [o.id]: tr } }); if (fm) finish(o, st);
+    if (oldFull(o, st)) { nOld++; if (!isFull(o, st)) back++; }
+  }
+  ok(nOld > 0 && back === 0, `舊規則判滿的 ${nOld} 種組合，新規則下倒退 ${back} 個`);
+}
+
 console.log(`\n${pass} 過、${fail} 沒過`);
 process.exit(fail ? 1 : 0);

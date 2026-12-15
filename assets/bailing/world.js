@@ -747,7 +747,7 @@ export function pushTick(W, d, deviceId, slot, after = -Infinity) {
 /** 抽種的權重（2026-12-15 起條件全部變軟，rules.pick）：此刻全合牠的時機（matchOf）×condBoost，有一項不合 ×offWeight；
  *  生態鏈的前置一種都還沒收到再 ×offWeight；第二、三階 ×stage2Appear、×stage3Appear；遷徙日候鳥 ×migrantWeight；隨行找新剪影、沒收過 ×1.5；
  *  進度：沒收過 ×progress.new、收過但那條線還沒收齊 ×progress.open、收齊了（或單階收過）×progress.done。 */
-function weightOf(W, state, ctx, o) {
+export function weightOf(W, state, ctx, o) {
   const P = W.pk;
   let w = matchOf(W, o, ctx) ? o.boost : P.off;
   if (o.drawnBy.length && !o.drawnBy.some((x) => owned(state, x))) w *= P.off;
@@ -790,10 +790,15 @@ export function dynOk(W, state, o, ctx) {
   return condOk(W, o, ctx);
 }
 
+/** 少見與稀有的倍數（隨行有雨夜現形、此刻是夜裡又下雨）；drawTier 與 game.js likelyNow 共用，不抽亂數。 */
+export function tierK(W, state = null, ctx = null) {
+  return state && ctx && ctx.slot === "night" && (ctx.cat === "rain" || ctx.cat === "storm") && inParty(state, "reveal") ? W.skillNum.reveal : 1;
+}
+
 /** 抽級（rules.tiers）。隨行有雨夜現形、此刻是夜裡又下雨（雨、雷雨）：少見與稀有各 ×reveal（三、12）。 */
 export function drawTier(W, rng, state = null, ctx = null) {
   const r = rng.random(), t = W.R.tiers;
-  const k = state && ctx && ctx.slot === "night" && (ctx.cat === "rain" || ctx.cat === "storm") && inParty(state, "reveal") ? W.skillNum.reveal : 1;
+  const k = tierK(W, state, ctx);
   if (r < t.rare * k) return "rare";
   if (r < (t.rare + t.uncommon) * k) return "uncommon";
   return "common";
@@ -1056,12 +1061,16 @@ export function letterOfDate(W, dateStr) {
 }
 
 // ───────────── 圖鑑的查詢 ─────────────
-/** 研究滿的種類 id：收到 ≥3、在兩種天氣類別遇過、遇過（傳說要留過蹤跡）、有形態的收齊形態。 */
+/** 研究滿的種類 id（2026-12-15 深夜放寬，rules.research.count；引擎規格_研究滿.md）：
+ *  傳說收到 count.legendary 次就滿，不看天氣、蹤跡、形態；古生靈（amber）不看天氣（野外遇不到）；
+ *  其餘收到 ≥ count[稀有度]、在兩種天氣類別遇過；有形態的（傳說除外）收齊形態。 */
 export function researchFull(W, state) {
+  const C = W.R.research.count;
   const out = [];
   for (const o of W.sp) {
-    if ((state.count[o.id] || 0) < 3 || (state.seen[o.id] || []).length < 2) continue;
-    if (o.rarity === "legendary" && !(state.traces[o.id] > 0)) continue;
+    if ((state.count[o.id] || 0) < C[o.rarity]) continue;
+    if (o.rarity === "legendary") { out.push(o.id); continue; }
+    if (o.rarity !== "amber" && (state.seen[o.id] || []).length < 2) continue;
     if (o.forms.some(([key]) => state.forms[`${o.id}:${key}`] === undefined)) continue;
     out.push(o.id);
   }
