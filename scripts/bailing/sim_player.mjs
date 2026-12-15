@@ -113,7 +113,7 @@ function oneRun(r) {
     ev_seen: 0, leg_app: {}, leg_meet: {}, letter_offer: {}, letter_ok: {},
     yr: Array.from({ length: args.years }, () => ({ gold_used: 0, gold_letter: 0, gold_shiny: 0 })), first_third: new Set(),
     push_m: new Int32Array(NM), push_open_m: new Int32Array(NM),
-    open_n: 0, open_hit: 0, event_n: 0, enc_sp: {}, amber_n: 0, shiny_n: 0, evo_n: 0,
+    open_n: 0, open_hit: 0, event_n: 0, gift_n: 0, enc_sp: {}, amber_n: 0, shiny_n: 0, evo_n: 0,
   });
   let G = { S: E.newState(0), rng: E.makeRng(E.xmur3(`player|${args.seed}|${r}`)()), R: mkRec(), trailTaken: false };
   const REAL = G;
@@ -136,6 +136,7 @@ function oneRun(r) {
       } else if (e.t === "form") R.new_day[d]++;
       else if (e.t === "amber_found") R.amber_n++;
       else if (e.t === "evolve") R.evo_n++;
+      else if (e.t === "gift") R.gift_n++;
       else if (e.t === "caught") { R.catch_day[d]++; if (e.tier === "rare") R.rare_catch_m[m]++; }
       else if (e.t === "gold_used") R.yr[y].gold_used++;
       else if (e.t === "gold_got") R.yr[y][e.src === "letter" ? "gold_letter" : "gold_shiny"]++;
@@ -187,6 +188,19 @@ function oneRun(r) {
     return tiers;
   }
 
+  // 傳說寶箱（rules.gift，引擎 fc9c73a8：game.js G.gift() → world.js openGift）：每天第一次真的進觀測鏡（look() 之後、maybeOpenings）叫一次；
+  // 日子不對、領過了就什麼都不做。種子跟 game.js 同一支（裝置＋gift|日期）。
+  // 天氣檔只有三年（2023–2025），第 4、5 年的 day.date 會回到前面的日期；state.gifts 記的是日期，所以每繞一圈把年份加 3，
+  // 才不會把第 4 年的 01-06 當成已領過（MM-DD 不變，giftDay 只看 MM-DD）。
+  function doGift(day, t, musicKey, fx) {
+    const lap = Math.floor((st + d) / ND);
+    const date = `${+day.date.slice(0, 4) + 3 * lap}${day.date.slice(4)}`;
+    if (!E.giftDay(W, date) || G.S.gifts.includes(date)) return;
+    const ctx = E.makeCtx(W, day, t, { musicKey });
+    E.openGift(W, G.S, date, ctx, E.makeRng(E.slotSeed(dev, "gift", date)), fx, d);
+    eat(fx);
+  }
+
   // 推播的偷看：存檔、玩家亂數、夥伴習慣整份複製一份，在副本上照真的打開跑一次（後面幾處的種類會受前面抓到的影響，所以連收服也照跑），
   // 統計寫進丟掉的那份；真的 state、亂數、傳說「一片」的抽籤都沒動。同一個 slotSeed，所以偷看到的＝真的打開會看到的。
   function peek(day, t, musicKey) {
@@ -225,12 +239,13 @@ function oneRun(r) {
       if (t != null) plan.push({ t, push: true, coin: prng.random() });
     });
     plan.sort((a, b) => a.t - b.t);
+    let giftDone = false; // 今天第一次真的進觀測鏡才送寶箱
     for (const p of plan) {
-      if (!p.push) { const e0 = R.enc_day[d]; doOpen(day, p.t, musicKey, fx); R.open_n++; if (R.enc_day[d] > e0) R.open_hit++; continue; } // 打開有沒有碰到東西
+      if (!p.push) { const e0 = R.enc_day[d]; doOpen(day, p.t, musicKey, fx); R.open_n++; if (R.enc_day[d] > e0) R.open_hit++; if (!giftDone) { giftDone = true; doGift(day, p.t, musicKey, fx); } continue; } // 打開有沒有碰到東西
       const tiers = peek(day, p.t, musicKey);
       if (!tiers.some((x) => x === "rare" || x === "legendary")) continue;
       R.push_m[m]++; // 發了一則推播
-      if (p.coin < args.push) { R.push_open_m[m]++; doOpen(day, p.t, musicKey, fx); }
+      if (p.coin < args.push) { R.push_open_m[m]++; doOpen(day, p.t, musicKey, fx); if (!giftDone) { giftDone = true; doGift(day, p.t, musicKey, fx); } }
     }
   }
   const { S, R } = REAL;
@@ -316,6 +331,7 @@ function targets(runs) {
   T.amber_year = mean(runs.map((r) => r.amber_n / args.years));
   T.shiny_year = mean(runs.map((r) => r.shiny_n / args.years));
   T.evo_year = mean(runs.map((r) => r.evo_n / args.years));
+  T.gift_year = mean(runs.map((r) => r.gift_n / args.years)); // 寶箱一年送幾隻（一年兩天、每天有進觀測鏡就送；RF 是 2）
   const lastDay = (r, mem) => { let mx = 0; for (const o of mem) { const g = r.got_day[o.k]; if (g == null) return null; if (g > mx) mx = g; } return mx; };
   const DEX = SP.filter((o) => o.rarity !== "legendary" && o.rarity !== "amber"), LG = SP.filter((o) => o.rarity === "legendary"), AM = SP.filter((o) => o.rarity === "amber");
   const dd = runs.map((r) => lastDay(r, DEX)), ad = runs.map((r) => lastDay(r, SP));
