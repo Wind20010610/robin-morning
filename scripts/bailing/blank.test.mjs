@@ -1,10 +1,10 @@
 // 百靈誌「圖留白」測試（W2a，2026-12-15）。跑法：bun scripts/bailing/blank.test.mjs（全過 exit 0）
-// 種數從 120 擴到 500，新種沒有圖（社長：「圖先留白」）。這裡在 species.json 之外放三種沒有圖的假新種
+// 種數從 120 擴到 500，新種沒有圖（社長：「圖先留白」）。這裡在 species.json 之外放三種沒有圖的假新種（加第一階的下一階共四筆）
 // （scripts/bailing/fixtures/blank_species.json：第一階、傳說、單種；只併進記憶體裡的種類表，不進 species.json），驗：
 //   A 引擎抽得到牠們、遊戲收得進圖鑑；B art.js 給的是空位（data-bl-empty）、不借 molch2、不抓 molch2 的 manifest；
 //   C 現有種的圖一點都沒變（全部還是油畫、網址跟油畫目錄一樣）；
 //   D 圖鑑頁（mountBook）、遭遇頁（openMeet）真的在瀏覽器裡產生：有 Chrome 才跑（headless，沒有就印「略」，不算過）。
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, rmSync } from "node:fs";
 import * as E from "../../assets/bailing/world.js";
 
 const here = decodeURIComponent(new URL(".", import.meta.url).pathname);
@@ -12,7 +12,7 @@ const root = here + "../../";
 const SPECIES = JSON.parse(readFileSync(root + "assets/bailing/species.json", "utf8"));
 const FAKE = JSON.parse(readFileSync(here + "fixtures/blank_species.json", "utf8")).species;
 const MERGED = { ...SPECIES, species: [...SPECIES.species, ...FAKE] };
-const [F1, FL, FS] = FAKE; // 第一階、傳說、單種
+const [F1, FL, FS, F2] = FAKE; // 第一階、傳說、單種，加第一階的下一階（線要連得起來）
 const FAKE_IDS = FAKE.map((x) => x.id);
 const KUPFER_INDEX = readFileSync(root + "assets/bailing/art/kupfer/index.json", "utf8");
 
@@ -55,13 +55,14 @@ console.log("0 假種表合法：三種都不在 species.json、也沒有圖");
   ok(F1.stage === 1 && F1.line && F1.rarity === "common", "第一階：有進化線、stage 1、常見");
   ok(FL.rarity === "legendary" && FL.window === "fullMoon", "傳說：滿月窗口");
   ok(!FS.line && FS.rarity === "common", "單種：沒有進化線");
+  ok(F1.evolve?.to === F2.id && F2.line === F1.line && F2.stage === 2, "第一階的下一階（第 4 種，讓線連得起來）：同線、stage 2");
   ok(existsSync(root + "assets/bailing/art/kupfer/" + F1.id) === false && existsSync(root + "assets/bailing/art/oils/" + F1.id) === false, "磁碟上沒有這三種的圖資料夾");
 }
 
 console.log("A1 引擎：抽得到牠們");
 {
   const W = E.prepare(MERGED);
-  ok(FAKE_IDS.every((id) => W.byId[id]), "prepare：三種都在 W.byId");
+  ok(FAKE_IDS.every((id) => W.byId[id]), "prepare：四種都在 W.byId");
   ok(W.legends.some((o) => o.id === FL.id), "傳說在 W.legends");
   const hours = Array.from({ length: 72 }, (_, g) => ({ code: g % 24 >= 15 && g % 24 < 19 ? 61 : 1, temp: 20, precip: 0, visibility: 20000, cape: 0 }));
   const seen = new Set();
@@ -86,7 +87,7 @@ console.log("A1 引擎：抽得到牠們");
   const s2 = E.newState(0), d2 = E.dayWorld(W, { date: "2026-12-08", n: 5, rise: 370, set: 1050, nextRise: 371, hours, rainDays3: [true, false, false] });
   const c2 = E.makeCtx(W, d2, 700);
   for (const id of FAKE_IDS) E.obtain(W, s2, W.byId[id], "catch", c2, fx, [], 1);
-  ok(FAKE_IDS.every((id) => s2.got[id] !== undefined), "obtain：三種都收進 state.got");
+  ok(FAKE_IDS.every((id) => s2.got[id] !== undefined), "obtain：每一種都收進 state.got");
 }
 
 console.log("A2 遊戲層（game.js）：圖鑑看得到、收得進去");
@@ -97,7 +98,7 @@ console.log("A2 遊戲層（game.js）：圖鑑看得到、收得進去");
   ok(G.species(F1.id)?.zh === F1.zh && G.species(FS.id)?.zh === FS.zh && G.species(FL.id)?.zh === FL.zh, "G.species：三種都讀得到");
   ok(G.dexAll().length === MERGED.species.length, `G.dexAll 數到 ${G.dexAll().length} 種（species.json ${SPECIES.species.length}＋假種 ${FAKE.length}，不寫死 120）`);
   const d0 = G.dex(F1.id);
-  ok(d0 && d0.view === "silhouette" && !d0.seen && !d0.got && d0.line === F1.line && d0.step === 1, "第一階：還沒遇過＝剪影、有線、第 1 階");
+  ok(d0 && d0.view === "silhouette" && !d0.seen && !d0.got && d0.line === F1.line && d0.step === 1 && d0.next === F2.id, "第一階：還沒遇過＝剪影、有線、第 1 階、下一階是 testneu2");
   ok(G.dex(FS.id)?.line == null && G.dex(FL.id)?.rarity === "legendary", "單種沒有線；傳說是傳說");
   at("2026-12-08", 1200); window.__blMoon = 14.8; await G.look();
   const lg = G.legends().find((x) => x.id === FL.id);
@@ -182,18 +183,20 @@ console.log("D 圖鑑頁、遭遇頁在瀏覽器裡產生（headless Chrome）")
         if (u.pathname === "/__result") { globalThis.__pageResult = await req.text(); return new Response("ok"); }
         const p = decodeURIComponent(u.pathname === "/" ? "/scripts/bailing/fixtures/blank_page.html" : u.pathname);
         const f = Bun.file(root + p.slice(1));
-        if (!(await f.exists())) return new Response("404", { status: 404 });
+        if (!(await f.exists())) { if (!/favicon/.test(p)) globalThis.__404.push(p); return new Response("404", { status: 404 }); } // <img>、CSS 背景要的圖在這裡記下（頁面自己的 fetch 看不到）
         return new Response(f, { headers: { "content-type": mime[p.split(".").pop()] || "application/octet-stream" } });
       },
     });
     const run = async (mode) => {
-      globalThis.__pageResult = null;
-      const proc = Bun.spawn([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-first-run", "--disable-extensions", "--user-data-dir=" + (process.env.TMPDIR || "/tmp") + "/blank-test-chrome-" + mode + "-" + process.pid,
+      globalThis.__pageResult = null; globalThis.__404 = [];
+      const profile = (process.env.TMPDIR || "/tmp") + "/blank-test-chrome-" + mode + "-" + process.pid;
+      const proc = Bun.spawn([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox", "--no-first-run", "--disable-extensions", "--user-data-dir=" + profile,
         "--window-size=440,900", `http://127.0.0.1:${server.port}/?mode=${mode}&ids=${FAKE_IDS.join(",")}`], { stdout: "ignore", stderr: "ignore" });
       for (let t = 0; t < 1500 && !globalThis.__pageResult; t++) await new Promise((r) => setTimeout(r, 100)); // 最多等 150 秒（真的時間）
       try { proc.kill(); } catch { /* 已結束 */ }
+      await new Promise((r) => setTimeout(r, 500)); try { rmSync(profile, { recursive: true, force: true }); } catch { /* 清不掉就留著 */ }
       if (process.env.BLANK_DEBUG) console.log("   [debug " + mode + "] " + globalThis.__pageResult);
-      return globalThis.__pageResult ? JSON.parse(globalThis.__pageResult) : null;
+      return globalThis.__pageResult ? { ...JSON.parse(globalThis.__pageResult), notFound: [...globalThis.__404] } : null;
     };
     try {
       const b = await run("book");
@@ -204,11 +207,13 @@ console.log("D 圖鑑頁、遭遇頁在瀏覽器裡產生（headless Chrome）")
         ok(b.pages >= 4, `圖鑑頁：翻到的頁數 ${b.pages}（目錄、假種的頁、傳說、古生靈）`);
         ok(b.empties >= 1, `圖鑑頁：假種的格子是 data-bl-empty 空位（${b.empties} 個）`);
         ok(b.molch2Imgs === 0, `圖鑑頁：假種的格子沒有借 molch2 的圖（${b.molch2Imgs} 張指到 molch2；真的 molch2 那一頁不算）`);
+        ok(b.notFound.length === 0, `圖鑑頁：伺服器沒有回過任何 404（<img>、CSS 背景要的圖也算）${b.notFound.length ? "：" + b.notFound.slice(0, 3).join("｜") : ""}`);
         ok(b.brokenFetch.length === 0, `圖鑑頁：沒有去抓不存在的圖檔${b.brokenFetch.length ? "：" + b.brokenFetch.slice(0, 3).join("｜") : ""}`);
       }
       const m = await run("meet");
       ok(!!m, "遭遇頁：頁面有回報");
       if (m) {
+        ok(m.notFound.length === 0, `遭遇頁：伺服器沒有回過任何 404（<img>、CSS 背景要的圖也算）${m.notFound.length ? "：" + m.notFound.slice(0, 3).join("｜") : ""}`);
         for (const r of m.results) {
           ok(r.errors.length === 0, `遭遇頁 ${r.id}：openMeet 沒有丟例外${r.errors.length ? "：" + r.errors.slice(0, 3).join("｜") : ""}`);
           ok(r.opened && r.phase && r.phase !== "load", `遭遇頁 ${r.id}：跑進了互動階段（phase=${r.phase}）`);
