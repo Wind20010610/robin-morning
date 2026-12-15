@@ -10,6 +10,15 @@
     ],
     "note": "devotion 腓立比書 2:3–4；精簡：music（蕭邦作品 53，flow）；perio 先發班已有，未動"
   },
+  "2": {
+    "finished_at": "2026-12-16T02:13:21+08:00",
+    "missing": [
+      "football",
+      "news",
+      "literature"
+    ],
+    "note": "精簡：civilization（compare/lecturer，埃姆斯電報）、mystery（document/detective，瑪麗賽勒斯特號）；兩篇皆查事實＋試讀＋自改；第1班已回報，無接手；validate 僅剩字數偏高 WARN"
+  },
   "column": {
     "finished_at": "2026-12-15T22:55:14+08:00",
     "missing": [
