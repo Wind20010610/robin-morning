@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "complete": true,
   "note": "",
   "incomplete_since": null,
@@ -153,54 +153,6 @@
     "zimerman-recital-2027": "2026-12-15"
   },
   "recheck": {
-    "sweep:newaspect:博赫丹盧茨小提琴": {
-      "title": "博赫丹盧茨小提琴音樂會",
-      "why": "尚未啟售、無日期，無法評分",
-      "from": "補查 newaspect",
-      "urls": [
-        "https://www.newaspect.org.tw"
-      ],
-      "seen": "2026-12-13",
-      "asked": "2026-12-14"
-    },
-    "sweep:newaspect:煦春聞笛楊智越長笛": {
-      "title": "煦春聞笛2027楊智越長笛演奏會",
-      "why": "頁面無日期場地，無法評分，下次再看",
-      "from": "補查 newaspect",
-      "urls": [
-        "https://www.newaspect.org.tw"
-      ],
-      "seen": "2026-12-13",
-      "asked": "2026-12-14"
-    },
-    "sweep:newaspect:皮亞佐拉五重奏": {
-      "title": "2026皮亞佐拉五重奏",
-      "why": "查不到台灣日期與場地，無法評分，下次再看",
-      "from": "補查 newaspect",
-      "urls": [
-        "https://www.newaspect.org.tw"
-      ],
-      "seen": "2026-12-13",
-      "asked": "2026-12-14"
-    },
-    "sweep:newaspect:蕭邦計畫": {
-      "title": "2026蕭邦計畫",
-      "why": "頁面無日期、演出者，無法評分",
-      "from": "補查 newaspect",
-      "urls": [
-        "https://www.newaspect.org.tw"
-      ],
-      "seen": "2026-12-13",
-      "asked": "2026-12-14"
-    },
-    "sweep:news:MJ麥可傑克森百老匯音樂劇臺北流行音樂中心年4月": {
-      "title": "MJ 麥可傑克森 百老匯音樂劇（臺北流行音樂中心，2027年4月）",
-      "why": "原製作團隊，但日期、場次未公布，無法列入，下次再看",
-      "from": "補查 news",
-      "urls": [],
-      "seen": "2026-12-13",
-      "asked": "2026-12-15"
-    },
     "sweep:news:或有幸福結局來台": {
       "title": "《或有幸福結局》來台",
       "why": "查不到場次與日期，下次再看",
@@ -216,26 +168,6 @@
       "urls": [],
       "seen": "2026-12-05",
       "asked": "2026-12-15"
-    },
-    "sweep:pbc:周善祥鋼琴獨奏會67": {
-      "title": "周善祥鋼琴獨奏會 6/7",
-      "why": "暫不評分：無曲目資料，下次再看",
-      "from": "補查 pbc",
-      "urls": [
-        "https://www.opentix.life/ticketpackage/2114997862611017729"
-      ],
-      "seen": "2026-12-13",
-      "asked": "2026-12-14"
-    },
-    "sweep:pbc:馬丁賈西亞賈西亞鋼琴獨奏會515國家音樂廳": {
-      "title": "馬丁．賈西亞．賈西亞鋼琴獨奏會 5/15 國家音樂廳",
-      "why": "暫不評分：查不到曲目與單場售票頁，下次再看",
-      "from": "補查 pbc",
-      "urls": [
-        "https://www.opentix.life/ticketpackage/2114997862611017729"
-      ],
-      "seen": "2026-12-13",
-      "asked": "2026-12-14"
     }
   },
   "sources": {
@@ -246,10 +178,10 @@
     "opentix": {
       "ok": true,
       "note": "",
-      "new": 9,
-      "pages": 77,
-      "left": 0,
-      "newest": "2026-12-09"
+      "new": 21,
+      "pages": 80,
+      "left": 12,
+      "newest": "2026-12-11"
     },
     "venues": {
       "ok": true,
@@ -262,7 +194,7 @@
         },
         "wwy": {
           "ok": true,
-          "n": 114,
+          "n": 117,
           "note": ""
         },
         "ntt": {
@@ -279,12 +211,6 @@
     }
   },
   "log": [
-    {
-      "date": "2026-12-02",
-      "feed": true,
-      "opentix": true,
-      "venues": true
-    },
     {
       "date": "2026-12-03",
       "feed": true,
@@ -359,6 +285,12 @@
     },
     {
       "date": "2026-12-15",
+      "feed": true,
+      "opentix": true,
+      "venues": true
+    },
+    {
+      "date": "2026-12-16",
       "feed": true,
       "opentix": true,
       "venues": true

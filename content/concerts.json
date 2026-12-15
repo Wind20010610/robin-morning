@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-15",
+  "checked": "2026-12-16",
   "events": [
     {
       "id": "chen-pi-hsien-recital-2026",
@@ -411,35 +411,6 @@
         {
           "title": "OPENTIX 節目頁",
           "url": "https://www.opentix.life/program/2109223228739743745"
-        }
-      ]
-    },
-    {
-      "id": "vilnius-state-choir-2026",
-      "title": "立陶宛維爾紐斯國家合唱團",
-      "kind": "合唱",
-      "rating": 3,
-      "why": "成軍 1970 年的立陶宛國家合唱團首度來台，整場唱當代立陶宛作曲家的合唱作品，台灣舞台上少有這樣的曲目。",
-      "who": "阿爾圖拉斯．丹布勞斯卡斯（指揮）、維爾紐斯國家合唱團",
-      "program": "當代立陶宛作曲家的合唱作品，包括宗教音樂與關於自然、愛與家鄉的作品",
-      "shows": [
-        {
-          "date": "2026-12-15",
-          "time": "19:30",
-          "city": "台中",
-          "venue": "臺中國家歌劇院大劇院",
-          "tickets": "https://www.opentix.life/program/2114926880582537216"
-        }
-      ],
-      "added": "2026-11-04",
-      "uids": [
-        "6ae37f3326b3245efc753745",
-        "ntch:32557"
-      ],
-      "sources": [
-        {
-          "title": "OPENTIX 節目頁",
-          "url": "https://www.opentix.life/program/2114926880582537216"
         }
       ]
     },
@@ -1426,48 +1397,6 @@
       "added": "2026-11-17"
     },
     {
-      "id": "philharmonix-2026",
-      "title": "Philharmonix 維也納柏林首席獨奏家合奏團",
-      "kind": "室內樂",
-      "rating": 4,
-      "why": "七個人裡有五位是維也納愛樂和柏林愛樂的團員，曲子多半是團員自己改編或寫的。這場有德弗札克《幽默曲》和普羅高菲夫《羅密歐與茱麗葉》，也有探戈、《玫瑰人生》和電影配樂，古典和流行混著演。",
-      "who": "諾亞．班迪克斯-巴格利、塞巴斯提安．格特勒（小提琴）、堤羅．費希納（中提琴）、史蒂芬．孔茲（大提琴）、奧丹．萊茲（低音大提琴）、丹尼爾．奧登薩默（單簧管）、克里斯多福．特拉克斯勒（鋼琴）",
-      "program": "德弗札克《幽默曲》、普羅高菲夫《羅密歐與茱麗葉》組曲、皮亞佐拉《熱情探戈》、《玫瑰人生》、昆西．瓊斯《靈魂新調》，以及《艾蜜莉的異想世界》《鐵達尼號》《新龍鳳配》等電影配樂；另有團員孔茲、格特勒自己寫的曲子",
-      "price": "NT$1,280–3,280；青年席 NT$300",
-      "note": "約 90 分鐘含中場；在 MNA 牛耳售票網買票",
-      "shows": [
-        {
-          "date": "2026-12-15",
-          "time": "19:45",
-          "city": "台北",
-          "venue": "國家音樂廳",
-          "tickets": "https://ticket.mna.com.tw/UTK0201_?PRODUCT_ID=P1G676GR"
-        }
-      ],
-      "uids": [
-        "ntch:27825"
-      ],
-      "sources": [
-        {
-          "title": "MNA 售票頁（臺北場）",
-          "url": "https://ticket.mna.com.tw/UTK0201_?PRODUCT_ID=P1G676GR"
-        },
-        {
-          "title": "牛耳藝術節目頁",
-          "url": "https://www.mna.com.tw/concerts_detail.html?id=777"
-        },
-        {
-          "title": "鏡週刊：PHILHARMONIX 將於 12 月來台",
-          "url": "https://www.mirrormedia.mg/story/20261014-197ins-121922"
-        },
-        {
-          "title": "Opus 3 Artists：Philharmonix",
-          "url": "https://www.opus3artists.com/artists/philharmonix/"
-        }
-      ],
-      "added": "2026-11-17"
-    },
-    {
       "id": "french-musical-stars-ntt-2027",
       "title": "法式巨星音樂劇選粹演唱會",
       "kind": "音樂劇",
@@ -2401,6 +2330,64 @@
         {
           "title": "OPENTIX 節目頁",
           "url": "https://www.opentix.life/event/2130551732023906305"
+        }
+      ]
+    },
+    {
+      "id": "garcia-garcia-recital-2027",
+      "title": "馬丁．賈西亞．賈西亞鋼琴獨奏會",
+      "kind": "獨奏",
+      "rating": 4,
+      "why": "1996 年生的西班牙鋼琴家，《紐約古典評論》說他技術堅不可摧。這場下半場彈舒伯特 G 大調奏鳴曲，上半場是柴可夫斯基少彈的 G 大調奏鳴曲與拉威爾的圓舞曲。",
+      "who": "馬丁．賈西亞．賈西亞（鋼琴）",
+      "program": "柴可夫斯基《G 大調鋼琴奏鳴曲》作品 37、拉威爾《高貴而感傷的圓舞曲》、舒伯特《G 大調第十八號鋼琴奏鳴曲》D. 894",
+      "price": "NT$500–3,000",
+      "shows": [
+        {
+          "date": "2027-05-15",
+          "time": "19:30",
+          "city": "台北",
+          "venue": "國家音樂廳",
+          "tickets": "https://www.opentix.life/event/2113244668429352961"
+        }
+      ],
+      "added": "2026-12-16",
+      "uids": [
+        "2113244668429352961"
+      ],
+      "sources": [
+        {
+          "title": "OPENTIX 節目頁",
+          "url": "https://www.opentix.life/event/2113244668429352961"
+        }
+      ]
+    },
+    {
+      "id": "ntso-wang-lu-dvorak-2027",
+      "title": "王雅蕙、盧易之與國臺交：德弗札克鋼琴協奏曲",
+      "kind": "協奏曲",
+      "rating": 3,
+      "why": "盧易之獨奏德弗札克的鋼琴協奏曲，這首不常聽到；開場是《被出賣的新娘》序曲，另有一首國臺交委託的世界首演。",
+      "who": "王雅蕙（指揮）、盧易之（鋼琴）、國立臺灣交響樂團",
+      "program": "史麥塔納《被出賣的新娘》序曲、簡宇君《燭聲》（世界首演）、蘇克《戰爭三聯畫》、德弗札克《G 小調鋼琴協奏曲》",
+      "price": "NT$300–1,000",
+      "shows": [
+        {
+          "date": "2027-05-15",
+          "time": "14:30",
+          "city": "台中",
+          "venue": "國立臺灣交響樂團演奏廳",
+          "tickets": "https://www.opentix.life/event/2079445395087454209"
+        }
+      ],
+      "added": "2026-12-16",
+      "uids": [
+        "2079445395087454209"
+      ],
+      "sources": [
+        {
+          "title": "OPENTIX 節目頁",
+          "url": "https://www.opentix.life/event/2079445395087454209"
         }
       ]
     }
