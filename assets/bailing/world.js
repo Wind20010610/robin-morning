@@ -55,6 +55,7 @@ const TIERS = ["common", "uncommon", "rare"];
 
 // 資料裡沒有數字、sim.py 用假設值的（三、5 回報列為資料缺口；之後寫進 species.json 就自動改讀資料）。
 export const DEFAULTS = {
+  researchCount: { common: 3, uncommon: 2, rare: 2, legendary: 1, amber: 3 }, // 研究滿要收到幾次（species.json rules.research.count 是正本，這裡只是退路）
   dupe: { shard: 0.10, nectar: 0.20 },             // 重複抓到給碎片／花蜜的機率（sim.py P.dupe_shard／dupe_nectar，假設）
   skills: { sense: 1.5, linger: 0.8, trail: 1, nectar: 1, soothe: 1.2, shardDays: 3, reveal: 1.5 }, // rules.skills 只有說明文字：沒收過 ×1.5、逃走 ×0.8、多記 1 次蹤跡、每天 1 滴、
   //   同族收服 ×1.2（三、12）、每 3 天 1 片碎片（三、12）、雨夜抽級少見與稀有 ×1.5（三、12）
@@ -175,6 +176,9 @@ export function prepare(data, opts = {}) {
   // 傳說寶箱（rules.gift，2026-12-15）：送的日子（MM-DD）、能送的傳說（扣掉 exclude 那幾個窗口的限定傳說）
   const GF = R.gift || {};
   W.gift = { days: Array.isArray(GF.days) ? GF.days : [], pool: W.legends.filter((o) => !(GF.exclude || []).includes(o.window)) };
+  // 研究滿的次數（rules.research.count）：表不見或某個稀有度漏了，用 DEFAULTS.researchCount 的數字，免得 researchFull 丟錯或「次數永遠夠」
+  const RC = (R.research && R.research.count) || {};
+  W.researchCount = Object.fromEntries(Object.entries(DEFAULTS.researchCount).map(([k, d]) => [k, Number.isInteger(RC[k]) && RC[k] >= 1 ? RC[k] : d]));
   W.eggs = W.sp.filter((o) => o.egg && o.stage === 1);
   W.allForms = [];
   for (const o of W.sp) for (const [key] of o.forms) W.allForms.push([o.id, key]);
@@ -1065,7 +1069,7 @@ export function letterOfDate(W, dateStr) {
  *  傳說收到 count.legendary 次就滿，不看天氣、蹤跡、形態；古生靈（amber）不看天氣（野外遇不到）；
  *  其餘收到 ≥ count[稀有度]、在兩種天氣類別遇過；有形態的（傳說除外）收齊形態。 */
 export function researchFull(W, state) {
-  const C = W.R.research.count;
+  const C = W.researchCount;
   const out = [];
   for (const o of W.sp) {
     if ((state.count[o.id] || 0) < C[o.rarity]) continue;

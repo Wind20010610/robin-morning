@@ -188,5 +188,72 @@ console.log("4. 舊存檔：上一版留下來的不設期限；升級前給出�
   ok(n > 5 && inSlot > 0 && outSlot === 0 && dupes === 0, `升級前就給出來、沒處理的（${n} 支）：同一個時辰還看得到（${inSlot} 隻），換了時辰不再出現、也遇不到（${outSlot} 隻），沒有重給（${dupes}）`);
 }
 
+console.log("5. 遭遇一開始就算數：跨過走的那一刻，撒花蜜再拋、不撒直接拋，都拋得到、做得完；傳說照常留蹤跡（第二輪審查 High）");
+{
+  const base = absOf("2026-12-08", 0);
+  const playOut = (uid) => { let r, g = 0; do r = G.throwBell(uid, { item: "gold", timing: true }); while (r && !r.done && ++g < 200); return r; };
+  const withNectar = (n) => { const sv = raw(); sv.state.items.nectar = n; LS().setItem(K.save, JSON.stringify(sv)); G.reload(); };
+  // 一般動靜：開始遭遇在走之前，過了 stayHours 才撒花蜜算帳（leave 再 meet）／不撒直接拋
+  for (const mode of ["nectar", "plain"]) {
+    let tries = 0, okN = 0, nectarOk = 0;
+    for (let i = 0; i < 12; i++) {
+      await device("stay-edge-" + mode + i);
+      at("2026-12-08", 600); await G.look();
+      const x = Object.values(raw().slots).flatMap((r) => r.stirs).find((y) => y.status === "wait" && Number.isFinite(y.at) && !y.legend);
+      if (!x) continue;
+      const uid = `${x.date}|${x.key}`, leaveAt = x.at + STAY, m1 = Math.floor(leaveAt - 2 - base), m2 = Math.ceil(leaveAt + 1 - base);
+      if (m1 < 600 || m2 > 1439) continue;
+      withNectar(3); await G.ready();
+      at("2026-12-08", m1 - 1); if (!G.meet(uid, { nectar: 0 })) continue;
+      tries++;
+      at("2026-12-08", m2); // 已經跨過走的那一刻
+      let m2r = true;
+      if (mode === "nectar") { G.leave(uid); m2r = !!G.meet(uid, { nectar: 1 }); }
+      const before = raw().state.items.nectar, r = playOut(uid);
+      if (r && r.done && m2r) { okN++; if (mode === "plain" || G.dex(x.id).count > 0 || r.result === "fled") nectarOk++; }
+    }
+    ok(tries > 5 && okN === tries, `一般動靜跨過走的那一刻，${mode === "nectar" ? "撒花蜜算帳再拋" : "沒撒花蜜直接拋"}：${okN}／${tries} 次都拋得到、做得完（收或逃）`);
+  }
+  // 花蜜照扣：撒 1 口，算帳以後少 1 個
+  {
+    let tries = 0, deducted = 0;
+    for (let i = 0; i < 12; i++) {
+      await device("stay-edge-nec" + i);
+      at("2026-12-08", 600); await G.look();
+      const x = Object.values(raw().slots).flatMap((r) => r.stirs).find((y) => y.status === "wait" && Number.isFinite(y.at) && !y.legend);
+      if (!x) continue;
+      const uid = `${x.date}|${x.key}`, leaveAt = x.at + STAY, m1 = Math.floor(leaveAt - 2 - base), m2 = Math.ceil(leaveAt + 1 - base);
+      if (m1 < 600 || m2 > 1439) continue;
+      withNectar(3); await G.ready();
+      at("2026-12-08", m1 - 1); if (!G.meet(uid, { nectar: 0 })) continue;
+      tries++;
+      at("2026-12-08", m2); G.leave(uid); const m = G.meet(uid, { nectar: 1 });
+      if (m && m.nectar === 1 && G.items().nectar === 2) deducted++;
+    }
+    ok(tries > 5 && deducted === tries, `跨過走的那一刻撒 1 口花蜜：遭遇帶著 1 口、花蜜 3 → 2（${deducted}／${tries}）`);
+  }
+  // 傳說：擲中、待到 until，跨過 until 才撒花蜜再拋；／不撒直接拋
+  for (const mode of ["nectar", "plain"]) {
+    await device("stay-edge-legend");
+    at("2026-12-08", 600); await G.look();
+    const sv = raw(), id = "feuervogel", T0 = base + 700, until = base + 760;
+    sv.state.legend.pend = [{ id, at: T0, until }]; sv.state.legend.hit[id] = true; sv.state.items.nectar = 3;
+    LS().setItem(K.save, JSON.stringify(sv)); G.reload(); await G.ready();
+    at("2026-12-08", 710); const r0 = await G.look();
+    const sx = r0.stirs.find((y) => y.legend && y.id === id);
+    at("2026-12-08", 758); const m0 = sx && G.meet(sx.uid, { nectar: 0 });
+    at("2026-12-08", 762); // 過了 until
+    let m = true; if (mode === "nectar" && m0) { G.leave(sx.uid); m = G.meet(sx.uid, { nectar: 1 }); }
+    const r = m0 && m ? playOut(sx.uid) : null, st = raw().state;
+    ok(!!m0 && !!m && r && r.done && ((st.traces[id] || 0) > 0 || st.got[id] !== undefined), `傳說跨過 until，${mode === "nectar" ? "撒花蜜算帳再拋" : "不撒直接拋"}：拋得到、做得完，留了蹤跡或收到（蹤跡 ${st.traces[id] || 0}）`);
+    if (mode === "nectar") ok(G.items().nectar === 2, "傳說：花蜜照扣（3 → 2）");
+  }
+  // 沒有這一對（leave 後 1 分鐘內的 meet）的、還沒開始的動靜：過了四小時照樣不給
+  await device("stay-edge-fresh"); at("2026-12-08", 600); await G.look();
+  const y = Object.values(raw().slots).flatMap((r) => r.stirs).find((z) => z.status === "wait" && Number.isFinite(z.at) && !z.legend);
+  at("2026-12-08", Math.ceil(y.at + STAY + 1 - base));
+  ok(G.meet(`${y.date}|${y.key}`, { nectar: 0 }) === null, "還沒開始的動靜：過了四小時 meet 回 null（照規則）");
+}
+
 console.log(`\n${pass} 過、${fail} 沒過`);
 process.exit(fail ? 1 : 0);

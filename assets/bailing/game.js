@@ -264,7 +264,7 @@ export function reload() {
   S = null; dev = null; blocked = false; saved = true;
   wxMem = null; wxP = null; wxSrc = "offline"; wxFailAt = -Infinity;
   muMem = null; muP.clear(); muFail.clear();
-  live.clear();
+  live.clear(); reLeft.clear();
 }
 
 function deviceId() {
@@ -981,13 +981,16 @@ function findStir(uid, withRec = false) {
   return null;
 }
 
-/** 開始遭遇（見檔頭）。 */
+/** 開始遭遇（見檔頭）。遭遇一開始就算數：進行中的遭遇撒了花蜜，meet.js 先 leave 再 meet 重開同一次（commitNectar），
+ *  這一對（leave 後 1 分鐘內同一處的 meet）不再看「走了沒」，免得剛好跨過走的那一刻（待四小時、傳說 until）把遭遇弄斷；只有還沒開始的動靜才看。 */
 export function meet(uid, { nectar = 0 } = {}) {
   need();
   const f = findStir(uid, true), stir = f && f.x;
   if (!stir || stir.status !== "wait") return null;
   const gc = gameClock();
-  if (!alive(stir, absNow(gc), f.rec === S.slots[`${gc.date}|${slotSpan(gc.date, gc.t).slot}`])) return null; // 來了滿四小時，已經走了
+  const resumed = reLeft.has(uid) && Math.abs(absNow(gc) - reLeft.get(uid)) <= 1;
+  reLeft.delete(uid);
+  if (!resumed && !alive(stir, absNow(gc), f.rec === S.slots[`${gc.date}|${slotSpan(gc.date, gc.t).slot}`])) return null; // 來了滿四小時，已經走了
   stir.tries = (stir.tries || 0) + 1;
   if (stir.legend && stir.tries === 1) S.lg[stir.id] = (S.lg[stir.id] || 0) + 1; // 傳說遇過幾次（同一處走開再回來不重算）
   const fx = [];
@@ -1010,7 +1013,9 @@ export function suggestItem(uid) {
 }
 
 /** 走開：不拋了，牠留著。 */
+const reLeft = new Map(); // uid → leave 那一刻的絕對分鐘（進行中、還沒拋的遭遇才記；給 meet 認「同一次遭遇重開」）
 export function leave(uid) {
+  if (live.has(uid) && live.get(uid).throws === 0) { need(); reLeft.set(uid, absNow(gameClock())); }
   live.delete(uid);
 }
 
@@ -1103,7 +1108,7 @@ export function dex(id) {
     forms: { all: formsAll, got: formsAll.filter((k) => st.forms[`${id}:${k}`] !== undefined) },
     rep: copy(rep), keep: copy(e.keep.filter((x) => x !== rep)), shiny: copy(e.shiny),
     research: {
-      count: count >= W.R.research.count[o.rarity],
+      count: count >= W.researchCount[o.rarity],
       weathers: o.rarity === "legendary" || o.rarity === "amber" ? null : weathers.length >= 2,
       trace: null,
       forms: o.rarity !== "legendary" && formsAll.length ? formsAll.every((k) => st.forms[`${id}:${k}`] !== undefined) : null,

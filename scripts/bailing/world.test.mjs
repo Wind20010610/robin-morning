@@ -480,5 +480,19 @@ console.log("研究滿放寬（2026-12-15 深夜，rules.research.count；引擎
   ok(nOld > 0 && back === 0, `舊規則判滿的 ${nOld} 種組合，新規則下倒退 ${back} 個`);
 }
 
+console.log("研究滿次數的退路：rules.research.count 不見或漏鍵，照 DEFAULTS.researchCount 判");
+{
+  const D2 = JSON.parse(JSON.stringify(D)); delete D2.rules.research.count;
+  const W2 = E.prepare(D2), DC = E.DEFAULTS.researchCount;
+  const o = W2.sp.find((x) => x.rarity === "uncommon" && !x.forms.length), st = E.newState(0);
+  st.count[o.id] = DC.uncommon; st.seen[o.id] = ["clear", "rain"];
+  let thrown = false, res = [];
+  try { res = E.researchFull(W2, st); } catch { thrown = true; }
+  ok(!thrown && res.includes(o.id), `沒有 count 表：不丟錯，少見收到 ${DC.uncommon} 次照預設判滿`);
+  st.count[o.id] = DC.uncommon - 1;
+  ok(!E.researchFull(W2, st).includes(o.id), "沒有 count 表：差一次不滿");
+  const D3 = JSON.parse(JSON.stringify(D)); delete D3.rules.research; ok(E.prepare(D3).researchCount.amber === DC.amber, "連 rules.research 都沒有也行");
+}
+
 console.log(`\n${pass} 過、${fail} 沒過`);
 process.exit(fail ? 1 : 0);
