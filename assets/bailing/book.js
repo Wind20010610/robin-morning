@@ -1427,6 +1427,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   function thPlace() { // 右緣＝min(W, 紙右緣＋15)；直向置中在看紙的窗裡
     const edge = Math.min(W, (W + SW * k) / 2 + 15);
     thumbs.style.right = `${f1(W - edge)}px`;
+    thumbs.classList.toggle("is-slim", W < 402); // 402 以上按的範圍是整條 40 寬；更窄時整條會蓋到頁籤，只留看得到的皮籤吃手指
     thumbs.style.top = `${f1(view.offsetTop + Math.max(0, (view.clientHeight - 420) / 2))}px`;
   }
   function setThumbs(n = cur) { thumbs.classList.toggle("is-on", n === 0 && !searching && !!D); }

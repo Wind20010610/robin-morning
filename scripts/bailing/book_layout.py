@@ -198,7 +198,7 @@ JS_LAYOUT = r"""() => {
       if (e.tagName === 'P' && (l < 78 - 0.5 || r > 294 + 0.5 || b > 56 + 0.5)) R.c5.bandBad.push((lf.dataset.key) + ' p ' + Math.round(l) + '–' + Math.round(r) + ' y' + Math.round(b));
       if (e.tagName === 'H3' && b > 56 + 0.5) R.c5.bandBad.push(lf.dataset.key + ' h3 y' + Math.round(b)); } }
   // C6 快捲條按的範圍不蓋到任何紙上可點元素
-  const ths = [...root.querySelectorAll('.bl-bk-thumbs .bl-bk-th i')].map(rc), th = { left: Math.min(...ths.map((r) => r.left)), right: Math.max(...ths.map((r) => r.right)) }; R.c6 = { thumbsLeft: Math.round(th.left), bad: [] };
+  const strip = rc(root.querySelector('.bl-bk-thumbs')), ths = [...root.querySelectorAll('.bl-bk-thumbs .bl-bk-th i')].map(rc), th = innerWidth >= 402 ? { left: strip.left, right: strip.right } : { left: Math.min(...ths.map((r) => r.left)), right: Math.max(...ths.map((r) => r.right)) }; R.c6 = { thumbsLeft: Math.round(th.left), bad: [] };
   for (const e of P.querySelectorAll('button, input, [role=tab]')) { const r = rc(e); if (!r.width) continue; if (r.right > th.left + 0.5 && r.left < th.right) { const lf = e.closest('.bl-bk-leaf'); if (lf && lf.offsetTop < 99999) R.c6.bad.push((lf.dataset.key || '') + ':' + e.className); } }
   // C8 六族細條左端一樣、長度都是 60
   const bars = [...ix.querySelectorAll('.bl-bk-ixrow .bl-bk-bar')].map((e) => rc(e)); const kk8 = ik;
@@ -282,8 +282,15 @@ def search_keyboard(br, base, run):
         run.check(R["fb"] <= hh and R["sb"] <= hh - 8 + 0.5 and R["n"] > 0, f"C7 可見區高 {hh}：搜尋格下緣 {R['fb']:.0f}、小卡下緣 {R['sb']:.0f} ≤ {hh - 8}（{R['n']} 筆）")
         run.check(not R["thumbs"] and R["lock"] == "hidden", f"C7 可見區高 {hh}：快捲條收起、面板鎖捲（{R['lock']}）")
         page.evaluate("window.__vvSet(innerHeight)")
-        page.dispatch_event(".bl-bk-backb", "click")  # 結束搜尋
+        page.click(".bl-bk-backb")  # 結束搜尋
         page.wait_for_timeout(300)
+    # 鍵盤收起、字留著：小卡下緣不超過看紙的窗底，最後一列捲得到
+    page.evaluate("window.__vvSet(innerHeight)")
+    page.fill(".bl-bk-findin", "雀"); page.wait_for_timeout(300)
+    page.evaluate("document.querySelector('.bl-bk-findin').blur()"); page.wait_for_timeout(600)
+    Q = page.evaluate("""() => { const s = document.querySelector('.bl-bk-fres'), v = document.querySelector('.bl-bk-view').getBoundingClientRect(); const rows = s.querySelectorAll('.bl-bk-fr'); s.scrollTop = s.scrollHeight; const l = rows[rows.length - 1].getBoundingClientRect(), sb = s.getBoundingClientRect();
+      return { n: rows.length, sb: sb.bottom, vb: v.bottom, scroll: s.scrollHeight > s.clientHeight, lastIn: l.bottom <= sb.bottom + 0.5 && l.bottom <= v.bottom + 0.5, vis: s.hidden }; }""")
+    run.check(Q["n"] > 6 and not Q["vis"] and Q["sb"] <= Q["vb"] + 0.5 and Q["scroll"] and Q["lastIn"], f"鍵盤收起、字留著（「雀」{Q['n']} 筆）：小卡下緣 {Q['sb']:.0f} ≤ 窗底 {Q['vb']:.0f}，小卡內捲到底最後一列看得到")
     run.check(not page.evaluate("window.__errors"), "搜尋鍵盤：沒有丟例外")
     ctx.close()
 
@@ -309,10 +316,10 @@ def actions(br, base, run):
     first = page.evaluate("() => document.querySelector('.bl-bk-tocleaf[data-key=\"fam:avis:1\"] .bl-bk-cell').dataset.go")
     page.click('.bl-bk-tocleaf[data-key="fam:avis:1"] .bl-bk-cell'); page.wait_for_timeout(900)
     run.check(page_label(page) != "目錄" and disabled() == "false", f"D1 點一格開 {first} 的頁、上一步亮起（{page_label(page)}）")
-    page.dispatch_event(".bl-bk-backb", "click"); page.wait_for_timeout(900)
+    page.click(".bl-bk-backb"); page.wait_for_timeout(900)
     k = top_key(page)
     run.check(page_label(page) == "目錄" and k[0] == "fam:avis:1" and k[1] > 0, f"D1 上一步回樂禽第 1 張原位（{k[0]}、scrollTop {k[1]:.0f}）")
-    page.dispatch_event(".bl-bk-backb", "click"); page.wait_for_timeout(300)
+    page.click(".bl-bk-backb"); page.wait_for_timeout(300)
     run.check(top_key(page)[0] == "p1" and top_key(page)[1] == 0 and disabled() == "true", f"D1 再上一步回 p1、疊空變暗（{top_key(page)[0]}、aria-disabled {disabled()}）")
     # D4 只看沒收的
     page.click(".bl-bk-only"); page.wait_for_timeout(500)
@@ -329,7 +336,7 @@ def actions(br, base, run):
     N = page.evaluate("""() => { const P = [...document.querySelectorAll('.bl-bk-panel')].find((p) => p.isConnected && p.getAttribute('aria-label') !== '目錄'); const img = P.querySelector('.bl-bk-plate [data-bl-view]');
       return { view: img && img.dataset.blView, foot: !!P.querySelector('.bl-bk-pfoot'), txt: P.querySelector('.bl-bk-txt').textContent }; }""")
     run.check(N["view"] == "sketch" and not N["foot"] and "還沒有" in N["txt"], f"D8 點沒遇過的小格（{none_id}）：開速寫頁、圖是 {N['view']}（不是剪影）、沒有腳印、「遇見 還沒有」")
-    page.dispatch_event(".bl-bk-backb", "click"); page.wait_for_timeout(900)
+    page.click(".bl-bk-backb"); page.wait_for_timeout(900)
     # 遇過的頁有腳印
     seen_id = plan()["seen"][0]
     page.evaluate(CLOSE); page.evaluate(OPEN, {"start": seen_id})
@@ -341,7 +348,7 @@ def actions(br, base, run):
     run.check(ids[:1] == ["lerche2"], f"D2 搜尋「雲雀」第一筆 lerche2（{ids[:3]}）")
     page.click(".bl-bk-fr"); page.wait_for_timeout(1000)
     run.check(page_label(page) == "雲雀", f"D2 點結果開雲雀的頁（{page_label(page)}）")
-    page.dispatch_event(".bl-bk-backb", "click"); page.wait_for_timeout(900)
+    page.click(".bl-bk-backb"); page.wait_for_timeout(900)
     S = page.evaluate("() => ({ v: document.querySelector('.bl-bk-findin').value, lock: document.querySelector('.bl-bk-panel').style.overflowY, res: document.querySelector('.bl-bk-fres').hidden })")
     run.check(page_label(page) == "目錄" and top_key(page)[0] == "p1" and S["v"] == "" and S["lock"] == "" and S["res"], f"D2 上一步回 p1、搜尋已關、字已清、已解鎖（{S}）")
     # 沒有注音組字中就找：模擬 compositionstart，輸入不觸發搜尋，compositionend 才找
@@ -354,7 +361,7 @@ def actions(br, base, run):
     run.check(mid and after, "搜尋：注音組字中不找、組字完成才找")
     page.fill(".bl-bk-findin", "zzzzqx"); page.wait_for_timeout(300)
     run.check("找不到「zzzzqx」" in page.evaluate("() => document.querySelector('.bl-bk-fres').textContent"), "搜尋：找不到的字樣")
-    page.dispatch_event(".bl-bk-backb", "click"); page.wait_for_timeout(300)
+    page.click(".bl-bk-backb"); page.wait_for_timeout(300)
     # D5 快捲條
     th = lambda key: page.evaluate("(k) => { const r = document.querySelector('.bl-bk-th[data-k=\"' + k + '\"] i').getBoundingClientRect(); return [r.left + r.width / 2 + 4, r.top + r.height / 2]; }", key)
     stack_len = lambda: page.evaluate("() => document.querySelector('.bl-bk-backb').getAttribute('aria-disabled')")
@@ -368,7 +375,7 @@ def actions(br, base, run):
     run.check(page_label(page) == "目錄", "D5 在「傳」按著還沒進傳說頁")
     page.mouse.up(); page.wait_for_timeout(1200)
     run.check(page_label(page) == "傳說", f"D5 放手才進傳說頁（{page_label(page)}）")
-    page.dispatch_event(".bl-bk-backb", "click"); page.wait_for_timeout(900)
+    page.click(".bl-bk-backb"); page.wait_for_timeout(900)
     run.check(top_key(page)[0] == "p1" and disabled() == "true", f"D5 一次手勢只記一步：上一步一次回到 p1、疊空（{top_key(page)[0]}、{disabled()}）")
     # 可以進化了：三隻 → 「還有 N 隻」、小卡
     ev = page.evaluate("() => ({ row: document.querySelector('.bl-bk-evrow').textContent, names: document.querySelectorAll('.bl-bk-evnm').length, more: !!document.querySelector('.bl-bk-evmore') })")
@@ -387,7 +394,7 @@ def actions(br, base, run):
     nxt = next(s for s in SP if s["id"] == ready)["evolve"]["to"]
     nxt_zh = next(s for s in SP if s["id"] == nxt)["zh"]
     run.check(after_label == nxt_zh, f"D3 按進化翻到新的一頁（{after_label}＝{nxt_zh}）")
-    page.dispatch_event(".bl-bk-backb", "click"); page.wait_for_timeout(1200)
+    page.click(".bl-bk-backb"); page.wait_for_timeout(1200)
     ready_zh = next(s for s in SP if s["id"] == ready)["zh"]
     run.check(page_label(page) == ready_zh, f"D3 上一步回進化前那一種的頁（{page_label(page)}＝{ready_zh}）")
     page.click(".bl-bk-tocb"); page.wait_for_timeout(1200)
@@ -401,7 +408,7 @@ def actions(br, base, run):
     build_save(page)
     page.evaluate(OPEN, {"back": True})
     run.check(page.get_attribute(".bl-bk-backb", "aria-disabled") == "false", "D1 從宮殿來：疊空了上一步仍亮（回宮殿那一站）")
-    page.dispatch_event(".bl-bk-backb", "click"); page.wait_for_timeout(300)
+    page.click(".bl-bk-backb"); page.wait_for_timeout(300)
     run.check(page.evaluate("location.hash") == "#/palace", f"D1 疊空再按回宮殿（{page.evaluate('location.hash')}）")
     ctx.close()
     # D9 少見第 2 次收到 → 銅版換典藏、研究小卡次數打勾

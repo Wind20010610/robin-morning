@@ -506,8 +506,9 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-bk-mgrid { position: absolute; left: 35px; width: 302px; display: grid; grid-template-columns: repeat(5, 58px); column-gap: 3px; row-gap: 4px; }
 /* 側邊快捲條（書口的指頭索引）：在紙外，不跟著 k 縮；皮籤 34×34、right:-10px，看得到 24 寬 */
 .bl-bk-thumbs { position: absolute; z-index: 6; width: 40px; height: 420px; opacity: 0; pointer-events: none; touch-action: none; transition: opacity .16s ease; }
-.bl-bk-thumbs.is-on { opacity: 1; }
-.bl-bk-thumbs.is-on .bl-bk-th i { pointer-events: auto; } /* 只有看得到的皮籤吃手指，其餘讓給紙 */
+.bl-bk-thumbs.is-on { opacity: 1; pointer-events: auto; }
+.bl-bk-thumbs.is-slim.is-on { pointer-events: none; }
+.bl-bk-thumbs.is-slim.is-on .bl-bk-th i { pointer-events: auto; } /* 窄螢幕：只有看得到的皮籤吃手指，其餘讓給紙 */
 .bl-bk-th { position: relative; height: 40px; }
 .bl-bk-th i { position: absolute; right: -10px; top: 3px; width: 34px; height: 34px; padding-right: 10px; box-sizing: border-box; border-radius: 7px 0 0 7px; display: flex; align-items: center; justify-content: center;
   background: linear-gradient(90deg, #6a4522, #3f2810 70%, #2e1d0b); box-shadow: inset 1px 0 0 rgba(255, 220, 160, .22), -1px 1px 3px rgba(0, 0, 0, .45);
