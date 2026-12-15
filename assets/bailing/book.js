@@ -151,12 +151,12 @@ function whereText(sp, D) {
   const we = w.weather || [];
   const wea = ["clear", "cloudy", "rain"].every((k) => we.includes(k)) ? "不論晴雨" : join(we.map((k) => WEA[k]).filter(Boolean), "或");
   const slots = (w.slot || []).map((k) => SLOT[k]).filter(Boolean);
-  const when = slots.length >= 4 ? "任何時辰" : slots.join("、");
+  const when = slots.length >= 4 || !slots.length ? "的任何時辰" : `，多在${slots.join("、")}`; // 時辰只是常不常見，別的時辰也可能碰上（2026-12-15）
   const star = sp.star && D.stars?.[sp.star]?.zh;
   const sky = [star ? `${star}升到頭頂時` : "", MOON[sp.moon] ? `只在${MOON[sp.moon]}` : ""].filter(Boolean).join("，");
   const hab = join((w.habitat || []).map((k) => HAB[k]).filter(Boolean), "或");
   const sea = (w.season || []).map((k) => SEA[k]).filter(Boolean);
-  return `${wea}的${when}${sky ? `，${sky}` : ""}，在${hab}；${sea.length >= 4 ? "一年四季都有" : `${sea.join("、")}才有`}。`;
+  return `${wea}${when}${sky ? `，${sky}` : ""}，在${hab}；${sea.length >= 4 ? "一年四季都有" : `${sea.join("、")}才有`}。`;
 }
 
 // 潛力星：五顆，0.5 一級

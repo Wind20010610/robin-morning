@@ -81,7 +81,7 @@
 //                                        name: 新月／眉月／上弦月／盈凸月／滿月／虧凸月／下弦月／殘月, lit: 亮的比例 0–1, waxing: 漸盈（亮右邊）,
 //                                        new／full／crescent: 照 rules.moon 的判法（world.js 用的同一套） },
 //                                minAlt: rules.star.altitude, stars: [{ key: Lyr…, zh, alt: 此刻在台中的高度°, up: 高度夠（≥ minAlt） }], up: [頭頂的星座 key],
-//                                astra: [{ id, zh, rarity, star, starZh, up: 牠的星座在頭頂, now: 此刻出得來（再加時辰、季節、天氣、生態鏈）, got }]（帶 star 的種）,
+//                                astra: [{ id, zh, rarity, star, starZh, up: 牠的星座在頭頂, now: 此刻出得來（再加季節、天氣、生態鏈；時辰不擋，2026-12-15）, got }]（帶 star 的種）,
 //                                moonKin: [{ id, zh, rarity, moon: new|full|crescent, ok: 月相對, now, form: 此刻的形態|null, got }]（帶 moon 的非傳說種：
 //                                  滿月大梟、新月黑貓、弦月梟） }。
 //                                ※「滿月變大」world.js 沒有這條規則（沒有「滿月時某種變大」的欄位），所以不給；滿月相關只有滿月大梟與滿月鵝（傳說，看 legends()）。
@@ -1097,9 +1097,9 @@ export function music() {
   return musicOf(gameClock().date);
 }
 
-/** 生靈此刻出不出得來（時辰、季節、天氣、生態鏈、星座高度、月相…；不看級別抽籤）。 */
+/** 生靈此刻出不出得來（季節、天氣、生態鏈、星座高度、月相…；不看級別抽籤）。時辰不擋（2026-12-15 起只決定常不常見）。 */
 function canNow(o, ctx) {
-  return o.slot.has(ctx.slot) && o.season.has(ctx.season) && E.wxOk(W, ctx.cat, o.weather) && E.dynOk(W, S.state, o, ctx);
+  return o.season.has(ctx.season) && E.wxOk(W, ctx.cat, o.weather) && E.dynOk(W, S.state, o, ctx);
 }
 
 /** 天象：月齡與月相、此刻台中頭頂的星座、星夜獸與看月相的生靈出不出得來。 */

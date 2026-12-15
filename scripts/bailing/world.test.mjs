@@ -243,5 +243,27 @@ console.log("機率化（2026-12-11）：收服機率每一種情形都在 0 和
   ok(same, "同一個天氣一變，重開不再抽第二次");
 }
 
+console.log("時辰不擋出沒（2026-12-15）：每一種在每個時辰都抽得到，牠常出來的時辰比較多");
+{
+  // 結構：季節、天氣合的時候，四個時辰的候選名單都有牠（傳說、琥珀不走這條路）
+  let miss = [];
+  for (const o of W.sp) {
+    if (o.rarity === "legendary" || o.rarity === "amber") continue;
+    for (const sl of E.SLOTS) for (const se of o.season) for (const c of ["clear", "cloudy", "fog", "rain", "storm"]) {
+      if (!E.wxOk(W, c, o.weather)) continue;
+      if (!W.static[`${o.rarity}|${sl}|${se}|${c}`].includes(o)) miss.push(`${o.id}/${sl}/${se}/${c}`);
+    }
+  }
+  ok(miss.length === 0, `每一種在季節天氣合的時候，四個時辰都在候選名單裡${miss.length ? "；缺：" + miss.slice(0, 5).join("、") : ""}`);
+  ok(W.offSlot > 0 && W.offSlot < 1, `不在牠時辰的權重 ${W.offSlot}：大於 0（抽得到）、小於 1（比較少）`);
+  // 抽：挑一種只在一個時辰、沒有其他條件的常見種，在別的時辰抽也抽得到，但比牠的時辰少
+  const o = W.sp.find((x) => x.rarity === "common" && x.slot.size === 1 && !x.star && !x.moon && !x.after && !x.vienna && !x.drawnBy.length && x.season.has("winter") && x.weather.has("clear"));
+  const own = [...o.slot][0], off = E.SLOTS.find((x) => x !== own);
+  const d = mkDay("2026-12-21", 1), base = E.makeCtx(W, d, 700), s = E.newState(0);
+  const hits = (sl) => { let n = 0; for (let k = 0; k < 20000; k++) { const r = E.drawStir(W, s, { ...base, slot: sl, season: "winter", cat: "clear", mig: false }, E.makeRng(k + 1)); if (r && r.id === o.id) n++; } return n; };
+  const a = hits(own), b = hits(off);
+  ok(b > 0 && b < a, `${o.id}（只在${own}）：${own} 抽 2 萬次中 ${a} 次、${off} 中 ${b} 次——別的時辰也有，只是少`);
+}
+
 console.log(`\n${pass} 過、${fail} 沒過`);
 process.exit(fail ? 1 : 0);

@@ -57,6 +57,8 @@ export const DEFAULTS = {
   skills: { sense: 1.5, linger: 0.8, trail: 1, nectar: 1, soothe: 1.2, shardDays: 3, reveal: 1.5 }, // rules.skills 只有說明文字：沒收過 ×1.5、逃走 ×0.8、多記 1 次蹤跡、每天 1 滴、
   //   同族收服 ×1.2（三、12）、每 3 天 1 片碎片（三、12）、雨夜抽級少見與稀有 ×1.5（三、12）
   dayStartMin: 600,                                 // 晝的起點 10:00（rules.slots.dawnUntil 是字串，下面會讀它）
+  offSlotWeight: 0.15,                              // 不在牠 where.slot 的時辰也抽得到，權重乘這個數（2026-12-15 起時辰不再擋出沒；
+  //   數字寫在 rules.slots.offSlotWeight，這裡只給讀不到時用：手機快取的舊 species.json 配新 world.js 也不會 NaN）
   push: { from: 420, to: 1410, step: 30 },          // 稀有現身推播（三、13，編輯部自訂）：只在 07:00–23:30 的整點與半點（半小時接力的格），
   //   一個時辰最多一則；照三、5 驗過的模型（sim_player.mjs 檔頭 --push），所以這三個數字跟模擬共用 pushTick
 };
@@ -119,6 +121,8 @@ export function prepare(data, opts = {}) {
   W.dawnStart = R.slots.dawnStartMin;
   W.dayStart = parseHM(R.slots.dawnUntil, DEFAULTS.dayStartMin);
   W.duskHalf = R.slots.duskHalfMin;
+  const ow = Number(R.slots.offSlotWeight);
+  W.offSlot = Number.isFinite(ow) && ow > 0 ? ow : DEFAULTS.offSlotWeight; // 時辰只決定常不常見，不決定出不出得來（2026-12-15）
   // 動靜
   W.stirs = Object.entries(R.stirs.perSlot).map(([k, v]) => [+k, v]).sort((a, b) => a[0] - b[0]);
   W.migStirs = Object.entries(R.migration.perSlot).map(([k, v]) => [+k, v]).sort((a, b) => a[0] - b[0]);
@@ -152,10 +156,13 @@ export function prepare(data, opts = {}) {
   W.eggs = W.sp.filter((o) => o.egg && o.stage === 1);
   W.allForms = [];
   for (const o of W.sp) for (const [key] of o.forms) W.allForms.push([o.id, key]);
-  // 先抽級再抽種：每個（級、時辰、季節、天氣類別）能出的種類（不含要看此刻才知道的條件）
+  // 先抽級再抽種：每個（級、時辰、季節、天氣類別）能出的種類（不含要看此刻才知道的條件）。
+  //   時辰不篩（2026-12-15 起）：四個時辰同一份名單，不在牠 where.slot 的時辰由 weightOf 乘 W.offSlot；鍵照舊帶時辰，別處照用。
   W.static = {};
-  for (const t of TIERS) for (const sl of SLOTS) for (const se of Object.keys(R.seasons)) for (const c of CATS)
-    W.static[`${t}|${sl}|${se}|${c}`] = W.sp.filter((o) => o.rarity === t && o.slot.has(sl) && o.season.has(se) && wxOk(W, c, o.weather));
+  for (const t of TIERS) for (const se of Object.keys(R.seasons)) for (const c of CATS) {
+    const list = W.sp.filter((o) => o.rarity === t && o.season.has(se) && wxOk(W, c, o.weather));
+    for (const sl of SLOTS) W.static[`${t}|${sl}|${se}|${c}`] = list;
+  }
   // 今日曲目：作曲家鍵（長的先比）；對不上的由 rules.music.fallback（音叉一線）照級回應
   W.musicKeys = [...new Set(W.sp.flatMap((o) => o.music))].sort((a, b) => b.length - a.length);
   W.musicFallback = {};
@@ -511,7 +518,7 @@ export function pushTick(W, d, deviceId, slot, after = -Infinity) {
 }
 
 function weightOf(W, state, ctx, o) {
-  let w = 1;
+  let w = o.slot.has(ctx.slot) ? 1 : W.offSlot; // 牠常出來的時辰 ×1，其他時辰也抽得到、只是少（2026-12-15）
   if (o.stage === 3) w *= W.R.pick.stage3Appear;
   if (ctx.mig && o.migrant) w *= W.migW;
   if (inParty(state, "sense") && !owned(state, o.id)) w *= W.skillNum.sense;
