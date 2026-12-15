@@ -477,6 +477,8 @@ def main():
                 if want("guide"):
                     pathlib.Path("/private/tmp/claude-501/s/035775571194/scratchpad/shots/c4").mkdir(parents=True, exist_ok=True)
                     guide_checks(br, base, run)
+                if want("unmet"):
+                    unmet_pages(br, base, run)
                 if want("nolikely"):
                     ctx, page = new_page(br, base, 402, 874, likely=False)
                     build_save(page)
@@ -525,6 +527,32 @@ def guide_checks(br, base, run):
     run.check(not R["errs"], f"說明頁沒有丟例外 {R['errs'][:2]}")
     page.screenshot(path="/private/tmp/claude-501/s/035775571194/scratchpad/shots/c4/guide_top.png")
     ctx.close()
+
+
+
+# ——— 沒遇過、只遇過的頁也有圖鑑內容（社長 12-16）———
+def unmet_pages(br, base, run):
+    pl = plan()
+    known = set(pl["got"]) | set(pl["seen"])
+    none_id = next(x["id"] for x in SP if x["id"] not in known and x["rarity"] == "common")
+    seen_id = pl["seen"][0]
+    lg_none = next(x["id"] for x in SP if x["rarity"] == "legendary" and x["id"] not in known)
+    out = pathlib.Path("/private/tmp/claude-501/s/035775571194/scratchpad/shots/c5"); out.mkdir(parents=True, exist_ok=True)
+    for tag, sid in (("沒遇過", none_id), ("只遇過", seen_id), ("傳說沒遇過", lg_none)):
+        ctx, page = new_page(br, base, 402, 874)
+        build_save(page)
+        page.evaluate(OPEN, {"start": sid})
+        T = page.evaluate("""() => { const P = [...document.querySelectorAll('.bl-bk-panel')].find((p) => p.isConnected && p.getAttribute('aria-label') !== '目錄');
+          const t = P.textContent; return { t, leaves: P.querySelectorAll('.bl-bk-leaf').length, slip: !!P.querySelector('.bl-bk-slipleaf, .bl-bk-rsum, .bl-bk-chk'), pm: !!P.querySelector('.bl-bk-pm, .bl-bk-seal, .bl-bk-tab'), mate: !!P.querySelector('.bl-bk-matewrap, .bl-bk-mate'), foot: !!P.querySelector('.bl-bk-pfoot'), meet: /遇見/.test(t) }; }""")
+        t = T["t"]
+        run.check(all(w in t for w in ("出沒", "出處", "球探報告", "蹤跡", "身長", "脾氣")), f"[{tag} {sid}] 有出沒、出處、球探報告、蹤跡、身長、脾氣")
+        run.check(not T["slip"] and not T["pm"] and not T["mate"] and "研究" not in t, f"[{tag} {sid}] 沒有戳記、研究小卡、速寫銅版切換、帶牠隨行")
+        run.check(T["meet"] and (T["foot"] == (tag == "只遇過")), f"[{tag} {sid}] 「遇見」那一行照留、小腳印只有遇過的有（{T['foot']}）")
+        page.screenshot(path=str(out / f"{tag}_1.png"))
+        page.evaluate("() => { const P = [...document.querySelectorAll('.bl-bk-panel')].find((p) => p.isConnected && p.getAttribute('aria-label') !== '目錄'); P.scrollTop = P.querySelectorAll('.bl-bk-leaf')[1].offsetTop; }")
+        page.wait_for_timeout(700); page.screenshot(path=str(out / f"{tag}_2.png"))
+        run.check(not page.evaluate("window.__errors"), f"[{tag}] 沒有丟例外")
+        ctx.close()
 
 
 if __name__ == "__main__":

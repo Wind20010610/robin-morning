@@ -572,8 +572,12 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   }
   // 收到的那一頁：背面
   function backHtml(p) {
-    const sp = p.sp, b = bodyBox(), sc = sp.scout || {}, tr = sp.trace || {}, eco = ecoText(p.d);
+    const sp = p.sp, b = bodyBox(), sc = sp.scout || {}, tr = sp.trace || {}, pre = p.stage !== "got", eco = pre ? "" : ecoText(p.d);
+    // 沒遇過、只遇過（社長 12-16「沒遇過就可以看速寫和圖鑑內容」）：背面照收到那一頁的順序，只少收到才有的（戳記、研究小卡、帶牠隨行、生態）；身長、脾氣、專長改列在這裡
+    const sk = pre ? skillOf(sp.id) : null, tp = (sp.tempers || []).join("、");
+    const info = pre ? `<section class="bl-bk-sec"><p class="bl-bk-row"><b>身長</b><span>${esc(sp.length_cm)} cm</span></p>${tp ? `<p class="bl-bk-row"><b>脾氣</b><span>${esc(tp)}</span></p>` : ""}${sk ? `<p class="bl-bk-row"><b>隨行專長</b><span>${esc(sk.name)}：${esc(sk.say)}</span></p>` : ""}</section>` : "";
     return `<div class="bl-bk-body" style="${box(b)}"><div class="bl-bk-flow">
+  ${info}
   <section class="bl-bk-sec"><h3>出處</h3><p class="bl-bk-p">${tail(sp.source)}</p></section>
   <section class="bl-bk-sec"><h3>球探報告</h3>
     <p class="bl-bk-row"><b>性格</b><span>${esc(sc.temper)}</span></p>
@@ -589,12 +593,12 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   function sketchHtml(p) {
     const pm = PM, rc = R(pm.creature, { x: 150, y: 196, w: 900, h: 675 }), rt = R(pm.title, { x: 190, y: 930, w: 820, h: 250 });
     const rx = R(pm.text, { x: 190, y: 1250, w: 520, h: 380 }); rx.w = rt.w; rx.h = Math.min(rx.h, 110);
-    const wx = CATS.filter((c) => p.d.weathers.includes(c));
+    const wx = CATS.filter((c) => p.d.weathers.includes(c)), fam = D.families?.[p.sp.family] || {}, where = whereText(p.sp, D);
     return `<div class="bl-bk-pg bl-bk-sk">
   <div class="bl-bk-plate" style="${box(rc)}"></div>
   ${p.stage === "sketch" ? `<span class="bl-bk-pfoot" role="img" aria-label="遇過" style="left:${f1(rc.x + rc.w - 32)}px;top:${f1(rc.y + rc.h - 34)}px">${FOOT("")}</span>` : ""}
-  <div class="bl-bk-ttl" style="${box(rt)}"><h2 class="bl-bk-zh">${esc(p.sp.zh)}</h2>${RAR[p.sp.rarity] ? `<p class="bl-bk-fam is-sk"><span class="bl-bk-rar">${esc(RAR[p.sp.rarity])}</span></p>` : ""}</div>
-  <div class="bl-bk-txt is-wide" style="${box(rx)}">${wx.length ? `<p class="bl-bk-row bl-bk-wxrow"><b>遇見</b><span>${wx.map((c) => `<span class="bl-bk-wx">${wxGlyph(c)}<i>${WX1[c]}</i></span>`).join("")}</span></p>` : p.stage === "blank" ? `<p class="bl-bk-row"><b>遇見</b><span>還沒有</span></p>` : ""}${setRowHtml(p.sp.id)}</div>
+  <div class="bl-bk-ttl" style="${box(rt)}"><h2 class="bl-bk-zh">${esc(p.sp.zh)}</h2><p class="bl-bk-de">${esc(p.sp.de)}</p><p class="bl-bk-la">${esc(p.sp.latin)}</p><p class="bl-bk-fam is-sk"><span>${esc(fam.zh || "")}</span><span class="bl-bk-dot">·</span><span class="bl-bk-famde">${esc(fam.de || "")}</span>${RAR[p.sp.rarity] ? `<span class="bl-bk-rar">${esc(RAR[p.sp.rarity])}</span>` : ""}</p></div>
+  <div class="bl-bk-txt is-wide" style="${box(rx)}">${where ? `<p class="bl-bk-row"><b>出沒</b><span>${esc(where)}</span></p>` : ""}${wx.length ? `<p class="bl-bk-row bl-bk-wxrow"><b>遇見</b><span>${wx.map((c) => `<span class="bl-bk-wx">${wxGlyph(c)}<i>${WX1[c]}</i></span>`).join("")}</span></p>` : p.stage === "blank" ? `<p class="bl-bk-row"><b>遇見</b><span>還沒有</span></p>` : ""}${setRowHtml(p.sp.id)}</div>
 </div>`;
   }
   // 目錄（編輯部自訂，12-10）：第一張紙是目錄頁（點一行跳到那一部分）；之後隨行、六族、溫室。
@@ -928,7 +932,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
         p.inds = individuals(d);
         p.form = d.rep?.form && d.forms.got.includes(d.rep.form) ? d.rep.form : d.forms.got[0] || null;
         el.innerHTML = leaf(0, p.evo ? "front" : "noOval", frontHtml(p), " is-front") + slipHtml(p) + leaf(1, "plain", backHtml(p)) + tailHtml();
-      } else el.innerHTML = leaf(0, "noOval", sketchHtml(p), " is-front") + tailHtml(); // 遇過、沒遇過：都是速寫頁（沒遇過的「遇見」寫還沒有，社長 12-15）
+      } else el.innerHTML = leaf(0, "noOval", sketchHtml(p), " is-front") + leaf(1, "plain", backHtml(p)) + tailHtml(); // 遇過、沒遇過：都是速寫頁（沒遇過的「遇見」寫還沒有，社長 12-15）
     }
     built.set(i, p);
     return p;
