@@ -25,11 +25,7 @@ export function fieldArt(path) {
   if (key === "paper") return objectURL("paper");
   return "";
 }
-const keepsakes = {
-  月羽:"schwan", 火羽:"feuervogel", 星鱗:"sternfalter", 落鞘:"sternschnuppe",
-  鱗片:"leviathan", 鬚:"meiyu", 鹿角:"hirsch", 根鬚:"alraune",
-  鬃毛:"einhorn", 霜毛:"frostwolf", 金羽:"goldhahn", 鐘銅:"pummerin"
-};
-export function relicArt(kind) {
-  return painted("relic-" + keepsakes[kind], "bl-relic", 24, 60);
+// 傳說留下的信物油畫：照傳說 id 找 relic-<id>（2026-12-15 起；之前照痕跡種類對，500 種有的種類跟一般生靈重複）。沒有圖回 ""，呼叫的人畫描金線圖
+export function relicArt(id) {
+  return id ? painted("relic-" + id, "bl-relic", 24, 60) : "";
 }

@@ -1263,11 +1263,18 @@ export const LEGEND_LINE = {
   coldWave: "寒流南下、冷到十度以下的夜與清晨", downpour: "颱風或豪雨，雨下了一整夜", plumRain: "梅雨季，一連三天都是雨的夜",
   meteor: "流星雨最盛的那一夜", equinox: "春分前後的清晨與黃昏", solstice: "冬至，一年最長的那一夜",
   christmasEve: "平安夜的黃昏，到聖誕節的清晨", easterDawn: "復活節的清晨", newYear: "除夕的黃昏，到元旦的清晨",
+  // 2026-12-15（500 種）多的十二個窗口：照 species.json windows 的 zh 改寫
+  pentecost: "聖靈降臨節的清晨", stMartin: "聖馬丁節前一天的黃昏，到聖馬丁節的夜裡", stJohnsEve: "仲夏聖約翰夜的黃昏，到隔天的清晨",
+  allSouls: "諸聖節的黃昏，到萬靈節的夜裡", lateWinterRain: "冬末春初，下雨的夜", springStorm: "春末，雷雨的黃昏與夜裡",
+  palmSunday: "棕枝主日的清晨", winterFog: "冬春之交，起霧的夜與清晨", epiphany: "主顯節前一夜，到主顯節的清晨",
+  orionids: "獵戶座流星雨最盛的那兩夜", mozartBirthday: "莫札特生日的那一整天", fasching: "狂歡節的最後一夜",
 };
 // LEGEND_TAG：便條上一行放得下的短稱（日期後面那兩三個字）。
 export const LEGEND_TAG = {
   fullMoon: "滿月", newMoon: "新月", summerStorm: "雷雨", coldWave: "寒流", downpour: "豪雨", plumRain: "梅雨",
   meteor: "流星雨", equinox: "春分", solstice: "冬至", christmasEve: "平安夜", easterDawn: "復活節", newYear: "除夕",
+  pentecost: "聖靈降臨", stMartin: "聖馬丁", stJohnsEve: "仲夏夜", allSouls: "萬靈節", lateWinterRain: "冬雨", springStorm: "春雷",
+  palmSunday: "棕枝主日", winterFog: "冬霧", epiphany: "主顯節", orionids: "獵戶流星", mozartBirthday: "莫札特", fasching: "狂歡節",
 };
 // legendWhen(days, today)：一片 [{ date, slots }] 怎麼寫（便條與傳說星曆共用）。時辰一樣的連著幾天併成一段：
 //   「12/13（日）、12/14（一）夜裡」「3/19（五）～3/22（一）清晨和黃昏」（三天以上「～」）；

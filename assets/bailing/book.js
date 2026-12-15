@@ -50,11 +50,13 @@ const SHINY_KEYS = ["moon", "gold", "blue"]; // 異色籤點一次換一色的�
 const PM_INK = { moon: "#66708a", gold: "#94661a", blue: "#2F5597" }; // 異色那隻的郵戳墨色
 
 const winLine = (lg) => G.LEGEND_LINE[lg.window] || String(lg.windowZh || "").replace(/（[^）]*）/g, "").trim();
-// 蹤跡：照 species.json trace.kind 畫（24×60，描金）；不在表上的畫成羽毛
-const TRACE_SHAPE = { 月羽: "feather", 火羽: "feather", 金羽: "feather", 星鱗: "scale", 鱗片: "scale", 落鞘: "sheath", 鬚: "whisker", 鹿角: "antler", 根鬚: "root", 鬃毛: "mane", 霜毛: "mane", 鐘銅: "shard" };
+// 蹤跡：照 species.json trace.kind 畫（24×60，描金）；不在表上的畫成羽毛。有信物油畫（objects.js relic-<傳說 id>）就用油畫
+const TRACE_SHAPE = { 月羽: "feather", 火羽: "feather", 金羽: "feather", 星鱗: "scale", 鱗片: "scale", 落鞘: "sheath", 鬚: "whisker", 鹿角: "antler", 根鬚: "root", 鬃毛: "mane", 霜毛: "mane", 鐘銅: "shard",
+  // 2026-12-15（500 種）多的十二隻傳說：信物油畫還沒到之前的描金線圖
+  金火羽: "feather", 紅絨: "feather", 火星: "shard", 燭影: "sheath", 水痕: "scale", 金鱗: "scale", 銀穗: "root", 金霧: "whisker", 流蘇: "mane", 光痕: "sheath", 琴弦: "whisker", 金箔: "shard" };
 const TR_ROT = [-14, 9, -5, 15, -10, 4, -16, 11, -3, 13, -8, 6];
-function traceGlyph(kind) {
-  const relic = relicArt(kind); if (relic) return relic;
+function traceGlyph(kind, id) {
+  const relic = relicArt(id); if (relic) return relic;
   const sh = TRACE_SHAPE[kind] || "feather", ink = "#6f420c", hi = "#fff6dc";
   const line = (d, w) => `<path d="${d}" fill="none" stroke="#3b2306" stroke-opacity=".55" stroke-width="${w + 0.9}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="url(#bl-giltLine)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   let g = "";
@@ -156,10 +158,10 @@ function whereText(sp, D) {
   const slots = (w.slot || []).map((k) => SLOT[k]).filter(Boolean);
   const when = slots.length >= 4 || !slots.length ? "的任何時辰" : `，多在${slots.join("、")}`; // 時辰只是常不常見，別的時辰也可能碰上（2026-12-15）
   const star = sp.star && D.stars?.[sp.star]?.zh;
-  const sky = [star ? `${star}升到頭頂時` : "", MOON[sp.moon] ? `只在${MOON[sp.moon]}` : ""].filter(Boolean).join("，");
+  const sky = [star ? `${star}升到頭頂時` : "", MOON[sp.moon] ? `多在${MOON[sp.moon]}` : ""].filter(Boolean).join("，"); // 2026-12-15 起月相、季節、天氣也只是常不常見
   const hab = join((w.habitat || []).map((k) => HAB[k]).filter(Boolean), "或");
   const sea = (w.season || []).map((k) => SEA[k]).filter(Boolean);
-  return `${wea}${when}${sky ? `，${sky}` : ""}，在${hab}；${sea.length >= 4 ? "一年四季都有" : `${sea.join("、")}才有`}。`;
+  return `${wea}${when}${sky ? `，${sky}` : ""}，在${hab}；${sea.length >= 4 ? "一年四季都有" : `多在${sea.join("、")}`}。`;
 }
 
 // 潛力星：五顆，0.5 一級
@@ -656,7 +658,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   const monthsSay = (ms) => (!ms?.length ? "" : ms.length === 1 ? `${ms[0]} 月` : `${ms[0]} 月到 ${ms[ms.length - 1]} 月`); // 照陣列順序（寒流是 12、1、2 月）
   function lgRow(x) {
     const { lg, d, k, run, diff } = x, tk = (SPD[lg.id] || {}).trace?.kind || "";
-    let tr = ""; if (k) for (let t = 0; t < Math.min(lg.traces, 12); t++) tr += `<span class="bl-bk-tr" style="transform:rotate(${TR_ROT[t]}deg)">${traceGlyph(tk)}</span>`;
+    let tr = ""; if (k) for (let t = 0; t < Math.min(lg.traces, 12); t++) tr += `<span class="bl-bk-tr" style="transform:rotate(${TR_ROT[t]}deg)">${traceGlyph(tk, lg.id)}</span>`;
     const stamp = diff === 0 ? "今天" : diff != null && diff < 7 ? "這週" : ""; // 跟便條同一個範圍：今天起七天（第 0～6 天）
     const when = run ? G.legendWhen(run) : monthsSay(lg.months); // 跟觀測鏡便條同一套寫法
     const inner = `<span class="bl-bk-lgcol"><span class="bl-bk-lgsm" aria-hidden="true">${medalSvg()}${k ? `<span class="bl-bk-lgart" data-art="${esc(lg.id)}"></span>` : ""}</span>${stamp ? `<i class="bl-bk-lgst">${stamp}</i>` : ""}</span>`

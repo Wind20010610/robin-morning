@@ -194,10 +194,8 @@ const frame = (id, view, cap, cls = "") => `<span class="bl-gd-frame ${cls}"><sp
 // ——— 內容（一段一件事；先講怎麼做） ———
 function chapters(D) {
   const R = D.rules || {};
-  const per = R.stirs?.perSlot || {};
-  const avg = Object.entries(per).reduce((s, [k, p]) => s + Number(k) * p, 0); // 一個時辰平均幾處
-  const perDay = avg * 4;
-  const maxStir = Math.max(...Object.keys(per).map(Number).filter(Number.isFinite), 0);
+  const AR = R.arrive || {}; // 2026-12-15 起：來的時鐘（平均 meanHours 小時一場、一場 group 隻）
+  const perDay = (24 / (AR.meanHours ?? 3)) * (AR.group || [1]).reduce((s, p, i) => s + p * (i + 1), 0);
   const tiers = R.tiers || { common: 0.8, uncommon: 0.17, rare: 0.03 };
   const cb = R.catch?.base || {}, fl = R.flee || {};
   // 稀有度那張表（12-14）：公式照 world.js catchProbability／throwOnce（一拋＝底×道具，封頂 cap；沒中再判逃走），這裡只排版
@@ -205,10 +203,11 @@ function chapters(D) {
   const skn = (() => { try { return G.world().skillNum || {}; } catch { return {}; } })(); // 安撫、留住的倍數（rules.skills 只有說明文字）
   const TIERS = ["common", "uncommon", "rare"];
   const one = (t, k) => Math.min(cap, (cb[t] ?? 0) * (itm[k] ?? 1)); // 一拋：不抓時機、不撒花蜜
-  const endP = (t) => { const p = one(t, "bronze"), f = fl[t] ?? 0; return p + f * (1 - p) > 0 ? p / (p + f * (1 - p)) : 0; }; // 一直用銅鈴拋，拋到收到或逃走
+  const maxT = CR.maxThrows ?? Infinity; // 一隻最多拋幾次（2026-12-15）
+  const endP = (t) => { const p = one(t, "bronze"), f = fl[t] ?? 0, q = (1 - p) * (1 - f); if (!(p + f * (1 - p) > 0)) return 0; return Number.isFinite(maxT) ? (p * (1 - q ** maxT)) / (1 - q) : p / (p + f * (1 - p)); }; // 用銅鈴拋，拋到收到、逃走或拋滿
   const often = (t) => daysWord(1 / (perDay * (tiers[t] || 0))).replace(/^大約/, "約").replace(/才?一次$/, ""); // 「約三天」「約半個月」：一隻寫在左欄，格子窄不斷行
   const rarRow = (h, f, cls = "") => `<tr${cls}><th scope="row">${h}</th>${TIERS.map((t) => `<td>${f(t)}</td>`).join("")}</tr>`;
-  const rarTable = `<table class="bl-gd-tbl"><caption>最後一行：同一隻一直用銅鈴拋，拋到收到、或牠逃走為止。</caption>`
+  const rarTable = `<table class="bl-gd-tbl"><caption>最後一行：同一隻一直用銅鈴拋，拋到收到、牠逃走${Number.isFinite(maxT) ? `、或拋滿${zhNum(maxT)}次` : ""}為止。</caption>`
     + `<thead><tr><td></td>${TIERS.map((t, i) => `<th scope="col"><i class="is-${"cur"[i]}"></i>${esc(G.RARITY_ZH[t])}</th>`).join("")}</tr></thead><tbody>`
     + rarRow("動靜裡占", (t) => pct(tiers[t] || 0))
     + rarRow("多久遇到一隻", often)
@@ -221,11 +220,10 @@ function chapters(D) {
   const lineSp = (D.species || []).filter((s) => s.line), lineN = new Set(lineSp.map((s) => s.line)).size;
   const slots = R.slots || {};
   const mig = R.migration || {};
-  const migN = Object.keys(mig.perSlot || {}).map(Number).filter(Number.isFinite);
   const legends = (D.species || []).filter((s) => s.rarity === "legendary").length;
   const sets = D.sets || [];
   const fams = Object.values(D.families || {});
-  const sealN = (() => { const m = String(R.seal?.members || "").match(/(\d+)/); return m ? Number(m[1]) : 18; })();
+  const sealN = (() => { const m = String(R.seal?.members || "").match(/(\d+)/); if (m) return Number(m[1]); const c = {}; for (const s of D.species || []) if (s.rarity !== "legendary") c[s.family] = (c[s.family] || 0) + 1; const v = new Set(Object.values(c)); return v.size === 1 ? [...v][0] : null; })(); // 各族一樣大才寫幾種
   const sk = R.skills || {};
   const SK_SAY = G.SKILL_SAY; // 專長的話（game.js，圖鑑也用同一份）
   const skills = Object.keys(SK_SAY).filter((k) => sk[k]?.zh).map((k) => `<li><b>${esc(sk[k].zh)}</b>：${SK_SAY[k]}</li>`).join("");
@@ -255,9 +253,9 @@ function chapters(D) {
         p: ["鏡子裡是此刻台中的窗外：窗簷、溫室林緣、露台三處。", "左右滑，或點鏡子下面方位盤上的三枚銅章，轉到另一處。", "天色、晴雨、霧、月亮和星星，都跟真的台中一樣。"] },
       { key: "slot", h: "時辰與動靜", fig: slotSvg(),
         p: ["一天分四個時辰：", `<ul class="bl-gd-ul"><li><b>晨</b>：${firstSlot("dawn")}</li><li><b>晝</b>：${firstSlot("day")}</li><li><b>暮</b>：${firstSlot("dusk")}</li><li><b>夜</b>：${firstSlot("night")}</li></ul>`,
-          `每個時辰，窗外可能有零到${zhNum(maxStir)}處動靜。平均一天大約${zhNum(Math.round(perDay))}處；${(per[0] || 0) >= 0.5 ? "一半以上的時辰，窗外是靜的。" : "有些時辰，窗外是靜的。"}`,
-          `晴轉雨、雨轉晴，新的天氣撐滿${zhNum(R.stirs?.weatherChangeHoldHours ?? 2)}小時，那個時辰${chanceWord(R.stirs?.weatherChangeChance ?? 1)}會多一處。`,
-          "同一個時辰裡，動靜是陸續來的：剛才還靜靜的，過一會兒再看，可能就有了。你看過以後才來的，會等你下次打開（最多等到隔天；天氣一變多的那一處不等）；一整個時辰都沒去看，那個時辰的動靜就走了。"] },
+          `動靜不分時辰，平均大約${zhNum(AR.meanHours ?? 3)}小時來一處，有時一次兩隻；平均一天大約${zhNum(Math.round(perDay))}隻。`,
+          `晴轉雨、雨轉晴，新的天氣撐滿${zhNum(R.stirs?.weatherChangeHoldHours ?? 2)}小時，${chanceWord(AR.weatherChangeChance ?? 1)}會多一處。`,
+          `動靜是陸續來的：剛才還靜靜的，過一會兒再看，可能就有了。沒去看的時候，來了的都會等你，最多等${zhNum(AR.cap ?? 6)}處；等滿了就先不來，打開看過以後再重新算。`] },
       { key: "trace", h: "先見蹤跡",
         fig: `<div class="bl-gd-slipfig"><img class="bl-gd-mark2" src="${esc(ART("trace/water.svg"))}" alt=""><span class="bl-gd-slip">${esc(slipText)}</span></div>`,
         p: ["有動靜的那一處，先只看得到一個記號。", "點記號，鏡子下面掛出一張紙條，寫著牠留下的痕跡；認得的會連名字一起寫。", "再點記號或紙條，牠就現身。"] },
@@ -271,7 +269,7 @@ function chapters(D) {
         fig: `<div class="bl-gd-throw"><span class="bl-gd-ringbox">${ringSvg()}</span><span class="bl-gd-bellbox">${bellSvg()}</span><i class="bl-gd-up"></i></div>`,
         p: ["牠現身以後，底下托盤上擺著道具。點一樣，換到中間。", "按住它，鏡子裡圍著牠的共鳴環一縮一放。", "環最亮的那一下，往上一滑放手，就拋出去了。抓準最亮的時候放手，比較容易收到。"] },
       { key: "shake", h: "搖三下就收到", fig: shakeSvg(),
-        p: ["拋中以後，鈴會搖。搖滿三下，就收到了。", "搖一兩下就停，是牠掙脫了；牠沒逃走的話，可以再拋一次。",
+        p: ["拋中以後，鈴會搖。搖滿三下，就收到了。", `搖一兩下就停，是牠掙脫了；牠沒逃走的話，可以再拋一次${Number.isFinite(maxT) ? `，一隻最多拋${zhNum(maxT)}次` : ""}。`,
           "多容易收，看牠的稀有度和你拿的道具，見下面「稀有度」那張表。"] },
       { key: "calm", h: "讓牠安心",
         fig: `<div class="bl-gd-row">${item(vialSvg(), "雨露花蜜")}</div>`,
@@ -295,7 +293,7 @@ function chapters(D) {
           `隨行有「${esc(sk.linger?.zh || "留住")}」的夥伴，逃走的機會少${tenths(skn.linger ?? 0.8)}。`,
           "遇到時，鏡框上方的黃銅名牌寫著牠的稀有度；還不認得、名字寫「？？？」的，也照寫。圖鑑裡牠那一頁，名字底下也有。",
           "傳說另有一套：第一次見面很難收，每逃走一次就好收一點，見下面「傳說」。圖鑑寫「琥珀」的，是學會從琥珀裡復原的古生靈，窗外遇不到。",
-          "有些種只在特別的時候出來，見下面「天地與日子」。"] },
+          "有些種多在特別的時候出來，見下面「天地與日子」。"] },
       { key: "caught", h: "收到以後",
         fig: `<div class="bl-gd-row"><span class="bl-gd-seal">${sealSvg("molch2")}</span><span class="bl-gd-pm">${postmarkSvg(twToday())}</span></div>`,
         p: ["收到時蓋一枚蠟印，給你一張牠的卡：郵戳記下日期、時刻和台中的天氣，還有牠的身長和脾氣。",
@@ -311,13 +309,13 @@ function chapters(D) {
           "目錄最後兩張是「溫室」紙：收齊套組亮起的燈與銅章、苔巢裡的蛋、各族的族印，都記在那裡（見第五章）。"] },
       { key: "evolve", h: "靈露與進化",
         fig: `<div class="bl-gd-frames is-line">${frame(DEMO[0], "sketch", "第一階")}${frame(DEMO[1], "sketch", "第二階")}${frame(DEMO[2], "sketch", "第三階")}</div>`,
-        p: ["已經收過的再收到一隻，照樣算一隻，也給那條線多一滴靈露；偶爾還附一口花蜜或一片碎片。",
+        p: [`已經收過的再收到一隻，照樣算一隻，也給那條線多${Array.isArray(ev.dropsByStage) ? `靈露（第一、二、三階各給${ev.dropsByStage.map(zhNum).join("、")}滴）` : "一滴靈露"}；偶爾還附一口花蜜或一片碎片。`,
           `第一階滴滿${zhNum(ev["1to2"] ?? 3)}滴、第二階滴滿${zhNum(ev["2to3"] ?? 5)}滴，圖鑑牠那一頁的水滴旁會出現「進化」銅鈕；點它（或長按那一頁），當場進化。還沒滿，水滴旁寫著再收幾隻。`, "進化後的樣子，野外偶爾也遇得到。"] },
       { key: "vs", h: "研究和進化差在哪",
         fig: `<div class="bl-gd-vs"><div><b>進化</b><span>變出下一種</span><i>點「進化」・用掉靈露</i></div><div><b>研究</b><span>把這一種看完</span><i>自己換頁・不花東西</i></div></div>`,
         p: [`<b>進化</b>：只有進化線上的才會——一共${zhNum(lineN)}條線、${zhNum(lineSp.length)}種，每條線的最後一階不再進化。靈露滴滿，點「進化」，靈露用掉，下一階收進圖鑑。`,
           "<b>研究</b>：每一種的頁上都有一張研究清單，就是上面「研究滿」那幾件。做到了，那一頁自己換成手工上色的典藏頁；不用按，也不花東西。",
-          "已經收過的再收到一隻，兩邊一起算：研究的隻數多一隻；在進化線上的，那條線也多一滴靈露。拿靈露去進化，不會扣研究的隻數。"] },
+          `已經收過的再收到一隻，兩邊一起算：研究的隻數多一隻；在進化線上的，那條線也多${Array.isArray(ev.dropsByStage) ? "" : "一滴"}靈露。拿靈露去進化，不會扣研究的隻數。`] },
       { key: "forms", h: "形態與代表", // 社長 12-12 刪掉圖鑑的「名字」那一行：這裡不再講取名
         fig: `<div class="bl-gd-namefig"><span class="bl-gd-pm is-small">${postmarkSvg(twToday())}</span><span class="bl-gd-pm is-small is-under">${postmarkSvg(twToday())}</span></div>`,
         p: ["有些種會隨季節或天氣換樣子；收過的形態，在圖鑑可以切換。", "同一種收了不只一隻，郵戳會疊成一疊；點那一疊，換一隻當代表。"] },
@@ -328,19 +326,19 @@ function chapters(D) {
     { key: "world", title: "天地與日子", secs: [
       { key: "when", h: "看天出門", fig: skySvg(),
         p: ["每一種都有自己出來的時候：什麼天氣、什麼季節，還有牠最常出來的時辰。圖鑑上「出沒」那一行寫著。",
-          "時辰只看常不常見：寫著「多在夜」的，白天也可能碰上，只是少。天氣和季節不對，就不會來。",
-          `有的只在滿月或新月前後、有的在雨停後${zhNum(R.afterRain?.hours ?? 2)}小時內、有的只在維也納時間整點後的${zhNum(R.viennaHour?.minutes ?? 10)}分鐘裡。`,
-          "星夜獸要等牠那座星座升到台中頭頂夠高才出來。夜裡露台的天空畫著真的星座，那座星的金線亮起來，就是牠在附近。",
-          chain ? `有幾種要先收過另一種，才會被引來：例如收了${esc(spById[chain.drawnBy[0]].zh)}，${esc(chain.zh)}才會跟著來。圖鑑背面「生態」那一行寫著牠跟著誰。` : ""].filter(Boolean) },
+          "時辰、天氣、季節都只看常不常見：寫著「多在夜」的，白天也可能碰上，只是少；天氣、季節不對也一樣。",
+          `有的多在滿月或新月前後、有的多在雨停後${zhNum(R.afterRain?.hours ?? 2)}小時內、有的多在維也納時間整點後的${zhNum(R.viennaHour?.minutes ?? 10)}分鐘裡。`,
+          "星夜獸多在牠那座星座升到台中頭頂夠高的時候出來。夜裡露台的天空畫著真的星座，那座星的金線亮起來，就是牠在附近。",
+          chain ? `有幾種收過另一種以後比較常來：例如收了${esc(spById[chain.drawnBy[0]].zh)}，${esc(chain.zh)}比較會跟著來。圖鑑背面「生態」那一行寫著牠跟著誰。` : ""].filter(Boolean) },
       { key: "music", h: "今日曲目", fig: staffSvg(),
-        p: ["報上古典欄今天的曲子，夜裡會招來對應的樂靈：夜的時辰有動靜時，其中一處可能就是牠。", "這樣收到的，卡上多一塊曲目牌。對不上作曲家的日子，由音叉一線回應。"] },
+        p: ["報上古典欄今天的曲子，夜裡會招來對應的樂靈：夜裡第一隻來的，可能就是牠。", "這樣收到的，卡上多一塊曲目牌。對不上作曲家的日子，由音叉一線回應。"] },
       { key: "migrate", h: "遷徙日", fig: birdsSvg(),
         p: [`一年${zhNum((mig.days || []).length)}天：${(mig.days || []).map(md).join("、")}。`,
-          `那天每個時辰都有${zhNum(Math.min(...migN))}到${zhNum(Math.max(...migN))}處動靜，窗外天邊飛過一列一列的鳥影；候鳥那天特別容易遇到。`] },
+          `那天動靜比平常多${tenths(AR.migrationRate ?? 1.5)}，窗外天邊飛過一列一列的鳥影；候鳥那天特別容易遇到。`] },
       { key: "legend", h: "傳說", fig: legendSvg(),
         p: [`傳說一共${zhNum(legends)}隻，各有出現的時候，例如月亮最圓的那幾夜、寒流的清晨、平安夜。圖鑑的「傳說」頁寫著每一隻的那一句。`,
           "只有那段時候才遇得到牠，也不是每次都會來；來的時候是多出來的一處動靜，不占原本的。",
-          "接下來七天裡有這種時候，觀測鏡下面會釘一張便條，寫哪幾天、什麼時辰；只說可能，不說是哪一隻。那個時辰過了、或已經看過窗外（首頁小鏡也算），便條上就拿掉。",
+          `接下來七天裡有這種時候，觀測鏡下面會釘一張便條，寫哪幾天、什麼時辰；只說可能，不說是哪一隻。那個時辰過了、或今天已經看過窗外而牠今天不會來（首頁小鏡也算），便條上就拿掉。`,
           `第一次見面很難收。每逃走一次，留下一根蹤跡，下次就好收一點——銅鈴一拋：${meetC.map((p, i) => `${i ? `${zhNum(i)}根${i === meetC.length - 1 ? "以上" : ""}` : "還沒有蹤跡"} ${pct(p)}`).join("、")}；沒收到，有 ${pct(fl.legendary ?? 0.5)} 會逃。按 × 先走開不算逃走，不留蹤跡。`,
           `留了${zhNum(meetC.length - 1)}根以上、帶著金笛秘印最有把握：一拋 ${pct(goldLast)}，抓準時機最多 ${pct(goldTiming)}。`] },
     ] },
@@ -348,7 +346,7 @@ function chapters(D) {
       { key: "party", h: "帶牠隨行", fig: partySvg(),
         p: [`在圖鑑收到的那一頁，按「帶牠隨行」，最多帶${zhNum(G.PARTY_MAX || 3)}隻。`, "隨行的夥伴各有專長：", `<ul class="bl-gd-ul">${skills}</ul>`] },
       { key: "egg", h: "蛋", fig: eggSvg(),
-        p: [`大約每${(egg.everyDays ?? 7) === 7 ? "週" : `${zhNum(egg.everyDays)}天`}，苔巢裡會多一顆蛋；有隨行夥伴的話，是牠推來的。`,
+        p: [`大約每${(egg.everyDays ?? (egg.perDay ? Math.round(1 / egg.perDay) : 7)) === 7 ? "週" : `${zhNum(egg.everyDays ?? Math.round(1 / egg.perDay))}天`}，苔巢裡會多一顆蛋；有隨行夥伴的話，是牠推來的。`,
           `再經過${zhNum(egg.hatchAfterEncounters ?? 5)}次遭遇，蛋就孵出來；沒收過的種比較容易孵到。`, "蛋在圖鑑「溫室」那張紙上。"] },
       { key: "amber", h: "琥珀與古生靈", fig: amberSvg(),
         p: [`遭遇時偶爾撿到一塊琥珀，大約${oneIn(amber.perEncounter ?? 1 / 150)}次一塊，會自己寄去學會。`,
@@ -358,7 +356,7 @@ function chapters(D) {
       { key: "sets", h: "套組與族印", fig: lampSvg(),
         p: [`有${zhNum(sets.length)}套名單，例如「${esc(sets[0]?.zh || "")}」「${esc(sets[1]?.zh || "")}」。收齊一套，圖鑑「溫室」紙上多亮一盞燈、多一枚銅章。`,
           "在溫室紙上點套名，看得到名單上有哪幾隻、典故是什麼；名單裡的那幾種，自己那一頁有一行「名單」，點了也到這裡。",
-          `一族${zhNum(sealN)}種全收齊（傳說不算），那一族目錄紙的抬頭蓋上族印：${fams.map((f) => esc(f.seal?.zh || "")).filter(Boolean).join("、")}。`] },
+          `一族${sealN ? `${zhNum(sealN)}種` : "的種"}全收齊（傳說不算），那一族目錄紙的抬頭蓋上族印：${fams.map((f) => esc(f.seal?.zh || "")).filter(Boolean).join("、")}。`] },
       ...(askable() ? [{ key: "ask", h: "問博士",
         fig: `<div class="bl-gd-row"><span class="bl-gd-chip">帶牠隨行</span><span class="bl-gd-chip is-ask">問博士</span></div>`,
         p: ["圖鑑收到的那一頁，「帶牠隨行」旁邊有一顆「問博士」。", "問阿姆澤爾博士這一種的事：有三個現成的問題可以點，也可以自己打。",
