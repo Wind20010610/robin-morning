@@ -2,6 +2,7 @@
 export const objects = {
   "amber": "392fc723dc13",
   "award": "70fbb9180384",
+  "back": "e721700e45db",
   "bezel": "fe59a43fc41e",
   "book": "9fc8c6a4438a",
   "bronze": "970b86dc25b2",
