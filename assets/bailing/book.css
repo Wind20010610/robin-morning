@@ -142,7 +142,7 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-bk-wx svg { width: 20px; height: 20px; }
 .bl-bk-wx i { font-style: normal; }
 
-/* 目錄：每族兩張紙（進化線／不進化的），每種一個小格（空框／速寫／銅版）；排法在檔尾「目錄重排」 */
+/* 目錄：每族 n 張紙（進化線／不進化的，張數由資料算），每種一個小格（四態：剪影／速寫＋鉛筆框＋小腳印／銅版／典藏上色）；排法在檔尾「目錄重排」。沒遇過的也點得開（社長 12-15） */
 .bl-bk-toc { position: absolute; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
 .bl-bk-tochead { text-align: center; }
 .bl-bk-tochead p { margin: 2px 0 0; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 13px; line-height: 16px; color: var(--bl-bk-ink-b); opacity: .85; }
@@ -150,10 +150,10 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-book .bl-bk-cell { position: relative; display: flex; flex-direction: column; align-items: center; height: 72px; min-width: 0; }
 .bl-bk-cf { position: relative; width: 100%; height: 42px;
   box-shadow: inset 0 0 0 .75px rgba(122, 82, 30, .5), inset 0 0 0 2.5px rgba(239, 226, 196, 0), inset 0 0 0 3.25px rgba(122, 82, 30, .28); }
-.bl-bk-cell.is-got .bl-bk-cf { box-shadow: inset 0 0 0 .9px #a8741f, inset 0 0 0 3.25px rgba(168, 116, 31, .45); }
 .bl-bk-ca { position: absolute; inset: 3px; }
 .bl-bk-cn { margin-top: 3px; font-size: 12px; line-height: 14px; letter-spacing: .04em; text-align: center; color: var(--bl-bk-ink-t); }
-.bl-bk-cell.is-seen .bl-bk-cn { color: #55514b; }
+.bl-bk-cell.is-none .bl-bk-cn { color: #7a6a52; }
+.bl-bk-cell.is-seen .bl-bk-cn { color: #4b4741; }
 
 /* 背面：出處、球探報告、蹤跡。段落間距與上下置中由 book.js fitBack() 量過再定 */
 .bl-bk-flow { display: flex; flex-direction: column; gap: var(--g, 14px); }
@@ -194,7 +194,9 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-bk-lgtx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .bl-bk-lgl1 { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 20px; }
 .bl-bk-lgnm { font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 14px; line-height: 20px; letter-spacing: .1em; color: var(--bl-bk-ink-t); white-space: nowrap; }
-.bl-bk-lgnm.is-unknown { color: #6a5a44; letter-spacing: .3em; }
+.bl-bk-lgnm.is-none { color: #7a6a52; }
+.bl-bk-lgnm.is-seen { color: #4b4741; }
+.bl-bk-lgart.is-none { opacity: .6; } /* 沒遇過的剪影淡（寫在容器上，不寫在 img 上） */
 .bl-bk-lgtrs { display: flex; align-items: flex-end; height: 20px; padding-left: 2px; }
 .bl-bk-lgtrs .bl-bk-tr { width: 8px; height: 20px; margin-left: -2px; }
 .bl-bk-lgw { margin-top: 1px; font-size: 12px; line-height: 17px; letter-spacing: .02em; color: var(--bl-bk-ink-b); }
@@ -218,6 +220,7 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-book .bl-bk-amcell { position: relative; display: flex; align-items: center; gap: 10px; min-height: 0; padding: 8px 10px; text-align: left;
   background: rgba(255, 250, 236, .38); box-shadow: inset 0 0 0 1px rgba(90, 60, 26, .45), inset 0 0 0 3px rgba(255, 250, 236, .45), inset 0 0 0 4px rgba(90, 60, 26, .22); }
 .bl-bk-amfig { position: relative; flex: none; width: 124px; height: 100%; }
+.bl-bk-amfig.is-none { opacity: .6; }
 /* 棉床：牠躺的那一塊（空的格子也有，等牠回來） */
 .bl-bk-ambed { position: absolute; left: 8px; top: 50%; width: 132px; height: 74px; margin-top: -30px; border-radius: 50%; pointer-events: none;
   background: radial-gradient(closest-side, rgba(255, 253, 246, .95), rgba(250, 244, 226, .75) 60%, rgba(236, 224, 196, 0)); box-shadow: 0 6px 10px -6px rgba(90, 60, 26, .25); }
@@ -302,7 +305,6 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-book .bl-bk-setone.bl-bk-golink:active { opacity: .6; }
 .bl-bk-setmed { position: relative; display: block; width: 54px; height: 63px; }
 .bl-bk-setmed .bl-bk-medal { position: absolute; inset: 0; width: 100%; height: 100%; }
-.bl-bk-lgart.is-sil > * { opacity: .82; }
 .bl-bk-setone b { font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 13px; line-height: 17px; letter-spacing: .04em; color: var(--bl-bk-ink-t); }
 .bl-bk-setone.is-none b { color: #8a7558; }
 .bl-bk-setone i { font-style: normal; font-size: 12px; line-height: 16px; letter-spacing: .04em; color: #6a5236; }
@@ -347,20 +349,32 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-bk-solo { display: grid; grid-template-columns: repeat(3, 74px); justify-content: space-between; row-gap: 14px; }
 .bl-bk-solo .bl-bk-cf { height: 60px; }
 .bl-bk-lnrow .bl-bk-cn, .bl-bk-solo .bl-bk-cn { min-height: 15px; margin-top: 4px; font-size: 12px; line-height: 15px; letter-spacing: 0; white-space: nowrap; }
-/* 空框：紙壓下去的一格（淡淡的凹、雙線、四角一點） */
+/* 小格四態（規格 2.1）。兩種「淡」不能混：沒遇過＝框照舊清楚、只有剪影淡（opacity .6 寫在 .bl-bk-ca 容器上——寫在 img 上會被 play() 跑完寫回的 opacity 1 蓋掉）；
+   「只看沒收的」＝收到、研究滿的整格（框＋圖＋名）淡。都不用 filter（WebKit DPR3 會糊） */
+/* 沒遇過：紙壓下去的一格（淡淡的凹、雙線、四角一點），裡面是剪影 */
 .bl-bk-cell.is-none .bl-bk-cf { border-radius: 2px; background: radial-gradient(120% 90% at 50% 40%, rgba(122, 82, 30, 0), rgba(122, 82, 30, .07));
   box-shadow: inset 0 0 0 .75px rgba(122, 82, 30, .42), inset 0 0 0 3px rgba(239, 226, 196, .55), inset 0 0 0 3.75px rgba(122, 82, 30, .22), inset 0 1.5px 3px rgba(60, 38, 12, .12); }
-.bl-bk-cell.is-seen .bl-bk-cf { box-shadow: inset 0 0 0 .75px rgba(85, 81, 75, .55), inset 0 0 0 3px rgba(239, 226, 196, .4), inset 0 0 0 3.6px rgba(85, 81, 75, .25); }
-.bl-bk-cell.is-got .bl-bk-cf { background: rgba(255, 248, 230, .35); }
-/* 傳說的格子：描金（沒遇過也是金框） */
+.bl-bk-cell.is-none .bl-bk-ca { opacity: .6; }
+/* 遇過沒收：鉛筆框＋小腳印 */
+.bl-bk-cell.is-seen .bl-bk-cf { box-shadow: inset 0 0 0 .9px rgba(74, 70, 64, .72), inset 0 0 0 3px rgba(239, 226, 196, .35); }
+.bl-bk-cell.is-seen .bl-bk-cf::before { content: ""; position: absolute; inset: 2.5px; border: .7px solid rgba(74, 70, 64, .42); transform: rotate(-.6deg); pointer-events: none; }
+.bl-bk-foot { position: absolute; right: 3px; bottom: 2px; width: 11px; height: 13px; transform: rotate(-14deg); opacity: .85; pointer-events: none; }
+/* 收到：金框；研究滿：金框再加一圈（典藏上色） */
+.bl-bk-cell.is-got .bl-bk-cf { background: rgba(255, 248, 230, .35); box-shadow: inset 0 0 0 .9px #a8741f, inset 0 0 0 3.25px rgba(168, 116, 31, .45); }
+.bl-bk-cell.is-full .bl-bk-cf { background: rgba(255, 248, 230, .35); box-shadow: inset 0 0 0 .9px #a8741f, inset 0 0 0 2.4px rgba(251, 243, 223, .7), inset 0 0 0 3.2px rgba(184, 134, 46, .8); }
+.bl-bk-cell.is-got .bl-bk-cn, .bl-bk-cell.is-full .bl-bk-cn { color: #24170b; }
+/* 傳說的格子：一律描金重框（沒遇過也是金框）；圖與腳印照上面四態 */
 .bl-bk-cell.is-lg .bl-bk-cf { box-shadow: inset 0 0 0 1px #b8862e, inset 0 0 0 3px rgba(239, 226, 196, .6), inset 0 0 0 4px rgba(184, 134, 46, .75), inset 0 1.5px 3px rgba(60, 38, 12, .1); }
-/* 空框四角一小段描金（像標本盒的角片） */
+/* 沒遇過的空框四角一小段描金（像標本盒的角片） */
 .bl-bk-cell.is-none .bl-bk-cf::after { content: ""; position: absolute; inset: 5px; pointer-events: none; opacity: .7;
   background:
     linear-gradient(#b8862e, #b8862e) left top / 6px 1px no-repeat, linear-gradient(#b8862e, #b8862e) left top / 1px 6px no-repeat,
     linear-gradient(#b8862e, #b8862e) right top / 6px 1px no-repeat, linear-gradient(#b8862e, #b8862e) right top / 1px 6px no-repeat,
     linear-gradient(#b8862e, #b8862e) left bottom / 6px 1px no-repeat, linear-gradient(#b8862e, #b8862e) left bottom / 1px 6px no-repeat,
     linear-gradient(#b8862e, #b8862e) right bottom / 6px 1px no-repeat, linear-gradient(#b8862e, #b8862e) right bottom / 1px 6px no-repeat; }
+/* 種頁（速寫頁）的小腳印：22×26，遇過的才有 */
+.bl-bk-pg > .bl-bk-pfoot { width: 22px; height: 26px; transform: rotate(-14deg); opacity: .85; pointer-events: none; }
+.bl-bk-pfoot svg { width: 100%; height: 100%; }
 
 /* 研究（社長 12-11 勾選「研究打勾清單」）：正面最上面一行「研究 ☑☑☐」（紙邊與外框之間），點了捲到研究小卡 */
 .bl-bk-rwrap { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
