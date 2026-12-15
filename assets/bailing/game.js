@@ -16,6 +16,7 @@
 //     wx: { cat: clear|cloudy|fog|rain|storm, temp, code, rise, set, moonAge, source: live|cache|stale|offline,
 //           offline: bool（一筆天氣都沒有，用保守天氣：陰、20°C）, filled: 補了幾個整點 },
 //     stirs: [Stir…] 這個時辰的每一處（含已收到、逃走的；畫面照 status 畫）, waiting: 還沒處理的處數,
+//     next: 這個時辰下一處可能來的時刻（同 t 的算法；動靜陸續來，2026-12-15）或 null,
 //     items: { nectar, silver, shards, gold }, fx: [那天第一次開才有：egg、new(via amber)…；__blAmber={revive:true} 那一次也有 new(via amber)],
 //     music: 同 G.music()（今日曲目，三、11）, mig: 今天是不是遷徙日（含 __blMig） }
 //   Stir＝{ uid: "日期|key"（meet 用它）, key, kind: base|weather|legend, status: wait|caught|fled,
@@ -132,7 +133,7 @@
 //   5 分鐘內不再試；一份都沒有＝每個整點都用保守天氣（陰、20°C、不下雨；source=offline，offline=true），觀測鏡照樣開。
 //   快取缺的整點也補保守天氣（filled 記幾個）。window.__blWx 蓋掉此刻這個整點的類別（只改那一個整點，不會因此多一處「天氣一變」）；
 //   window.__blMoon 蓋掉月齡（此刻的 ctx 與看月相的傳說窗口）。不動 assets/wetter.js。
-// 動靜：每個時辰第一次打開，把 openAt 給的每一處 drawStir 的結果（種、級別、大小、異色、形態、棲地、脾氣、是不是傳說）與抽的那一刻的 ctx
+// 動靜：每次打開，把 openAt 這次新給的每一處（2026-12-15 起一個時辰的動靜陸續來，不再第一次打開一次給齊） drawStir 的結果（種、級別、大小、異色、形態、棲地、脾氣、是不是傳說）與抽的那一刻的 ctx
 //   存進 rm.bailing.save 的 slots；之後只讀存檔。同一時辰天氣一變多的那一處照 openAt 加（已存的不重抽）；預報更新讓「天氣一變」的時刻移動時，
 //   一個時辰最多照 rules.stirs.weatherChangeMaxPerSlot 處（多的跳過）。異色是哪一種、脾氣哪一句：用同一處的種子另抽（world.js 沒抽）。
 //   遭遇、收服、形態、委託信都用那一處抽的時候的 ctx（畫的跟收到的是同一個形態）；郵戳用收到那一刻。
@@ -147,7 +148,7 @@
 // 存檔：rm.bailing.save = { v: SAVE_V, game, created, state: world.js 的 state（整份，三、11／12 的欄位照存）, slots, dex, seq }。
 //   讀不出來（JSON 壞、v 不認得、沒有 state）：原字串另存 rm.bailing.save.bad.<台灣時間 YYYYMMDD-HHMMSS>（同內容只存一份），
 //   這次當新玩家玩、絕不寫回 rm.bailing.save（status().blocked）。寫不進去（私密模式、滿了）照玩，只是不記（status().saved=false）。
-//   每次存檔都更新 rm.bailing.glance = { date, slot, until, waiting, rise, set }（brief 的格式；date＝遊戲日期，until 跟 t 同算法：
+//   每次存檔都更新 rm.bailing.glance = { date, slot, until, waiting, next, rise, set }（brief 的格式；next＝look() 的 next；date＝遊戲日期，until 跟 t 同算法：
 //   夜的 until 會 >1440，例如 1798＝隔天 05:58；首頁要比，日曆日期＝date 就用此刻分鐘，＝date 隔天就用分鐘＋1440）。
 //   rise／set＝date 那一天台中日出日落（午夜後分鐘，同 riseSet）：首頁小鏡 lens.js 紀錄過期時拿它算時辰（主線 12-08）。
 //   這個時辰還沒打開過（沒抽）就不寫，舊的那份過了 until 自然作廢。
@@ -303,6 +304,15 @@ function loadSave() {
     letter: { ...base.letter, ...(st.letter || {}) },
     legend: { ...base.legend, ...(st.legend || {}) } };
   if (!o.slots || typeof o.slots !== "object") o.slots = {};
+  // 2026-12-15 前算好的推播釘子：「天氣一變」那一處的 key 是 `${時辰}:${編號}`，新版是 `${時辰}:w${j}`：換成新版的，免得上線當天同一處給兩次；
+  //   舊版已經把那一處給了（時辰紀錄裡有舊 key）的照留舊 key，look() 才認得出已經給過
+  if (o.pins && o.pins.slots && typeof o.pins.slots === "object") {
+    for (const [sl, p] of Object.entries(o.pins.slots)) {
+      const r = o.slots[`${o.pins.date}|${sl}`], given = (k) => !!(r && Array.isArray(r.stirs) && r.stirs.some((y) => y.key === k));
+      let j = 0;
+      for (const x of (p && Array.isArray(p.recs) ? p.recs : [])) if (x.kind === "weather" && !/:w\d+$/.test(String(x.key)) && !given(x.key)) x.key = `${sl}:w${j++}`;
+    }
+  }
   if (!o.dex || typeof o.dex !== "object") o.dex = {};
   o.seq = numOr(o.seq, 0);
   if (!o.lg || typeof o.lg !== "object" || Array.isArray(o.lg)) o.lg = {};
@@ -587,7 +597,9 @@ function stirRecord(date, key, i, kind, r, ctx, mu = null) {
   };
 }
 
-function drawOne(day, ctx, s, kind, mu) {
+function drawOne(day, ctx0, s, kind, mu) {
+  // 較早時辰、昨天留下來的那一處：種、形態、遭遇、委託信都照牠來的那一刻（openAt 給的 s.ctx；跟舊版「來了當下就看到」一樣），郵戳照收到那一刻
+  const ctx = s.ctx || ctx0;
   const rng = E.makeRng(E.slotSeed(dev, day.date, s.key));
   let r = E.drawStir(W, S.state, ctx, rng, s);
   const f = takeOnce("__blForce");
@@ -651,10 +663,15 @@ export async function look() {
   const o = E.openAt(W, st, day, ctx, dev);
   if (hold) st.today.music = false;
   const rec = slotRec(day.date, o.slot, gc.t);
+  rec.next = o.next; // 這個時辰下一處可能來的時刻（陸續來，2026-12-15）：觀測鏡、首頁小鏡過了這一刻再看一次
   const pin = pinOf(day.date, o.slot); // 稀有現身推播（三、13）：推過的那一處照推的時候抽的
-  o.stirs.forEach((s, j) => {
-    if (rec.stirs.some((x) => x.key === s.key)) return; // 時間倒回去（驗收台）時 openAt 會再給同一個 key：已存的不重抽
-    const isBase = o.base != null && j < o.base;
+  // 同一處已經存過就不再放：照「哪一天、哪個時辰、第幾處」比（昨天留下來的 key 帶昨天的日期，`${日期}:${時辰}:${i}`），
+  //   今天、昨天的時辰紀錄都看（時間倒回去〔驗收台〕openAt 會再給同一處；釘子可能已經把還沒到的那一處提早放進去了）
+  const idOf = (date, key) => (/^\d{4}-\d\d-\d\d:/.test(key) ? key : `${date}:${key}`);
+  const had = (key) => { const id = idOf(day.date, key); return Object.values(S.slots).some((r) => r.stirs.some((x) => idOf(r.date, x.key) === id)); };
+  o.stirs.forEach((s) => {
+    if (had(s.key)) return;
+    const isBase = s.kind === "base";
     if (!isBase) {
       if (W.wcMax != null && rec.wc >= W.wcMax) { rec.stirs.push({ key: s.key, i: s.i, kind: "weather", status: "skip", date: day.date }); return; }
       rec.wc++;
@@ -666,9 +683,10 @@ export async function look() {
     const key = `${o.slot}:legend:${id}`;
     if (!rec.stirs.some((x) => x.key === key)) rec.stirs.push(drawLegend(day, ctx, o.slot, id));
   }
-  if (pin) { // 釘住的每一隻都在：預報改了、原本「天氣一變」那一處沒了，或傳說這一刻的天氣不合窗口，也照樣在（記成這一片已現身）
+  if (pin) { // 釘住的每一隻都在：預報改了、原本「天氣一變」那一處沒了，或傳說這一刻的天氣不合窗口，也照樣在（記成這一片已現身）；
+    //   陸續來的那一處還沒到就先開了也在（2026-12-15：早一點出現無妨，推了點開一定是牠、不會錯過；之後 openAt 再給同一個 key 不重抽）
     for (const x of pin.recs) {
-      if (rec.stirs.some((y) => y.key === x.key)) continue;
+      if (had(x.key)) continue;
       rec.stirs.push(copy(x));
       if (x.kind === "weather") rec.wc++;
       if (x.legend) { st.legend.hit[x.id] = true; st.today.rolled[`${x.id}|${o.slot}`] = true; }
@@ -684,7 +702,7 @@ export async function look() {
     date: day.date, t: gc.t, slot: sp.slot, until: sp.until, cal: { date: cal.date, minutes: cal.minutes },
     wx: { cat: ctx.cat, temp: ctx.temp, code: day.hours[g] ? day.hours[g].code : null, rise: day.rise, set: day.set, moonAge: ctx.moonAge,
       source: wxSrc, offline: filled >= 72, filled },
-    stirs, waiting: stirs.filter((x) => x.status === "wait").length, items: items(), fx,
+    stirs, waiting: stirs.filter((x) => x.status === "wait").length, next: rec.next ?? null, items: items(), fx,
     music: musicOf(day.date), mig: !!day.mig,
   };
 }
@@ -736,8 +754,10 @@ export async function pushPlan() {
     if (hold) st.today.music = false;
     const recs = [];
     let wc = 0;
-    o.stirs.forEach((s, j) => {
-      const isBase = o.base != null && j < o.base;
+    o.stirs.forEach((s) => {
+      // 較早時辰（或昨天）留下來的不推、不釘：那是開過的時辰來的，本來就會等到下次打開；各時辰各自偷看，釘了會在好幾個時辰重複推同一隻
+      if (!s.key.startsWith(sl + ":")) return;
+      const isBase = s.kind === "base";
       if (!isBase) { if (W.wcMax != null && wc >= W.wcMax) return; wc++; }
       const r = E.drawStir(W, st, ctx, E.makeRng(E.slotSeed(dev, day.date, s.key)), s);
       if (r) recs.push(stirRecord(day.date, s.key, s.i, isBase ? "base" : "weather", r, ctx, mu));
@@ -772,7 +792,7 @@ function writeGlance() {
   if (!rec) return; // 這個時辰還沒打開過：不知道
   const waiting = rec.stirs.filter((x) => x.status === "wait").length;
   const [rise, set] = riseSet(gc.date);
-  lsSet(KEYS.glance, JSON.stringify({ date: gc.date, slot: sp.slot, until: sp.until, waiting, rise: Math.round(rise), set: Math.round(set) }));
+  lsSet(KEYS.glance, JSON.stringify({ date: gc.date, slot: sp.slot, until: sp.until, waiting, next: rec.next ?? null, rise: Math.round(rise), set: Math.round(set) }));
 }
 
 // ───────────── 個體與事件 ─────────────
