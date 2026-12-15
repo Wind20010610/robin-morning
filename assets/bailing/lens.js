@@ -10,7 +10,8 @@
 // 這裡不靜態 import game.js、world.js、species.json，自己不抓網路；只有 wireLens 需要時動態 import game.js 看一眼（見下）。
 //
 // 讀什麼：
-//   localStorage["rm.bailing.glance"] = {"date":"YYYY-MM-DD","slot":"dawn|day|dusk|night","until":分鐘,"waiting":整數,"rise":分鐘,"set":分鐘}
+//   localStorage["rm.bailing.glance"] = {"date":"YYYY-MM-DD","slot":"dawn|day|dusk|night","until":分鐘,"waiting":整數,"next":分鐘|null,"rise":分鐘,"set":分鐘}
+//     next＝這個時辰下一處可能來的時刻（動靜陸續來，2026-12-15；同 until 的算法）：首頁開著過了這一刻，再看一眼（見下）。
 //     game.js 每次存檔都寫它（brief_共同.md「首頁小觀測鏡讀的一眼紀錄」；rise／set＝那一天台中日出日落，主線 12-08 加）。
 //     過了 until、或不是今天（夜的時辰：傍晚那一天、until 大於 1440 的也認）就當不知道 → 畫靜止的窗、時辰照時鐘。
 //   時鐘：window.__blNow = {date, minutes}（預覽站驗收台設）有就用它，沒有就是真的台灣時間。
@@ -26,7 +27,8 @@
 //                    淡入（主線 12-08）：空鏡位第一次畫上鏡子整只淡入；從沒動靜變成有動靜時，小鳥淡入（約 0.6 秒，只動 opacity）。
 //                    看一眼（主線 12-08 定）：一眼紀錄沒有、不是今天、或已過 until 時，首頁畫好、閒下來（requestIdleCallback，
 //                    沒有就 1.5 秒後）動態 import("./game.js")，await ready() 再 await look()（照規矩把這個時辰的動靜抽好存檔、
-//                    寫好 glance），然後照新的紀錄重畫鏡位裡面。紀錄還有效就只讀它、不叫 game.js。同一個時辰（照時鐘）在同一次
+//                    寫好 glance），然後照新的紀錄重畫鏡位裡面。紀錄還有效就只讀它、不叫 game.js；但過了紀錄的 next（這個時辰
+//                    下一處可能來了），接線時、每 30 秒、回到畫面時都會再看一眼。同一個時辰（照時鐘）、同一個 next 在同一次
 //                    開 app 裡最多叫一次；沒網路、例外就安靜維持原樣。在 .bl-lens-row 記 data-look="ok"／"fail"／"skip"（探針看它，畫面不用）。
 //                    點下去（放大員 12-08）：把鏡面此刻在畫面上的方框與鏡面裡的 SVG 記在 window.__blLensZoom（t＝performance.now()），
 //                    app.js 換頁到 #/bailing 時取走，交給 scope.js 從這裡放大（不走網址參數）。減少動態時不記（直接開）。
@@ -56,9 +58,16 @@ function rawGlance() {
   return g;
 }
 // 今天的：此刻還沒過 until。夜的時辰跨午夜時記在傍晚那一天，until 算成那一天午夜後的分鐘（大於 1440）。
+function tOf(g, now) {
+  return !g ? -1 : g.date === now.date ? now.minutes : g.slot === "night" && g.date === dayBefore(now.date) ? now.minutes + 1440 : -1;
+}
 function fresh(g, now) {
-  const t = !g ? -1 : g.date === now.date ? now.minutes : g.slot === "night" && g.date === dayBefore(now.date) ? now.minutes + 1440 : -1;
+  const t = tOf(g, now);
   return t >= 0 && t < g.until;
+}
+// 紀錄還有效、但這個時辰下一處可能來的時刻（next，動靜陸續來 2026-12-15）已經到了：要再看一眼
+function due(g, now) {
+  return fresh(g, now) && Number.isFinite(g.next) && tOf(g, now) >= g.next;
 }
 const astro = {}; // 近似值一天算一次
 function clockSlot(now, g) {
@@ -228,7 +237,7 @@ export function wireLens(root = document) {
     face.innerHTML = svg;
     try { localStorage.setItem(CACHE, svg); } catch {} // 私密模式、滿了：下次照樣先空鏡位
   };
-  const vis = () => { if (document.visibilityState === "visible") redraw(); };
+  const vis = () => { if (document.visibilityState === "visible") { redraw(); soon(); } };
   const link = face.closest(".bl-lens-a");
   const onTap = (e) => {
     if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -239,7 +248,7 @@ export function wireLens(root = document) {
   };
   if (link) link.addEventListener("click", onTap);
   redraw();
-  const timer = setInterval(redraw, 30000);
+  const timer = setInterval(() => { redraw(); soon(); }, 30000);
   window.addEventListener("bl:clock", redraw);
   document.addEventListener("visibilitychange", vis);
   // 不在視野裡就停晃（只是動畫暫停，不改大小）
@@ -248,8 +257,10 @@ export function wireLens(root = document) {
     io.observe(face);
   } else face.classList.add("bl-lens-run");
   // 看一眼：只有一眼紀錄沒有／不是今天／過了 until 才做；首頁畫好、閒下來再做（不擋第一格）；拆掉了、這一列不在了就不做也不畫
+  const keyNow = () => { const now = nowOf(), g = rawGlance(); return `${now.date}|${clockSlot(now, g)}|${due(g, now) ? g.next : ""}`; };
   const lookOnce = async () => {
     idle = 0;
+    const slotKey = keyNow();
     if (live !== off || !face.isConnected || lookedFor === slotKey) return;
     lookedFor = slotKey; // 真的叫了才記（還沒叫就被拆掉的，下一次首頁再叫）
     try {
@@ -263,12 +274,19 @@ export function wireLens(root = document) {
     if (row) row.dataset.look = "ok";
     if (poke) poke();
   };
-  const now = nowOf(), g = rawGlance(), slotKey = `${now.date}|${clockSlot(now, g)}`;
-  if (fresh(g, now) || lookedFor === slotKey) { if (row) row.dataset.look = "skip"; }
-  else {
+  const later = () => {
     if (typeof requestIdleCallback === "function") { ric = true; idle = requestIdleCallback(() => { lookOnce(); }, { timeout: 3000 }); }
-    else idle = setTimeout(() => { lookOnce(); }, 1500);
+    else { ric = false; idle = setTimeout(() => { lookOnce(); }, 1500); }
+  };
+  // 首頁開著時：這個時辰下一處可能來的時刻到了就再看一眼（換時辰不在這裡看，照舊等下一次首頁畫好）
+  function soon() {
+    if (idle || live !== off || !face.isConnected) return;
+    const now = nowOf(), g = rawGlance();
+    if (due(g, now) && lookedFor !== keyNow()) later();
   }
+  const now = nowOf(), g = rawGlance();
+  if ((fresh(g, now) && !due(g, now)) || lookedFor === keyNow()) { if (row) row.dataset.look = "skip"; }
+  else later();
   function off() {
     if (idle) { if (ric) cancelIdleCallback(idle); else clearTimeout(idle); idle = 0; }
     clearInterval(timer);

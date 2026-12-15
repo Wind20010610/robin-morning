@@ -10,7 +10,7 @@
 //
 // 只有這個檔與 scope.css 屬於這頁；路由在 app.js（#/bailing → mountScope()，回收拾函式）。全螢幕掛在 body 上
 // （#main 有 translate，fixed 會跟著走；照 try.js／book.js）。class 前綴 bl-sc-，SVG id 前綴 bl-sc-；不寫 localStorage。
-// 資料只走 game.js：await G.ready()、await G.look()；bl:clock（驗收台換時刻）、回到畫面（visibilitychange）、時辰到了、
+// 資料只走 game.js：await G.ready()、await G.look()；bl:clock（驗收台換時刻）、回到畫面（visibilitychange）、時辰到了、下一處可能來的時刻到了（look() 的 next）、
 // 遭遇結束時重新 look 再重畫。場景讀 art/kupfer/scene/manifest.json：habitats[棲地].bg／stage／moss／drip、tints[時辰]、fog、
 // skyNight（含 moon 位置；月相照 look() 的 wx.moonAge 畫）；沒有這些鍵就三處都用 bg.svg、不套色調。蹤跡圖讀
 // art/kupfer/trace/manifest.json 的 kinds[蹤跡 kind] → classes[類]；沒有就畫一個線刻圈記。
@@ -819,22 +819,22 @@ export function mountScope(zoom) {
     note.setAttribute("aria-label", `這幾天，傳說可能出沒：${L.map((x) => G.legendWhen(x.days, today) + x.tag).join("；")}`);
     note.hidden = false;
   }
-  let seq = 0, at = null; // at＝畫面上這份是哪個遊戲日期與時辰
+  let seq = 0, at = null, nextAt = null; // at＝畫面上這份是哪個遊戲日期與時辰；nextAt＝這個時辰下一處可能來的時刻（陸續來）
   async function refresh() {
     const my = ++seq;
     let r = null;
     try { await G.ready(); r = await G.look(); } catch { r = null; } // 沒網路、存檔壞了：game.js 自己照常開；真的出錯就維持原樣，不跳訊息
     if (dead || my !== seq) return null;
-    if (r) { at = `${r.date}|${r.slot}`; apply(r); maybeOpenings(); }
+    if (r) { at = `${r.date}|${r.slot}`; nextAt = Number.isFinite(r.next) ? r.next : null; apply(r); maybeOpenings(); }
     return r;
   }
-  // 時辰到了就重看（每 30 秒看一次時鐘，不抓網路）
+  // 時辰到了、或這個時辰下一處可能來的時刻到了，就重看（每 30 秒看一次時鐘，不抓網路）
   function tick() {
     later(tick, 30000);
     if (meeting || document.visibilityState === "hidden") return;
     let c = null;
     try { c = G.clock(); } catch { return; }
-    if (at && `${c.date}|${c.slot}` !== at) refresh();
+    if (at && (`${c.date}|${c.slot}` !== at || (nextAt != null && c.t >= nextAt))) { nextAt = null; refresh(); }
     else if (lastSky && lastSky.night) { try { drawSky(G.sky()); } catch { /* 星圖十分鐘轉一次：沒換就不重畫 */ } }
   }
 

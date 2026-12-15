@@ -229,7 +229,7 @@ function chapters(D) {
         p: ["一天分四個時辰：", `<ul class="bl-gd-ul"><li><b>晨</b>：${firstSlot("dawn")}</li><li><b>晝</b>：${firstSlot("day")}</li><li><b>暮</b>：${firstSlot("dusk")}</li><li><b>夜</b>：${firstSlot("night")}</li></ul>`,
           `每個時辰，窗外可能有零到${zhNum(maxStir)}處動靜。平均一天大約${zhNum(Math.round(perDay))}處；${(per[0] || 0) >= 0.5 ? "一半以上的時辰，窗外是靜的。" : "有些時辰，窗外是靜的。"}`,
           `晴轉雨、雨轉晴，新的天氣撐滿${zhNum(R.stirs?.weatherChangeHoldHours ?? 2)}小時，那個時辰${chanceWord(R.stirs?.weatherChangeChance ?? 1)}會多一處。`,
-          "同一個時辰再打開，看到的一樣；時辰過了，還沒去看的動靜就走了。"] },
+          "同一個時辰裡，動靜是陸續來的：剛才還靜靜的，過一會兒再看，可能就有了。你看過以後才來的，會等你下次打開（最多等到隔天；天氣一變多的那一處不等）；一整個時辰都沒去看，那個時辰的動靜就走了。"] },
       { key: "trace", h: "先見蹤跡",
         fig: `<div class="bl-gd-slipfig"><img class="bl-gd-mark2" src="${esc(ART("trace/water.svg"))}" alt=""><span class="bl-gd-slip">${esc(slipText)}</span></div>`,
         p: ["有動靜的那一處，先只看得到一個記號。", "點記號，鏡子下面掛出一張紙條，寫著牠留下的痕跡；認得的會連名字一起寫。", "再點記號或紙條，牠就現身。"] },

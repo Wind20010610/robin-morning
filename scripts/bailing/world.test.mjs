@@ -35,11 +35,83 @@ console.log("1 同一支手機、同一天、同一個時辰重開一樣；不�
   }
   ok(same, "112 個（日×時辰）兩次重抽：處數與種類、異色、大小全一樣");
   ok(diff > 40, `換一支手機，112 個裡有 ${diff} 個抽到的不一樣`);
-  const s = E.newState(0), d = mkDay("2026-02-03", 5);
-  E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
-  const c = E.makeCtx(W, d, 700);
-  const a = E.openAt(W, s, d, c, "dev-a"), b = E.openAt(W, s, d, E.makeCtx(W, d, 800), "dev-a");
-  ok(b.base === null && b.stirs.length === 0, `同一個時辰第二次打開不再給動靜（第一次 ${a.base} 處）`);
+}
+
+console.log("1c 動靜陸續來（2026-12-15）：開得再勤，一個時辰陸續來的也就是那幾處；剛開是靜的，之後可能有；看過以後才來的等下次打開");
+{
+  const fresh = (d) => { const s = E.newState(0); s.got.zucker1 = { n: 0, via: "catch" }; E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null); return s; };
+  const baseKeys = (o) => o.stirs.filter((x) => x.kind === "base").map((x) => x.key);
+  let sumOk = true, keyOk = true, rangeOk = true, nextOk = true, againOk = true, early = 0, total = 0, slots = 0;
+  for (let k = 1; k <= 28; k++) {
+    const date = `2026-02-${String(k).padStart(2, "0")}`, d = mkDay(date, 5);
+    for (const sl of E.SLOTS) {
+      const [lo, end] = E.slotRange(d, sl), hi = Math.min(end, 1410);
+      const n = E.stirCount(W, E.makeRng(E.slotSeed("dev-a", date, sl)), d.mig);
+      const at = E.arrivals(W, d, "dev-a", sl, n);
+      if (at.some((x) => x < lo || x > hi)) rangeOk = false;
+      const s1 = fresh(d), k1 = []; // 勤開：每 10 分鐘開一次
+      for (let t = lo; t < end; t += 10) {
+        const o = E.openAt(W, s1, d, E.makeCtx(W, d, t), "dev-a");
+        k1.push(...baseKeys(o));
+        if (o.next != null && o.next <= t) nextOk = false;
+        if (baseKeys(E.openAt(W, s1, d, E.makeCtx(W, d, t), "dev-a")).length) againOk = false; // 同一刻再開：沒有新的
+      }
+      const k2 = baseKeys(E.openAt(W, fresh(d), d, E.makeCtx(W, d, end - 1), "dev-a")); // 時辰快結束時開一次
+      if (k1.length !== n || k2.length !== n) sumOk = false;
+      if (k1.join() !== k2.join()) keyOk = false;
+      early += E.openAt(W, fresh(d), d, E.makeCtx(W, d, lo), "dev-a").base; // 時辰一開始就開
+      total += n; slots++;
+    }
+  }
+  ok(rangeOk, "每一處來的時刻都在時辰起點到 min(時辰終點, 23:30) 之間");
+  ok(sumOk, `${slots} 個時辰：每 10 分鐘開一次，陸續來的加起來＝時辰快結束時開一次＝stirCount（一共 ${total} 處）`);
+  ok(keyOk, "陸續來的每一處 key（種子）跟什麼時候開無關");
+  ok(againOk && nextOk, "同一刻再開不會多；next 一定在此刻之後");
+  ok(total > 0 && early < total * 0.2, `時辰一開始就開，只看得到 ${early}／${total} 處（其餘陸續來）`);
+  // 開過的時辰、最後一次開之後才來的：不走，下次打開（下一個時辰）一併給；沒開過的時辰照舊過了就走
+  let carryOk = true, keptAll = true, lost = true, carried = 0;
+  for (let k = 1; k <= 28; k++) {
+    const date = `2026-03-${String(k).padStart(2, "0")}`, d = mkDay(date, 5), s = fresh(d);
+    const N = Object.fromEntries(E.SLOTS.map((sl) => [sl, E.stirCount(W, E.makeRng(E.slotSeed("dev-c", date, sl)), d.mig)]));
+    const keys = [];
+    const take = (t) => keys.push(...baseKeys(E.openAt(W, s, d, E.makeCtx(W, d, t), "dev-c")));
+    take(E.slotRange(d, "dawn")[0]); // 晨一開始就開（多半還沒來）
+    const nDawn = keys.length;
+    take(E.slotRange(d, "day")[0] + 60); // 晝開一次：晨後來才到的一併給
+    if (keys.filter((x) => x.startsWith("dawn:")).length !== N.dawn) carryOk = false;
+    carried += N.dawn - nDawn;
+    take(E.slotRange(d, "night")[0] + 10); // 暮沒開；夜開一次
+    if (keys.some((x) => x.startsWith("dusk:"))) lost = false;
+    if (keys.filter((x) => x.startsWith("day:")).length !== N.day) keptAll = false;
+    if (new Set(keys).size !== keys.length) carryOk = false;
+  }
+  ok(carryOk && carried > 0, `晨一開始就開、之後才來的 ${carried} 處，到晝打開時一併給（28 天，沒有重複）`);
+  ok(keptAll, "晝開過一次，之後才來的到夜打開時一併給");
+  ok(lost, "暮一次都沒開：暮的動靜照舊過了就走，不留到夜");
+  // 昨天開過的時辰、最後一次開之後才來的：今天第一次打開一併給；隔兩天就不等了
+  let yOk = true, yN = 0, skipOk = true;
+  for (let k = 1; k <= 27; k++) {
+    const date = `2026-04-${String(k).padStart(2, "0")}`, nd = `2026-04-${String(k + 1).padStart(2, "0")}`;
+    const d1 = mkDay(date, 10 + k), d2 = mkDay(nd, 11 + k), s = fresh(d1);
+    const nNight = E.stirCount(W, E.makeRng(E.slotSeed("dev-y", date, "night")), d1.mig);
+    const got1 = baseKeys(E.openAt(W, s, d1, E.makeCtx(W, d1, E.slotRange(d1, "night")[0]), "dev-y")).length; // 夜一開始就開
+    const s2 = E.cloneState(s);
+    E.beginDay(W, s, d2, E.makeCtx(W, d2, 450), fixed(0.5), null);
+    const o = E.openAt(W, s, d2, E.makeCtx(W, d2, 450), "dev-y");
+    const fromY = baseKeys(o).filter((x) => x.startsWith(date + ":night:"));
+    if (fromY.length !== nNight - got1) yOk = false;
+    yN += fromY.length;
+    if (baseKeys(E.openAt(W, s, d2, E.makeCtx(W, d2, 460), "dev-y")).some((x) => x.startsWith(date + ":"))) yOk = false; // 只給一次
+    const d3 = mkDay(`2026-05-${String(k).padStart(2, "0")}`, 13 + k); // 隔了兩天才開
+    E.beginDay(W, s2, d3, E.makeCtx(W, d3, 450), fixed(0.5), null);
+    if (baseKeys(E.openAt(W, s2, d3, E.makeCtx(W, d3, 450), "dev-y")).some((x) => x.startsWith(date + ":"))) skipOk = false;
+  }
+  ok(yOk && yN > 0, `夜一開始就開、之後才來的 ${yN} 處，隔天第一次打開一併給（只給一次）`);
+  ok(skipOk, "隔了兩天才開：昨天以前的不等");
+  // 舊存檔（上線當天）：這個時辰已經照舊版一次給齊（done 有、given 沒有），不再多給
+  const d = mkDay("2026-02-03", 5), s = fresh(d);
+  s.today.done.day = true; delete s.today.given;
+  ok(baseKeys(E.openAt(W, s, d, E.makeCtx(W, d, 900), "dev-a")).length === 0, "舊存檔打開過的時辰不會再給一次");
 }
 
 console.log("1b 同一個時辰、同一處動靜，天氣中途變了：引擎不替畫面記，第一次打開就要把抽到的存起來");

@@ -165,7 +165,7 @@ function oneRun(r) {
     const tiers = [];
     for (const s of o.stirs) {
       const st2 = E.drawStir(W, G.S, ctx, E.makeRng(E.slotSeed(dev, day.date, s.key)), s);
-      if (st2) { tiers.push(st2.tier); encounter(st2, ctx, fx); }
+      if (st2) { tiers.push(st2.tier); encounter(st2, s.ctx || ctx, fx); } // 較早時辰留下來的：照牠來的那一刻（跟 game.js 一樣）
     }
     for (const id of o.legends) { tiers.push("legendary"); encounter(E.legendStir(W, id, E.makeRng(E.slotSeed(dev, day.date, `${o.slot}:legend-size:${id}`))), ctx, fx); }
     return tiers;
