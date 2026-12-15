@@ -386,15 +386,23 @@
   },
   "research": {
    "items": [
-    "收到 3 隻（含重複）",
-    "在兩種不同的天氣遇過",
-    "傳說要看過牠的蹤跡",
-    "有形態的收齊形態"
+    "收到 3 隻（含重複；少見、稀有 2 隻，古生靈 3 隻）",
+    "在兩種不同的天氣遇過（古生靈不看天氣）",
+    "有形態的收齊形態",
+    "傳說只要收到就研究滿，不看天氣、不看蹤跡"
    ],
    "editorial": [
-    "items"
+    "items",
+    "count"
    ],
-   "_note": "圖鑑三階：只遇見＝鉛筆速寫頁；抓到＝銅版畫；研究滿＝手工上色典藏頁"
+   "_note": "圖鑑三階：只遇見＝鉛筆速寫頁；抓到＝銅版畫；研究滿＝手工上色典藏頁",
+   "count": {
+    "common": 3,
+    "uncommon": 2,
+    "rare": 2,
+    "legendary": 1,
+    "amber": 3
+   }
   },
   "skills": {
    "soothe": {
@@ -14750,7 +14758,7 @@
    "stage": 1,
    "de": "Das Tanzspinnchen",
    "latin": "Saltatrix pullula",
-   "look": "指甲大小的灰褐色小蜘蛛，身上有淡色的條紋，八隻眼睛排成幾行；全身覆著細絨毛，八隻腳緊緊勾著大蜘蛛背上的毛。常整窩疊在一起。",
+   "look": "指甲大小的灰褐色小蜘蛛，身上有淡色的條紋，八隻眼睛排成幾行；全身覆著細絨毛，八腳習慣緊勾，伏在大蛛背上時會扣住牠的毛。常整窩疊在一起。",
    "source": "狼蛛的幼蛛孵出來後，會爬到媽媽的背上，被揹著走，約一到數週，直到再蛻一次皮才散開。義大利的塔朗泰拉就是一種狼蛛。",
    "ref": "Australian Museum 'Egg sacs, spiderlings and dispersal'; Wikipedia 'Wolf spider' / Missouri Dept. of Conservation 'Wolf Spiders'",
    "scout": {
@@ -15304,7 +15312,7 @@
    "stage": 2,
    "de": "Der Sommerfeengrashüpfer",
    "latin": "Saltatettix aestivalis",
-   "look": "翠綠色的螽斯，翅膀比身體長，背上有一條細褐線，觸角比身子長三倍；長長的後腳彎成一個 Z 字，停在草尖。比上一階多了完整的翅。",
+   "look": "翠綠色的螽斯，翅膀比身體長，背上有一條細褐線，兩根細觸角繞出比身子長得多的大弧；長長的後腳彎成一個 Z 字，停在草尖。比上一階多了完整的翅。",
    "source": "普羅高菲夫的芭蕾《灰姑娘》1945 年在莫斯科大劇院首演。第一幕仙女召來四季仙子，夏之仙子之後，緊接著是第 14 號〈蚱蜢與蜻蜓〉的舞。",
    "ref": "Wikipedia 'Cinderella (Prokofiev)' (premiere 21 Nov 1945, Bolshoi; fairies of the seasons in Act I; No. 13 Summer, No. 14 'Grasshoppers and Dragonflies'); Wikipedia 'Great green bush-cricket' (males sing at dusk)",
    "scout": {
@@ -19828,7 +19836,7 @@
    "stage": 3,
    "de": "Der Silberrosenritter",
    "latin": "Rosella argentea",
-   "look": "全身銀色的騎士，鎧甲由一片片銀亮的花瓣疊成，胸前掛一朵尖細的銀玫瑰，劍鞘是一根帶刺的長莖。比第二階又高又沉，多了這身鎧甲和手裡那朵銀花。",
+   "look": "全身銀色的騎士，鎧甲由一片片銀亮的花瓣疊成，手裡舉著一朵銀玫瑰，腰側垂著帶刺的銀莖。比第二階又高又沉，多了這身鎧甲和手裡那朵銀花。",
    "source": "1911 年 1 月 26 日，理查・史特勞斯的《玫瑰騎士》在德勒斯登首演。第二幕奧大維代表人家向蘇菲獻上銀玫瑰；她說花香濃，他答花裡滴了一滴波斯玫瑰油。",
    "ref": "Wikipedia 'Der Rosenkavalier' (premiere 26 Jan 1911 Dresden; Octavian presents the silver rose to Sophie in Act 2); libretto line 'ein Tropfen persischen Rosenöls' (Boosey & Hawkes audio clip page; BLB Karlsruhe libretto scan)",
    "scout": {
@@ -23952,7 +23960,7 @@
    "stage": 3,
    "de": "Der Goldvliesbock",
    "latin": "Ovicaelum aureolanatum",
-   "look": "體型壯碩的白公羊，兩支粗角向下彎成大圈；全身的毛又長又厚，星點連成一整片金色，像披了一層毛氈。胸前的毛結成一圈，像一條項鍊。金毛和彎角是前兩階都沒有的。",
+   "look": "體型壯碩的白公羊，兩支粗角向下彎成大圈；全身的毛又長又厚，星點連成一整片金色，像披了一層毛氈。胸前的毛結成一圈，像一條項鍊。金毛連成一片，粗角向下彎成更大的圈。",
    "source": "金羊毛騎士團 1430 年由勃艮第公爵好人菲利普在布魯日成立，後來傳到哈布斯堡家。維也納的皇家寶庫，現在還收著騎士團的法衣和項鍊。",
    "ref": "KHM Weltliche Schatzkammer, 'Collane des Ordens vom Goldenen Vlies' (khm.at/en/object/100661); wiener-schatzkammer.at 'The treasure of the Order of the Golden Fleece'; habsburger.net 'The Golden Fleece'",
    "scout": {
@@ -24499,7 +24507,7 @@
    "stage": 3,
    "de": "Der Bethlehemer Eselkönig",
    "latin": "Asinastra bethlehemica",
-   "look": "高大的灰驢，背上十字又黑又寬，耳朵立得直直的；脖子上一圈粗硬的鬃毛，頸下垂著一條舊皮帶。前兩階的十字比牠淡。",
+   "look": "高大的灰驢，背上十字又黑又寬，耳朵立得直直的；脖子上一圈粗硬的鬃毛，頸下垂著一條舊皮帶。背上的十字比前一階更黑更寬。",
    "source": "以賽亞書說，牛認識主人，驢認識主人的槽。約七世紀的《偽馬太福音》第一次寫到，馬槽邊有牛和驢跪著看嬰孩。",
    "ref": "Isaiah 1:3; Gospel of Pseudo-Matthew (ox and ass at the Nativity; Wikipedia 'Gospel of Pseudo-Matthew': first known source, c. 7th century)",
    "scout": {
@@ -25665,7 +25673,7 @@
    "stage": 1,
    "de": "Die Wiegenliedschlafmaus",
    "latin": "Gliraster somniculosus",
-   "look": "圓圓的小睡鼠，毛是灰褐色，肚子偏白；尾巴蓬鬆，像一小把灰毛刷。眼睛大而黑，耳朵小。睡著時整個身子蜷成一顆球，尾巴蓋在臉上。後兩階的毛色更深，牠還是淺灰。",
+   "look": "圓圓的小睡鼠，毛是灰褐色，肚子偏白；尾巴蓬鬆，像一小把灰毛刷。眼睛大而黑，耳朵小。睡著時整個身子蜷成一顆球，尾巴蓋在臉上。下一階的毛色更深，牠還是淺灰。",
    "source": "睡鼠（Glis glis）一年有七到九個月在冬眠，平均約八個月。勃拉姆斯的〈搖籃曲〉在 1868 年出版，是寫給朋友剛出生的孩子。",
    "ref": "Frontiers in Physiology 11:423 (2020)（hibernation 7–9 months, mean ~8）; Wikipedia 'Wiegenlied (Brahms)'（Simrock, Nov 1868; dedicated to Bertha Faber on birth of her second son）",
    "scout": {
@@ -26204,7 +26212,7 @@
    "stage": 2,
    "de": "Der Schöpfungswisent",
    "latin": "Bisonastrum genesiacum",
-   "look": "高大的野牛，肩峰高高隆起，前半身毛又長又厚、後半身短；兩支短角朝上彎，眼睛深褐。胸前的毛結成一條粗粗的鬍鬚。肩峰與厚毛是前一階還沒長出來的。",
+   "look": "高大的野牛，肩峰高高隆起，前半身毛又長又厚、後半身短；兩支短角朝上彎，眼睛深褐。胸前的毛結成一條粗粗的鬍鬚。肩峰比前一階高得多，胸前長出厚鬍鬚。",
    "source": "海頓的神劇《創世記》1798 年完成，第二部唱到第六天造出走獸，獅子、老虎、鹿、馬、牛群一個個出場，每一種動物都有自己的音樂。",
    "ref": "Haydn, Die Schöpfung (The Creation), Hob. XXI:2 (1798), Part II (sixth day); Wikipedia 'The Creation (Haydn)'; CPDL libretto",
    "scout": {
@@ -26265,7 +26273,7 @@
    "stage": 1,
    "de": "Das Pfeif-Murmeltierchen",
    "latin": "Marmotastra sibilans",
-   "look": "胖胖的小土撥鼠，短腿，圓耳朵，毛色土黃，背上有幾點白；常常用後腿站起來，前爪貼胸，嘴巴微張。後兩階的身形更長更結實。",
+   "look": "胖胖的小土撥鼠，短腿，圓耳朵，毛色土黃，背上有幾點白；常常用後腿站起來，前爪貼胸，嘴巴微張。下一階的身形更長更結實。",
    "source": "阿爾卑斯土撥鼠會站著放哨，一看到危險就吹一連串很響的哨音，全家聽到就一起躲進洞裡。一個洞通常只住一家人。",
    "ref": "Alpine marmot, Wikipedia (sentinel stands upright, loud whistles, colony runs for cover; burrow houses one family)",
    "scout": {
@@ -26512,7 +26520,7 @@
    "stage": 1,
    "de": "Das Bohnenbeutelchen",
    "latin": "Macropastra fabula",
-   "look": "剛離開育兒袋的小袋鼠，耳朵大，後腿粗短，尾巴還細；淺褐的毛，肚子淡白，鼻頭粉。後兩階的後腿和尾巴會一路拉長。",
+   "look": "剛離開育兒袋的小袋鼠，耳朵大，後腿粗短，尾巴還細；淺褐的毛，肚子淡白，鼻頭粉。到了下一階，後腿和尾巴都會拉長。",
    "source": "剛出生的小袋鼠像一顆菜豆那麼大，又瞎又沒毛。牠靠著前腳自己爬過媽媽的毛，花三到五分鐘爬進育兒袋。",
    "ref": "Kangaroo, Wikipedia (newborn joey the size of a lima bean; climbs unaided to the pouch in about 3–5 minutes; stays about 9 months)",
    "scout": {
@@ -27077,7 +27085,7 @@
    "window": "epiphany",
    "de": "Das Dreikönigssterndromedar",
    "latin": "Camelastra magorum",
-   "look": "高大的雙峰駱駝，毛是沙金色，兩峰之間鋪著一塊深藍色的鞍毯，毯上繡著一顆金星。背兩側各掛一只小箱，一只金色、一只白色、一只深褐。額頭上一顆亮星，頸上垂著長長的流蘇。",
+   "look": "高大的雙峰駱駝，毛是沙金色，兩峰之間鋪著一塊深藍色的鞍毯，毯上繡著一顆金星。背上分掛三只小箱，分別是金色、白色和深褐色。額頭上一顆亮星，頸上垂著長長的流蘇。",
    "source": "《馬太福音》第二章只說有幾位博士跟著東方的星來，獻上黃金、乳香、沒藥。經文沒有寫駱駝，也沒寫三位或國王，這些是後來的傳統補上去的。",
    "ref": "Gospel of Matthew 2:1–12; National Geographic, 'Who were the Magi, the three kings?'; Fitzwilliam Museum, 'The Magi'",
    "scout": {
@@ -28057,7 +28065,7 @@
    "stage": 3,
    "de": "Der Vierzehner",
    "latin": "Sellula quattuordecim",
-   "look": "一張高大的深褐色彎木椅，椅背是兩個大圈疊在一起，四隻長腿像拱門；全身只看得到六個木頭零件，接縫處露著小小的螺絲頭。比前兩階高很多，像拆開又裝回去的。",
+   "look": "一張高大的深褐色彎木椅，椅背是兩個大圈疊在一起，四隻長腿像拱門；全椅用六個木頭零件組成，接縫處露著小小的螺絲頭。比前兩階高很多，像拆開又裝回去的。",
    "source": "托奈特的十四號椅只有六個零件、十顆螺絲和兩個螺帽，可以拆開平放。三十六張拆開的椅子，連螺絲一起，能裝進一個一立方公尺的運輸箱。",
    "ref": "Thonet GmbH, 'The Thonet Principle' (36 disassembled chairs incl. screws in a 1 m³ transport box; 6 parts, 2 screwnuts, 10 screws); Wikipedia 'No. 14 chair'; V&A O1249163",
    "scout": {
