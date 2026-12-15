@@ -103,6 +103,17 @@
   color: #f8e8c2; text-shadow: 0 1px 0 rgba(40, 20, 4, .9), 0 0 18px rgba(255, 200, 110, .35); }
 .bl-so-nde { font-family: "Cormorant SC", "Cormorant Garamond", serif; font-weight: 600; font-size: 15px; line-height: 1.3; letter-spacing: .06em; color: #e9cf94; }
 .bl-so-nla { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; font-size: 15px; line-height: 1.3; color: #d8bd8a; }
+/* 傳說寶箱（2026-12-15，社長點樣張「丙」）：吊牌上的字、「點一下，拆開」、開出來的卡片（照樣張：米色紙卡、紅字） */
+.bl-so-ctag > .bl-so-ctagt { position: absolute; left: 24%; right: 4%; top: 50%; transform: translateY(-50%); text-align: center; white-space: nowrap;
+  font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 12.5px; letter-spacing: .12em; color: #7c2a1e; }
+.bl-so-ghint { left: 0; top: 462px; width: 402px; text-align: center; font-size: 14px; letter-spacing: .08em; color: #f1dca6;
+  text-shadow: 0 1px 1px #000, 0 0 6px rgba(0, 0, 0, .95); }
+.bl-so-gcard { left: 81px; top: 456px; width: 240px; padding: 7px 10px 9px; text-align: center; background: #f3ead6; border-radius: 2px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .55); color: #3d2c1c; }
+.bl-so-gcard > * { margin: 0; }
+.bl-so-gk { font-size: 11px; letter-spacing: .2em; color: #9b3324; }
+.bl-so-gn { font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: .08em; color: #5a1c12; margin-top: 3px; }
+.bl-so-gr { font-size: 11.5px; margin-top: 3px; color: #6a5338; }
 
 /* ——— 觀測鏡上的小信封（scope.js 擺位置） ——— */
 .bl-so-seal { position: relative; display: inline-block; width: 40px; height: 34px; cursor: pointer; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }

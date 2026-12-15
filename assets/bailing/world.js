@@ -172,6 +172,9 @@ export function prepare(data, opts = {}) {
   for (const ln in W.lines) W.lines[ln].sort((a, b) => a.stage - b.stage);
   W.legends = W.sp.filter((o) => o.rarity === "legendary");
   W.ambers = W.sp.filter((o) => o.rarity === "amber");
+  // 傳說寶箱（rules.gift，2026-12-15）：送的日子（MM-DD）、能送的傳說（扣掉 exclude 那幾個窗口的限定傳說）
+  const GF = R.gift || {};
+  W.gift = { days: Array.isArray(GF.days) ? GF.days : [], pool: W.legends.filter((o) => !(GF.exclude || []).includes(o.window)) };
   W.eggs = W.sp.filter((o) => o.egg && o.stage === 1);
   W.allForms = [];
   for (const o of W.sp) for (const [key] of o.forms) W.allForms.push([o.id, key]);
@@ -406,6 +409,7 @@ export function newState(startN = 0) {
     party: [],      // 隨行夥伴的專長（sense／linger／trail／nectar／shard／reveal；安撫寫成 "soothe:<族>"，見 partyKey；誰隨行是玩家的事）
     eggs: [],       // 每顆蛋經歷了幾次遭遇
     amber: [],      // 琥珀復原的日序
+    gifts: [],      // 傳說寶箱領過的日子（"YYYY-MM-DD"，日曆日；rules.gift，2026-12-15）
     letter: { key: null, prog: 0, done: false },
     legend: { hit: {}, lastQ: {}, day: null, pend: [] }, // 這一片中過沒（oncePerRun，擲中就算）、最後一天符合的日序（＝那一天這隻擲過了）、看到哪一天了、
                     //   擲中了還沒見到的 [{ id, at, until }]（絕對分鐘＝日序×1440＋分鐘；到了、還沒過 until 打開就遇見）
@@ -467,6 +471,29 @@ export function pickAmber(W, state, rng) {
   if (nw) return pickW(rng, W.ambers, (o) => (owned(state, o.id) ? 1 : nw));
   const left = W.ambers.filter((o) => !owned(state, o.id));
   return rng.choice(left.length ? left : W.ambers);
+}
+
+/** 傳說寶箱（rules.gift，社長 12-15 晚）：date（"YYYY-MM-DD"，打開那一刻的日曆日）是不是送的日子。 */
+export function giftDay(W, date) {
+  return W.gift.days.includes(String(date).slice(5));
+}
+/** 寶箱送哪一隻：W.gift.pool（扣掉限定的）裡還沒收過的均勻抽；都收過了就從整個池子均勻抽（照重複處理）。 */
+export function pickGift(W, state, rng) {
+  const left = W.gift.pool.filter((o) => !owned(state, o.id));
+  const c = left.length ? left : W.gift.pool;
+  return c.length ? c[Math.floor(rng.random() * c.length)] : null;
+}
+/** 開寶箱（就地改 state）：date 是送的日子、還沒領過，就記進 state.gifts、直接收一隻（via "gift"，不經遭遇；fx 先推 { t: "gift", id }）。
+ *  rng 由呼叫的人用 makeRng(slotSeed(deviceId, "gift", date)) 給（種子＝裝置＋gift|日期）。回送的那一種，或 null。 */
+export function openGift(W, state, date, ctx, rng, fx, n) {
+  if (!Array.isArray(state.gifts)) state.gifts = [];
+  if (!giftDay(W, date) || state.gifts.includes(date)) return null;
+  const o = pickGift(W, state, rng);
+  if (!o) return null;
+  state.gifts.push(date);
+  fx?.push({ t: "gift", id: o.id, date });
+  obtain(W, state, o, "gift", ctx, rng, fx, n);
+  return o;
 }
 
 /** 這一天溜出溫室沒有（rules.wander.perDay）；不影響收集，給畫面用。 */

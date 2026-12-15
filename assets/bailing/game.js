@@ -63,7 +63,7 @@
 //     next／prev: 進化線的下一階／上一階 id, forms: { all, got }, rep: 代表那一隻|null, keep: 留著的其他個體, shiny: [異色個體],
 //     research: { count, weathers, trace, forms, full }（trace／forms 不適用時 null）, trace: { kind, text, known },
 //     follows: [生態鏈：先要收到其中一種牠才會來], followsMet: bool, brings: [收到牠以後才會來的], legendTraces: 傳說留的蹤跡數 }
-//   個體＝{ uid, id, via: catch|evolve|hatch|amber, date, hm, wx, temp（郵戳：真的日期、時刻、收到那一刻台中的天氣類別與氣溫）,
+//   個體＝{ uid, id, via: catch|evolve|hatch|amber|gift, date, hm, wx, temp（郵戳：真的日期、時刻、收到那一刻台中的天氣類別與氣溫）,
 //           gd: 遊戲日期, size, shiny, form, temper, name? }
 // G.canEvolve(id)              這一頁現在能不能進化：回要進化成的 id 或 null（world.js evolveReady）。
 // G.evolveNow(id)              長按進化：回 { to, fx, made } 或 null。新的一頁＝dex(to)。
@@ -95,6 +95,9 @@
 //                                reviveDays, revived: [復原來的個體（圖鑑留著的，舊→新）], today: [今天復原的],
 //                                kinds: [{ id, zh, got, count, first: 第一次復原的日期 }]（rarity amber 的每一種） }。
 //                                復原成哪一種在復原那天才抽（world.js beginDay：沒收過的優先），之前不知道。
+// G.gift()                     傳說寶箱（rules.gift，2026-12-15）：觀測鏡要演的時候才叫（首頁小鏡不叫）。今天（打開那一刻的日曆日，00:30 已算新的一天）
+//                                是 rules.gift.days 之一、還沒領過，就直接收一隻傳說（world.js openGift；不經遭遇，個體 via "gift"）、存檔，
+//                                回 { date, id, uid: 那一隻個體, isNew, fx }；不是那兩天、今天領過了回 null。
 // G.legends()                  傳說與追蹤 [{ id, zh, family, window, windowZh: 窗口說法（windows[].zh）, kind: date|moon|weather, months,
 //                                got, count, meets: 遇過幾次（三、11 起算；同一處走開再回來不重算）, traces: 留過幾次蹤跡（畫成一根根羽毛／鱗片）,
 //                                nextIdx: 下次見面是第幾格, nextP: 那一格不帶金笛的收服機會（rules.legendary.meetingCatch）,
@@ -319,6 +322,7 @@ function loadSave() {
       for (const x of (p && Array.isArray(p.recs) ? p.recs : [])) if (x.kind === "weather" && /^[a-z]+:\d+$/.test(String(x.key)) && !given(x.key)) x.key = `${sl}:w${j++}`;
     }
   }
+  if (!Array.isArray(o.state.gifts)) o.state.gifts = []; // 2026-12-15 前的存檔：傳說寶箱還沒領過
   if (!o.dex || typeof o.dex !== "object") o.dex = {};
   o.seq = numOr(o.seq, 0);
   if (!o.lg || typeof o.lg !== "object" || Array.isArray(o.lg)) o.lg = {};
@@ -907,7 +911,7 @@ function nowWx(gc) {
   return { cat: c.cat, temp: c.temp };
 }
 
-/** count 變多的每一隻都做成個體；來源照 fx 的順序（caught→catch、hatch→hatch、evolve→evolve、其餘→amber）。 */
+/** count 變多的每一隻都做成個體；來源照 fx 的順序（caught→catch、hatch→hatch、evolve→evolve、gift→gift、其餘→amber）。 */
 function collect(before, fx, catchStir, ctx, gc) {
   const st = S.state;
   const src = [];
@@ -915,6 +919,7 @@ function collect(before, fx, catchStir, ctx, gc) {
     if (e.t === "caught") src.push({ id: e.id, via: "catch", e });
     else if (e.t === "hatch") src.push({ id: e.id, via: "hatch", e });
     else if (e.t === "evolve") src.push({ id: e.to, via: "evolve", e });
+    else if (e.t === "gift") src.push({ id: e.id, via: "gift", e });
   }
   const made = [];
   for (const id of Object.keys(st.count)) {
@@ -1459,6 +1464,21 @@ export function setParty(ids) {
 /** 隨行裡有沒有這一種的同族安撫（遭遇頁讓緊張少一級）。 */
 export function soothed(id) { need(); return E.soothed(W, S.state, id); }
 export function eggs() { need(); const n = W.R.eggs.hatchAfterEncounters; return (S.state.eggs || []).map((e) => ({ n: e, need: n })); }
+
+// 傳說寶箱（社長 12-15 晚「1/6號跟6/10送大家必中傳說的寶箱」，點「丙 一打開就送到」「不含限定、開沒有的」）。介面見檔頭 G.gift()。
+export function gift() {
+  need();
+  const cal = calNow();
+  if (!E.giftDay(W, cal.date) || S.state.gifts.includes(cal.date)) return null;
+  const { gc, ctx } = nowMoment(), before = snap(), fx = [];
+  const o = E.openGift(W, S.state, cal.date, ctx, E.makeRng(E.slotSeed(dev, "gift", cal.date)), fx, dayN(gc.date));
+  if (!o) return null;
+  const made = collect(before, fx, null, ctx, gc);
+  synth(before, fx);
+  save();
+  const e = fx.find((x) => x.t === "gift"), ind = made.find((x) => x.uid === e.uid) || null;
+  return { date: cal.date, id: o.id, uid: ind ? ind.uid : null, isNew: fx.some((x) => x.t === "new" && x.id === o.id), fx };
+}
 
 function grantOnce() {
   const g = takeOnce("__blGrant", (o) => o && typeof o === "object" && Array.isArray(o.ids));

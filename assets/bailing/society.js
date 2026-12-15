@@ -8,6 +8,8 @@ import { objectURL, paintedImage, painted, hasObject } from "./objects.js";
 //   playAmberRevived(list)  學會寄回木盒、打開、復原的古生靈現身（list＝G.amber().today 的個體）；一隻一隻看，點最後一隻才 resolve。
 //   playEggCame(n)          三、12：隨行的夥伴推來 n 顆蛋：苔巢升上來、蛋滾進巢裡、一句話。演完自己 resolve（點一下快轉）。
 //   playHatched(list)       三、12：蛋孵化（list＝[{ id, form? }]）：晃、裂兩道、上半殼掀開、幼體升起來；點最後一隻才 resolve。
+//   playGift(r)             傳說寶箱（2026-12-15；r＝G.gift() 的 { id }）：畫面暗下來，綁繩、掛「學會贈禮」吊牌的木盒擺在正中；點一下解繩、掀蓋、光、
+//                           傳說升起、卡片「學會贈禮・收進圖鑑／名字／傳說＋德文名」；再點一下才 resolve（木盒照琥珀那一套）。
 //   letterSeal()            回一個小元素（信封；未完成＝紅火漆封著，已完成＝信封打開、信上一枚金印），給觀測鏡放；點它由天象員接到 openLetter()。
 //                           頁上所有的 .bl-so-seal 在信完成、或收到 bl:clock 時自己換樣子。
 // 全部回 Promise；同時只演一個（後叫的排隊）。疊層一律掛 document.body，class 前綴 bl-so-，SVG id 每次換成 bl-so<n>-（觀測鏡藏起來的那份
@@ -697,6 +699,74 @@ async function amberRevived(list) {
   S.end();
 }
 export function playAmberRevived(list) { return enqueue(() => amberRevived(list)); }
+
+// 傳說寶箱（社長 12-15 晚「1/6號跟6/10送大家必中傳說的寶箱」，看了樣張點「丙 一打開就送到」）：那天第一次打開觀測鏡就擺在正中。
+// 木盒、蓋、吊牌、繩、光照琥珀那一套（不用新畫）；吊牌上寫「學會贈禮」（樣張暫寫的字）。牠在 G.gift() 那一刻已經收進圖鑑，這裡只演。
+async function giftOpen(r) {
+  if (!r || !r.id) return;
+  await G.ready();
+  const S = session("gift");
+  S.root.innerHTML = `${defs(S.n, AMBER_DEFS)}${rid(stageHtml(`<div class="bl-so-rays">${raysSvg}</div><div class="bl-so-glow">${glowSvg}</div>${crateHtml('<div class="bl-so-halo"></div><div class="bl-so-fig"></div>')}<div class="bl-so-ghint">點一下，拆開</div><div class="bl-so-gcard"></div>`), S.n)}`;
+  S.$(".bl-so-ctag").insertAdjacentHTML("beforeend", '<span class="bl-so-ctagt">學會贈禮</span>');
+  const sp = G.species(r.id) || { zh: r.id };
+  let art = null;
+  try {
+    const A = await artInfo(r.id);
+    if (A) { art = artEl(A, { view: "engraving", alt: sp.zh }); await decodeEl(art, { timeout: 3000 }); }
+  } catch { art = null; }
+  await css();
+  if (S.dead) return;
+  const dim = S.$(".bl-so-dim"), x = S.$(".bl-so-x"), glow = S.$(".bl-so-glow"), rays = S.$(".bl-so-rays"), fig = S.$(".bl-so-fig"), halo = S.$(".bl-so-halo");
+  const hint = S.$(".bl-so-ghint"), card = S.$(".bl-so-gcard");
+  const [back, front, lid, tag, twine] = crateParts(S), crate = [back, front, lid, tag, twine];
+  if (art) { fig.replaceChildren(art); art.style.opacity = "1"; }
+  card.innerHTML = `<p class="bl-so-gk">學會贈禮・收進圖鑑</p><h2 class="bl-so-gn">${esc(sp.zh)}</h2><p class="bl-so-gr">傳說${sp.de ? `　${esc(sp.de)}` : ""}</p>`;
+  for (const el of [dim, x, glow, rays, fig, halo, hint, card, ...crate]) el.style.opacity = "0";
+  tag.style.transform = "rotate(8deg)";
+  document.body.append(S.root);
+  fitStage(S);
+  S.on(window, "resize", () => fitStage(S));
+  let closing = false;
+  S.on(S.root, "click", (e) => {
+    if (e.target instanceof Element && e.target.closest(".bl-so-x")) { closing = true; S.skip(); S.tapped(); return; }
+    if (!S.tapped()) S.skip();
+  });
+  // 1. 暗下來，木盒（綁著繩、掛著吊牌）擺在正中
+  S.play(dim, [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+  S.play(x, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 200 });
+  S.play(glow, [{ opacity: 0, transform: "translateY(150px) scale(.55)" }, { opacity: 0.45, transform: "translateY(150px) scale(.8)" }], { duration: 900, easing: "ease-out" });
+  await Promise.all([
+    moveAll(S, [back, front, lid, twine], [{ opacity: 0, transform: "translateY(18px) scale(.96)" }, { opacity: 1, transform: "translateY(0) scale(1)" }], { duration: 620, easing: "cubic-bezier(.2,.8,.3,1)" }),
+    S.play(tag, [{ opacity: 0, transform: "translateY(18px) rotate(8deg)" }, { opacity: 1, transform: "translateY(0) rotate(8deg)" }], { duration: 620, easing: "cubic-bezier(.2,.8,.3,1)" }),
+  ]);
+  if (!closing) {
+    await S.play(hint, [{ opacity: 0 }, { opacity: 1 }], { duration: 360 });
+    S.unfast();
+    await S.tap(); // 點一下，拆開
+  }
+  if (!closing) {
+    // 2. 解繩、吊牌落下、掀蓋，盒裡的光
+    S.play(hint, [{ opacity: 1 }, { opacity: 0 }], { duration: 240 });
+    await Promise.all([
+      S.play(twine, [{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(1.08)" }], { duration: 360 }),
+      S.play(tag, [{ opacity: 1, transform: "translate(0,0) rotate(8deg)" }, { opacity: 0, transform: "translate(14px,60px) rotate(30deg)" }], { duration: 520, easing: "ease-in" }),
+    ]);
+    S.play(glow, [{ opacity: 0.45, transform: "translateY(150px) scale(.8)" }, { opacity: 1, transform: "translateY(0) scale(1)" }], { duration: 1100, easing: "ease-out" });
+    S.play(rays, [{ opacity: 0, transform: "rotate(0deg) scale(.6)" }, { opacity: 0.8, transform: "rotate(12deg) scale(1)" }], { duration: 1600, easing: "ease-out" });
+    await S.play(lid, [{ opacity: 1, transform: "translate(0,0) rotate(0deg)" }, { opacity: 0, transform: "translate(30px,-120px) rotate(-14deg)" }], { duration: 640, easing: "cubic-bezier(.3,.6,.4,1)" });
+    S.loop(glow, [{ opacity: 1 }, { opacity: 0.7 }, { opacity: 1 }], { duration: 1600, easing: "ease-in-out" });
+    // 3. 傳說從盒裡升起來、卡片
+    S.play(halo, [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1)" }], { duration: 1000, easing: "ease-out" });
+    await S.play(fig, [{ opacity: 0, transform: "translateY(170px) scale(.5)" }, { opacity: 1, transform: "translateY(0) scale(1)" }], { duration: 1000, easing: "cubic-bezier(.2,.8,.3,1)" });
+    await S.play(card, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 480, easing: "ease-out" });
+    await S.tap();
+  }
+  // 4. 收尾：看得到的整個淡掉（已經飛走、落下的蓋子、吊牌、繩不再閃一下），回觀測鏡
+  const out = [{ opacity: 1 }, { opacity: 0 }];
+  await Promise.all([dim, x, glow, rays, fig, halo, hint, card, back, front, lid, twine, tag].filter((el) => el.style.opacity !== "0").map((el) => S.play(el, out, { duration: RM ? 1 : 320 })));
+  S.end();
+}
+export function playGift(r) { return enqueue(() => giftOpen(r)); }
 
 // ——— 三、12 蛋：夥伴推來一顆蛋、蛋孵化（編輯部自訂，2026-12-09；畫法同琥珀：銅版線刻＋淡彩＋描金，只動 transform 與 opacity） ———
 const EGG_DEFS = `<radialGradient id="bl-egg" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fffaea"/><stop offset=".45" stop-color="#f1e2bc"/><stop offset=".82" stop-color="#cdb07a"/><stop offset="1" stop-color="#8f7146"/></radialGradient>

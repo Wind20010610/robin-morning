@@ -38,6 +38,8 @@ import { objectURL, paintedImage, painted, hasObject, fieldArt } from "./objects
 //   學會委託信（society.js，學會員寫；這裡只呼叫）：開頁淡入完才動態載入（載不到就沒有這封信、不壞）；書桌左下（方位盤左邊）放 letterSeal()，
 //     點它 openLetter()。右下角是三、15 的問號。每天第一次打開、有今天復原的琥珀 → playAmberRevived(今天復原的個體)，
 //     演過的記在 localStorage rm.bailing.so.seen 的 amber 欄 { date: 遊戲日期, uids: [...] }（game 存檔外；同一隻同一天只演一次，別的欄不動）。
+//     傳說寶箱（2026-12-15）：學會載到、要演的時候才叫 G.gift()（首頁小鏡不叫，所以那天要進觀測鏡才拿得到）；這一下送到了就 playGift(那一隻)，
+//     排在琥珀、蛋前面。送過的記在存檔 state.gifts，同一天再開不再送、不再演。
 //   進遭遇：點記號／紙條那一下（使用者手勢裡）先叫 meet.js 的 prime()，讓遭遇的聲音在 iPhone 上一現身就響得出來。
 import * as G from "./game.js";
 import { defsSvg, closeSvg, WOOD, SCOPE as TRY_SCOPE, traySvg, vialSvg, bellSvg, silverSvg } from "./try.js";
@@ -781,7 +783,7 @@ export function mountScope(zoom) {
   }
 
   // ——— 三、11 學會（society.js；學會員寫，這裡只呼叫）———
-  let soMod = null, soP = null, letterKey = "", letterBusy = false, amberBusy = false;
+  let soMod = null, soP = null, letterKey = "", letterBusy = false, amberBusy = false, giftBusy = false;
   const letterBtn = $(".bl-sc-letter");
   function loadSociety() {
     if (!soP) soP = import("./society.js").then((m) => { soMod = m; return m; }, () => null);
@@ -840,7 +842,17 @@ export function mountScope(zoom) {
     try { await soMod.playEggCame(k - had); } catch { /* 演不出來就算了 */ }
     eggBusy = false;
   }
-  async function maybeOpenings() { await maybeAmber(); await maybeEgg(); }
+  // 傳說寶箱：rules.gift.days 那天第一次（學會載到、不在遭遇裡時）送一隻傳說、演開箱；演不出來也已經收進圖鑑
+  async function maybeGift() {
+    if (giftBusy || meeting || !shown || dead || !soMod || typeof soMod.playGift !== "function") return;
+    let r = null;
+    try { r = G.gift(); } catch { return; }
+    if (!r) return;
+    giftBusy = true;
+    try { await soMod.playGift(r); } catch { /* 演不出來就算了，已經送到 */ }
+    giftBusy = false;
+  }
+  async function maybeOpenings() { await maybeGift(); await maybeAmber(); await maybeEgg(); }
 
   // ——— 資料：G.look() 的結果畫上去 ———
   function apply(r) {
