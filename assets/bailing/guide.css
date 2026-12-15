@@ -68,7 +68,6 @@ html.bl-gd-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); }
 .bl-gd-fig { margin: 4px 0 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 92px; }
 .bl-gd-svg { width: 100%; max-width: 300px; height: auto; }
 .bl-gd-svgt { font: 600 12px "Noto Serif TC", serif; fill: #5a4022; text-anchor: middle; }
-.bl-gd-svgq { font: 700 18px "Noto Serif TC", serif; fill: #8a6a3a; text-anchor: middle; letter-spacing: 2px; }
 .bl-gd-row { display: flex; justify-content: center; align-items: flex-end; gap: 22px; }
 .bl-gd-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .bl-gd-item b { font-size: 12px; letter-spacing: .1em; color: #5a4022; }
@@ -142,6 +141,11 @@ html.bl-gd-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); }
 .bl-gd-frame b { font-size: 12px !important; letter-spacing: .08em; color: #5a4022 !important; min-height: 18px; }
 .bl-gd-art { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; background: #f6ecd2; box-shadow: inset 0 0 0 1px rgba(184, 134, 46, .6); overflow: hidden; }
 .bl-gd-frame.is-empty .bl-gd-art { background: rgba(246, 236, 210, .5); box-shadow: inset 0 0 0 1px rgba(184, 134, 46, .35); }
+.bl-gd-sbox { display: block; width: 100%; aspect-ratio: 4 / 3; background: rgba(246, 236, 210, .5); box-shadow: inset 0 0 0 1px rgba(184, 134, 46, .35); }
+.bl-gd-sw { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; opacity: .6; } /* 淡寫在容器上，不寫在剪影本身 */
+.bl-gd-sbox .bl-gd-sil { width: 78%; height: 78%; background-color: #6b5a44; box-shadow: none; }
+.bl-gd-frame.is-seen .bl-gd-art { box-shadow: inset 0 0 0 .9px rgba(74, 70, 64, .72), inset 0 0 0 3px rgba(239, 226, 196, .35); }
+.bl-gd-foot { position: absolute; right: 4px; bottom: 3px; width: 11px; height: 13px; transform: rotate(-14deg); opacity: .85; }
 .bl-gd-art > * { opacity: 0; transition: opacity .45s ease-out; }
 .bl-gd-art.is-in > * { opacity: 1; }
 .bl-gd-frames.is-line .bl-gd-frame:not(:last-child) { position: relative; }

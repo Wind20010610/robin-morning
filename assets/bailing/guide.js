@@ -111,13 +111,14 @@ function shakeSvg() { // 搖三下：三道弧，一道比一道亮
   }
   return svg("0 0 240 92", g);
 }
-function legendSvg() {
+function legendSvg() { // 傳說頁那張：沒遇過的是剪影（不放真圖），底下一根根蹤跡
+  const sil = `<g opacity=".6"><image href="${esc(ART("schwan/silhouette.svg"))}" x="84" y="16" width="72" height="84" preserveAspectRatio="xMidYMid meet"/></g>`;
 
   if (hasObject("cameo") && hasObject("relic-schwan")) return svg("0 0 240 150",
-      paintedImage("cameo",76,4,88,104) + '<text x="120" y="64" class="bl-gd-svgq">？？？</text>'
-      + [86,110,134].map((x,i)=>paintedImage("relic-schwan",x,105,20,41,i===2?'opacity=".26"':"")).join("")); // 傳說頁那張：空的金框橢圓、？？？，底下一根根蹤跡
+      paintedImage("cameo",76,4,88,104) + sil
+      + [86,110,134].map((x,i)=>paintedImage("relic-schwan",x,105,20,41,i===2?'opacity=".26"':"")).join(""));
   let g = `<ellipse cx="120" cy="58" rx="44" ry="50" fill="#f3e8cc" stroke="url(#bl-giltLine)" stroke-width="3"/><ellipse cx="120" cy="58" rx="38" ry="44" fill="none" stroke="#b8862e" stroke-opacity=".55" stroke-width=".7"/>`;
-  g += `<text x="120" y="66" class="bl-gd-svgq">？？？</text>`;
+  g += sil;
   const feather = (x, r) => `<g transform="translate(${x} 124) rotate(${r})"><path d="M0 -20C6 -12 7 0 6 10C5 16 2 20 0 22C-2 20 -5 16 -6 10C-7 0 -6 -12 0 -20Z" fill="url(#bl-giltA)" stroke="#6f420c" stroke-width=".55"/>${gilt("M0 -19V24", 0.7)}</g>`;
   g += feather(96, -14) + feather(120, 6) + `<g opacity=".28">${feather(144, 16)}</g>`;
   return svg("0 0 240 150", g);
@@ -189,7 +190,10 @@ function partySvg() { // 隨行三格：一格是牠（真的圖），兩格空�
   return `<div class="bl-gd-party"><span class="bl-gd-pcell" data-art="molch2" data-view="plate"></span><span class="bl-gd-pcell is-empty"></span><span class="bl-gd-pcell is-empty"></span></div>`;
 }
 const item = (html, name) => `<span class="bl-gd-item"><span class="bl-gd-itembox">${html}</span><b>${esc(name)}</b></span>`;
-const frame = (id, view, cap, cls = "") => `<span class="bl-gd-frame ${cls}"><span class="bl-gd-art" ${id ? `data-art="${id}" data-view="${view}"` : ""}></span><b>${esc(cap)}</b></span>`;
+const frame = (id, view, cap, cls = "") => `<span class="bl-gd-frame ${cls}"><span class="bl-gd-art" ${id ? `data-art="${id}" data-view="${view}"` : ""}>${cls.includes("is-seen") ? FOOT : ""}</span><b>${esc(cap)}</b></span>`;
+// 沒遇過：剪影（遮罩著色，不放真圖）；遇見過：速寫＋鉛筆框＋小腳印（跟圖鑑小格同一套四態）
+const silFrame = (id, cap) => `<span class="bl-gd-frame is-none"><span class="bl-gd-sbox"><span class="bl-gd-sw"><span class="bl-gd-sil" data-mask="${esc(oilFile(id, "silhouette") || ART(`${id}/silhouette.svg`))}"></span></span></span><b>${esc(cap)}</b></span>`;
+const FOOT = `<svg class="bl-gd-foot" viewBox="0 0 12 14" aria-hidden="true"><g fill="none" stroke="#4b4741" stroke-width="1.25" stroke-linecap="round"><path d="M6 8.6 2.3 3.2M6 8.6V1.6M6 8.6 9.7 3.2M6 8.6v4.2"/></g><circle cx="6" cy="8.6" r="1.3" fill="#4b4741"/></svg>`;
 
 // ——— 內容（一段一件事；先講怎麼做） ———
 function chapters(D) {
@@ -301,11 +305,13 @@ function chapters(D) {
     ] },
     { key: "book", title: "圖鑑與進化", secs: [
       { key: "stages", h: "圖鑑三階",
-        fig: `<div class="bl-gd-frames">${frame("", "", "沒遇過", "is-empty")}${frame("molch2", "sketch", "遇見")}${frame("molch2", "engraving", "收到")}${frame("molch2", "plate", "研究滿")}</div>`,
+        fig: `<div class="bl-gd-frames">${silFrame("molch2", "沒遇過")}${frame("molch2", "sketch", "遇見", "is-seen")}${frame("molch2", "engraving", "收到")}${frame("molch2", "plate", "研究滿")}</div>`,
         p: ["觀測鏡左上角的小書，或宮殿棕櫚溫室的水池，都能打開圖鑑。",
-          "遇過的一種一頁。目錄裡沒遇過的是空框；遇見過是鉛筆速寫；收到是銅版畫；研究滿是手工上色的典藏頁。",
-          `研究滿要做到這幾件：<ul class="bl-gd-ul">${research}</ul>`,
-          "目錄第一張點一行，就跳到那一部分；每一族一條進化線排一排。點一格打開牠那一頁，左上銅鈕回目錄；傳說、古生靈在目錄第一張點那一行打開。牠那一頁往下捲是同一張紙的背面：出處、球探報告、蹤跡、生態。",
+          "每一種都有一頁。沒遇過的是剪影，點開看得到速寫和介紹；遇見過是鉛筆速寫，角落有個小腳印；收到是銅版畫；研究滿是手工上色的典藏頁。",,
+          `研究滿的條件（隻數看稀有度）：<ul class="bl-gd-ul">${research}</ul>`,
+          "目錄第一張最上面可以打字找名字，中文、德文、拉丁文都行；找到點一下就到那一頁。右邊一排小皮籤，手指按著往下滑，就快速翻過各族。",
+          "每一族分成好幾張紙，上面的 1、2、3 小頁籤切換；點一格打開牠那一頁，左上「上一步」退回剛才的地方，銅鈕回目錄。",
+          "目錄上，「只看沒收的」把收過的淡下去；「可以進化了」寫著靈露已滿的；最上面的細條是總進度；後面一張「近況」寫最近收到的，和此刻多半會來的。傳說、古生靈在目錄點那一行打開。牠那一頁往下捲是同一張紙的背面：出處、球探報告、蹤跡、生態。",
           "目錄最後兩張是「溫室」紙：收齊套組亮起的燈與銅章、苔巢裡的蛋、各族的族印，都記在那裡（見第五章）。"] },
       { key: "evolve", h: "靈露與進化",
         fig: `<div class="bl-gd-frames is-line">${frame(DEMO[0], "sketch", "第一階")}${frame(DEMO[1], "sketch", "第二階")}${frame(DEMO[2], "sketch", "第三階")}</div>`,
@@ -338,6 +344,7 @@ function chapters(D) {
       { key: "legend", h: "傳說", fig: legendSvg(),
         p: [`傳說一共${zhNum(legends)}隻，各有出現的時候，例如月亮最圓的那幾夜、寒流的清晨、平安夜。圖鑑的「傳說」頁寫著每一隻的那一句。`,
           "只有那段時候才遇得到牠，也不是每次都會來；來的時候是多出來的一處動靜，不占原本的。",
+          ...((R.gift?.days || []).length ? [`每年${(R.gift.days).map(md).join("、")}，那天進觀測鏡，會送一只寶箱，直接給一隻還沒收過的傳說（一年只出現一晚的不在裡面）；那天沒進就沒有。`] : []),
           `接下來七天裡有這種時候，觀測鏡下面會釘一張便條，寫哪幾天、什麼時辰；只說可能，不說是哪一隻。那個時辰過了、或今天已經看過窗外而牠今天不會來（首頁小鏡也算），便條上就拿掉。`,
           `每逃走一次，留下一根蹤跡，下次就好收一點——銅鈴一拋：${meetC.map((p, i) => `${i ? `${zhNum(i)}根${i === meetC.length - 1 ? "以上" : ""}` : "還沒有蹤跡"} ${pct(p)}`).join("、")}；沒收到，有 ${pct(fl.legendary ?? 0.5)} 會逃。按 × 先走開不算逃走，不留蹤跡。`,
           `留了${zhNum(meetC.length - 1)}根以上、帶著金笛秘印最有把握：一拋 ${pct(goldLast)}${pct(goldTiming) !== pct(goldLast) ? `，抓準時機最多 ${pct(goldTiming)}` : ""}。`] }, // 抓準時機也封頂在同一個數時只寫一次

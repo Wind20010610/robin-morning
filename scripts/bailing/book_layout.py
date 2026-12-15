@@ -467,6 +467,9 @@ def main():
                     search_keyboard(br, base, run)
                 if want("actions"):
                     actions(br, base, run)
+                if want("guide"):
+                    pathlib.Path("/private/tmp/claude-501/s/035775571194/scratchpad/shots/c4").mkdir(parents=True, exist_ok=True)
+                    guide_checks(br, base, run)
                 if want("nolikely"):
                     ctx, page = new_page(br, base, 402, 874, likely=False)
                     build_save(page)
@@ -482,6 +485,39 @@ def main():
     srv.shutdown()
     print(f"\n{run.ok} 過、{run.bad} 沒過")
     sys.exit(1 if run.bad else 0)
+
+
+
+# ——— 說明頁（commit 4）：四態圖框、傳說圖、研究句、圖鑑用法、寶箱句 ———
+def guide_checks(br, base, run):
+    ctx, page = new_page(br, base, 402, 874)
+    build_save(page)
+    page.evaluate("""async () => { window.__goff = window.GD.mountGuide({}); for (let t = 0; t < 100 && !document.querySelector('.bl-gd-scroll'); t++) await new Promise((r) => setTimeout(r, 100));
+      const sc = document.querySelector('.bl-gd-scroll'); for (let i = 0; i < 12; i++) { sc.scrollTop = sc.scrollHeight; await new Promise((r) => setTimeout(r, 250)); } sc.scrollTop = 0; await new Promise((r) => setTimeout(r, 1500)); }""")
+    R = page.evaluate("""() => { const q = (s) => [...document.querySelectorAll(s)]; const txt = document.querySelector('.bl-guide, .bl-gd-scroll').textContent;
+      const frames = q('.bl-gd-frames')[0]; const fs = frames ? [...frames.querySelectorAll('.bl-gd-frame')].map((f) => ({ cap: f.querySelector('b').textContent, cls: f.className, img: [...f.querySelectorAll('img')].map((i) => i.src.split('/').slice(-2).join('/')), mask: f.querySelector('.bl-gd-sil') ? f.querySelector('.bl-gd-sil').style.webkitMaskImage || f.querySelector('.bl-gd-sil').style.maskImage : '', foot: !!f.querySelector('.bl-gd-foot') })) : [];
+      const lg = q('.bl-gd-fig svg, svg').filter((s) => s.querySelector('image[href*="schwan/silhouette"]')).length;
+      const resList = [...document.querySelectorAll('.bl-gd-ul li')].map((l) => l.textContent);
+      return { frames: fs, legendSil: lg, hasQ: /？？？/.test(txt.replace(/名字寫「？？？」/g, '')), txt, resList, errs: window.__errors }; }""")
+    st = {f["cap"]: f for f in R["frames"]}
+    run.check(list(st) == ["沒遇過", "遇見", "收到", "研究滿"], f"說明頁圖鑑四態圖框：{list(st)}")
+    run.check("silhouette" in st["沒遇過"]["mask"] and not st["沒遇過"]["img"], f"沒遇過那格是剪影遮罩、沒有 <img>（{st['沒遇過']['mask'][-40:]}）")
+    run.check(st["遇見"]["foot"] and "is-seen" in st["遇見"]["cls"] and st["遇見"]["img"] and "sketch" in st["遇見"]["img"][0], f"遇見那格：速寫＋鉛筆框＋小腳印（{st['遇見']['img']}）")
+    run.check(any("engraving" in i for i in st["收到"]["img"]) and any("plate" in i for i in st["研究滿"]["img"]), f"收到＝銅版、研究滿＝典藏（{st['收到']['img']}、{st['研究滿']['img']}）")
+    run.check(R["legendSil"] == 1 and not R["hasQ"], f"傳說圖是剪影（{R['legendSil']} 張）、沒有「？？？」字樣")
+    t = R["txt"]
+    run.check("沒遇過的是剪影，點開看得到速寫和介紹" in t and "空框" not in t, "說明頁：新句「沒遇過的是剪影，點開看得到速寫和介紹」，沒有「空框」")
+    rules = page.evaluate("async () => (await window.G.ready(), window.G.speciesData().rules)")
+    run.check(all(x in R["resList"] for x in rules["research"]["items"]), f"研究句照 rules.research.items 原文列出（{len(rules['research']['items'])} 條）")
+    gd = rules["gift"]["days"]
+    run.check(all(f"{int(d.split('-')[0])} 月 {int(d.split('-')[1])} 日" in t for d in gd), f"傳說段有寶箱那句（日子讀 rules.gift.days＝{gd}）")
+    run.check("寶箱" in t and "那天沒進就沒有" in t, "寶箱句：直接給還沒收過的傳說、那天沒進就沒有")
+    for w in ("找名字", "上一步", "只看沒收的", "可以進化了", "總進度", "近況", "此刻多半會來"):
+        run.check(w in t, f"圖鑑用法有「{w}」")
+    run.check(f"第一階滴滿{ {6: '六'}.get(rules['evolve']['1to2'], '?') }滴" in t, f"進化門檻讀 rules.evolve（{rules['evolve']['1to2']}／{rules['evolve']['2to3']}）：{t[t.find('第一階滴滿'):t.find('第一階滴滿') + 26]}")
+    run.check(not R["errs"], f"說明頁沒有丟例外 {R['errs'][:2]}")
+    page.screenshot(path="/private/tmp/claude-501/s/035775571194/scratchpad/shots/c4/guide_top.png")
+    ctx.close()
 
 
 if __name__ == "__main__":
