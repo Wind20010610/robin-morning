@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """百靈誌圖鑑：版面與動作檢查（規格 §7.C 版面、§7.D 動作）。一支腳本一次跑完。
 跑法：python3 scripts/bailing/book_layout.py [--shots 資料夾]（全過 exit 0）。需要 playwright（python）與它的 Chromium。
-- 起一個本機伺服器（只給這支腳本用）：species.json 補上 rules.research.count（引擎那條線合進來前，磁碟上的 species.json 沒有這張表）；
-  game.js 尾端可加一支假的 likelyNow()（有、沒有兩條路都驗；磁碟上的 game.js 不動）。
+- 起一個本機伺服器（只給這支腳本用）：game.js 可選擇回「沒有 likelyNow」的版本（有、沒有兩條路都驗；磁碟上的檔不動）。
 - 無頭 Chromium 的安全區是 0，所以頁面（fixtures/book_page.html）自己設 --bl-st:62px、--bl-sb:34px（社長的 iPhone），看紙的窗才是 y 108–702。
 - 存檔：用 __blGrant 造「收到」，其餘（遇過、研究滿）直接改存檔再 G.reload()。
 """
@@ -13,10 +12,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 SPECIES = json.loads((ROOT / "assets/bailing/species.json").read_text())
 SP = SPECIES["species"]
 COUNT = {"common": 3, "uncommon": 2, "rare": 2, "legendary": 1, "amber": 3}
-FLAGS = {"likely": False}
+FLAGS = {"likely": True}
 NOTFOUND = []
 
-LIKELY_STUB = "\nexport function likelyNow() { return { slot: \"dusk\", cat: \"cloudy\", season: \"winter\", src: \"live\", list: (globalThis.__likely || []).map((id, i) => ({ id, p: 1 / (i + 1) })) }; }\n"
+# 沒有 likelyNow 的那條路：把 game.js 回給瀏覽器時把它改名（磁碟上的檔不動）
+NO_LIKELY = ("export function likelyNow()", "function __likelyNowOff()")
+
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -37,12 +38,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split("?")[0]
-        if path == "/assets/bailing/species.json":
-            d = json.loads((ROOT / "assets/bailing/species.json").read_text())
-            d["rules"].setdefault("research", {})["count"] = COUNT
-            return self.send_text(json.dumps(d, ensure_ascii=False), "application/json")
-        if path == "/assets/bailing/game.js" and FLAGS["likely"]:
-            return self.send_text((ROOT / "assets/bailing/game.js").read_text() + LIKELY_STUB, "text/javascript")
+        if path == "/assets/bailing/game.js" and not FLAGS["likely"]:
+            return self.send_text((ROOT / "assets/bailing/game.js").read_text().replace(*NO_LIKELY), "text/javascript")
         f = ROOT / path.lstrip("/")
         if not f.exists() and not path.endswith("favicon.ico"):
             NOTFOUND.append(path)
@@ -126,7 +123,7 @@ class Run:
             print("  ✗ " + msg)
 
 
-def new_page(br, base, w, h, likely=False):
+def new_page(br, base, w, h, likely=True):
     FLAGS["likely"] = likely
     ctx = br.new_context(viewport={"width": w, "height": h}, device_scale_factor=2, has_touch=True, is_mobile=True)
     page = ctx.new_page()
