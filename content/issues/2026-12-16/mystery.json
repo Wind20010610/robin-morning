@@ -1,0 +1,360 @@
+{
+  "column": "mystery",
+  "date": "2026-12-16",
+  "title": "糧食夠吃半年，船上的十個人卻不見了",
+  "dek": "上船查看的大副在法庭上說：每樣東西都在原位，人卻像是匆忙走了。154 年來，各派說法都從他這份口供裡挑句子。",
+  "brief": "1872 年 12 月，載著 1,701 桶酒精的 Mary Celeste 號在大西洋上被發現，船好好的，糧食夠吃半年，船長一家和船員共 10 人連同小艇都不見了。叛變、海盜的說法和證據矛盾，多數研究者已排除，剩下「以為船要沉」和「酒精蒸氣嚇跑全船」兩派，誰也拿不出能結案的證據。那 10 個人和小艇，從此再也沒有下落。",
+  "topic_key": "mystery:history-mary-celeste",
+  "form": "document",
+  "voice": "detective",
+  "updated_at": "2026-12-16T02:08:42+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "artwork",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/92/Mary_Celeste_as_Amazon_in_1861.jpg",
+    "width": 1187,
+    "height": 900,
+    "alt": "水彩風格的船舶肖像畫：藍色海面上一艘黑色船身的雙桅帆船向右航行。右邊靠船頭的桅杆掛著一層層長方形的橫帆，左邊的桅杆掛著一面大三角縱帆，船頭前方還有幾面三角帆。船尾和右桅頂各有一面紅底旗，左桅頂飄著一條寫著船名的白色長旗。遠方地平線上有淡淡的城市輪廓和幾艘小船。畫面底下一條黑色長條，寫著一行白色手寫字。",
+    "caption": "這艘船 1861 年 11 月駛進法國馬賽時的模樣，那時她還叫 Amazon，剛在加拿大新斯科細亞下水半年。畫底的題字是「Amazon of Parrsboro. J. N. Parker, Commander, entering Marseilles, Nov'b'r 1861」。1867 年她擱淺被棄，轉手修好後改名 Mary Celeste。前桅掛橫帆、主桅掛縱帆，這種配置叫雙桅橫帆船（brigantine）。",
+    "credit": "作者未確認；Paul Begg 推測可能出自馬賽船舶畫家 Honoré Pellegrin。經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mary_Celeste_as_Amazon_in_1861.jpg",
+    "made": "1861 年 11 月"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，這件案子先看船上留下什麼、少了什麼。1872 年 12 月 4 日下午，大西洋上有一艘帆船自己在走。船上有六個月的糧食，船長的衣服都在，床上還有小孩躺過的壓痕。不見的是船上的 10 個人、唯一的小艇、六分儀和天文鐘，還有船的文件。"
+    },
+    {
+      "type": "p",
+      "text": "這艘船叫 **Mary Celeste**，是美國的雙桅帆船，載著 1,701 桶酒精，從紐約要去義大利熱那亞。船上有船長 Benjamin Briggs、他太太、兩歲的女兒和 7 個船員。發現她的是晚 8 天從紐約出發的加拿大船 Dei Gratia。"
+    },
+    {
+      "type": "p",
+      "text": "Dei Gratia 的大副 **Oliver Deveau** 划小艇過去，上船查看。後來他帶兩個水手把空船開到直布羅陀，那是西班牙南端的英國屬地。把被棄的船救回港的人，可以分到船和貨的一部分價值。他們要領這筆錢，所以那裡開了庭。1872 年 12 月 18 日第一場開庭，第一位證人就是他，從上船、抽水泵、船艙一路講到小艇。後天，這份宣誓證詞滿 154 年。後來的幾派說法，都拿這份口供裡的句子當證據；今年還有化學家拿模型船替其中一派做實驗。"
+    },
+    {
+      "type": "facts",
+      "title": "案卷：瑪麗・賽勒斯特號",
+      "items": [
+        [
+          "船",
+          "Mary Celeste，雙桅橫帆船；1861 年在加拿大新斯科細亞下水，原名 Amazon；下水時約 30 公尺長、198 總噸"
+        ],
+        [
+          "船上",
+          "船長 Benjamin Briggs、妻子 Sarah、兩歲女兒 Sophia，船員 7 人，共 10 人"
+        ],
+        [
+          "貨",
+          "1,701 桶酒精，紐約運往義大利熱那亞"
+        ],
+        [
+          "出海",
+          "1872 年 11 月 7 日，紐約"
+        ],
+        [
+          "最後一筆記錄",
+          "11 月 25 日早上 8 點，石板日誌：亞速群島聖瑪利亞島東端在南南西方 6 哩"
+        ],
+        [
+          "被發現",
+          "12 月 4 日下午（船上日誌記 12 月 5 日），約北緯 38°20′、西經 17°15′；發現者是加拿大籍雙桅船 Dei Gratia 號"
+        ],
+        [
+          "船上狀況",
+          "沒有人，唯一的小艇不見；抽水泵裡約三呎半（約 1.07 公尺）的水；六個月的糧食；六分儀和天文鐘不見"
+        ],
+        [
+          "法庭",
+          "直布羅陀海事副法庭，1872 年 12 月 18 日第一次開庭，審的是救難報酬"
+        ],
+        [
+          "結果",
+          "救難者得 £1,700，約船貨總值的五分之一；船上 10 人和小艇從此沒有下落"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "抽水泵和探測桿"
+    },
+    {
+      "type": "p",
+      "text": "他先講抽水泵：「船上一個人也沒有。我探了抽水泵，裡面有三呎半的水。」探泵，就是把綁著繩子的鐵條從泵管放到船底，看底下積了多少水。三呎半差不多到大人的腰。有一具泵被拔了出來，他說探測桿就躺在甲板上。"
+    },
+    {
+      "type": "p",
+      "text": "一起上船的二副卻作證說，沒看到正式的探測桿，只有一截鐵條綁著一段繩子。同一批人，同一根棍子，兩種講法。"
+    },
+    {
+      "type": "h",
+      "text": "船艙和餐桌"
+    },
+    {
+      "type": "p",
+      "text": "艙口開著，船艙是濕的，六扇窗卻都用帆布和木板釘住。"
+    },
+    {
+      "type": "quote",
+      "text": "船艙裡好像什麼都留下了，像是匆忙離開，但每樣東西都在它的位置上。",
+      "original": "There seemed to be everything left behind in the cabin as if left in a hurry, but everything in its place.",
+      "cite": "Oliver Deveau，直布羅陀海事副法庭證詞，1872 年 12 月 18 日；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "他後來補充，船長艙裡還有一張書桌。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Lap_desk_of_Captain_Benjamin_Briggs_from_the_Mary_Celeste_%28PEM_M6557%29_01.jpg/1280px-Lap_desk_of_Captain_Benjamin_Briggs_from_the_Mary_Celeste_%28PEM_M6557%29_01.jpg",
+      "width": 1280,
+      "height": 1211,
+      "alt": "玻璃展示櫃裡一個打開的深色木製攜帶式書桌：上半部的蓋子立起，裡面插著一個寫著「Capt Benjamin S. Briggs」的信封、一張藍底大理石紋紙和一張穿外套小男孩的舊照片；下半部是綠色絨面的書寫板，上面攤著兩張手寫信紙、一個小娃娃，和一張嬰兒的橢圓形照片。",
+      "caption": "Briggs 船長的攜帶式書桌，Wikimedia Commons 的檔案說明寫它是 1872 年從 Mary Celeste 號上取回的，現藏美國麻州塞勒姆的 Peabody Essex Museum（館藏號 M6557），1949 年由 Mary B. Cobb 捐入。Deveau 在 12 月 20 日的證詞裡列過船長艙裡有一張 writing-desk。展出的信件與照片有一部分是複製品。",
+      "credit": "Crawdad Blues 攝；Peabody Essex Museum 藏品",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lap_desk_of_Captain_Benjamin_Briggs_from_the_Mary_Celeste_(PEM_M6557)_01.jpg",
+      "made": "書桌：19 世紀中葉；照片：2026 年 8 月"
+    },
+    {
+      "type": "p",
+      "text": "餐桌上沒有吃的，刀叉都收在食物間，廚房的鍋碗洗好了。後來流傳的「早餐還是溫的」「爐火還在燒」，證詞裡都沒有。1884 年，寫福爾摩斯的柯南・道爾寫了一篇假的倖存者自述，把船名寫成 Marie Celeste，這個錯名字從此跟著她。"
+    },
+    {
+      "type": "h",
+      "text": "石板上的最後一行"
+    },
+    {
+      "type": "p",
+      "text": "船上除了正式的日誌，還有一塊**石板日誌**，值班的人在上面隨手記，之後再謄進日誌。最後一行是 11 月 25 日早上 8 點：聖瑪利亞島的東端在南南西方 6 哩。這座島屬於葡萄牙在大西洋中間的亞速群島。從那裡到發現她的地方，將近 400 海里，大約 740 公里。"
+    },
+    {
+      "type": "facts",
+      "title": "石板日誌最後幾行（依 Solly-Flood 1873 年 1 月 22 日信所附抄本）",
+      "items": [
+        [
+          "24 日中午",
+          "觀測位置北緯 36°56′、西經 27°20′（正式航海日誌寫到這裡為止）"
+        ],
+        [
+          "24 日晚 9 點",
+          "Got in Royals & top G sail.（收起最上面兩層帆）"
+        ],
+        [
+          "24 日午夜",
+          "E. by S. West M.P. rainy.（航向東偏南，西風，下雨）"
+        ],
+        [
+          "25 日 5 點",
+          "At 5 made the island of S. Mary's bearing E. S. E.（看到聖瑪利亞島，在東南東方）"
+        ],
+        [
+          "25 日 8 點",
+          "At 8 Eastern point bore S. S. W. 6 miles distant.（島的東端在南南西方，距 6 哩）"
+        ],
+        [
+          "之後",
+          "沒有任何記錄"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "Deveau 自己說：「第一天我沒注意到石板上的記錄，自己在上面寫了些東西，所以用石板時無意間把那條記錄擦掉了；至少我以為我擦掉了。」那一行能留下來，是因為直布羅陀的檢察總長 **Solly-Flood** 在給倫敦的信裡抄了一份。正本日誌據信在 1885 年遺失了。"
+    },
+    {
+      "type": "h",
+      "text": "小艇和貨"
+    },
+    {
+      "type": "p",
+      "text": "小艇沒有。他說：「看得出小艇原本綁在主艙口上方，但那不是放小艇的正確位置。」貨沒有移位，船上也沒找到葡萄酒、啤酒或烈酒，沒有火燒或煙燻的痕跡。"
+    },
+    {
+      "type": "h",
+      "text": "他自己的推論"
+    },
+    {
+      "type": "quote",
+      "text": "我的想法是，船員被嚇到了。探測桿就躺在抽水泵旁邊，所以他們大概探了泵，當下發現裡面有不少水，以為船要沉，就棄船了。",
+      "original": "My idea is, that the crew got alarmed, and by sounding-rod being found lying alongside the pumps, that they had sounded the pumps and found perhaps a quantity of water in the pumps at the moment, and thinking she would go down, abandoned her.",
+      "cite": "Oliver Deveau 答法官問，1872 年 12 月 18 日；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "他還說，他上船時船裡「只有四呎」水，表示這艘船幾乎不漏，一天大約進一吋，所以水是從艙口灌進去的。同一份證詞前面說三呎半，證人跟自己就差了半呎。"
+    },
+    {
+      "type": "h",
+      "text": "三派各挑了哪幾句"
+    },
+    {
+      "type": "p",
+      "text": "Solly-Flood 挑的是命案。他說船頭的痕是利器弄的，劍上有紅斑。1873 年 1 月 22 日，他寫信給倫敦："
+    },
+    {
+      "type": "quote",
+      "text": "我自己的理論，或者說猜測，是船員偷喝了酒精，在醉酒的狂怒中殺了船長（他姓 Briggs）、他的妻子和孩子，還有大副。",
+      "original": "My own theory or guess is that the Crew got at the alcohol and in the fury of drunkenness murdered the Master whose name was Briggs and wife and Child and the Chief Mate",
+      "cite": "Frederick Solly-Flood 致倫敦商務部信，1873 年 1 月 22 日；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "1 月 30 日，化學家 Patron 化驗了那些斑點，結論是**沒有血**。美國海軍的 Shufeldt 上校看過船，也說甲板和船艙沒有暴力痕跡。船長一家的金飾都還在。搶了船卻留下金飾，這海盜也太客氣。化驗報告當時被封存，14 年後才啟封，報紙照樣登出了海盜和血跡。這條線，多數研究者已經排除。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Mary_Celeste_NYTimes_1873February26.png",
+      "width": 1086,
+      "height": 2014,
+      "alt": "一則窄長的十九世紀報紙剪報，黑白鉛字。粗體標題兩行「A Brig's Officers Believed to Have Been Murdered at Sea.」，下面一行斜體「From the Boston Post. Feb. 24.」，接著是三段密排的內文。",
+      "caption": "1873 年 2 月 26 日《紐約時報》第 2 版轉載《波士頓郵報》2 月 24 日的報導，標題是「一艘雙桅船的船副據信在海上遇害」。內文說「現在相信」她 11 月底被海盜劫持、船長一家和船副被殺，又說劍上、船艙和欄杆上有血跡。這時化學家 Patron 的化驗報告已經寫好將近一個月，結論是沒有血。報導還把出航日寫成 11 月 17 日（實為 11 月 7 日），也說船是被「拖」進直布羅陀的。",
+      "credit": "The New York Times，轉載 Boston Post；經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mary_Celeste_NYTimes_1873February26.png",
+      "made": "1873 年 2 月 26 日（原報導 2 月 24 日）"
+    },
+    {
+      "type": "p",
+      "text": "Deveau 自己押的是「以為船要沉」。2007 年一部紀錄片替他補了細節：這趟出海之前，這船運過煤，又剛大修過，煤灰和施工碎屑可能把抽水泵堵住；艙裡塞滿貨，船長也沒法用眼睛看水有多深。船長以為的位置，可能偏了約 120 英里。卡住的是，Deveau 自己估一天只進一吋水，三個人就把它開了 600 海里。有經驗的船長，為什麼不再量一次，就帶妻女上一艘小艇？"
+    },
+    {
+      "type": "p",
+      "text": "第三派盯著貨。熱那亞卸貨時，有 9 桶是空的，這是美國領事信裡寫的。2026 年 4 月的報導說，曼徹斯特大學的化學家拿 1:18 的模型船加乙醇做實驗：照紐約冬天的溫度，火花點不著；加溫到亞速群島的溫度，一個火花就爆炸，把艙口衝開，木頭沒留下焦痕。卡住的是，救難者和檢驗官都說沒看到爆炸跡象，那位領事也說 9 桶「數目不算特別多」。"
+    },
+    {
+      "type": "p",
+      "text": "麻煩的是，這個說法本身就預測不留痕跡。船上找不到痕跡，證明不了它，也推翻不了它。實驗只說明可能，不說明那天發生過。",
+      "tag": "推論"
+    },
+    {
+      "type": "table",
+      "title": "三種解釋，各自最硬的證據與卡住的地方",
+      "head": [
+        "解釋",
+        "誰提的",
+        "最有力的證據",
+        "解釋不了的事",
+        "卡在哪裡"
+      ],
+      "rows": [
+        [
+          "犯罪：叛變、海盜或詐保",
+          "Solly-Flood（1873）；當年的報紙",
+          "艙口打開；船頭有切痕；劍上有紅斑；船舶文件、六分儀、天文鐘不見",
+          "化驗沒有血；Shufeldt 認為切痕是海浪造成；金飾與值錢的私人物品都在；貨幾乎全在，船上找不到酒",
+          "和證據矛盾：多數研究者已排除"
+        ],
+        [
+          "以為船要沉，匆忙上小艇",
+          "Deveau（1872）；MacGregor 與 Richardson（2007）",
+          "一具泵被拔出、探測桿丟在甲板；人走得急但東西整齊；2007 年重算認為航位偏差、泵可能被煤灰堵住",
+          "船其實不太漏水，Deveau 估一天只進約 1 吋；三個人就把它開了 600 海里",
+          "證據不足：正本日誌已失；兩位證人對探測桿的說法不一樣"
+        ],
+        [
+          "酒精蒸氣嚇跑全船",
+          "Oliver Cobb、Fay（1942）；Sella（2006）；Rowbotham 與 Mair（2026）",
+          "貨是酒精，前艙口打開；熱那亞卸貨 9 桶是空的；模型實驗顯示蒸氣爆燃可以不留焦痕",
+          "救難者和檢驗官都說沒有爆炸跡象；當年領事認為 9 桶空桶不算多；以為船要爆炸，卻上一艘小艇",
+          "證據不足：這個假說本身預測不留痕跡，船上沒痕跡證明不了它，也否定不了它"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "為什麼結不了案"
+    },
+    {
+      "type": "p",
+      "text": "研究者大致同意的只有一件事：發生了某件讓人驚慌的事，全船有秩序地搭小艇走了。至於是怕沉還是怕爆，沒有共識。人和小艇都沒找到，正本日誌沒了，在海上見過現場的證人，全是要分錢的一方。1873 年春，他們拿到 £1,700，大約是船和貨總值的五分之一。"
+    },
+    {
+      "type": "p",
+      "text": "要結案，得有 1872 年留下的實物或文件，說得出 11 月 25 日早上 8 點以後發生了什麼。抄本上的最後一行，還是「At 8 Eastern point bore S. S. W. 6 miles distant.」"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Mary Celeste: The Odyssey of an Abandoned Ship（Charles Edey Fay）",
+      "publisher": "Peabody Museum, Salem（Internet Archive 全文）",
+      "date": "1942",
+      "url": "https://archive.org/details/marycelesteodyss00fayc",
+      "note": "全文 OCR 讀過：Deveau 1872-12-18／12-20 證詞 pp.61–75（Fay 依 1930 年取得的英國政府檔案影本打字稿）；Briggs 1872-11-03 家書 p.9；Solly-Flood 1873-01-22、01-23 致商務部信 pp.79–81；Shufeldt 1873-02-06 報告 pp.85–87；Fay 的推論 pp.100–107；美國駐熱那亞領事 Spencer 1873-04-26 信（9 桶空）p.105 註 3；救難報酬 pp.117–118（宣判日書中一說 3 月 14 日，同頁剪報卻在 4 月 9 日的紀錄寫「昨天」）；附錄 K 石板抄本；附錄 N Wright 等人證詞；附錄 Q Patron 化驗報告"
+    },
+    {
+      "title": "The mystery of the Mary Celeste（Andrew Choong Han Lin）",
+      "publisher": "Royal Museums Greenwich",
+      "date": "",
+      "url": "https://www.rmg.co.uk/stories/maritime-history/mystery-mary-celeste",
+      "note": "頁面未標日期。船員名單、1,700 桶酒精、登船所見、法庭 12-17 召開至 2-25、Solly-Flood 的看法、柯南・道爾小說的 Marie Celeste、結論仍未解"
+    },
+    {
+      "title": "Mary Celeste",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Mary_Celeste",
+      "note": "2026-12-16 讀取原始碼。依 Begg（2005）、Hicks（2004）、Hastings（1972）、Fay 整理：船的尺寸與 1861 年下水、出航日、400 海里與 600 海里、Austin 檢驗、Patron 報告 14 年後才公開、救難報酬五分之一、Cobb 拖繩說、Begg 的水龍捲說與對拖繩說的反駁、Hastings 引文、1883 年《洛杉磯時報》的虛構細節、柯南・道爾小說、Strand 與 Keating 的偽自述"
+    },
+    {
+      "title": "Abandoned Ship: The Mary Celeste（Jess Blumberg）",
+      "publisher": "Smithsonian Magazine",
+      "date": "2007-11",
+      "url": "https://www.smithsonianmag.com/history/abandoned-ship-the-mary-celeste-174488104/",
+      "note": "MacGregor 紀錄片與 Woods Hole 海洋學家 Phil Richardson 用 ICOADS 重算：航位偏東約 120 英里、天文鐘、煤灰堵泵、空船可漂到發現點；原始日誌據信 1885 年遺失。此文寫最後一筆在 5 點、報酬六分之一，與 Fay 不同，不採用"
+    },
+    {
+      "title": "The Mystery of the Mary Celeste（Ormonde De Kay）",
+      "publisher": "American Heritage 32(2)",
+      "date": "1981-02",
+      "url": "https://www.americanheritage.com/mystery-mary-celeste",
+      "note": "二–三月號。補充 Cobb 拖繩說（主帆斜桁升降索當拖繩）與劍上斑痕化驗"
+    },
+    {
+      "title": "The Mystery Of The Mary Celeste \"Ghost Ship\" May Have Been Cracked（Tom Hale）",
+      "publisher": "IFLScience",
+      "date": "2026-05-16",
+      "url": "https://www.iflscience.com/the-mystery-of-the-mary-celeste-ghost-ship-may-have-been-cracked-83526",
+      "note": "新聞報導，只補充日期與實驗經過：Sella 2006 丁烷實驗與引言；曼徹斯特大學 Jack Rowbotham、Frank Mair 為英國第五台《Mary Celeste: Solving the Mystery》做的 1:18 模型船實驗，冷時點不著、加溫後爆炸；乙醇閃點 13°C。轉引 Chemistry World"
+    },
+    {
+      "title": "Chemists think they know what happened on board the Mary Celeste（Mason Wakley）",
+      "publisher": "Chemistry World",
+      "date": "2026-04-08",
+      "url": "https://www.chemistryworld.com/news/chemists-think-they-know-what-happened-on-board-the-mary-celeste/4023228.article",
+      "note": "網站驗證頁擋下，沒讀到全文；實驗細節依 IFLScience 與 Marine Insight 轉述"
+    },
+    {
+      "title": "Invisible Explosion Explains Why Famous 'Mary Celeste' Ghost Ship Crew Jumped Overboard",
+      "publisher": "Marine Insight（MI News Network）",
+      "date": "2026-05-22",
+      "url": "https://www.marineinsight.com/invisible-explosion-explains-why-famous-mary-celeste-ghost-ship-crew-jumped-overboard",
+      "note": "第二家報導核對曼徹斯特實驗：1:18 木造模型、乙醇、亞速群島的溫度、艙口被衝開、沒留下焦痕"
+    },
+    {
+      "title": "A Brig's Officers Believed to Have Been Murdered at Sea",
+      "publisher": "The New York Times（轉載 Boston Post 1873-02-24）",
+      "date": "1873-02-26",
+      "url": "https://commons.wikimedia.org/wiki/File:Mary_Celeste_NYTimes_1873February26.png",
+      "note": "第 2 版；讀 Commons 上的剪報影像全文"
+    },
+    {
+      "title": "Lap desk of Captain Benjamin Briggs from the Mary Celeste (PEM M6557)",
+      "publisher": "Wikimedia Commons（Peabody Essex Museum 藏品照片）",
+      "date": "2026-08",
+      "url": "https://commons.wikimedia.org/wiki/File:Lap_desk_of_Captain_Benjamin_Briggs_from_the_Mary_Celeste_(PEM_M6557)_01.jpg",
+      "note": "檔案描述：1872 年從船上取回、部分物品為複製品、館藏號 M6557、1949 年 Mary B. Cobb 捐贈；未能核對館方頁面"
+    }
+  ]
+}
