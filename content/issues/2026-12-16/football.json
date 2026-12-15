@@ -1,21 +1,21 @@
 {
   "column": "football",
   "date": "2026-12-16",
-  "title": "國王盃去第三級球隊家裡，巴薩六個人不可用",
-  "dek": "Real Zaragoza 現在踢西班牙第三級，十七場不敗。巴薩帶了 22 個人去，Yamal、Pedri、De Jong 都沒在名單上。",
-  "brief": "巴薩台灣時間 12-16 凌晨 4 點在國王盃 32 強客場對 Real Zaragoza，這篇寫稿時還沒開球，沒有比分。Flick 帶 22 人，Yamal、Pedri、De Jong 等六人不可用，他說會換人，連門將也可能換。歐洲那邊，Hull 2–0 贏了 Tottenham，Messi 連三年拿 MLS 最有價值球員。",
+  "title": "國王盃 0–3 贏 Zaragoza，三球都是頭球",
+  "dek": "Cancelo 三球都是助攻，Jesus 兩球、Adeyemi 一球，全在上半場。下半場 Cancelo 吃紅牌，巴薩 10 人踢到完。",
+  "brief": "巴薩國王盃 32 強客場 0–3 贏了第三級的 Real Zaragoza，三球都在上半場，Gabriel Jesus 兩球、Adeyemi 一球，全是頭球，全是 Cancelo 傳中助攻。下半場 66 分鐘 Cancelo 被出示紅牌，巴薩 10 人踢到終場，Zaragoza 沒進球，但射門比巴薩多。下一場是台灣時間 12 月 20 日（週日）凌晨 4 點，西甲主場對 Real Sociedad。",
   "topic_key": "football:2026-12-16",
-  "updated_at": "2026-12-16T02:53:41+08:00",
+  "updated_at": "2026-12-16T06:08:00+08:00",
   "form": "list",
   "voice": "fan",
   "spoiler": null,
   "disclaimer": null,
   "next": {
-    "opponent": "Real Zaragoza",
-    "competition": "國王盃",
-    "kickoff": "2026-12-16T04:00+08:00",
-    "venue": "Ibercaja Estadio",
-    "home": false
+    "opponent": "皇家社會",
+    "competition": "西甲",
+    "kickoff": "2026-12-20T04:00+08:00",
+    "venue": "Spotify Camp Nou",
+    "home": true
   },
   "hero": {
     "id": "hero",
@@ -34,189 +34,224 @@
   "body": [
     {
       "type": "p",
-      "text": "先把話講在前面：這一篇是賽前稿，我寫到這裡球還沒開踢，所以**沒有比分**。巴薩台灣時間今天（12 月 16 日，週三）凌晨 4 點，在國王盃 32 強客場對 **Real Zaragoza**，西班牙那邊是週二晚上 9 點。你醒來的時候，多半已經踢完了。"
+      "text": "巴薩國王盃 32 強客場 **0–3 贏了 Real Zaragoza**，台灣時間今天（12 月 16 日，週三）清晨踢完。三球全在上半場：Gabriel Jesus 進兩球，Karim Adeyemi 一球，三球全是頭球，也全是 **João Cancelo** 傳中送的。下半場 66 分鐘 Cancelo 吃了**紅牌**，巴薩 10 個人踢到終場，Zaragoza 一球沒進。"
     },
     {
       "type": "p",
-      "text": "國王盃是西班牙的盃賽，單場淘汰，一場定生死，贏的進 16 強。巴薩因為去踢了西班牙超級盃，從 32 強才進場，對手常常是低級別的球隊。這次的對手比較特別：Zaragoza 現在踢的是西班牙第三級的 Primera Federación。官網說，這是球隊史上第一次踢到第三級，上季從第二級掉下來的。"
+      "text": "國王盃是西班牙的盃賽，單場淘汰，贏的進 16 強。西甲球隊從 32 強才加入，一律去對手的主場踢，對手常常是低級別的球隊。這次的對手 Real Zaragoza 是老牌球隊，拿過六屆國王盃冠軍，1995 年盃賽冠軍盃決賽還贏過 Arsenal。現在他們掉到西班牙第三級，主場 La Romareda 在重建，暫時借用 Ibercaja Estadio。"
     },
     {
       "type": "p",
-      "text": "可是這家球會的來頭不小。六屆國王盃冠軍，1995 年盃賽冠軍盃還贏過 Arsenal。你可能在 Messi 那場帽子戲法碰過這個名字，就是 2010 年 3 月的 4–2，上一篇寫過。現在他們在第三級第 2 組排第 1，16 場 37 分，領先第二名 6 分，目標是馬上回第二級。"
+      "text": "巴薩這屆追的是官網說的「創紀錄的第 33 座國王盃」。ESPN 的數字，巴薩 32 座最多，最近一座是 2025 年，Athletic Club 24 座，Real Madrid 20 座。決賽在 2027 年 4 月 24 日，Sevilla 的 La Cartuja 球場。"
+    },
+    {
+      "type": "p",
+      "text": "賽前先看兩邊的紀錄。Zaragoza 各項賽事 **17 場不敗**。巴薩這邊，官網賽前說是各項賽事 10 連勝（含 12 月 12 日 6–0 打 Málaga），這場再贏，我自己加一，就是 11 連勝。ESPN 的交手紀錄也偏巴薩：近五次交手巴薩全勝，最近一次在 2013 年 4 月 14 日，La Romareda 球場 3–0。結果巴薩 12 分鐘就 2–0，Zaragoza 的 17 場不敗，這場 0–3 輸掉。"
     },
     {
       "type": "h",
       "text": "巴薩"
     },
     {
+      "type": "timeline",
+      "title": "Zaragoza 0–3 巴薩：比賽經過",
+      "items": [
+        {
+          "when": "7'",
+          "label": "Gabriel Jesus 進球，0–1",
+          "note": "頭球，Cancelo 傳中助攻"
+        },
+        {
+          "when": "10'",
+          "label": "Zaragoza 的 Saidu 吃黃牌",
+          "note": ""
+        },
+        {
+          "when": "12'",
+          "label": "Karim Adeyemi 進球，0–2",
+          "note": "頭球，Cancelo 傳中助攻"
+        },
+        {
+          "when": "42'",
+          "label": "Gabriel Jesus 再進一球，0–3",
+          "note": "頭球，Cancelo 在定位球情況傳中助攻"
+        },
+        {
+          "when": "45'",
+          "label": "下半場開始前，巴薩換上 Gordon、Goren",
+          "note": "Gordon 換下 Adeyemi，Goren 換下 Olmo"
+        },
+        {
+          "when": "63'",
+          "label": "Balde 吃黃牌",
+          "note": "巴薩全場唯一黃牌"
+        },
+        {
+          "when": "66'",
+          "label": "Cancelo 被出示紅牌",
+          "note": "ESPN 紀錄沒寫原因"
+        },
+        {
+          "when": "90+4'",
+          "label": "終場，0–3",
+          "note": "紅牌後巴薩 10 人踢到終場"
+        }
+      ],
+      "caption": "資料：ESPN 比賽紀錄 API（summary keyEvents，台灣時間 12-16 06:02 前查閱）、FC Barcelona 官網比賽頁。"
+    },
+    {
       "type": "p",
-      "text": "先看名單。官網 12-15 公布，Hansi Flick 帶 22 人去 Zaragoza。「不可用」有六個：Christensen、De Jong、Yamal、Pedri、Roony Bardghji、Xavi Espart。這一篇官網沒寫原因。不過 12-11 去 Málaga 的名單稿，同樣六個人，原文寫「Missing due to injury」（我自己翻：因傷缺陣），所以這六人缺陣的共通說法就是傷病。Goal 另外說「Hamza」也在缺陣者裡、共七人，可是官方名單沒有他，第七人是誰它也沒點名，我不寫。"
+      "text": "先看三顆球。第 7 分鐘，Cancelo 傳中，Jesus 在右側小禁區邊頭球，球進右下角。第 12 分鐘，又是 Cancelo 傳中，Adeyemi 在禁區中央頭球，也進右下角。第 42 分鐘，Cancelo 在定位球傳中，Jesus 禁區中央頭球，這次進左下角。半場 0–3。"
+    },
+    {
+      "type": "p",
+      "text": "Goal 引統計帳號 Mister Chip 說，Cancelo 是第一個在國王盃一場比賽的前 15 分鐘送出兩次助攻的巴薩球員，上一個做到前 15 分鐘兩助攻的是 2018 年 1 月對 Celta Vigo 的 Jordi Alba。同一個帳號還說，巴薩自 1994 年 1 月在 Gijón 那場之後，沒有在國王盃客場 12 分鐘內就 2–0 領先過。這兩個是社群帳號的統計，我沒有另外核對。"
+    },
+    {
+      "type": "p",
+      "text": "Zaragoza 的教練 Ibai Gómez 37 歲。官網摘錄他賽前說，大家都預期巴薩晉級，他們也接受，但「怪事也不是沒發生過」（我自己翻的）。這場三個球都是在 42 分鐘內丟的，其中兩個在前 12 分鐘。"
+    },
+    {
+      "type": "p",
+      "text": "下半場一開始，Flick 換了兩個人：Anthony Gordon 換下 Adeyemi，Orian Goren 換下 Olmo。66 分鐘，Cancelo 被出示紅牌。ESPN 的紀錄那一行只寫他被出示紅牌，沒寫原因；我寫稿時查得到的資料，也沒有後續停賽的消息。之後巴薩 10 個人踢到終場，沒再進球，也沒丟球。"
     },
     {
       "type": "table",
-      "title": "巴薩去 Zaragoza 的名單與缺陣",
+      "title": "巴薩先發與換人",
       "head": [
-        "位置／狀態",
+        "位置",
         "球員",
         "備註"
       ],
       "rows": [
         [
-          "門將（3）",
-          "Joan García、Szczęsny、Livaković",
-          "Flick 說門將也可能換人"
-        ],
-        [
-          "後衛（7）",
-          "Cubarsí、Eric García、Gerard Martín、Koundé、Balde、Cancelo、Álex Campos",
-          "Campos 是年輕球員"
-        ],
-        [
-          "中場（6）",
-          "Fariñas、Rodri、Bernal、Gavi、Fermín、Olmo",
+          "門將",
+          "Joan García",
           ""
         ],
         [
-          "前場（5）",
-          "Orian Goren、Adeyemi、Gabriel Jesus、Gordon、Raphinha",
-          "Goren 是青訓球員"
+          "後衛",
+          "Eric García、Koundé、Balde、Fariñas",
+          "Balde 63' 黃牌；Fariñas 82' 換下，Álex Campos 上；Balde 83' 換下，Fermín López 上"
         ],
         [
-          "另徵召",
-          "Jesse Bisiwu",
-          "18 歲比利時邊鋒，尚無一線隊正式比賽"
+          "中場",
+          "Bernal、Gavi、Olmo",
+          "Olmo 45' 換下，Orian Goren 上；Gavi 74' 換下，Gerard Martín 上"
         ],
         [
-          "不可用（6）",
-          "Christensen、De Jong、Yamal、Pedri、Roony Bardghji、Espart",
-          "官網 12-15 稿不寫原因；12-11 的 Málaga 名單稿寫「Missing due to injury」；Yamal 官方說法是輕微右大腿後側肌群傷"
+          "前場",
+          "Gabriel Jesus、Cancelo、Adeyemi",
+          "Jesus 7'、42' 進球；Adeyemi 12' 進球，45' 換下，Anthony Gordon 上；Cancelo 三次助攻，66' 紅牌（ESPN 名單標左前鋒）"
+        ],
+        [
+          "未出場替補",
+          "Szczęsny、Livaković、Rodri、Raphinha、Jesse Bisiwu、Pau Cubarsí",
+          "共 6 人"
         ]
       ],
-      "caption": "資料：FC Barcelona 官網 12-15 名單稿、12-11 Málaga 名單稿、12-3 Yamal 傷情公告、12-15 賽前文章；Goal 12-15 稿另把 Hamza 列為缺陣，官方名單沒有。"
+      "caption": "資料：ESPN 比賽紀錄 API（陣型 4-3-3，位置為 ESPN 標示）。"
     },
     {
       "type": "p",
-      "text": "六個人裡，大家最關心的兩個。Yamal 官方 12-3 的說法是輕微右大腿後側肌群傷，預計聖誕假期後回歸全隊訓練。Goal 說他是對 Atlético Madrid 那場 2–1 受傷離場。Pedri 上一篇報過，官網轉述他要做 MRI 來確定回歸時間，Flick 的做法偏保守；官網預覽說 Pedri 和 Espart 接近回來，但預計不上場。"
+      "text": "數字上，Zaragoza 沒有被壓著打。全場射門 Zaragoza 14 次，巴薩 9 次；射正是巴薩 6 次、Zaragoza 3 次。控球還是巴薩多，65.7% 對 34.3%。兩邊各撲救 3 次，巴薩另外有 8 次越位。黃牌巴薩只有 Balde 63 分鐘那一張，Zaragoza 吃了四張。"
     },
     {
       "type": "p",
-      "text": "陣容會怎麼換？Flick 週一記者會說，會換人，但不說是誰，連門將也包括在內。他還說 Balde 這場「可能是個好機會」，並說最重要的是像在 Málaga 那樣，讓人看到球隊想贏。官網預覽點名可能輪替的有 Gavi、Bernal、Balde、Fariñas 和 Gabriel Jesus，門將可能由 Szczęsny 或 Livaković 頂掉 Joan García。Jesse Bisiwu 是 18 歲的比利時邊鋒，還在等一線隊正式比賽的首秀，這次也在名單上。"
+      "text": "先發名單跟賽前的報導預測有幾處不同。官網賽前預覽說門將可能由 Szczęsny 或 Livaković 頂替 Joan García，結果先發還是 Joan García；Goal 轉述的西班牙報紙預測說 Eric García 可能休息，他其實先發了。Cancelo、Gavi、Bernal、Jesus 先發，倒是和預測一樣；ESPN 名單把 Cancelo 標在前場左路。後面換人，Gavi 74 分鐘讓給 Gerard Martín，Brian Fariñas 82 分鐘讓給 Álex Campos，Balde 83 分鐘讓給 Fermín López。Cubarsí、Rodri、Raphinha 都在替補席，沒上場。"
     },
     {
       "type": "p",
-      "text": "再補一段報導預測。Goal 轉述西班牙《Sport》，說先發不會大改，但會有幾個變動：Cancelo、Gavi、Bernal、Gabriel Jesus 預期先發，Jesus 在 Málaga 進了兩球；Cubarsí、Eric García、Gerard Martín 可能休息；Álex Campos 可能先發，Orian Goren 和 Bisiwu 可能迎來在 Flick 手下的首次出場。這是**報導預測，不是官方陣容**。官方先發名單開球前一小時才公布，我寫稿的時候看不到。"
+      "text": "Zaragoza 先發擺 4-4-2，前面是 Pau Sans 和 Hugo Pinilla。Zaragoza 開賽 7 分鐘就落後，第 10 分鐘 Yussif Saidu 吃了黃牌，43 分鐘 Diego González 也吃一張。中場休息 Zaragoza 一口氣換了 Iker Vadillo、Diego Monzón 兩個人，60 分鐘 Edu Espiau 換下 Pinilla，全場他們吃了四張黃牌，Iker Vadillo 69 分鐘那張是最後一張。"
     },
     {
       "type": "p",
-      "text": "對手那邊，Zaragoza 各項賽事 **17 場不敗**，本季唯一輸球是對 Gimnàstic de Tarragona 那一場，最近七場只丟 1 球。上週六（12-12）2–0 贏 Real Madrid Castilla，也就是 Madrid 的二軍：Pau Sans 進本季第 8 球，Yussif Saidu 在補時用頭槌補第二球。國王盃一路是首輪客場 4–0 Tudelano，下一輪 5–0 贏二級的 Burgos。傷停方面，Hugo Barrachina 受傷，Tachi 腳踝扭傷成疑，Sergio Escudero 手指韌帶傷但可以出賽。"
+      "text": "賽前還有一個插曲。Goal 報導，巴薩的球隊巴士抵達 Ibercaja Estadio 時被人丟石頭，好幾扇車窗被打破；Goal 說損傷在車外，沒有東西進到車內，車上的 Flick 和球員沒受傷。Goal 還寫，球員走進球場時有球迷辱罵。Real Zaragoza 發聲明，說「譴責對巴薩球隊巴士的破壞行為」，並向巴薩道歉；西班牙足協（RFEF）也發聲明，說重申對任何暴力行為的強烈譴責（兩份都是 Goal 的英文轉述，我自己翻的）。後續有沒有警方出面或處分，目前沒有看到消息。"
+    },
+    {
+      "type": "p",
+      "text": "Flick 賽後說了什麼，我寫稿時官網還沒有這場的賽後報導，所以先不寫。有沒有新傷，也還沒有官方說法；賽前缺陣的六個人是 Christensen、De Jong、Yamal、Pedri、Roony Bardghji、Xavi Espart。Yamal 官方 12 月 3 日的說法是輕微右大腿後側肌群傷，預計聖誕假期後回歸全隊訓練；Espart 12 月 14 日已經回到訓練，官網預覽說 Pedri 和 Espart 接近回來，但這場預計不上。"
+    },
+    {
+      "type": "p",
+      "text": "下面是國王盃這個晚上其他場次的結果。巴薩的 16 強對手還沒抽籤，Goal 的賽程說 16 強預計在 2027 年 1 月 5 日到 7 日踢；抽籤日期目前沒有看到消息。"
     },
     {
       "type": "table",
-      "title": "兩隊現況",
+      "title": "國王盃 32 強週二場次（台灣時間 12-16 06:05 查閱）",
       "head": [
-        "項目",
-        "巴薩",
-        "Real Zaragoza"
+        "對戰",
+        "比分",
+        "備註"
       ],
       "rows": [
         [
-          "聯賽",
-          "西甲第 1，17 場 48 分，領先第二名 8 分",
-          "西班牙第三級 Primera Federación 第 2 組第 1，16 場 37 分，領先第二名 6 分"
+          "Real Zaragoza 對 巴薩",
+          "0–3",
+          "本篇主題"
         ],
         [
-          "近況",
-          "各項賽事 10 連勝，12-12 客場 6–0 Málaga",
-          "各項賽事 17 場不敗，12-12 以 2–0 贏 Real Madrid Castilla"
+          "CE Europa 對 Málaga",
+          "1–0",
+          "Khalid Noureddine 81' 進球"
         ],
         [
-          "國王盃路線",
-          "32 強才進場（參加西班牙超級盃）",
-          "首輪 4–0 Tudelano，次輪 5–0 Burgos"
+          "Zamora CF 對 Real Betis",
+          "0–3",
+          "Fidalgo 33'、Ruibal 69'、Losada 86'"
         ],
         [
-          "教練",
-          "Hansi Flick",
-          "Ibai Gómez，37 歲"
+          "Antequera 對 Villarreal",
+          "1–1（延長賽進行中）",
+          "ESPN 查閱時延長賽 102 分鐘，尚未決勝"
         ],
         [
-          "這一場",
-          "客場，單場淘汰，西班牙時間 12-15 21:00＝台灣 12-16 04:00",
-          "臨時主場 Ibercaja Estadio（La Romareda 重建中）"
+          "FC Cartagena 對 Sevilla",
+          "1–1（延長賽進行中）",
+          "ESPN 查閱時延長賽 96 分鐘，尚未決勝"
         ]
       ],
-      "caption": "資料：FC Barcelona 官網賽前文章、ESPN 積分榜 API（查閱台灣時間 12-16 02:40）、Sky Sports 12-15。"
-    },
-    {
-      "type": "p",
-      "text": "教練 Ibai Gómez 37 歲，以前踢過 Athletic Club 和 Alavés，帶過二級的 FC Andorra，也讓 Arenas Getxo 升到第三級。官網說他在訓練場貼了一張「Here and now」的海報。Sky Sports 引他的話（我自己翻的）：「這是一家只有贏球才能接受的球會。」「像 Real Zaragoza 這樣的球會，必須回到第一級。」他自己說，大家都很興奮，一般人預期巴薩會晉級，他們也接受，但「怪事也不是沒發生過」，這是轉述官網的摘錄。Sky 還寫，Zaragoza 2013 年從西甲降級以後換過 20 位教練，Ibai 是第 21 位。球場是臨時主場 Ibercaja Estadio，因為老球場 La Romareda 正在拆掉重建。"
-    },
-    {
-      "type": "p",
-      "text": "交手紀錄有兩個數字要放在一起看。巴薩對 Zaragoza 近 10 次交手全勝，上一次在 Zaragoza 是 2013 年 4 月 14 日，在 La Romareda 巴薩 3–0，Tello 兩球，Thiago 一球。可是國王盃淘汰賽 12 次交手，**Zaragoza 淘汰過巴薩 7 次**。聯賽和盃賽，翻出來是兩種故事。"
-    },
-    {
-      "type": "p",
-      "text": "巴薩自己的狀況，官網的說法是各項賽事 10 連勝，最近一場是 12-12 客場 6–0 Málaga。西甲 17 場 48 分排第 1，Real Madrid 17 場 40 分，領先 8 分。這一屆國王盃，球隊追的是「創紀錄的第 33 座」冠軍。Goal 還查了 Flick 前兩年的國王盃開幕戰：第一年 4–0 Barbastro，這次 Zaragoza 是第三次。"
+      "caption": "資料：ESPN 國王盃 scoreboard 與各場 summary API。"
     },
     {
       "type": "news",
       "title": "歐洲足壇速覽",
       "items": [
         {
-          "headline": "Espanyol 1–1 Celta Vigo，補時十二碼踢高了",
-          "summary": "Espanyol 的 Javi Hernández 16 分鐘先進球，Celta 的 Ilaix Moriba 84 分鐘追平。補時 90+7 分鐘，Espanyol 的 Javi Puado 罰十二碼沒進，球踢高了。Celta 門將 Ionuț Radu 12-12 家中遭竊，警方說竊賊拿走現金和珠寶，目前沒有逮捕。Espanyol 就是巴薩 1 月 2 日的客場對手。",
+          "headline": "國王盃另外兩場打進延長賽，Villarreal 和 Sevilla 都是 1–1",
+          "summary": "週二國王盃 32 強，Antequera 1–1 Villarreal、Cartagena 1–1 Sevilla，兩場都打完 90 分鐘還沒分勝負。ESPN 的紀錄在我寫稿時，兩場都還在延長賽，比賽進行中，結果下一期補報。已經踢完的兩場：CE Europa 1–0 Málaga，Real Betis 在 Zamora 作客 3–0。",
           "source": "ESPN",
-          "url": "https://www.espn.com/soccer/story/_/id/50789850/celta-vigo-ionut-radu-home-robbery-espanyol-match",
-          "when": "12 月 14 日",
+          "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261215",
+          "when": "12 月 15 日",
           "place": "ES"
         },
         {
-          "headline": "Hull City 2–0 Tottenham，De Zerbi 說送了大禮",
-          "summary": "英超的 Hull 贏了 Tottenham。Spurs 門將 Kinsky 10 分鐘處理小角度射門失誤變烏龍，Kudus 在角球時手球，21 分鐘 Oli McBurnie 十二碼進球。Spurs 控球近 80%，Van de Ven 84 分鐘的頭槌打中橫樑。Spurs 教練 De Zerbi 賽後說，他們給了 Hull 一份聖誕大禮。Hull 升到第 6，Spurs 在第 12。",
-          "source": "ESPN",
-          "url": "https://www.espn.com/soccer/story/_/id/50783751/de-zerbi-hull-city-tottenham-premier-league",
-          "when": "12 月 14 日",
-          "place": "GB"
-        },
-        {
-          "headline": "Juventus 1–2 Monza，Spalletti 氣的是 75 分鐘那一下",
-          "summary": "義甲 Juventus 輸給 Monza。Woltemade 35 分鐘先進球，Touré 77 分鐘追平，Juventus 的 Gatti 87 分鐘烏龍，輸掉比賽。Juventus 教練 Spalletti 不滿的是 75 分鐘 Woltemade 被 Monza 的 Ziolkowski 放倒，Ziolkowski 當時已有黃牌，裁判沒判罰，也沒給第二張黃牌。Spalletti 說他「明顯已經把球控制住了」。",
-          "source": "Goal",
-          "url": "https://www.goal.com/en/news/juventus-boss-luciano-spalletti-furious-over-nick-woltemade-incident/blt20de697321ff99b6",
-          "when": "12 月 14 日",
-          "place": "IT"
-        },
-        {
-          "headline": "Roma 教練 Gasperini 被禁賽 2 場",
-          "summary": "Roma 教練 Gasperini 因為週日（12-13）對 Lazio 的德比吃了紅牌，義甲紀律官週二判他禁賽 2 場、罰款 10,000 歐元，所以接下來對 Juventus 和 Frosinone 他不能坐板凳。裁決書說他被紅牌後有攻擊性的舉動，還試圖衝上場。那場上半場尾聲 Soulé 的進球本來讓 Roma 2–1 領先，經 VAR 判 Dybala 手球而取消，最後 Lazio 2–1 贏，是 2023 年以來第一次聯賽贏 Roma。",
-          "source": "ESPN",
-          "url": "https://www.espn.com/soccer/story/_/id/50790071/as-roma-coach-gasperini-2-match-ban-red-card-lazio-loss",
-          "when": "12 月 15 日",
-          "place": "IT"
-        },
-        {
-          "headline": "英超裁判主管 Webb 說：Arsenal 對 Man City 那個十二碼，裁判錯了",
-          "summary": "上個月 Arsenal 對 Man City，傷停補時 Gvardiol 的頭球打到 Gyökeres 的手臂，主審 Brooks 和 VAR England 沒有判十二碼。上週英超的關鍵判決小組以 5–0 認定 Brooks 明顯錯誤，並一致認為 England 應該建議場邊重看。英超裁判主管 Howard Webb 在週二播出的節目裡說，這些裁判知道自己錯了，「這就是一個十二碼」。Arsenal 現在 15 場 34 分第 1，Man City 28 分第 2。",
-          "source": "ESPN",
-          "url": "https://www.espn.com/soccer/story/_/id/50790432/arsenal-man-city-penalty-howard-webb-error-premier-league",
+          "headline": "曼城 5–0 Bradford City，晉級聯賽盃準決賽",
+          "summary": "英格蘭聯賽盃（Carabao Cup）8 強，Manchester City 主場 5–0 贏第 7 分鐘就少一人的 Bradford City，晉級四強。Sky 說 Bradford 的 Matthew Pennington 為了攔下單刀的 Semenyo 犯規，被罰下場。前四球是 Nico O'Reilly、Rico Lewis、Rayan Aït-Nouri、Rayan Cherki；第五球 Sky 記 Semenyo，ESPN 記 Bradford 的 Gillesphey 烏龍，兩邊說法不同。",
+          "source": "Sky Sports",
+          "url": "https://www.skysports.com/football/news/13624192/man-city-5-0-bradford-enzo-marescas-side-ease-into-carabao-cup-semi-finals",
           "when": "12 月 15 日",
           "place": "GB"
         },
         {
-          "headline": "歐洲足球機構要求 FIFA 訂最低休息時間",
-          "summary": "UEFA、球員工會 FIFPRO Europe、歐洲球會協會和歐洲聯賽組織，週二（12-15）公布共同立場：賽季結束後至少休 3 週，男子比賽之間至少隔兩整天，傷後復出要有規程，季前訓練長度要和休假期相當。這份立場要交給 FIFA。歐洲聯賽組織先前已就賽事日曆向 FIFA 提出法律申訴。",
+          "headline": "洲際盃決賽前，Luis Enrique 說 Sundowns 讓他意外",
+          "summary": "FIFA 洲際盃決賽，Paris Saint-Germain 對南非的 Mamelodi Sundowns，台灣時間 12 月 17 日（週四）凌晨 0 點開球。Sundowns 準決賽 0–0 逼和巴西的 Palmeiras，PK 5–4 贏。PSG 教練 Luis Enrique 賽前說：「對我和所有人都是意外」，又說「足球沒有熱門」（ESPN 英文，譯文是我自己翻的）。",
           "source": "ESPN",
-          "url": "https://www.espn.com/soccer/story/_/id/50789092/fifpro-europe-players-rest-welfare-football",
-          "when": "12 月 15 日"
+          "url": "https://now.core.api.espn.com/v1/sports/news/50791035",
+          "when": "12 月 15 日",
+          "place": [
+            "FR",
+            "ZA",
+            "QA"
+          ]
         },
         {
-          "headline": "Messi 連三年當選 MLS 最有價值球員",
-          "summary": "Inter Miami 的 Messi，39 歲，拿到 79.11% 選票，是 MLS 史上第一位連續三季拿最有價值球員的人。本季例行賽 31 場 26 球 17 助攻，連兩年金靴。Miami 首輪季後賽輸給 Columbus Crew。Messi 錄影說：「大大的擁抱，謝謝。」他 2021 年以前是巴薩的球員。",
+          "headline": "威廉王子批英超財務規則「不合用」",
+          "summary": "英國威廉王子是足總（FA）的贊助人，也是 Aston Villa 球迷。他在 Villa 的播客上說，英超的財務規則對所有球會來說「不合用」（ESPN 引他的英文，譯文是我自己翻的），還說歐洲的球員薪資占比規定和英超的財務公平競賽規則「配得不夠好」，Newcastle 也一樣吃了苦頭。",
           "source": "ESPN",
-          "url": "https://www.espn.com/soccer/story/_/id/50783420/inter-miami-lionel-messi-mls-mvp",
+          "url": "https://now.core.api.espn.com/v1/sports/news/50791302",
           "when": "12 月 15 日",
-          "place": "US"
+          "place": "GB"
         }
       ]
     },
@@ -226,15 +261,48 @@
     },
     {
       "type": "p",
-      "text": "巴薩下一場在 12 月 19 日（週六），主場對 Real Sociedad，這是 2026 年最後一場比賽。再下一場是明年 1 月 2 日西班牙時間晚上 9 點，客場對 Espanyol，台灣是 1 月 3 日凌晨 4 點。Espanyol 這一輪 1–1 Celta，在西甲排第 13。"
+      "text": "西甲這邊，巴薩目前 17 場 48 分排第一，領先 Real Madrid 8 分。下一場是**台灣時間 12 月 20 日（週日）凌晨 4 點**，西甲主場對 Real Sociedad，在 Spotify Camp Nou。西班牙那邊是 12 月 19 日週六晚上 9 點。官網、LaLiga 官網和 ESPN 三邊的時間是一致的。"
+    },
+    {
+      "type": "table",
+      "title": "接下來幾天",
+      "head": [
+        "台灣時間",
+        "比賽",
+        "備註"
+      ],
+      "rows": [
+        [
+          "12-17（週四）00:00",
+          "Paris Saint-Germain 對 Mamelodi Sundowns，洲際盃決賽",
+          "卡達 19:00；ESPN 排程"
+        ],
+        [
+          "12-17（週四）02:00",
+          "國王盃 Reus 對 Real Sociedad",
+          "Real Sociedad 是巴薩 12-20 的西甲對手"
+        ],
+        [
+          "12-17（週四）04:00",
+          "女子歐冠 Bayern Munich 對 Barcelona",
+          "ESPN 排程 UTC 20:00；巴薩女足聯賽階段積 13 分居首"
+        ],
+        [
+          "12-18（週五）04:00",
+          "國王盃 Real Ávila 對 Real Madrid",
+          "ESPN 排程 12-17 UTC 20:00"
+        ],
+        [
+          "12-20（週日）04:00",
+          "西甲 巴薩 對 Real Sociedad",
+          "Spotify Camp Nou；官網西班牙 12-19 21:00"
+        ]
+      ],
+      "caption": "資料：FC Barcelona 官網、LaLiga 官網、ESPN 排程。換算：西班牙／UTC 加 8 小時。"
     },
     {
       "type": "p",
-      "text": "這場台灣沒有列出轉播頻道。官網說可以看官網和官方 App 的文字轉播，以及 Barça Play、官方 YouTube 的「Barça Live」。西班牙是 La 1、TV3、RTVE Play、3Cat，美國是 ESPN+。"
-    },
-    {
-      "type": "p",
-      "text": "同一輪還有別的比賽。巴薩週六的對手 Real Sociedad 週三要先去對 Reus；Atlético Madrid 週三去對 Arosa；Real Madrid 週四去對 Real Ávila。"
+      "text": "這之前還有幾場可以看。12 月 17 日（週四）凌晨 0 點是洲際盃決賽，PSG 對 Sundowns；凌晨 2 點，Real Sociedad 先在國王盃客場踢 Reus；凌晨 4 點是巴薩女足在女子歐冠聯賽階段最後一場，作客 Bayern Munich（開球時間是 ESPN 的排程）。官網女足稿說，巴薩女足積 13 分居首，已確定晉級八強，贏了就直接進八強。"
     }
   ],
   "sources": [
@@ -281,20 +349,6 @@
       "note": "官方說法：輕微右大腿後側肌群傷，聖誕假期後回歸訓練"
     },
     {
-      "title": "Flick not planning a Barcelona line-up revolution against Zaragoza",
-      "publisher": "Goal",
-      "date": "2026-12-14",
-      "url": "https://www.goal.com/en/news/flick-not-planning-a-barcelona-line-up-revolution-against-zaragoza/bltd7e89e977b1186ad",
-      "note": "轉述西班牙《Sport》對陣容的預測，非官方"
-    },
-    {
-      "title": "Flick leaves nothing to chance: Barcelona squad holds a major surprise",
-      "publisher": "Goal",
-      "date": "2026-12-15",
-      "url": "https://www.goal.com/en-za/news/flick-leaves-nothing-to-chance-barcelona-squad-holds-a-major-surprise/bltec2d9a593aad87bf",
-      "note": "名單分位置；頁面只標相對時間"
-    },
-    {
       "title": "Real Zaragoza: Ibai Gomez reviving Spain's sleeping giant, 20 managers and two relegations later, as Barcelona await",
       "publisher": "Sky Sports",
       "date": "2026-12-15",
@@ -309,13 +363,6 @@
       "note": "32 強三天賽程"
     },
     {
-      "title": "Copa del Rey 賽程（2026-12-15）",
-      "publisher": "ESPN",
-      "date": "2026-12-15",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261215",
-      "note": "scoreboard API：Real Zaragoza 對 Barcelona 2026-12-15T20:00Z，狀態 Scheduled（查閱 12-16 02:40）"
-    },
-    {
       "title": "西甲積分榜",
       "publisher": "ESPN",
       "date": "2026-12-16",
@@ -323,102 +370,158 @@
       "note": "查閱 12-16 02:40：巴薩 17 場 48 分，Real Madrid 40 分；Espanyol 第 13、Celta 第 16"
     },
     {
-      "title": "Celta Vigo goalkeeper Radu saves penalty days after robbery at his home",
-      "publisher": "ESPN",
-      "date": "2026-12-15",
-      "url": "https://now.core.api.espn.com/v1/sports/news/50789850",
-      "note": "Espanyol 1–1 Celta 的賽後稿，Radu 12-12 家中遭竊"
-    },
-    {
-      "title": "Espanyol 1–1 Celta Vigo 比賽紀錄",
-      "publisher": "ESPN",
-      "date": "2026-12-14",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882772",
-      "note": "summary API keyEvents：進球、紅牌、十二碼"
-    },
-    {
-      "title": "De Zerbi regrets big Christmas gift to Hull as Spurs sink to 12th in table",
-      "publisher": "ESPN",
-      "date": "2026-12-15",
-      "url": "https://now.core.api.espn.com/v1/sports/news/50783751",
-      "note": "Hull 2–0 Tottenham，De Zerbi 賽後引文"
-    },
-    {
-      "title": "Hull stun Tottenham to go sixth in Premier League",
-      "publisher": "ESPN",
-      "date": "2026-12-14",
-      "url": "https://now.core.api.espn.com/v1/sports/news/50745728",
-      "note": "Hull 2–0 Tottenham 戰報；與 summary API（event 401879205）核對"
-    },
-    {
-      "title": "Juventus boss Luciano Spalletti furious over Nick Woltemade incident",
-      "publisher": "Goal",
-      "date": "2026-12-15",
-      "url": "https://www.goal.com/en/news/juventus-boss-luciano-spalletti-furious-over-nick-woltemade-incident/blt20de697321ff99b6",
-      "note": "Juventus 1–2 Monza；頁面只標相對時間，發布日未能核實"
-    },
-    {
-      "title": "Flick knows the 'cup trap': what does his record in Copa del Rey openers reveal?",
-      "publisher": "Goal",
-      "date": "2026-12-15",
-      "url": "https://www.goal.com/en/news/flick-knows-the-cup-trap-what-does-his-record-in-copa-del-rey-openers-reveal/bltaf5c2ae90a6102fb",
-      "note": "Flick 國王盃開幕戰紀錄；頁面只標相對時間"
-    },
-    {
-      "title": "Barcelona confirm Lamine Yamal will miss the rest of the year",
-      "publisher": "Goal",
-      "date": "2026-12-03",
-      "url": "https://www.goal.com/en/news/barcelona-confirm-lamine-yamal-will-miss-the-rest-of-the-year/blt79b4f47be04a7470",
-      "note": "回歸日期為 Goal 的估計，官方未給"
-    },
-    {
-      "title": "Juventus 1–2 Monza 比賽紀錄",
-      "publisher": "ESPN",
-      "date": "2026-12-14",
-      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401874783",
-      "note": "summary API keyEvents：Woltemade 35'、Touré 77'、Gatti 烏龍 87'"
-    },
-    {
-      "title": "Roma coach Gasperini gets 2-match ban after red card in Lazio loss",
-      "publisher": "ESPN",
-      "date": "2026-12-15",
-      "url": "https://now.core.api.espn.com/v1/sports/news/50790071",
-      "note": "義甲紀律官判禁賽 2 場、罰 10,000 歐元"
-    },
-    {
-      "title": "Refs' chief: Officials who denied City penalty at Arsenal 'know they were wrong'",
-      "publisher": "ESPN",
-      "date": "2026-12-15",
-      "url": "https://now.core.api.espn.com/v1/sports/news/50790432",
-      "note": "Howard Webb 在 Mic'd Up 節目的說法"
-    },
-    {
-      "title": "European football chiefs to ask FIFA to introduce minimum rest periods for players",
-      "publisher": "ESPN",
-      "date": "2026-12-15",
-      "url": "https://now.core.api.espn.com/v1/sports/news/50789092",
-      "note": "轉 AP、PA；UEFA、FIFPRO Europe、EFC、European Leagues 共同立場"
-    },
-    {
-      "title": "Messi sends 'big hug and thank you' after winning record 3rd straight MVP award",
-      "publisher": "ESPN",
-      "date": "2026-12-15",
-      "url": "https://now.core.api.espn.com/v1/sports/news/50783420",
-      "note": "MLS MVP，79.11% 選票"
-    },
-    {
-      "title": "英超積分榜",
-      "publisher": "ESPN",
-      "date": "2026-12-16",
-      "url": "https://site.api.espn.com/apis/v2/sports/soccer/eng.1/standings",
-      "note": "查閱 12-16 02:40：Arsenal 15 場 34 分第 1、Man City 28 分、Hull 24 分第 6、Tottenham 20 分第 12"
-    },
-    {
       "title": "File:Ibercaja Estadio, Zaragoza.jpg",
       "publisher": "Wikimedia Commons",
       "date": "2026-01-06",
       "url": "https://commons.wikimedia.org/wiki/File:Ibercaja_Estadio,_Zaragoza.jpg",
       "note": "Willtron 攝，CC BY-SA 4.0，Exif 拍攝日 2026-01-06；Commons 說明只有球場名"
+    },
+    {
+      "title": "Real Zaragoza vs. Barcelona 比賽紀錄",
+      "publisher": "ESPN",
+      "date": "2026-12-15",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938080",
+      "note": "summary API keyEvents、名單、數據；狀態 FT，12-16 06:02 前查閱"
+    },
+    {
+      "title": "Real Zaragoza - FC Barcelona（國王盃 2026-27）",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-15",
+      "url": "https://www.fcbarcelona.com/en/matches/142956/real-zaragoza-fc-barcelona-copa-del-rey-2026-2027",
+      "note": "官網比賽頁：0–3、進球者與分鐘、Cancelo 66' 紅牌、裁判；頁面無戰報"
+    },
+    {
+      "title": "Cancelo turns provider as Barcelona bare their teeth against Zaragoza with two goals in 12 minutes",
+      "publisher": "Goal",
+      "date": "2026-12-15",
+      "url": "https://www.goal.com/en/news/cancelo-turns-provider-as-barcelona-bare-their-teeth-against-zaragoza-with-two-goals-in-12-minutes/blt8112b4da018a5157",
+      "note": "頁面標 Last updated 15 Dec 2026 14:55，時區不明；只寫到 12 分鐘 2–0"
+    },
+    {
+      "title": "3 assists: Cancelo matches Alba and Rakitic feats as Barcelona shine with historic record",
+      "publisher": "Goal",
+      "date": "2026-12-15",
+      "url": "https://www.goal.com/en/news/3-assists-cancelo-matches-alba-and-rakitic-feats-as-barcelona-shine-with-historic-record/blt22c7e07f920d3179",
+      "note": "半場 3–0；統計引 Mister Chip、Statsdufoot；頁面只標相對時間"
+    },
+    {
+      "title": "'Acts of vandalism' - Real Zaragoza and RFEF condemn shocking attack on Barcelona team bus after projectiles shatter windows before Copa del Rey tie",
+      "publisher": "Goal",
+      "date": "2026-12-15",
+      "url": "https://www.goal.com/en-sa/news/barcelona-team-bus-attack-real-zaragoza-condemn-violence/blteebd84de8a1bd461",
+      "note": "巴士遇襲與 Zaragoza 聲明；頁面只標相對時間"
+    },
+    {
+      "title": "Spanish football federation issue urgent statement after attack on Barcelona team bus",
+      "publisher": "Goal",
+      "date": "2026-12-15",
+      "url": "https://www.goal.com/en/news/spanish-football-federation-issue-urgent-statement-after-attack-on-barcelona-team-bus/blt187dc6b3b1a67bab",
+      "note": "RFEF 聲明（英文轉述）；Last updated 15 Dec 2026 15:45，時區不明"
+    },
+    {
+      "title": "FC Barcelona - Real Sociedad（西甲 2026-27）",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-16",
+      "url": "https://www.fcbarcelona.com/en/matches/138443/fc-barcelona-real-sociedad-la-liga-2026-2027",
+      "note": "官網：12-19 週六 21:00 CET，Spotify Camp Nou"
+    },
+    {
+      "title": "FC Barcelona vs Real Sociedad - LALIGA EA SPORTS",
+      "publisher": "LaLiga",
+      "date": "2026-12-16",
+      "url": "https://www.laliga.com/en-GB/match/temporada-2026-2027-laliga-ea-sports-fc-barcelona-real-sociedad-17",
+      "note": "12-19 20:00 h（英國時間）、Spotify Camp Nou，與官網一致"
+    },
+    {
+      "title": "Barcelona vs. Real Sociedad 比賽紀錄",
+      "publisher": "ESPN",
+      "date": "2026-12-16",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event=401882762",
+      "note": "2026-12-19T20:00Z，Spotify Camp Nou"
+    },
+    {
+      "title": "Copa del Rey 賽程（2026-12-15）",
+      "publisher": "ESPN",
+      "date": "2026-12-15",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261215",
+      "note": "其他 32 強場次；Antequera–Villarreal、Cartagena–Sevilla 查閱時延長賽進行中"
+    },
+    {
+      "title": "Copa del Rey 賽程（2026-12-16）",
+      "publisher": "ESPN",
+      "date": "2026-12-16",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261216",
+      "note": "週三場次（Reus 對 Real Sociedad 等）"
+    },
+    {
+      "title": "Copa del Rey 賽程（2026-12-17）",
+      "publisher": "ESPN",
+      "date": "2026-12-17",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261217",
+      "note": "週四場次（Real Ávila 對 Real Madrid 等）"
+    },
+    {
+      "title": "How to buy Copa del Rey 2027 tickets: Dates, Last minute sale information & more",
+      "publisher": "Goal",
+      "date": "2026-12-16",
+      "url": "https://www.goal.com/en-us/tickets-travel/competition/copa-del-rey-tickets/A~blt6fa5f3b064b80f43",
+      "note": "16 強 1 月 5–7 日、8 強 1 月 12–14 日（非 RFEF 官方；抽籤日期頁面沒有）；頁面無發布日，date 為查閱日"
+    },
+    {
+      "title": "Manchester City 5-0 Bradford City 比賽紀錄",
+      "publisher": "ESPN",
+      "date": "2026-12-15",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/summary?event=401932185",
+      "note": "聯賽盃 8 強；第五球 ESPN 記 Gillesphey 烏龍，與 Sky 的 Semenyo 不同"
+    },
+    {
+      "title": "Man City hammer 10-man Bradford to reach Carabao Cup semis",
+      "publisher": "Sky Sports",
+      "date": "2026-12-15",
+      "url": "https://www.skysports.com/football/news/13624192/man-city-5-0-bradford-enzo-marescas-side-ease-into-carabao-cup-semi-finals",
+      "note": "5–0、Pennington 7' 紅牌；頁面標 21:59 UK"
+    },
+    {
+      "title": "Intercontinental Cup: Luis Enrique sends PSG warning over 'surprise' finalists",
+      "publisher": "ESPN",
+      "date": "2026-12-15",
+      "url": "https://now.core.api.espn.com/v1/sports/news/50791035",
+      "note": "PSG 對 Sundowns 決賽賽前，Luis Enrique 引文"
+    },
+    {
+      "title": "Paris Saint-Germain vs. Mamelodi Sundowns - Kick-off time, how to watch FIFA Intercontinental Cup final",
+      "publisher": "ESPN",
+      "date": "2026-12-15",
+      "url": "https://now.core.api.espn.com/v1/sports/news/50787280",
+      "note": "12-16 卡達 19:00、Al Rayyan；Sundowns 對 Palmeiras PK 5–4"
+    },
+    {
+      "title": "Prince William says Premier League financial rules 'not fit for purpose'",
+      "publisher": "ESPN",
+      "date": "2026-12-15",
+      "url": "https://now.core.api.espn.com/v1/sports/news/50791302",
+      "note": "威廉王子在 Villa 播客談英超財務規則"
+    },
+    {
+      "title": "Barça head to Munich",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-15",
+      "url": "https://www.fcbarcelona.com/en/football/womens-football/news/4624080/barca-head-to-munich",
+      "note": "女足歐冠最後一輪對 Bayern；官網稿無開球時間"
+    },
+    {
+      "title": "UEFA 女子歐冠 賽程（2026-12-16）",
+      "publisher": "ESPN",
+      "date": "2026-12-16",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.wchampions/scoreboard?dates=20261216",
+      "note": "Bayern Munich 對 Barcelona 2026-12-16T20:00Z"
+    },
+    {
+      "title": "英格蘭聯賽盃 賽程（2026-12-16）",
+      "publisher": "ESPN",
+      "date": "2026-12-16",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard?dates=20261216",
+      "note": "週三 8 強場次"
     }
   ]
 }
