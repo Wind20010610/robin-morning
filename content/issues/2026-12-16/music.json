@@ -1,0 +1,174 @@
+{
+  "column": "music",
+  "date": "2026-12-16",
+  "title": "蕭邦的手稿上，沒有「英雄」兩個字",
+  "dek": "這首最有名的蕭邦波蘭舞曲，外號是別人加的。有人聽出一群鬼魂，1945 年它又變成一首流行情歌。",
+  "brief": "蕭邦《降 A 大調波蘭舞曲》作品 53 的外號「英雄」，不是他取的；他在手稿上只寫了 Polonaise 和 Maestoso。十九世紀有位講課人從裡面聽出城堡與鬼魂，1945 年它的旋律又成了美國的流行情歌。今天挑波里尼的錄音來聽。",
+  "topic_key": "music:chopin-op53",
+  "updated_at": "2026-12-16T00:59:57+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "flow",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "document",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Chopin_polonaise_Op._53.jpg/1280px-Chopin_polonaise_Op._53.jpg",
+    "width": 1280,
+    "height": 986,
+    "alt": "一頁泛黃的手寫樂譜：右上角有幾行手寫的法文題字和頁碼 1，左上角寫著 Maestoso，五行雙譜表上擠滿墨水寫的音符、踏板記號與塗改痕跡，最後一行右端有一道長長的上行音階線。",
+    "caption": "蕭邦親筆的作品 53 手稿第 1 頁，現藏摩根圖書館暨博物館（Heineman 收藏）。頁首題字寫「Polonaise, pour le piano, dedieé à Monsieur Auguste Léo, par F. Chopin. Op. 53」，下一行列出萊比錫、巴黎、倫敦三家出版商；速度記號是 Maestoso。Henle 的前言說，這是寄給萊比錫 Breitkopf & Härtel 刻版用的謄清稿。",
+    "credit": "Frédéric Chopin 手稿；Heineman Music Collection，Pierpont Morgan Library 音樂手稿部；經 Wikimedia Commons 上傳",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chopin_polonaise_Op._53.jpg",
+    "made": "1843 年夏末至秋（依 Henle 前言；Commons 標 1842）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "最上面那張圖，是蕭邦親筆寫的《降 A 大調波蘭舞曲》**作品 53** 第一頁。你在這頁找不到「英雄」兩個字：頁首寫的是 Polonaise（波蘭舞曲），左上角寫的是 Maestoso，意思是「莊嚴地」。這份手稿是寄給出版商刻版用的謄清稿，也是這首唯一留下來的完整手稿。它從來沒有標題頁，音樂第 1 頁就直接開始。"
+    },
+    {
+      "type": "quote",
+      "text": "這首波蘭舞曲因為主旋律步伐沉穩有力，也被叫作「英雄」。不過，這兩個稱呼都不是蕭邦取的。",
+      "original": "Thanks to the purposeful stride of its main theme, the Polonaise is also called the “Heroic.” However, neither appellation stems from Chopin.",
+      "cite": "Ernst Herttrich，Henle 版蕭邦《降 A 大調波蘭舞曲》作品 53 手稿複製本（HN 3221）英文前言，2010 年；本文自譯。另一個稱呼是「八度波蘭舞曲」。"
+    },
+    {
+      "type": "p",
+      "text": "波蘭舞曲是源自波蘭的三拍子舞曲，節奏莊重，走起來像一支遊行隊伍。蕭邦（1810 年生在波蘭，1831 年離開華沙後以巴黎為家）一共寫了 14 首，這首是這個體裁的收尾。"
+    },
+    {
+      "type": "p",
+      "text": "1842 年 12 月，他寫信給萊比錫的出版商，一口氣推銷三首新作，合開 1,700 法郎。信裡說這首已經寫完，卻又拖了將近一年才出版。樂譜出版社 Henle 的編者推測，他是 1843 年夏天去諾昂才又動手：那是他的伴侶、法國作家喬治・桑在鄉下的宅邸。"
+    },
+    {
+      "type": "p",
+      "text": "獻詞寫給奧古斯特・萊奧，一位替蕭邦和出版商談條件、幫他理財的巴黎銀行家，Henle 說這算是回禮。**克拉拉・舒曼**，也就是作曲家羅伯特・舒曼的妻子，出版後不久就把它排進自己的演出曲目，這是她唯一彈的蕭邦波蘭舞曲。這份手稿後來成了她的收藏，現在存在摩根圖書館。1972 年，一頁這首的草稿在倫敦拍賣前被偷，至今沒再出現；好在事前拍過照，影本存在華沙的蕭邦研究院。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Grande_polonaise_brillante_pour_piano_-_op._53_-_par_F._Chopin_-_btv1b52500523d_%2804_of_14%29.jpg/1280px-Grande_polonaise_brillante_pour_piano_-_op._53_-_par_F._Chopin_-_btv1b52500523d_%2804_of_14%29.jpg",
+      "width": 1280,
+      "height": 1639,
+      "alt": "泛黃紙面上的印刷樂譜：頁首左側是頁碼 2，中間印著「F. CHOPIN Op: 53.」，右側印著「POLONAISE.」；下面五行雙譜表，第一行左邊標著 MAESTOSO；頁底印著板號「M.S. 3958」與「Maurice Schlesinger rue Richelieu 97」。",
+      "caption": "巴黎 Maurice Schlesinger 出版的初版第 2 頁（板號 M.S. 3958；法國國家圖書館館藏數位掃描，Commons 標 1843 年）。頁眉只印「POLONAISE」，速度記號是 MAESTOSO；Henle 的前言說 Schlesinger 與 Breitkopf 兩版出在 1843 年 11、12 月。",
+      "credit": "Frédéric Chopin；Maurice Schlesinger（巴黎）初版；Bibliothèque nationale de France；經 Wikimedia Commons 上傳",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Grande_polonaise_brillante_pour_piano_-_op._53_-_par_F._Chopin_-_btv1b52500523d_(04_of_14).jpg",
+      "made": "1843"
+    },
+    {
+      "type": "p",
+      "text": "至於外號：「英雄」是因為主題的步伐有力；「八度波蘭舞曲」是因為中段的低音一直在重複八度，也就是同一個音的高低兩個版本一起按，左手連按很響，也很累。"
+    },
+    {
+      "type": "p",
+      "text": "把它聽成故事的，是波蘭鋼琴家兼樂評**克萊茲辛斯基**。他 1883 年在華沙講課，講稿後來有了英譯本。講到這首，他寫了一段很嚇人的話。"
+    },
+    {
+      "type": "quote",
+      "text": "這首波蘭舞曲是對過去如此輝煌的頌揚，以致於（眾所周知）它讓這位大師產生幻覺，使他逃離諾昂城堡那座孤零零的塔樓；他在那裡以為聽見祖先身披鏗鏘盔甲的腳步聲，看見他們的身影列成莊嚴的隊伍朝他滑來。",
+      "original": "This polonaise is such a glorious apotheosis of the past, that it led the master, as is well known, into hallucinations, and caused him to fly from the solitary tower of the castle at Nohant, where he fancied he heard the footsteps of ancestors in their rattling armour and saw their figures gliding towards him in majestic procession.",
+      "cite": "Jan Kleczyński 1883 年在華沙的講課，《Chopin's Greater Works》第 85 頁，Natalie Janotha 英譯（倫敦 William Reeves，第二版）；本文自譯。「眾所周知」是他的說法，原書沒有附出處。"
+    },
+    {
+      "type": "p",
+      "text": "他寫的是「眾所周知」，後面沒有附出處；Henle 的前言只說這三首很可能在諾昂完成。所以這只能算他的說法。同一場講課他還嫌多數鋼琴家彈得太快，說速度不該被左手的八度牽著走，要看右手的主題。他又替這首編了一幕場景：古老城堡的舞廳裡，佩劍的男女慢慢走過，中段是一支逼近的騎兵隊。他同時聲明自己很反對標題音樂，這畫面只是幫演奏者。我的推論是：十九世紀講課的人，用城堡、騎兵隊和一群鬼魂在聽這首；蕭邦在手稿和初版頁眉上，寫的只有 Polonaise 和 Maestoso。"
+    },
+    {
+      "type": "p",
+      "text": "你可能在老歌裡聽過它。1945 年的流行歌〈Till the End of Time〉，旋律以這首為基礎。**Perry Como** 的版本那年七月底發行，在美國 Billboard 榜連續 10 週第 1 名，是他第一首冠軍，也是他第一張賣破兩百萬張的單曲；同年 Dick Haymes，還有 Les Brown 與 Doris Day 的版本，最高也到第 3 名。同年的蕭邦傳記片《一曲難忘》讓不少美國人第一次接觸蕭邦；鋼琴是 Jose Iturbi 彈的，他因為和別的片廠有合約，沒有掛名。TCM 的文章說，他灌的波蘭舞曲先成了暢銷唱片，之後才有人填詞，交給 Como 唱。這首歌的歌名後來又成了 1946 年一部寫二戰歸國士兵的電影片名。"
+    },
+    {
+      "type": "p",
+      "text": "開頭是一段約三十秒的快速上行音階，主題進來後，左手是重重的八度。中段換了調，先是六個大聲的和弦，然後是非常輕、一路往下的低音八度。我挑的是**波里尼**（Maurizio Pollini）1975 年 11 月在維也納音樂協會大廳錄的版本。Deutsche Grammophon 的文章說，這批波蘭舞曲長久以來因為明顯的悲壯，多半被彈成英雄式的，波里尼卻專注在速度和力度的細微調整，呈現出再有力量也顯得透明、脆弱的蕭邦。選它，是因為它不是最快、最響的，正好和「英雄」這個標籤保持一點距離；也因為串流平台上一直有。"
+    },
+    {
+      "type": "music",
+      "composer": "蕭邦（Frédéric Chopin）",
+      "work": "降 A 大調波蘭舞曲「英雄」，作品 53",
+      "work_original": "Polonaise in A-flat major, Op. 53 \"Héroïque\"",
+      "composed": "1842–1843",
+      "performers": "毛里奇歐・波里尼（Maurizio Pollini）鋼琴",
+      "recording": "Deutsche Grammophon，1975 年 11 月錄音於維也納音樂協會大廳（收在《蕭邦：波蘭舞曲》）",
+      "duration": "約 7 分鐘",
+      "movements": [
+        "Alla polacca e maestoso"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Chopin Polonaise A-flat Op. 53 Heroic Pollini",
+        "artist_hint": "Pollini",
+        "track_filter": [
+          "Op. 53",
+          "Polonaise No. 6"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Chopin: Polonaise in Ab major op. 53, Facsimile of the autograph（HN 3221）：Introduction",
+      "publisher": "G. Henle Verlag（Ernst Herttrich，柏林，2010 年春）",
+      "date": "2010",
+      "url": "https://www.henle.de/media/48/54/b2/1750657831/3221.pdf",
+      "note": "讀了德英法三語前言全文：1842 年 12 月給 Breitkopf 的信與三首開價 1,700 法郎、1843 年 10 月 31 日讓渡聲明、手稿的流傳（克拉拉・舒曼、1929 年拍賣、Heineman、摩根圖書館）、題字轉錄、萊奧生平、1972 年被偷的草稿頁、兩個外號不是蕭邦取的、小節結構；2026-12-15 查閱"
+    },
+    {
+      "title": "Chopin: Polonaise in Ab major op. 53（Urtext HN 960）：Preface",
+      "publisher": "G. Henle Verlag（Norbert Müllemann，慕尼黑，2010 年春）",
+      "date": "2010",
+      "url": "https://www.henle.de/media/5e/94/0a/1690886056/0960-1690886056-sync.pdf",
+      "note": "讀了德英法三語前言：1842 年 12 月信件（日期與 HN 3221 相差三天，本文只寫月份）、1843 年夏天在諾昂重修、三家初版的出版月份、外號的含意、李斯特《葬禮》的呼應；2026-12-15 查閱"
+    },
+    {
+      "title": "Chopin's Greater Works (Preludes, Ballads, Nocturnes, Polonaises, Mazurkas): How They Should Be Understood（Jan Kleczyński 講稿，Natalie Janotha 譯）",
+      "publisher": "William Reeves（倫敦），第二版；Internet Archive 全文掃描",
+      "date": "未註明（Internet Archive 標 1896）",
+      "url": "https://archive.org/details/chopinsgreaterwo00klec",
+      "note": "讀了波蘭舞曲一講全文（第 85–96 頁）：諾昂幻覺的說法、對速度與八度的意見、城堡舞廳與騎兵隊的畫面、對標題音樂的態度，以及序言（講稿 1883 年在華沙發表）；2026-12-15 查閱"
+    },
+    {
+      "title": "Polonaise in A-flat major, Op. 53",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Polonaise_in_A-flat_major,_Op._53",
+      "note": "二手；只取速度記號、拍子、演奏時間與開頭、中段的描述；2026-12-15 查閱"
+    },
+    {
+      "title": "Till the End of Time (song)",
+      "publisher": "英文維基百科",
+      "date": "未註明",
+      "url": "https://en.wikipedia.org/wiki/Till_the_End_of_Time_(song)",
+      "note": "二手；讀了作者、旋律出處、Perry Como 發行日與榜單紀錄、1946 年同名電影；2026-12-15 查閱"
+    },
+    {
+      "title": "A Song to Remember",
+      "publisher": "Turner Classic Movies",
+      "date": "未註明",
+      "url": "https://www.tcm.com/articles/115800/a-song-to-remember",
+      "note": "讀了 Iturbi 配樂與未掛名的原因、波蘭舞曲成為暢銷唱片、填詞後成為〈Till the End of Time〉；文章只寫 Polonaise，沒標作品號；2026-12-15 查閱"
+    },
+    {
+      "title": "Raum im Pathos（Maurizio Pollini）",
+      "publisher": "Deutsche Grammophon",
+      "date": "2003-04-04",
+      "url": "https://www.deutschegrammophon.com/de/kuenstler-innen/mauriziopollini/pressestimmen/raum-im-pathos-66414",
+      "note": "讀了關於波蘭舞曲錄音的段落：1975 年 11 月、維也納音樂協會大廳、「長久被彈成英雄式的」、波里尼專注速度與力度的細節；文章沒有點名作品 53；2026-12-15 查閱"
+    },
+    {
+      "title": "Maurizio Pollini：Chopin Polonaises（The Original Source 系列，雙黑膠）",
+      "publisher": "Deutsche Grammophon",
+      "date": "2025-06-06",
+      "url": "https://store.deutschegrammophon.com/en-en/products/maurizio-pollini-chopin-polonaises",
+      "note": "讀了曲目表（Polonaise No. 6 in A-flat major, Op. 53 \"Heroic\"）與 2025 年重發資訊；頁面沒有錄音年份；2026-12-15 查閱"
+    }
+  ]
+}
