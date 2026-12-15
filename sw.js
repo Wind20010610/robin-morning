@@ -28,7 +28,7 @@ const SHELL = ["index.html", "assets/style.css", "assets/app.js", "assets/games.
   "assets/rooms/ballsaal.css", "assets/palace/garten.sky/sunrise.webp", "assets/palace/garten.sky/morning.webp", "assets/palace/garten.sky/noon.webp",
   "assets/palace/garten.sky/afternoon.webp", "assets/palace/garten.sky/golden.webp", "assets/palace/garten.sky/dusk.webp", "assets/palace/garten.sky/night.webp",
   "assets/palace/vorzimmer.data.js", "assets/palace/vorzimmer.letters.js", "assets/palace/bibliothek.row.js", "assets/palace/musikzimmer.unveil.js", "assets/palace/galerie.hang.js",
-  "assets/palace/kupferstich.unveil.js", "assets/palace/muenzkabinett.crops.js", "assets/bailing/try.js", "assets/bailing/try.css", "assets/bailing/book.js", "assets/bailing/book.css",
+  "assets/palace/kupferstich.unveil.js", "assets/palace/muenzkabinett.crops.js", "assets/bailing/try.js", "assets/bailing/try.css", "assets/bailing/book.js", "assets/bailing/book_index.js", "assets/bailing/book.css",
   "assets/bailing/world.js", "assets/bailing/astro.js", "assets/bailing/game.js", "assets/bailing/art.js", "assets/bailing/oils.js", "assets/bailing/oil-catalog.js", "assets/bailing/objects.js", "assets/bailing/objects-catalog.js", "assets/bailing/lens.js", "assets/bailing/lens-art.js", "assets/bailing/scope.js", "assets/bailing/scope.css",
   "assets/bailing/meet.js", "assets/bailing/meet.css", "assets/bailing/society.js", "assets/bailing/society.css", "assets/bailing/guide.js", "assets/bailing/guide.css",
   "assets/bailing/ask.js", "assets/bailing/ask.css", "assets/bailing/species.json"];
