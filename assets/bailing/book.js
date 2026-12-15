@@ -2,7 +2,7 @@ import { objectURL, paintedImage, painted, hasObject, relicArt } from "./objects
 // 百靈誌圖鑑（#/bailing/book 開目錄，#/bailing/book/<id> 直接開那一種；三、4 的三隻示範頁 → 三、10 照存檔走；編輯部自訂，2026-12-08）。
 // 資料只經 game.js（await G.ready() 後 G.dex／G.canEvolve／G.evolveNow／G.setRep／G.rename），字從 species.json 讀，這裡不抄字
 //   （專長的白話 G.SKILL_SAY、傳說出現那一句 G.LEGEND_LINE 也在 game.js，跟說明頁、觀測鏡便條同一份）；
-// 生靈的圖一律經 art.js 讀（沒有自己圖的種借 molch2；替身不借剪影）。
+// 生靈的圖一律經 art.js 讀（沒有自己圖的種留白：artEl 回 data-bl-empty 的空位）。
 // 一種一頁，照圖鑑三階（v0 晚加選）：
 //   沒遇過＝沒有頁（目錄留空框〔社長 12-09 定沒遇過是空框〕，點了不開）；只遇過＝鉛筆速寫頁（速寫、名字、稀有度、遇見過的天氣）；
 //   收到＝銅版畫頁（試玩頁那張圖鑑紙：正面＝四籤、形態、名字／身長／脾氣、郵戳蠟印、名字三行、族、稀有度、出沒、進化；
@@ -16,7 +16,7 @@ import { objectURL, paintedImage, painted, hasObject, relicArt } from "./objects
 // 沒有左右翻（社長 12-11 要拿掉：往下捲就都有了）：圖鑑只有往下捲的目錄——第一張是目錄頁（點一行跳到那一部分），
 //   接著隨行、每族兩張紙（進化線一排一條／不進化的）、溫室；點小格打開那一種的頁，傳說、古生靈在目錄頁點那一行打開；左上銅鈕回目錄
 //   （回到剛才捲到的地方）。頁的排法（slots）只當登記表用：目錄＝第 0 頁，之後認得的種、最後傳說、古生靈，不照順序翻。
-// 畫面上只放此刻這一頁（120 種不一次畫完），其他從畫面拿下、記幾頁在手邊。
+// 畫面上只放此刻這一頁（幾百種不一次畫完），其他從畫面拿下、記幾頁在手邊。
 // 三、11（學會員）：兩頁（12-10 起排在認得的種之後、最後兩頁）——「傳說」（#/bailing/book/legends；社長 12-11 勾選起是「傳說星曆」：
 //   照下一次出現由近到遠一隻一列——小金框（沒遇過＝空框、名字？？？）、出現的時候、下一次的日子與時辰、這週／今天的紅章、留下的蹤跡；
 //   看天氣的那幾隻排最後「看天氣」一段，寫月份）與「古生靈」（#/bailing/book/amber：學會寄回來復原的那幾種，
@@ -599,7 +599,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     const d = DX[id], st = d.got ? "got" : d.seen ? "seen" : "none", lg = SPD[id]?.rarity === "legendary" ? " is-lg" : "";
     return `<button type="button" class="bl-bk-cell is-${st}${lg}" data-go="${esc(id)}" aria-label="${known(d) ? esc(d.zh) : "還沒遇見"}"><span class="bl-bk-cf"><span class="bl-bk-ca"></span></span><span class="bl-bk-cn">${known(d) ? esc(d.zh) : ""}</span></button>`;
   }
-  // 進度（社長 12-11 勾選「目錄寫進度」）：一族＝不含傳說的種數（G.house() 的 seals＝world.js sealProgress）；傳說幾隻／12；古生靈幾種／總數
+  // 進度（社長 12-11 勾選「目錄寫進度」）：一族＝不含傳說的種數（G.house() 的 seals＝world.js sealProgress）；傳說幾隻／傳說總數；古生靈幾種／總數
   const famProg = (f) => (HS.seals || []).find((z) => z.family === f) || null;
   const progText = (x) => (x ? `已收 ${x.have}／${x.total}` : "");
   const famProgHtml = (f) => { const x = famProg(f); return x ? `<span class="bl-bk-hprog">${x.done ? "已收齊" : esc(progText(x))}</span>` : ""; }; // 收齊時族印蓋在右端：字短一點，不壓到印
@@ -761,7 +761,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       const A = await info(id);
       if (!A || dead || p.gone || !box2.isConnected) return;
       const el = artEl(A, { view: "silhouette", alt: "" });
-      if (el.dataset.blEmpty !== undefined) return; // 替身沒有剪影：空框
+      if (el.dataset.blEmpty !== undefined) return; // 沒有圖：空框
       await decodeEl(el, { timeout: 4000 });
       if (dead || !box2.isConnected) return;
       box2.replaceChildren(el);
@@ -933,7 +933,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     else {
       const A = await info(to);
       if (!A) return;
-      el = artEl(A, { view: nd.got ? "engraving" : nd.seen ? "sketch" : "silhouette" }); // 沒遇過：真的剪影，或替身的中性空位
+      el = artEl(A, { view: nd.got ? "engraving" : nd.seen ? "sketch" : "silhouette" }); // 沒遇過：真的剪影，或沒有圖的中性空位
     }
     await decodeEl(el, { timeout: 3000 });
     if (!dead && !p.gone) holder.replaceChildren(el);
@@ -1001,7 +1001,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       if (!g) continue;
       const on = sensing && !RM && p.i === cur && p.view === "shiny" && !!p.info;
       if (on && !g.classList.contains("is-on")) {
-        const sil = artSrcs(p.info, { view: "silhouette" }); // 真的剪影最輕；替身沒有剪影就用典藏那幾張（輪廓一樣）
+        const sil = artSrcs(p.info, { view: "silhouette" }); // 真的剪影最輕；沒有剪影就用典藏那幾張（輪廓一樣）；沒有圖的種兩樣都沒有，遮罩留空
         const m = (sil.length ? sil : artSrcs(p.info, { view: "plate" })).map((u) => `url("${u.split("#")[0]}")`).join(", ");
         g.style.webkitMaskImage = m; g.style.maskImage = m;
         base = null; gx = 0;

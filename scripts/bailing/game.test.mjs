@@ -7,6 +7,8 @@ import { readFileSync } from "node:fs";
 
 const here = decodeURIComponent(new URL(".", import.meta.url).pathname);
 const SPECIES = readFileSync(here + "../../assets/bailing/species.json", "utf8");
+const SP = JSON.parse(SPECIES); // 種數、傳說數、族數、套組數都從這裡數，不寫死（擴種時不用回來改）
+const N_LEGEND = SP.species.filter((x) => x.rarity === "legendary").length, N_FAM = Object.keys(SP.families).length, N_SETS = SP.sets.length;
 const WX = JSON.parse(readFileSync(here + "fixtures/wx_2026-12-08.json", "utf8"));
 
 class FakeLS {
@@ -599,7 +601,7 @@ console.log("18 傳說與追蹤");
   await G.look();
   const Ls = G.legends();
   const by = Object.fromEntries(Ls.map((x) => [x.id, x]));
-  ok(Ls.length === 12 && Ls.every((x) => x.meets === 0 && x.traces === 0 && x.nextIdx === 0 && x.nextP === 0.05 && !("sure" in x)), "12 隻，都還沒遇過：下次 5%；沒有「必收」欄");
+  ok(Ls.length === N_LEGEND && Ls.every((x) => x.meets === 0 && x.traces === 0 && x.nextIdx === 0 && x.nextP === 0.05 && !("sure" in x)), `${N_LEGEND} 隻（species.json 數的），都還沒遇過：下次 5%；沒有「必收」欄`);
   ok(by.einhorn.kind === "date" && by.einhorn.next.date === "2026-12-24" && by.einhorn.open.length === 0, `平安夜獨角獸：今天不開，下一次 ${by.einhorn.next.date}（${by.einhorn.next.slots}）`);
   ok(by.sternschnuppe.next.date === "2026-12-13" && by.alraune.next.date === "2026-12-21" && by.pummerin.next.date === "2026-12-31" && by.goldhahn.next.date === "2027-03-28",
     `流星螢 ${by.sternschnuppe.next.date}、曼德拉草王 ${by.alraune.next.date}、普默林 ${by.pummerin.next.date}、金雞（復活節）${by.goldhahn.next.date}`);
@@ -654,7 +656,7 @@ console.log("20 水池圖鑑與夥伴（三、12）：隨行、蛋、套組族�
   await fresh("test-dev-0031");
   at("2026-12-08", 720);
   const h0 = G.house();
-  ok(h0.party.length === 0 && h0.eggs.length === 0 && h0.sets.length === 8 && h0.seals.length === 6 && !("residents" in h0) && !("stray" in h0), "新玩家：沒人隨行、沒蛋；8 套組、6 族印；沒有住民與溜出");
+  ok(h0.party.length === 0 && h0.eggs.length === 0 && h0.sets.length === N_SETS && h0.seals.length === N_FAM && !("residents" in h0) && !("stray" in h0), `新玩家：沒人隨行、沒蛋；${N_SETS} 套組、${N_FAM} 族印（species.json 數的）；沒有住民與溜出`);
   ok(typeof G.stray === "undefined" && typeof G.strayBack === "undefined", "溜出溫室拿掉了（沒有 stray／strayBack）");
   window.__blGrant = { ids: ["fuenfton1", "frosch2", "eule3", "nacht2", "molch2"], eggs: [1, 4] };
   const h1 = G.house();

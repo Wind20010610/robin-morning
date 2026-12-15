@@ -543,6 +543,7 @@ export function openMeet(uid, { onClose } = {}) {
   function buildCreature() {
     gait.textContent = "";
     parts = {}; headPart = null; lidsPart = null;
+    if (!info.views.length) return []; // 還沒有圖（art.js 留白）：舞台上不放東西、不掛骨架，也就不播呼吸、甩尾、回頭
     const want = { shiny: stir.shiny || undefined, form: stir.form || undefined };
     const ly = artLayers(info, want).filter((L) => L.url);
     // 要異色、分層卻沒有異色（舊格式）→ 整張典藏異色，整隻動

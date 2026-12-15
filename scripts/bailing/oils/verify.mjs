@@ -17,7 +17,10 @@ const { artInfo, artSrcs } = await load("art.js");
 const { miniature } = await load("lens-art.js");
 const { species, families, sets, rules } = json(resolve(base, "species.json"));
 const sameKeys = (a, b, detail) => assert.deepEqual([...a].sort(), [...b].sort(), detail);
-sameKeys(Object.keys(catalog), species.map(s => s.id), "物種表與典藏清單");
+// 有油畫的種逐一核對；還沒有油畫的種是「留白」（圖先留白，畫家之後才畫），不算錯。但油畫目錄裡的每一種都必須是 species.json 的種。
+const ids = new Set(species.map(s => s.id));
+for (const id of Object.keys(catalog)) assert(ids.has(id), "典藏清單有 species.json 沒有的種 " + id);
+let blank = 0;
 const hash = b => createHash("sha256").update(b).digest("hex").slice(0, 12);
 const used = new Set(), seen = new Set();
 let total = 0, max = 0, forms = 0, legends = 0;
@@ -44,6 +47,14 @@ function verifyImage(url, path, expected) {
 
 for (const s of species) {
   const { id } = s, rec = catalog[id], info = await artInfo(id);
+  if (!rec) { // 不在油畫目錄：要嘛有自己的舊 kupfer 圖（不歸這支管），要嘛留白——留白的種 art.js 不能借別種的圖
+    if (!info.real) {
+      assert(!info.oil && info.id === id && !info.views.length && !info.shiny.length && !info.forms.length && !info.order.length, id + " 留白卻有圖");
+      for (const opts of [{view:"plate"}, {view:"sketch"}, {view:"engraving"}, {view:"silhouette"}, {shiny:"gold"}, {form:"x"}]) assert.deepEqual(artSrcs(info, opts), [], id + " 留白卻有網址");
+      blank++;
+    }
+    continue;
+  }
   assert(info.real && info.oil && info.id === id, id);
   const variants = (s.forms || []).map(x => x.key);
   const views = ["plate", "sketch", "engraving", "silhouette"];
@@ -101,4 +112,5 @@ if (worker.includes("assets/bailing/art.js")) {
   for (const file of ["oils.js", "oil-catalog.js", "objects.js", "objects-catalog.js", "lens-art.js"])
     assert(worker.includes("assets/bailing/" + file), file);
 }
+console.log("留白 " + blank + " 種（species.json " + species.length + " 種裡還沒有油畫、也沒有自己舊圖的）");
 console.log(JSON.stringify({species:species.length, legends, forms, portraits, objects:Object.keys(objects).length, files:used.size, maxBytesPerSpecies:max, totalBytes:total}));

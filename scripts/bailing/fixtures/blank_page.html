@@ -1,0 +1,118 @@
+<!doctype html>
+<!-- 「圖留白」測試的瀏覽器頁（只給 scripts/bailing/blank.test.mjs 的 headless Chrome 用）。
+     把三種沒有圖的假新種併進 species.json 的回應（/__species.json），真的跑 mountBook 與 openMeet，
+     把有沒有丟例外、畫面長怎樣，用 POST /__result 交回測試。不是 app 的一部分、不進 sw.js。 -->
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/assets/bailing/try.css"><link rel="stylesheet" href="/assets/bailing/book.css"><link rel="stylesheet" href="/assets/bailing/meet.css">
+<style>html,body{margin:0;background:#2a1a10}</style></head>
+<body><script type="module">
+const q = new URLSearchParams(location.search), mode = q.get("mode"), ids = (q.get("ids") || "").split(",").filter(Boolean);
+const errors = [], brokenFetch = [];
+addEventListener("error", (e) => errors.push("error: " + (e.message || e.error)));
+addEventListener("unhandledrejection", (e) => errors.push("rejection: " + (e.reason && (e.reason.stack || e.reason.message) || e.reason)));
+const origFetch = window.fetch.bind(window);
+window.fetch = async (url, o) => {
+  const u = String(url);
+  if (u.endsWith("/species.json")) return origFetch("/__species.json");
+  if (u.startsWith("https://api.open-meteo.com/")) throw new TypeError("Load failed");
+  if (u.includes("/content/issues/")) return new Response("{}", { status: 404 });
+  const r = await origFetch(url, o);
+  if (!r.ok && /\/art\/|null|undefined/.test(u)) brokenFetch.push(r.status + " " + u);
+  return r;
+};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const until = async (fn, ms) => { for (let t = 0; t < ms / 100; t++) { if (fn()) return true; await sleep(100); } return false; }; // 機器忙的時候慢一點也行：等條件成立，不等固定秒數
+const done = (o) => origFetch("/__result", { method: "POST", body: JSON.stringify({ errors, brokenFetch, ...o }) });
+try {
+  const G = await import("/assets/bailing/game.js");
+  const K = G.KEYS;
+  const at = (date, minutes) => { window.__blNow = { date, minutes }; };
+  const fresh = async () => { localStorage.clear(); localStorage.setItem(K.device, "blank-page-dev"); G.reload(); await G.ready(); };
+  const give = async (n) => { at("2026-12-07", 300); await G.look(); const s0 = JSON.parse(localStorage.getItem(K.save)); s0.state.items.gold = n; localStorage.setItem(K.save, JSON.stringify(s0)); G.reload(); await G.ready(); };
+  const MOM = [420, 720, 1030, 1200];
+  const addDays = (d, n) => new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10) + n)).toISOString().slice(0, 10);
+  // 找一處強制出現 id 的動靜
+  async function stirOf(id, from = 0) {
+    for (let k = from; k < from + 60; k++) {
+      at(addDays("2026-12-09", Math.floor(k / 4)), MOM[k % 4]);
+      if (id === "testlegend") window.__blMoon = 14.8;
+      window.__blForce = { id };
+      const sc = await G.look();
+      delete window.__blMoon;
+      const s = sc.stirs.find((x) => x.status === "wait" && x.id === id);
+      if (s) return { s, k };
+    }
+    return null;
+  }
+  if (mode === "book") {
+    await fresh();
+    // 先把三種都收進圖鑑（走遊戲的 meet → throwBell），再開圖鑑
+    await give(80);
+    let from = 0;
+    for (const id of ids) {
+      for (let t = 0; t < 40; t++) {
+        const f = await stirOf(id, from); if (!f) break; from = f.k + 1;
+        G.meet(f.s.uid, { nectar: 0 });
+        let r, g = 0; do r = G.throwBell(f.s.uid, { item: "gold", timing: true }); while (r.result === "stay" && ++g < 200);
+        if (r.caught) break;
+      }
+    }
+    delete window.__blForce;
+    const got = ids.filter((id) => G.dex(id)?.got);
+    const B = await import("/assets/bailing/book.js");
+    const per = [];
+    let pages = 0, empties = 0, molch2Imgs = 0, mounted = false;
+    for (const start of [undefined, ...ids]) {
+      const off = B.mountBook(start, {});
+      await until(() => document.querySelectorAll(".bl-book .bl-bk-leaf").length >= 3, 30000);
+      await sleep(1500); // 圖解碼完、淡入跑完
+      const root = document.querySelector(".bl-book");
+      mounted = mounted || !!root;
+      if (root) {
+        pages = Math.max(pages, root.querySelectorAll(".bl-bk-leaf").length);
+        empties += root.querySelectorAll("[data-bl-empty]").length;
+        molch2Imgs += [...root.querySelectorAll("img")].filter((i) => /molch2/.test(i.src)).length;
+        // 翻看法籤：每一頁的看法都點一輪（沒圖的頁不該有任何籤）
+        per.push({ start: start || "toc", tabs: [...root.querySelectorAll(".bl-bk-tab:not([hidden])")].length, empties: root.querySelectorAll("[data-bl-empty]").length });
+      }
+      if (typeof off === "function") off();
+      await sleep(300);
+      document.querySelectorAll(".bl-book").forEach((e) => e.remove());
+    }
+    await done({ mode, got, mounted, pages, empties, molch2Imgs, per });
+  } else if (mode === "meet") {
+    const M = await import("/assets/bailing/meet.js");
+    const results = [];
+    for (const id of ids) {
+      const before = errors.length;
+      await fresh();
+      await give(20);
+      const f = await stirOf(id);
+      const r = { id, errors: [], opened: !!f, phase: "", layers: -1, skeletonAnim: -1, blankImgs: -1 };
+      if (f) {
+        let closed = false;
+        const close = M.openMeet(f.s.uid, { onClose: () => { closed = true; } });
+        await until(() => document.querySelector(".bl-meet")?.dataset.phase === "ready" || closed, 40000);
+        await sleep(1500);
+        const root = document.querySelector(".bl-meet");
+        if (root) {
+          r.phase = root.dataset.phase;
+          r.layers = root.querySelectorAll(".bl-cr-gait .bl-mt-ly").length;
+          r.skeletonAnim = [...root.querySelectorAll(".bl-cr-gait *")].filter((e) => e.getAnimations && e.getAnimations().length).length;
+          r.blankImgs = [...root.querySelectorAll("img")].filter((i) => /molch2/.test(i.src)).length;
+          r.empties = root.querySelectorAll("[data-bl-empty]").length;
+        }
+        try { if (typeof close === "function") close(); } catch (e) { errors.push("close: " + e.message); }
+        await sleep(500);
+        document.querySelectorAll(".bl-meet").forEach((e) => e.remove());
+      }
+      r.errors = errors.slice(before);
+      results.push(r);
+    }
+    await done({ mode, results });
+  } else await done({ mode, results: [] });
+} catch (e) {
+  errors.push("harness: " + (e && e.stack || e));
+  await done({ mode, mounted: false, pages: 0, empties: 0, molch2Imgs: 0, results: [] });
+}
+</script></body></html>

@@ -630,7 +630,7 @@ async function amberRevived(list) {
   await G.ready();
   const S = session("revive");
   S.root.innerHTML = `${defs(S.n, AMBER_DEFS)}${rid(stageHtml(`<div class="bl-so-rays">${raysSvg}</div><div class="bl-so-glow">${glowSvg}</div>${crateHtml('<div class="bl-so-halo"></div><div class="bl-so-fig"></div>')}<div class="bl-so-name"></div>`), S.n)}`;
-  // 圖先備好（art.js；沒有自己圖的種借 molch2）
+  // 圖先備好（art.js；沒有自己圖的種是中性空位）
   const figs = await Promise.all(inds.map(async (ind) => {
     const sp = G.species(ind.id) || { zh: ind.id };
     let el = null;

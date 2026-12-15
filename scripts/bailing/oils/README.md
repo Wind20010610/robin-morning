@@ -28,6 +28,7 @@ node scripts/bailing/oils/build.cjs "/path/to/百靈誌原畫集" "/tmp/bailing-
 node scripts/bailing/oils/verify.mjs
 bun scripts/bailing/game.test.mjs
 bun scripts/bailing/world.test.mjs
+bun scripts/bailing/blank.test.mjs   # 三種沒有圖的假新種（scripts/bailing/fixtures/）：抽得到、收得進圖鑑、空位、圖鑑頁與遭遇頁不丟例外（頁面層要有 Chrome）
 ```
 
-第一個指令逐一比對圖檔、索引、形態、族印與快取清單。它也接受已組裝的網站根目錄。每種圖檔和目錄記錄的總容量依照 `rules.art.maxKBPerSpecies` 判斷。
+第一個指令逐一比對圖檔、索引、形態、族印與快取清單。還沒有油畫的種（圖先留白，畫家之後才畫）不算錯，只印一行「留白 N 種」；有油畫的照舊逐一核對。沒有圖的種在畫面上一律是 art.js 的空位（`data-bl-empty`），不借別種的圖。它也接受已組裝的網站根目錄。每種圖檔和目錄記錄的總容量依照 `rules.art.maxKBPerSpecies` 判斷。

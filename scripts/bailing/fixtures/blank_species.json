@@ -1,0 +1,155 @@
+{
+ "_about": "百靈誌「圖留白」測試用的三種假新種（第一階、傳說、單種）。沒有圖、不在油畫目錄、不進 species.json；只由 scripts/bailing/blank.test.mjs 併進記憶體裡的種類表。",
+ "species": [
+  {
+   "id": "testneu1",
+   "zh": "試種初階",
+   "family": "avis",
+   "rarity": "common",
+   "line": "testneu",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "rain",
+     "fog",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Der Testling",
+   "latin": "Probatus vacuus",
+   "look": "測試用的假種，沒有圖。",
+   "source": "測試用的假種（scripts/bailing/fixtures/blank_species.json），不進 species.json。",
+   "ref": "—",
+   "scout": {
+    "temper": "測試",
+    "likes": "測試",
+    "potential": 1,
+    "report": "測試用。"
+   },
+   "trace": {
+    "kind": "測試",
+    "text": "測試用的痕跡。"
+   },
+   "tempers": [
+    "測試一",
+    "測試二"
+   ],
+   "length_cm": 10,
+   "skill": "soothe",
+   "perch": "地面",
+   "rainHide": false,
+   "wander": "spielzimmer",
+   "since": "test"
+  },
+  {
+   "id": "testlegend",
+   "zh": "試種傳說",
+   "family": "astra",
+   "rarity": "legendary",
+   "window": "fullMoon",
+   "chance": 0.5,
+   "de": "Der Testling",
+   "latin": "Probatus vacuus",
+   "look": "測試用的假種，沒有圖。",
+   "source": "測試用的假種（scripts/bailing/fixtures/blank_species.json），不進 species.json。",
+   "ref": "—",
+   "scout": {
+    "temper": "測試",
+    "likes": "測試",
+    "potential": 1,
+    "report": "測試用。"
+   },
+   "trace": {
+    "kind": "測試",
+    "text": "測試用的痕跡。"
+   },
+   "tempers": [
+    "測試一",
+    "測試二"
+   ],
+   "length_cm": 10,
+   "skill": "linger",
+   "perch": "地面",
+   "rainHide": false,
+   "wander": "spielzimmer",
+   "since": "test"
+  },
+  {
+   "id": "testsolo",
+   "zh": "試種單種",
+   "family": "flora",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "rain",
+     "fog",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Der Testling",
+   "latin": "Probatus vacuus",
+   "look": "測試用的假種，沒有圖。",
+   "source": "測試用的假種（scripts/bailing/fixtures/blank_species.json），不進 species.json。",
+   "ref": "—",
+   "scout": {
+    "temper": "測試",
+    "likes": "測試",
+    "potential": 1,
+    "report": "測試用。"
+   },
+   "trace": {
+    "kind": "測試",
+    "text": "測試用的痕跡。"
+   },
+   "tempers": [
+    "測試一",
+    "測試二"
+   ],
+   "length_cm": 10,
+   "skill": "soothe",
+   "perch": "地面",
+   "rainHide": false,
+   "wander": "spielzimmer",
+   "since": "test"
+  }
+ ]
+}
