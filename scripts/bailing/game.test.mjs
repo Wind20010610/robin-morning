@@ -55,6 +55,12 @@ const clearOv = () => { for (const k of ["__blNow", "__blWx", "__blForce", "__bl
 const raw = () => JSON.parse(LS().getItem(K.save));
 const addDays = (d, n) => new Date(Date.UTC(+d.slice(0, 4), +d.slice(5, 7) - 1, +d.slice(8, 10) + n)).toISOString().slice(0, 10);
 const sig = (s) => JSON.stringify(s.map((x) => [x.key, x.id, x.tier, x.shiny, x.size, x.form, x.habitat, x.temper, x.legend]));
+// 2026-12-15 待四小時起：畫面上的是「還在的」，前一次給的可能已經走了（滿四小時）、也可能多了新來的，所以照 uid 比
+const sigMap = (list) => new Map(list.map((x) => [x.uid, sig([x])]));
+/** now 裡原本就在的（同 uid）一處都沒換。 */
+const unchanged = (now, before) => { const b = sigMap(before); return now.every((x) => !b.has(x.uid) || b.get(x.uid) === sig([x])); };
+/** now 的每一處都是原本就在的，而且沒換（沒有新來的）。 */
+const onlyOld = (now, before) => { const b = sigMap(before); return now.every((x) => b.has(x.uid) && b.get(x.uid) === sig([x])); };
 
 async function fresh(device, { readOnly = false, keep = false } = {}) {
   clearOv();
@@ -117,13 +123,13 @@ console.log("1 同一個時辰重開，動靜一樣（存檔裡讀，不重抽�
 {
   await fresh("test-dev-0001");
   const { sc, date, minutes } = await nextWaiting();
-  const a = sig(sc.stirs);
   at(date, minutes + 15);
-  const b = sig((await G.look()).stirs);
+  const b = (await G.look()).stirs;
   await reopen();
   at(date, minutes + 25);
-  const c = sig((await G.look()).stirs);
-  ok(a === b && b === c, `${date} ${sc.slot}：${sc.stirs.length} 處，同一個時辰再開兩次（含重開 app）一模一樣`);
+  const c = (await G.look()).stirs;
+  const kept = c.filter((x) => sc.stirs.some((y) => y.uid === x.uid)).length;
+  ok(unchanged(b, sc.stirs) && unchanged(c, sc.stirs) && unchanged(c, b) && kept > 0, `${date} ${sc.slot}：${sc.stirs.length} 處，同一個時辰再開兩次（含重開 app），還在的 ${kept} 處一模一樣`);
   ok(spCalls === 1, `species.json 只抓了 ${spCalls} 次（重開 app 不重抓）`);
   const s0 = raw().slots[`${sc.date}|${sc.slot}`];
   ok(s0 && s0.stirs.every((x) => x.status !== "wait" || (x.id && x.tier && x.ctx && "shiny" in x && "size" in x && "form" in x && "habitat" in x && "legend" in x)),
@@ -140,7 +146,7 @@ console.log("1b 同一個時辰中途天氣變了：已存的不變");
   at(date, minutes + 20);
   const sc2 = await G.look();
   ok(sc2.wx.cat === other, `__blWx＝${other}：此刻的天氣類別變了（原本 ${sc.wx.cat}）`);
-  ok(sig(sc2.stirs.slice(0, sc.stirs.length)) === before, `原本的 ${sc.stirs.length} 處一處都沒換（種、大小、異色、形態、脾氣）`);
+  ok(unchanged(sc2.stirs, sc.stirs) && sc2.stirs.some((x) => sc.stirs.some((y) => y.uid === x.uid)) && before === sig(sc.stirs), `原本的 ${sc.stirs.length} 處（還在的）一處都沒換（種、大小、異色、形態、脾氣）`);
   // 對照：同一處拿雨天的 ctx 重抽，有時候會換成別隻（world.test 1b）——所以不能靠重抽，這裡驗的是「讀存檔」
 }
 
@@ -212,8 +218,10 @@ console.log("5 __blWx：蓋掉此刻這個整點的天氣");
   window.__blWx = "storm";
   at("2026-12-08", 1200);
   const sc = await G.look();
-  const rec = raw().slots[`2026-12-08|night`];
-  ok(sc.wx.cat === "storm" && rec.stirs.every((x) => !x.ctx || x.ctx.cat === "storm"), `中午是 ${real}；設 storm 後此刻 ${sc.wx.cat}，這個時辰抽的每一處都用 storm 抽`);
+  const rec = raw().slots[`2026-12-08|night`], T5 = Math.round(Date.UTC(2026, 11, 8) / 864e5) * 1440 + 1200;
+  const thisHour = rec.stirs.filter((x) => x.ctx && Number.isFinite(x.at) && Math.floor(x.at / 60) === Math.floor(T5 / 60));
+  ok(sc.wx.cat === "storm" && rec.stirs.every((x) => !x.ctx || !Number.isFinite(x.at) || Math.abs((x.at - x.ctx.t) / 1440 - Math.round((x.at - x.ctx.t) / 1440)) < 1e-9) && thisHour.every((x) => x.ctx.cat === "storm"),
+    `中午是 ${real}；設 storm 後此刻 ${sc.wx.cat}；每一處照牠來的那一刻抽，這個整點來的 ${thisHour.length} 處用 storm 抽（2026-12-15 待四小時起）`);
   window.__blMoon = 14.8;
   at("2026-12-08", 1205);
   const sm = await G.look();
@@ -408,12 +416,13 @@ async function nightWithStirs(from, limit = 60, more = false) {
     const date = addDays(from, k);
     if (more) { // 要一晚：20:00 已經有、20:15 還沒多、23:30 前又陸續來一處（2026-12-15 起動靜陸續來）。先在存檔副本上看過再還原
       const snap = LS().getItem(K.save);
-      at(date, 1200); const n1 = nb(await G.look());
-      at(date, 1215); const n2 = nb(await G.look());
-      at(date, 1410); const n3 = nb(await G.look());
+      const ids = (sc) => sc.stirs.filter((x) => x.kind === "base").map((x) => x.uid);
+      at(date, 1200); const u1 = ids(await G.look());
+      at(date, 1215); const u2 = ids(await G.look());
+      at(date, 1410); const u3 = ids(await G.look());
       if (snap == null) LS().removeItem(K.save); else LS().setItem(K.save, snap);
       await reopen();
-      if (!(n1 > 0 && n2 === n1 && n3 > n1)) continue;
+      if (!(u1.length > 0 && u2.every((u) => u1.includes(u)) && u3.some((u) => !u1.includes(u)))) continue; // 20:15 沒有新來的、23:30 前有新來的（照 uid 比：前面的可能滿四小時走了）
     }
     at(date, 1200);
     const sc = await G.look();
@@ -443,7 +452,7 @@ console.log("14 今日曲目：報紙還沒到先保留、到了才招、對不�
   const b1 = await G.look();
   await settle();
   const b2 = await G.look();
-  ok(sig(b2.stirs) === before && b2.music.state === "match" && b2.music.comp === "beethoven" && b2.music.title === "貝多芬《第五號交響曲》" && raw().state.today.music === false,
+  ok(onlyOld(b2.stirs, a.sc.stirs) && before === sig(a.sc.stirs) && b2.music.state === "match" && b2.music.comp === "beethoven" && b2.music.title === "貝多芬《第五號交響曲》" && raw().state.today.music === false,
     `報紙後來抓到了（${b1.music.state}→${b2.music.state}／${b2.music.comp}）：已存的 ${b2.stirs.length} 處一處都沒換，曲子那一處還留著`);
   ok(JSON.parse(LS().getItem(K.music))[a.date].key === BEET, `快取 rm.bailing.music[${a.date}] 記下 topic_key 與曲名`);
   // 同一晚之後又陸續來了一處（a 挑的那一晚 20:15 以後、23:30 以前一定還有）
@@ -456,7 +465,7 @@ console.log("14 今日曲目：報紙還沒到先保留、到了才招、對不�
   }
   const f = neu[0];
   const Wd = G.world();
-  ok(sig(b3.stirs.slice(0, a.sc.stirs.length)) === before && raw().state.today.music === true && f
+  ok(unchanged(b3.stirs, a.sc.stirs) && raw().state.today.music === true && f
     && (f.music ? !f.fork && f.tune && f.tune.key === BEET && f.tune.comp === "beethoven" && Wd.byId[f.id].music.includes("beethoven")
       : f.tier === "rare" && !Wd.sp.some((o) => o.rarity === "rare" && o.music.includes("beethoven"))),
     `新多出的第一處 ${f && f.id}（${f && f.tier}）：${f && f.music ? "曲子招來（tune " + f.tune.key + "）" : "那一級沒有貝多芬的樂靈，照常抽"}；曲子那一處用掉了`);
@@ -504,7 +513,7 @@ console.log("14b 對不上的曲子由音叉一線回應；抓取中先保留；
   release(); paperGate = null; await settle();
   at(g.date, 1215);
   const g2 = await G.look();
-  ok(g2.music.state === "match" && sig(g2.stirs) === gs, "抓到以後重看：曲子到了（match），已存的一處都沒換");
+  ok(g2.music.state === "match" && unchanged(g2.stirs, g.sc.stirs) && gs === sig(g.sc.stirs), "抓到以後重看：曲子到了（match），已存的一處都沒換");
   // __blMusic：覆寫今天的 topic_key（不抓網路）
   await fresh("test-dev-0017");
   paper = () => { throw new Error("不該抓"); };
@@ -516,7 +525,7 @@ console.log("14b 對不上的曲子由音叉一線回應；抓取中先保留；
     `__blMusic="music:nobody-op9"：沒有抓報紙，當今天的曲子（${o.sc.music.state}），${o0.id} 由音叉回應`);
   window.__blMusic = BEET;
   ok(G.music().state === "match" && G.music().comp === "beethoven" && G.music().source === "override", "__blMusic 換成貝多芬：music() 立刻照新的（之後新抽的才用）");
-  ok(sig((await G.look()).stirs) === sig(o.sc.stirs), "覆寫換了，已存的不換");
+  ok(unchanged((await G.look()).stirs, o.sc.stirs), "覆寫換了，已存的不換");
 }
 
 console.log("14c 報紙 07:30 才出刊：那天的晨不去抓");
@@ -750,51 +759,52 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
 
 // ───────────── 動靜陸續來（2026-12-15）：推播釘子與留下來的那一隻不重給 ─────────────
 {
-  console.log("\n動靜陸續來 × 推播釘子");
-  // 早上算了推播、釘了還沒來的那一隻；牠還沒來就先開了那個時辰（釘子先放進去），之後時鐘真的走到牠：同一隻不再給
+  console.log("\n動靜陸續來 × 推播釘子（2026-12-15 待四小時起：還沒來的不提早給；來了給的就是釘的那一隻；滿四小時就走）");
   const D = "2026-12-08", D1 = "2026-12-09", BEGIN = { day: 600, dusk: 985, night: 1075 };
-  let tried = 0, dup = 0;
+  const sigOne = (x) => JSON.stringify([x.key, x.id, x.tier, x.shiny, x.size, x.form, x.habitat, x.temper]);
+  const dayBase = Math.round(Date.UTC(2026, 11, 8) / 864e5) * 1440;
+  let tried = 0, early = 0, wrong = 0, dup = 0;
   for (let k = 0; k < 400 && tried < 3; k++) {
     await fresh("carrypin" + k);
     at(D, 400); await G.look();
     await G.pushPlan();
     const pins = raw().pins?.slots || {};
-    const sl = Object.keys(pins).find((x) => BEGIN[x] && pins[x].recs.some((r) => !r.legend));
+    const sl = Object.keys(pins).find((x) => BEGIN[x] && pins[x].recs.some((r) => !r.legend && /^a\d/.test(r.key) && r.at > dayBase + BEGIN[x]));
     if (!sl) continue;
+    const want = pins[sl].recs.filter((r) => !r.legend && /^a\d/.test(r.key) && r.at > dayBase + BEGIN[sl]); // 那個時辰開頭還沒來的
+    tried++;
     at(D, BEGIN[sl]); await G.look();
     const keys0 = Object.values(raw().slots).flatMap((r) => r.stirs.map((x) => x.key));
-    const early = pins[sl].recs.filter((r) => !r.legend && keys0.includes(r.key));
-    if (!early.length) continue;
-    tried++;
-    for (const t of [BEGIN[sl] + 60, 1300, 1410]) { at(D, t); await G.look(); }
+    early += want.filter((r) => keys0.includes(r.key)).length;
+    for (const w of want) { // 牠來了以後、還在的時候打開
+      at(D, Math.min(1439, Math.ceil(w.at - dayBase) + 1)); await G.look();
+      const got = Object.values(raw().slots).flatMap((r) => r.stirs).filter((x) => x.key === w.key);
+      if (got.length !== 1 || sigOne(got[0]) !== sigOne(w)) wrong++;
+    }
     at(D1, 420); await G.look();
-    const keys = Object.values(raw().slots).filter((r) => r.date === D).flatMap((r) => r.stirs.map((x) => x.key));
-    dup += early.filter((r) => keys.filter((x) => x === r.key).length !== 1).length;
+    const all = Object.values(raw().slots).flatMap((r) => r.stirs.map((x) => x.key));
+    dup += want.filter((r) => all.filter((x) => x === r.key).length !== 1).length;
   }
-  ok(tried === 3 && dup === 0, `釘子提早放進去的那一隻，之後時鐘走到牠、隔天第一次打開，都不會再給一次（試 ${tried} 台、重給 ${dup} 隻）`);
+  ok(tried === 3 && early === 0, `推播釘的那一隻，還沒來就先開了那個時辰：不提早給（試 ${tried} 台、提早給 ${early} 隻）`);
+  ok(tried === 3 && wrong === 0 && dup === 0, `牠來了以後打開：給的就是釘的那一隻、只給一次，隔天也不重給（不同 ${wrong} 隻、重給 ${dup} 隻）`);
 
-  // 同上，但提早放進去以後當天不再開、直接隔天早上才開：那一場是在昨天來的，今天才給，也只算一次（數全部的紀錄）
-  let tried2 = 0, dup2 = 0, extra2 = 0;
+  // 釘的那一隻當天沒去看、隔天早上才開（離牠來超過四小時）：牠走了，不給
+  let tried2 = 0, given2 = 0;
   for (let k = 0; k < 400 && tried2 < 3; k++) {
     await fresh("carrypin2-" + k);
     at(D, 400); await G.look();
     await G.pushPlan();
     const pins = raw().pins?.slots || {};
-    const sl = Object.keys(pins).find((x) => BEGIN[x] && pins[x].recs.some((r) => !r.legend && /^a\d/.test(r.key)));
-    if (!sl) continue;
-    at(D, BEGIN[sl]); await G.look();
-    const kNow = raw().state.arrive.k;
-    const early = pins[sl].recs.filter((r) => !r.legend && /^a\d/.test(r.key) && Number(r.key.slice(1).split(".")[0]) >= kNow); // 時鐘還沒走到的
-    if (!early.length) continue;
+    const recs = Object.values(pins).flatMap((p) => p.recs).filter((r) => !r.legend && Number.isFinite(r.at) && r.at < dayBase + 1440 + 420 - 240);
+    if (!recs.length) continue;
     tried2++;
-    const n0 = Object.values(raw().slots).reduce((s, r) => s + r.stirs.length, 0);
-    at(D1, 420); await G.look();
-    const all = Object.values(raw().slots).flatMap((r) => r.stirs.map((x) => x.key));
-    dup2 += early.filter((r) => all.filter((x) => x === r.key).length !== 1).length;
-    extra2 += all.length - n0;
+    at(D1, 420); const sc = await G.look();
+    given2 += recs.filter((r) => sc.stirs.some((x) => x.key === r.key) || Object.values(raw().slots).some((q) => q.stirs.some((x) => x.key === r.key))).length;
   }
-  ok(tried2 === 3 && dup2 === 0, `釘子提早放進去、當天沒再開、隔天才開：那一隻不會在隔天再給一次（試 ${tried2} 台、重給 ${dup2} 隻；隔天早上共多 ${extra2} 隻）`);
+  ok(tried2 === 3 && given2 === 0, `釘的那一隻當天沒去看、隔天早上才開：牠來了超過四小時，走了，不給（試 ${tried2} 台、給了 ${given2} 隻）`);
 
+  // 新版的釘子 key（a3.1、w20795.420.0）載入時不動；底下兩段是舊版釘子
+  const sid = Object.values((await (async () => { await fresh("sidpick"); return G.world(); })()).byId).find((o) => o.rarity === "common").id;
   // 2026-12-15 前算好的釘子：天氣一變那一處的 key 是 \`${時辰}:${編號}\`，載入時換成 \`${時辰}:w0\`
   await fresh("oldwxpin");
   at(D, 400); await G.look();
@@ -808,7 +818,7 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
   // 舊版已經開過那個時辰、天氣那一處用舊 key 給了：釘子照留舊 key，上線後同一時辰再開不再放第二隻
   await fresh("oldwxpin2");
   at(D, 400); await G.look();
-  const sv2 = raw(), sid = Object.values(G.world().byId).find((o) => o.rarity === "common").id;
+  const sv2 = raw();
   const old = { key: "dusk:2", i: 2, kind: "weather", id: sid, tier: "common", status: "wait", date: D };
   sv2.pins = { date: D, slots: { dusk: { recs: [{ ...old }] } } };
   sv2.slots[`${D}|dusk`] = { date: D, slot: "dusk", at: 1000, wc: 1, stirs: [{ ...old }] };

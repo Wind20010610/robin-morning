@@ -17,15 +17,15 @@
 //   const day = dayWorld(W, dayInput);              // 每天一次（世界層，跟玩家無關）
 //   const carry = legacyCarry(W, state, day, ctx, deviceId); // 舊存檔第一次打開：上一版留下來的動靜（2026-12-15 前的存檔才有；要在 beginDay 之前）
 //   beginDay(W, state, day, ctx0, rng, fx);          // 那一天第一次打開
-//   const o = openNow(W, state, day, ctx, deviceId, dayOf); // 每次打開：來的時鐘走到此刻，在等的每一場各幾隻、哪隻傳說在（2026-12-15 起）
-//   for (const s of o.stirs) { const st = drawStir(W, state, ctx, makeRng(slotSeed(deviceId, day.date, s.seed)), s); ... }
+//   const o = openNow(W, state, day, ctx, deviceId, dayOf); // 每次打開：來的時鐘走到此刻，來了還不到 stayHours 的每一場各幾隻、哪隻傳說在（2026-12-15 起）
+//   for (const s of o.stirs) { const st = drawStir(W, state, ctx, makeRng(stirSeed(deviceId, day, s)), s); ... } // s.ctx＝牠來的那一刻（drawStir 照它抽）
 //   const enc = startEncounter(W, state, st, {nectar}, fx);
 //   while (...) { const item = pickItem(W, state, enc); const r = throwOnce(W, state, enc, {item, timing}, rng, fx); ... } // 最多 W.maxThrows 拋（呼叫的人管）
 //   finishEncounter(W, state, enc, caught, ctx, rng, fx);
 //   dayOf(n)＝第 n 天（日序，同 dayInput.n）的 dayWorld：天氣一變、遷徙日、沒打開的日子的傳說擲骰要看；app 拿得到天氣的只有前後幾天，其餘照保守天氣。
-//   ※ 「重開看到同一個」（v0 第 3 節）：drawStir 用此刻的 ctx（天氣、氣溫、月相…）抽，seed 只固定隨機數、不固定 ctx；
-//     晴→雨再抽一次，同一隻多半會換成另一隻（world.test.mjs 1b）。所以畫面要在給出來的那一刻就把 drawStir 的結果
-//     （種、大小、異色…）存進存檔，之後只讀存檔、不重抽（openNow 給過的不會再給）。
+//   ※ 「重開看到同一個」（v0 第 3 節）：drawStir 用給它的 ctx（天氣、氣溫、月相…）抽，seed 只固定隨機數、不固定 ctx；
+//     晴→雨再抽一次，同一隻多半會換成另一隻（world.test.mjs 1b）。openNow 給的每一隻都帶 ctx＝牠來的那一刻（2026-12-15 待四小時起），
+//     所以什麼時候打開、推播有沒有先算，抽到的都一樣；畫面仍要在給出來的那一刻把 drawStir 的結果存進存檔（預報會改），之後只讀存檔、不重抽。
 //
 // ── dayWorld 的輸入 dayInput ──
 //   { date: "YYYY-MM-DD",          // 台灣日期（夜算傍晚那一天，rules.slots.nightDate）
@@ -48,7 +48,7 @@
 
 import * as A from "./astro.js";
 
-export const ENGINE = "world.js 2026-12-15 v2";
+export const ENGINE = "world.js 2026-12-15 v3（待四小時）";
 export const SLOTS = ["dawn", "day", "dusk", "night"];
 const CATS = ["clear", "cloudy", "fog", "rain", "storm"];
 const TIERS = ["common", "uncommon", "rare"];
@@ -63,7 +63,8 @@ export const DEFAULTS = {
   //   一個時辰最多一則；照三、5 驗過的模型（sim_player.mjs 檔頭 --push），所以這三個數字跟模擬共用 pushTick
   arrive: { until: 1410, skew: 1 },                // 上一版的「時辰內陸續來」（rules.stirs.arrive）：只剩 legacyCarry 用
   // 來的時鐘（2026-12-15 起，rules.arrive）與條件變軟（rules.pick）：數字寫在 species.json，這裡只給讀不到時用（手機快取的舊 species.json 配新 world.js）
-  clock: { meanHours: 3, migrationRate: 1.5, cap: 6, firstBackMin: 600, weatherChangeChance: 0.75, group: [0.85, 0.15], legendUntil: 1410, legendSkew: 2 },
+  clock: { meanHours: 1.68, stayHours: 4, migrationRate: 1.5, cap: 6, firstBackMin: 600, weatherChangeChance: 0.75, group: [0.85, 0.15], legendUntil: 1410, legendSkew: 2 },
+  clockCatchUpDays: 31,                             // 時鐘很久沒走（存檔停在這麼多天以前）：從那天 00:00 重新起算，免得一場一場算好幾年份（照日曆日對齊，同一天裡推播先算與真的打開跳到同一處）
   pick: { offWeight: 0.15, progress: { new: 3, open: 3, done: 0.3 }, stage2Appear: 0.15, stage3Appear: 0.12 },
   legendCatchUpDays: 31,                            // 好幾天沒開：傳說最多往回補擲這麼多天（再早的一片早就斷了；免得一年沒開要算一年份的天）
   weatherBackDays: 3,                               // 天氣一變最多往回看幾個日曆天（app 的天氣快取只有前兩天）
@@ -134,7 +135,7 @@ export function prepare(data, opts = {}) {
   // 來的時鐘（2026-12-15，rules.arrive；openNow）：讀不到或不合理的數字用 DEFAULTS.clock，免得平均間隔是 0 或 NaN
   const CK = R.arrive || {}, CD = DEFAULTS.clock, wcp = Number(CK.weatherChangeChance);
   W.arr = {
-    meanMin: pos(CK.meanHours, CD.meanHours) * 60, migRate: pos(CK.migrationRate, CD.migrationRate), cap: Math.max(1, Math.floor(pos(CK.cap, CD.cap))),
+    meanMin: pos(CK.meanHours, CD.meanHours) * 60, stay: pos(CK.stayHours, CD.stayHours) * 60, migRate: pos(CK.migrationRate, CD.migrationRate), cap: Math.max(1, Math.floor(pos(CK.cap, CD.cap))),
     back: pos(CK.firstBackMin, CD.firstBackMin), wcP: Number.isFinite(wcp) && wcp >= 0 ? wcp : CD.weatherChangeChance,
     group: Array.isArray(CK.group) && CK.group.length ? CK.group.map(Number) : CD.group,
     legUntil: parseHM(CK.legendUntil, CD.legendUntil), legSkew: pos(CK.legendSkew, CD.legendSkew),
@@ -408,7 +409,7 @@ export function newState(startN = 0) {
     letter: { key: null, prog: 0, done: false },
     legend: { hit: {}, lastQ: {}, day: null, pend: [] }, // 這一片中過沒（oncePerRun，擲中就算）、最後一天符合的日序、擲到哪一天了、
                     //   擲中了還沒見到的 [{ id, at, until }]（絕對分鐘＝日序×1440＋分鐘；到了、還沒過 until 打開就遇見）
-    arrive: null,   // 來的時鐘（2026-12-15，openNow）：{ last: 上次打開的絕對分鐘, nxt: 下一場來的絕對分鐘｜null（6 場滿了，停）, k: 下一場是第幾場 }；
+    arrive: null,   // 來的時鐘（2026-12-15，openNow）：{ last: 上次打開的絕對分鐘, nxt: 下一場來的絕對分鐘（待四小時起不再停；W2b 存檔的 null＝停著，從 last 接著走）, k: 下一場是第幾場 }；
                     //   null＝還沒用過，第一次打開當作 rules.arrive.firstBackMin 分鐘前開過一次
     today: null,    // 今天的進度：{ n, date, done: {時辰: 打開過}, music: 今晚的曲子那一隻給過了沒 }
                     //   （2026-12-15 前的存檔還有 given／n0／widx／evDone／rolled／prev：legacyCarry 讀完上一版留下來的就拿掉）
@@ -508,11 +509,14 @@ export function arrivals(W, d, deviceId, slot, n, date = d.date) {
   return out.sort((a, b) => a - b);
 }
 
-// ───────────── 來的時鐘（2026-12-15 起，rules.arrive；社長 12-15「不是某個時辰有怪就不會再有怪」「我不要常常打開都沒東西」） ─────────────
+// ───────────── 來的時鐘（2026-12-15 起，rules.arrive；社長 12-15「不是某個時辰有怪就不會再有怪」「我不要常常打開都沒東西」；
+//               12-15 晚「可以改成不要一直等嗎」，看了五種待法點「四小時」） ─────────────
 // 絕對分鐘＝日序 n×1440＋那天 00:00 起的分鐘（過午夜的夜，game.js 的 t 會 >1440，換算出來跟日曆的一樣）。
-// 每支手機一條時鐘：兩場之間隔 −ln(1−u)×平均（那個日曆天是遷徙日就快 migrationRate 倍；u 用裝置＋第幾場的種子），
-// 沒打開時最多 cap 場在等，滿了時鐘停，打開清空以後從那一刻重新起算。是哪一種等打開才定（openNow → drawStir）。
-// 跟模擬（百靈誌500_1215/sim 的 nbOpen）同一套，只是亂數全部換成裝置＋穩定鍵的種子：推播偷看到的＝真的打開會看到的。
+// 每支手機一條時鐘：兩場之間隔 −ln(1−u)×平均（那個日曆天是遷徙日就快 migrationRate 倍；u 用裝置＋第幾場的種子），一直照走、不因為沒打開而停；
+// 打開那一刻只給來了還不到 stayHours 的（超過的算走掉了，不給、不抽種），一次最多給最新的 cap 場。
+// 時鐘只照「第幾場」一場接一場往下算（很久沒開也是快轉過去，不從打開那一刻重起）：第幾場在哪一刻來，跟什麼時候打開無關，推播先算的才跟真的打開是同一場。
+// 是哪一種：照牠來的那一刻抽（openNow 給的 ctx；級別與種類只看裝置＋這一場的 key＋來的那一刻，跟哪個時辰打開、推播有沒有先算都無關）。
+// 跟模擬（百靈誌500_1215/sim 的 nbOpen，stay 4）同一套，只是亂數全部換成裝置＋穩定鍵的種子。
 
 /** 第 k 場跟前一場（絕對分鐘 from）隔幾分鐘。 */
 function gapAfter(W, deviceId, k, from, dayOf) {
@@ -529,33 +533,58 @@ export function arriveInit(W, state, T, deviceId, dayOf) {
 }
 
 /** 時鐘走到絕對分鐘 T（就地改 state.arrive）：回這次要給的場 [{ key, kind: base（時鐘來的）|weather（天氣一變多的）, at }]，照來的先後。
- *  時鐘的先排（第 k 場 key＝`a${k}`），排滿 cap 就停；再看上次打開到這次之間的每一次天氣一變（dayOf(日曆日).events，最多往回
- *  DEFAULTS.weatherBackDays 天），各以 weatherChangeChance 的機率多一場（種子：裝置＋那天日期＋`wc:${分鐘}`，key＝`w${日序}.${分鐘}`），一樣受 cap 管。
- *  有給、時鐘又停著，就從 T 重新起算。時間倒回去（T 比上次早）什麼都不給，也不往回改 last（天氣一變不重擲）。 */
+ *  時鐘一場接一場走（第 k 場 key＝`a${k}`），上次打開以後、而且來了還不到 stayHours（at > T−stay）的才給；更早的照樣走過去（第幾場照算），只是不給。
+ *  再看同一段時間裡的每一次天氣一變（dayOf(日曆日).events），各以 weatherChangeChance 的機率多一場（種子：裝置＋那天日期＋`wc:${分鐘}`，key＝`w${日序}.${分鐘}`）。
+ *  兩種合起來超過 cap 場只給最新的 cap 場，其餘的算走掉了（回傳陣列的 left＝走掉的那幾場的 key）。
+ *  時鐘很久沒走（停在 DEFAULTS.clockCatchUpDays 天以前）：從那天 00:00 起重新算（照日曆日對齊）。
+ *  時間倒回去（T 比上次早）什麼都不給，也不往回改 last（天氣一變不重擲）。 */
 export function arriveTo(W, state, T, deviceId, dayOf) {
   const P = W.arr;
   const A = state.arrive && typeof state.arrive === "object" && Number.isFinite(state.arrive.last) ? state.arrive : arriveInit(W, state, T, deviceId, dayOf);
   if (!Number.isInteger(A.k) || A.k < 0) A.k = 0;
-  if (A.nxt !== null && !Number.isFinite(A.nxt)) A.nxt = A.last + gapAfter(W, deviceId, A.k, A.last, dayOf);
-  const out = [];
-  while (A.nxt != null && A.nxt <= T && out.length < P.cap) {
-    out.push({ key: `a${A.k}`, kind: "base", at: A.nxt });
+  if (!Number.isFinite(A.nxt)) A.nxt = A.last + gapAfter(W, deviceId, A.k, A.last, dayOf); // W2b 停著的時鐘（null）、存檔壞了：從上次打開那一刻接著走（跟這次什麼時候打開無關）
+  const far = (Math.floor(T / 1440) - DEFAULTS.clockCatchUpDays) * 1440;
+  if (A.nxt < far) A.nxt = far + gapAfter(W, deviceId, A.k, far, dayOf);
+  const from = Math.max(A.last, T - P.stay); // 上次打開以前的給過了；來了滿 stayHours 的走掉了
+  let out = [];
+  while (A.nxt <= T) {
+    if (A.nxt > from) out.push({ key: `a${A.k}`, kind: "base", at: A.nxt });
     A.k++;
-    A.nxt = out.length < P.cap ? A.nxt + gapAfter(W, deviceId, A.k, A.nxt, dayOf) : null;
+    A.nxt += gapAfter(W, deviceId, A.k, A.nxt, dayOf);
   }
   const iT = Math.floor(T / 1440);
-  for (let i = Math.max(Math.floor(A.last / 1440), iT - DEFAULTS.weatherBackDays); i <= iT && out.length < P.cap; i++) {
+  for (let i = Math.max(Math.floor(from / 1440), iT - DEFAULTS.weatherBackDays); i <= iT; i++) {
     const dd = dayOf ? dayOf(i) : null;
     if (!dd) continue;
     for (const te of dd.events) {
       const at = i * 1440 + te;
-      if (at > A.last && at <= T && out.length < P.cap && makeRng(slotSeed(deviceId, dd.date, `wc:${te}`)).random() < P.wcP) out.push({ key: `w${i}.${te}`, kind: "weather", at });
+      if (at > from && at <= T && makeRng(slotSeed(deviceId, dd.date, `wc:${te}`)).random() < P.wcP) out.push({ key: `w${i}.${te}`, kind: "weather", at });
     }
   }
-  if (out.length && A.nxt == null) A.nxt = T + gapAfter(W, deviceId, A.k, T, dayOf);
-  if (A.nxt == null && !out.length) A.nxt = T + gapAfter(W, deviceId, A.k, T, dayOf); // 存檔壞了（停著卻沒有在等的）：從現在重新起算
+  out.sort((a, b) => a.at - b.at);
+  const left = out.length > P.cap ? out.slice(0, out.length - P.cap).map((e) => e.key) : [];
+  if (left.length) out = out.slice(out.length - P.cap);
   A.last = Math.max(A.last, T);
-  return out.sort((a, b) => a.at - b.at);
+  out.left = left;
+  return out;
+}
+
+/** 絕對分鐘 a 是哪一天（夜過午夜、天亮前算前一天）的第幾分鐘：回 { d: 那一天的世界, t: 那天 00:00 起的分鐘（過午夜的夜 >1440） }；
+ *  d0＝手上已有的那一天，其餘找 dayOf；找不到回 null。 */
+export function momentOf(W, a, d0, dayOf) {
+  const get = (n) => (d0 && n === d0.n ? d0 : dayOf ? dayOf(n) : null);
+  let i = Math.floor(a / 1440), t = a - i * 1440;
+  const di = get(i);
+  if (!di) return null;
+  if (t < di.b[0]) { i -= 1; t += 1440; }
+  const dg = get(i);
+  return dg ? { d: dg, t } : null;
+}
+
+/** 一隻動靜的抽籤種子（drawStir 用 makeRng(stirSeed(…))；game.js、sim_player 共用）：openNow 給的照 s.sd（裝置＋這一場的 key＋牠來的那個日曆日，
+ *  跟什麼時候打開無關）；舊存檔上一版留下來的（legacyCarry，沒有 sd）照舊用打開那天的日期＋key。 */
+export function stirSeed(deviceId, d, s) {
+  return slotSeed(deviceId, s.sd ?? d.date, s.seed ?? s.key);
 }
 
 /** 一場幾隻（rules.arrive.group：85% 一隻、15% 兩隻）；種子：裝置＋這一場的 key。 */
@@ -596,11 +625,15 @@ export function rollLegends(W, state, d, deviceId, dayOf) {
   if (L.day == null || d.n > L.day) L.day = d.n;
 }
 
-/** 打開的這一刻（就地改 state：today.done、today.music、arrive、legend）：傳說擲到今天、時鐘走到此刻，在等的每一場各幾隻。
- *  回 { slot, stirs: [{ slot, kind: base|weather, i: 這一場的第幾隻, key: `${場的 key}.${i}`, music, at: 這一場來的時刻（同 ctx.t 的算法）, seed }],
- *       weather: 天氣一變多的場數, legends: [到了、還沒走的傳說 id（多出來的一處，不占在等的場）], next: 下一個可能有新東西的時刻（同 ctx.t 的算法）|null }。
- *  種類由呼叫的人照此刻 drawStir：makeRng(slotSeed(deviceId, d.date, seed))，seed＝`${key}:${此刻的時辰}`（第幾場第幾隻＋打開那一刻的時辰）。
- *  夜裡那一晚第一場的第一隻帶 music（一晚一次，today.music；夜屬於傍晚那一天）。給過就不再給：呼叫的人要當場把抽到的存起來。 */
+/** 打開的這一刻（就地改 state：today.done、today.music、arrive、legend）：傳說擲到今天、時鐘走到此刻，來了還不到 stayHours 的每一場各幾隻。
+ *  回 { slot, stirs: [{ slot, kind: base|weather, i: 這一場的第幾隻, key: `${場的 key}.${i}`, music, at: 這一場來的時刻（同 ctx.t 的算法）, abs: 同一刻的絕對分鐘,
+ *                       ctx: 牠來的那一刻的 ctx（drawStir 照它抽；musicKey 照這次打開的）, sd, seed（stirSeed 用） }],
+ *       weather: 天氣一變多的場數, left: [超過 cap、算走掉的場 key], legends: [到了、還沒走的傳說 id（多出來的一處，不占場）], legendWhen: { id: { at: 來的, until: 待到的（絕對分鐘） } },
+ *       next: 下一個可能有新東西的時刻（同 ctx.t 的算法）|null }。
+ *  種類由呼叫的人 drawStir：makeRng(stirSeed(deviceId, d, s))，種子＝裝置＋`arrive:${來的那個日曆日序}`＋key，ctx＝s.ctx（牠來的那一刻），
+ *  所以什麼時候打開、推播有沒有先算，同一隻抽到的級別與種類都一樣。
+ *  夜裡那一晚第一場的第一隻帶 music（一晚一次，today.music；夜屬於傍晚那一天；看的是打開那一刻在不在夜裡＝夜裡看到的第一隻）。
+ *  給過就不再給：呼叫的人要當場把抽到的存起來。 */
 export function openNow(W, state, d, ctx, deviceId, dayOf) {
   const td = state.today, base = d.n * 1440, T = base + ctx.t;
   td.done[ctx.slot] = true;
@@ -609,29 +642,32 @@ export function openNow(W, state, d, ctx, deviceId, dayOf) {
   const stirs = [];
   for (const e of evs) {
     const n = groupSize(W, deviceId, e.key);
+    const mo = momentOf(W, e.at, d, dayOf);
+    const actx = mo ? makeCtx(W, mo.d, mo.t, { musicKey: ctx.musicKey }) : ctx; // 找不到那一天的世界（測試沒給 dayOf）才退回打開那一刻
     for (let j = 0; j < n; j++) {
       const music = j === 0 && ctx.slot === "night" && !td.music;
       if (music) td.music = true;
       const key = `${e.key}.${j}`;
-      stirs.push({ slot: ctx.slot, kind: e.kind, i: j, key, music, at: e.at - base, seed: `${key}:${ctx.slot}` });
+      stirs.push({ slot: ctx.slot, kind: e.kind, i: j, key, music, at: e.at - base, abs: e.at, ctx: actx, sd: `arrive:${Math.floor(e.at / 1440)}`, seed: key });
     }
   }
-  const L = state.legend, legends = [];
+  const L = state.legend, legends = [], legendWhen = {};
   L.pend = L.pend.filter((x) => {
     if (x.at > T) return true;
-    if (T < x.until && !legends.includes(x.id)) legends.push(x.id);
+    if (T < x.until && !legends.includes(x.id)) { legends.push(x.id); legendWhen[x.id] = { at: x.at, until: x.until }; }
     return false;
   });
   let nx = state.arrive.nxt;
   for (const x of L.pend) if (nx == null || x.at < nx) nx = x.at;
   const ci = Math.floor(T / 1440), dc = ci === d.n ? d : dayOf ? dayOf(ci) : null;
   if (dc) for (const te of dc.events) { const a = ci * 1440 + te; if (a > T && (nx == null || a < nx)) nx = a; }
-  return { slot: ctx.slot, stirs, weather: evs.filter((e) => e.kind === "weather").length, legends, next: nx == null ? null : nx - base };
+  return { slot: ctx.slot, stirs, weather: evs.filter((e) => e.kind === "weather").length, left: evs.left || [], legends, legendWhen, next: nx == null ? null : nx - base };
 }
 
 /** 2026-12-15 前的存檔第一次打開（就地改 state.today；要在 beginDay 之前叫）：上一版「時辰內陸續來」留下來、還沒給的那幾處照舊給完——
  *  今天開過的時辰到此刻為止來了的、昨天開過的時辰全部（上一版今天第一次打開會一併給）；之後拿掉上一版的欄位，接新的時鐘（openNow）。
- *  回 [{ slot, kind: "base", i, key（上一版的 key）, music: false, from: 牠是哪個時辰來的, ctx: 牠來的那一刻（drawStir 照它抽）, seed: key }]。 */
+ *  回 [{ slot, kind: "base", i, key（上一版的 key）, music: false, from: 牠是哪個時辰來的, ctx: 牠來的那一刻（drawStir 照它抽）, seed: key, carry: true }]。
+ *  carry＝上一版留下來的：不設四小時的期限（game.js 照舊給完，之後一直在，直到處理掉或那天的紀錄清掉）。 */
 export function legacyCarry(W, state, d, ctx, deviceId) {
   const y = state.today;
   if (!y || !y.given || typeof y.given !== "object") return [];
@@ -640,7 +676,7 @@ export function legacyCarry(W, state, d, ctx, deviceId) {
     const c = makeCtx(W, d, at, { musicKey: ctx.musicKey });
     c.slot = a;
     if (date) { c.month = +date.slice(5, 7); c.season = W.seasonOf[c.month]; c.mig = isMigrationDay(W, date); }
-    out.push({ slot: ctx.slot, kind: "base", i, key, music: false, from: a, ctx: c, seed: key });
+    out.push({ slot: ctx.slot, kind: "base", i, key, music: false, from: a, ctx: c, seed: key, carry: true });
   };
   const done = y.done || {}, n0 = y.n0 || {};
   if (y.n === d.n) {
@@ -747,7 +783,7 @@ function musicCands(W, key, tier) {
  *  回 { id, tier, music: 曲子招來的 bool, fork: 音叉一線 bool, shiny, size: giant|palm|null, habitat } 或 null（這一刻什麼都出不來）。
  *  不改 state。 */
 export function drawStir(W, state, ctx, rng, stir = {}) {
-  if (stir.ctx) ctx = stir.ctx; // 舊存檔上一版留下來的那一處：照牠來的那一刻抽（legacyCarry 給的）
+  if (stir.ctx) ctx = stir.ctx; // 照牠來的那一刻抽（openNow、legacyCarry 給的）
   const tier = drawTier(W, rng, state, ctx);
   let o = null, viaMusic = false;
   if (stir.music) {

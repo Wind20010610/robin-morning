@@ -446,7 +446,8 @@
    "_note": "API 班每週一條新線；放出那週的加權在三、5 定（v0 晚加選）"
   },
   "arrive": {
-   "meanHours": 3,
+   "meanHours": 1.68,
+   "stayHours": 4,
    "migrationRate": 1.5,
    "cap": 6,
    "firstBackMin": 600,
@@ -458,7 +459,7 @@
    "legendUntil": "23:30",
    "legendSkew": 2,
    "editorial": "all",
-   "_note": "2026-12-15 起出沒不分時辰（社長 12-15：「就是怪一樣在該來的時辰出現 但不是某個時辰有怪就不會再有怪」「我不要常常打開都沒東西」）。每支手機一條來的時鐘：兩場之間隔多久照指數分布、平均 meanHours 小時，遷徙日快 migrationRate 倍；沒打開時最多 cap 場在等，滿了時鐘停，打開看過、清空以後從那一刻重新起算；第一次用（存檔裡沒有時鐘）當作 firstBackMin 分鐘前開過一次。上次打開到這次之間每一次天氣一變（stirs.weatherChangeHoldHours、weatherChangeMaxPerSlot 的判法）以 weatherChangeChance 的機率多一場，一樣受 cap 管。一場幾隻照 group（85% 一隻、15% 兩隻）。是哪一種等打開那一刻才定：照那一刻的時辰、天氣、月相、季節抽（world.js openNow），夜裡那一晚第一場的第一隻先看今日曲目；給過就存起來，重開不重抽。傳說見 legendary._note：中了在那天窗口的時辰裡偏早來（時辰起點＋u^legendSkew×(min(時辰終點, legendUntil)−起點)），待到那個時辰結束。數字全是編輯部自訂"
+   "_note": "2026-12-15 起出沒不分時辰（社長 12-15：「就是怪一樣在該來的時辰出現 但不是某個時辰有怪就不會再有怪」「我不要常常打開都沒東西」）；同日晚改成來了只待四小時（社長：「可以改成不要一直等嗎」，看了五種待法的模擬表後點「四小時」）。每支手機一條來的時鐘：兩場之間隔多久照指數分布、平均 meanHours 小時，遷徙日快 migrationRate 倍；時鐘一直走，不因為沒打開而停。打開那一刻只給來了還不到 stayHours 小時的場，一次最多顯示最新的 cap 場；超過的算走掉了，不給、不抽種。給出來但沒處理完的（看到沒點、點進去沒拋完先走開）也從牠來的那一刻算，滿 stayHours 小時就不再出現；收到或逃走的本來就不會再出現。第一次用（存檔裡沒有時鐘）當作 firstBackMin 分鐘前開過一次。上次打開到這次之間每一次天氣一變（stirs.weatherChangeHoldHours、weatherChangeMaxPerSlot 的判法）以 weatherChangeChance 的機率多一場，一樣只待 stayHours 小時、一樣受 cap 管。一場幾隻照 group（85% 一隻、15% 兩隻）。是哪一種照牠來的那一刻抽（那一刻的時辰、天氣、月相、季節；種子是裝置＋這一場，跟什麼時候打開無關，推播先算的才跟真的打開一樣），夜裡那一晚看到的第一隻先看今日曲目；給過就存起來，重開不重抽。傳說見 legendary._note：中了在那天窗口的時辰裡偏早來（時辰起點＋u^legendSkew×(min(時辰終點, legendUntil)−起點)），待到那個時辰結束。meanHours 1.68、stayHours 4 依據 百靈誌500_1215/機率表.html（sim/sp_t_stay4.json）；數字全是編輯部自訂"
   },
   "dupe": {
    "shard": 0.1,

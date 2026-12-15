@@ -68,8 +68,9 @@ const HELP = { x: 340, y: 582, w: 50, h: 50 }; // 三、15 問號：右下角（
 const NOTE = { x: 56, y: 438, w: 290 }; // 傳說便條：鏡下（蹤跡紙條那一處，紙條掛出來時讓開；社長 12-11 挑「鏡下便條」）
 const LETTER = { x: 10, y: 560, w: 66, h: 60 }; // 學會的信：書桌左下、方位盤左邊（右下角 x ≥ 330、y ≥ 556 是三、15 的問號）
 // 道具托盤（社長 12-15 點的樣張「甲一」，402×874 的手機框減上安全區 62）：方位盤下緣 y 640 底下一整組高 135，不能點。
-// 托盤 51,643 300×100；字的頂在 743。方位盤下到底（扣 home 條）不夠 135 整組等比縮、不夠 70 不畫（fit()；NEED_H 不動）。
-const TRAY = { y: DIAL.y + DIAL.h, h: 135, min: 70, bed: { x: 51, y: 3, w: 300, h: 100 }, ly: 103 };
+// 托盤 51,643 300×100；字的頂在 743。方位盤下到底（扣 home 條）不夠 135：字照比例放大到實際不小於 TRAY.px（舞台整個縮了 k），
+// 剩下的高給托盤與四樣，各自以自己的中心等比縮（字的中心 x 跟著對齊）（fit()；NEED_H 不動。方位盤下最少還有 748−640＝108，一定畫得下）。
+const TRAY = { y: DIAL.y + DIAL.h, h: 135, px: 10, small: 10.5, bed: { x: 51, y: 3, w: 300, h: 100 }, ly: 103 };
 // 四樣照遭遇托盤的順序：[道具, 名字, 圖框 x, y（從整組頂算）, 寬, 高, 字的中心 x]；寬高照油畫原比例，沒有油畫用遭遇同一套 SVG
 const TRAY_IT = [["nectar", "雨露花蜜", 86, 8, 41, 76, 106], ["gold", "金笛秘印", 134, 25, 56, 56, 162], ["bronze", "黃銅鈴", 192, 4, 60, 80, 222], ["silver", "銀響環", 262, 24, 58, 58, 291]];
 const TRAY_SRCS = ["tray", ...TRAY_IT.map((t) => t[0])].filter(hasObject).map(objectURL);
@@ -460,6 +461,7 @@ export function mountScope(zoom) {
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   const stage = $(".bl-sc-stage"), lens = $(".bl-sc-lens"), strip = $(".bl-sc-strip"), needle = $(".bl-sc-needle");
   const slip = $(".bl-sc-slip"), slipIn = $(".bl-sc-slip-in"), fogw = $(".bl-sc-fogw"), note = $(".bl-sc-note"), tray = $(".bl-sc-tray");
+  const trayBed = tray.querySelector(".bl-sc-tray-bed"), trayIts = [...tray.querySelectorAll(".bl-sc-tray-it")], trayLbs = [...tray.querySelectorAll(".bl-sc-tray-lb")];
   const panes = Object.fromEntries($$(".bl-sc-pane").map((p) => [p.dataset.h, p]));
   const habBtns = Object.fromEntries($$(".bl-sc-hab").map((b) => [b.dataset.h, b]));
 
@@ -1061,10 +1063,15 @@ export function mountScope(zoom) {
     k = Math.min(1, vw / W0, (vh - st - sb) / NEED_H);
     stage.style.transform = `translateX(-50%) scale(${k})`;
     stage.style.height = `${f1((vh - st) / k)}px`;
-    // 道具托盤：方位盤下到底（扣 home 條）有多高（舞台座標）；不夠 135 整組等比縮、不夠 70 不畫
-    const room = (vh - st - sb) / k - TRAY.y, ts = room >= TRAY.h ? 1 : room >= TRAY.min ? room / TRAY.h : 0;
-    tray.hidden = !ts;
-    tray.style.transform = ts > 0 && ts < 1 ? `scale(${ts.toFixed(4)})` : "";
+    // 道具托盤：方位盤下到底（扣 home 條）有多高（舞台座標）。字放大 tf 倍（最小的碎片字 10.5 乘 k 不小於 10 px）；
+    // 剩下的高不夠 103 時，托盤與四樣各自以自己的頂邊中點等比縮 s、往上收，字跟著往上（2026-12-15 審查：SE 上原本整組縮，字只剩 7～9 px）
+    const room = (vh - st - sb) / k - TRAY.y, tf = Math.max(1, TRAY.px / (TRAY.small * k));
+    const s = Math.max(0.3, Math.min(1, (room - (TRAY.h - TRAY.ly) * tf) / TRAY.ly));
+    tray.style.setProperty("--tf", (Math.ceil(tf * 1e4) / 1e4).toFixed(4)); // 往上取：字實際不小於 10 px
+    const sc = (y) => (s < 1 ? `translateY(${f1(y * (s - 1))}px) scale(${s.toFixed(4)})` : "");
+    trayBed.style.transform = sc(TRAY.bed.y);
+    trayIts.forEach((el, i) => { el.style.transform = sc(TRAY_IT[i][3]); });
+    trayLbs.forEach((el) => { el.style.top = `${f1(TRAY.ly * s)}px`; });
   }
 
   // ——— 監聽：全部綁在這頁自己的元素上（window 的幾個另外拆） ———

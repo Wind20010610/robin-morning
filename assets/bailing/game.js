@@ -15,8 +15,9 @@
 //     until: 這個時辰結束的分鐘（同 t 的算法）, cal: { date, minutes }＝真的日曆日期與分鐘,
 //     wx: { cat: clear|cloudy|fog|rain|storm, temp, code, rise, set, moonAge, source: live|cache|stale|offline,
 //           offline: bool（一筆天氣都沒有，用保守天氣：陰、20°C）, filled: 補了幾個整點 },
-//     stirs: [Stir…] 這個時辰的每一處（含已收到、逃走的；畫面照 status 畫）, waiting: 還沒處理的處數,
-//     next: 下一個可能有新東西的時刻（同 t 的算法；來的時鐘的下一場、還沒到的傳說、天氣一變，2026-12-15）或 null,
+//     stirs: [Stir…] 還在的每一處（不管哪個時辰給出來的，來了還不到 rules.arrive.stayHours；傳說待到那個時辰結束）＋這個時辰收到、逃走的（畫面照 status 畫）,
+//     waiting: 還沒處理的處數,
+//     next: 下一個可能有變化的時刻（同 t 的算法；來的時鐘的下一場、還沒到的傳說、天氣一變、還在的哪一隻滿四小時要走，2026-12-15）或 null,
 //     items: { nectar, silver, shards, gold }, fx: [那天第一次開才有：egg、new(via amber)…；__blAmber={revive:true} 那一次也有 new(via amber)],
 //     music: 同 G.music()（今日曲目，三、11）, mig: 今天是不是遷徙日（含 __blMig） }
 //   Stir＝{ uid: "日期|key"（meet 用它）, key, kind: base|weather|legend, status: wait|caught|fled,
@@ -133,13 +134,16 @@
 //   5 分鐘內不再試；一份都沒有＝每個整點都用保守天氣（陰、20°C、不下雨；source=offline，offline=true），觀測鏡照樣開。
 //   快取缺的整點也補保守天氣（filled 記幾個）。window.__blWx 蓋掉此刻這個整點的類別（只改那一個整點，不會因此多一處「天氣一變」）；
 //   window.__blMoon 蓋掉月齡（此刻的 ctx 與看月相的傳說窗口）。不動 assets/wetter.js。
-// 動靜（2026-12-15 起，rules.arrive）：每支手機一條來的時鐘，沒打開時最多 6 場在等；每次打開，把 openNow 這次給的每一隻
-//   drawStir 的結果（種、級別、大小、異色、形態、棲地、脾氣、是不是傳說）與打開那一刻的 ctx 存進 rm.bailing.save 的 slots（記在打開那個時辰的紀錄裡）；
-//   之後只讀存檔，給過的不會再給。異色是哪一種、脾氣哪一句：用同一隻的種子另抽（world.js 沒抽）。
+// 動靜（2026-12-15 起，rules.arrive）：每支手機一條來的時鐘，一直照走；打開那一刻只給來了還不到 stayHours（四小時）的，一次最多最新的 6 場。
+//   每次打開，把 openNow 這次給的每一隻 drawStir 的結果（種、級別、大小、異色、形態、棲地、脾氣、是不是傳說）、牠來的那一刻（at，絕對分鐘＝日序×1440＋分鐘）
+//   與那一刻的 ctx 存進 rm.bailing.save 的 slots（記在打開那個時辰的紀錄裡）；之後只讀存檔，給過的不會再給。
+//   級別、種類、異色是哪一種、脾氣哪一句：種子都是裝置＋這一場的 key＋牠來的那一天，ctx 是牠來的那一刻（world.js openNow），跟什麼時候打開、推播有沒有先算無關。
 //   遭遇、收服、形態、委託信都用那一隻抽的時候的 ctx（畫的跟收到的是同一個形態）；郵戳用收到那一刻。
-//   給出來、看過但沒處理的，留在那個時辰的紀錄裡：換時辰就不再出現（一隻一次遭遇）。存檔只留今天與昨天的時辰紀錄。
+//   給出來但沒處理完的（看到沒點、點進去沒拋完先走開）不管換不換時辰都還在，從牠來的那一刻算滿四小時才不再出現（傳說照舊待到那個時辰結束）；
+//   收到、逃走的本來就不再出現。存檔只留今天與昨天的時辰紀錄。
 //   一次遇見最多拋 rules.catch.maxThrows 次（存在那一隻的紀錄上：走開再回來也接著算），拋完還沒收到牠就走了（傳說照樣留蹤跡）。
-//   2026-12-15 前的存檔：上一版留下來的動靜（legacyCarry）第一次打開照舊給完，再接新的時鐘。
+//   2026-12-15 前的存檔：上一版留下來的動靜（legacyCarry）第一次打開照舊給完、不設四小時的期限，再接新的時鐘；
+//   升級前就給出來的那幾隻（紀錄裡沒有 at）照舊只在那個時辰的紀錄裡出現。
 // window.__blForce = { tier, shiny, id? }：只改下一處新抽的動靜（同一個物件只用一次；驗收台要再用就給一個新物件）。
 //   有 id 照 id（琥珀種不收）；只有 tier 就從這一刻出得來的那一級抽，沒有就那一級任一種；legendary 走傳說那一套。
 // 個體（v0 第 4、7 節）：每次收到（含進化、孵蛋、琥珀）都是一隻個體。每種留「代表」一隻＋最新一隻，其他只記數量；異色全部另外留。
@@ -580,10 +584,11 @@ function forced(f, r, ctx, rng) {
   return { id: o.id, tier: o.rarity, legend: o.rarity === "legendary", music: false, fork: false, shiny, size, habitat, forced: true };
 }
 
-/** 抽到的結果補上異色種類、脾氣、形態、那一刻的 ctx（曲子招來的再記是哪一首），成為存檔裡的一處。 */
-function stirRecord(date, key, i, kind, r, ctx, mu = null) {
+/** 抽到的結果補上異色種類、脾氣、形態、那一刻的 ctx（曲子招來的再記是哪一首），成為存檔裡的一處。
+ *  s＝openNow 給的那一隻：異色種類與脾氣的種子跟抽籤同一天（s.sd，牠來的那一天）；at＝牠來的那一刻（絕對分鐘，滿四小時就走）；carry＝上一版留下來的。 */
+function stirRecord(date, key, i, kind, r, ctx, mu = null, s = null) {
   const o = W.byId[r.id];
-  const xr = E.makeRng(E.slotSeed(dev, date, key + ":look"));
+  const xr = E.makeRng(E.slotSeed(dev, (s && s.sd) || date, key + ":look"));
   const kinds = Object.keys(W.R.shiny.kinds || {});
   const ki = kinds.length ? xr.int(kinds.length) : 0;
   const tempers = (SPD[o.id] && SPD[o.id].tempers) || [];
@@ -596,25 +601,49 @@ function stirRecord(date, key, i, kind, r, ctx, mu = null) {
     temper: tempers.length ? tempers[ti] : null, music: !!r.music, fork: !!r.fork, forced: !!r.forced,
     tune: r.music && mu ? { key: mu.key, title: mu.title, comp: mu.comp } : null,
     ctx: copy(ctx), tries: 0,
+    ...(s && Number.isFinite(s.abs) ? { at: s.abs } : {}), ...(s && s.carry ? { carry: true } : {}),
   };
 }
 
+/** __blMoon 也蓋掉牠來的那一刻的月齡（驗收台）。 */
+function moonCtx(c) {
+  const mo = moonOv();
+  if (c && mo != null) c.moonAge = mo;
+  return c;
+}
+
 function drawOne(day, ctx0, s, kind, mu) {
-  // 舊存檔上一版留下來的那一處：種、形態、遭遇、委託信都照牠來的那一刻（legacyCarry 給的 s.ctx），郵戳照收到那一刻
-  const ctx = s.ctx || ctx0;
-  const rng = E.makeRng(E.slotSeed(dev, day.date, s.seed ?? s.key)); // openNow 的 seed＝第幾場第幾隻＋打開那一刻的時辰（推播偷看同一個）
+  // 種、形態、遭遇、委託信都照牠來的那一刻（openNow、legacyCarry 給的 s.ctx），郵戳照收到那一刻
+  const ctx = s.ctx ? moonCtx(s.ctx) : ctx0;
+  const rng = E.makeRng(E.stirSeed(dev, day, s)); // 裝置＋這一場＋牠來的那一天（推播偷看同一個，跟哪個時辰打開無關）
   let r = E.drawStir(W, S.state, ctx, rng, s);
   const f = takeOnce("__blForce");
   if (f) r = forced(f, r, ctx, rng);
   if (!r) return { key: s.key, i: s.i, kind, status: "none", date: day.date };
-  return stirRecord(day.date, s.key, s.i, kind, r, ctx, mu);
+  return stirRecord(day.date, s.key, s.i, kind, r, ctx, mu, s);
 }
 
-// 傳說那一處的 key 不帶時辰（2026-12-15）：一天最多擲中一次，推播偷看與真的打開不在同一個時辰也認得出是同一處
-function drawLegend(day, ctx, id) {
+// 傳說那一處的 key 不帶時辰（2026-12-15）：一天最多擲中一次，推播偷看與真的打開不在同一個時辰也認得出是同一處。
+// w＝openNow 的 legendWhen[id]（{ at, until }）：記在紀錄上，待到 until（那個時辰結束）
+function drawLegend(day, ctx, id, w = null) {
   const r = E.legendStir(W, id, E.makeRng(E.slotSeed(dev, day.date, `legend-size:${id}`)));
-  return stirRecord(day.date, `legend:${id}`, -1, "legend", r, ctx);
+  const x = stirRecord(day.date, `legend:${id}`, -1, "legend", r, ctx);
+  if (w && Number.isFinite(w.at)) x.at = w.at;
+  if (w && Number.isFinite(w.until)) x.until = w.until;
+  return x;
 }
+
+/** 這一處此刻（絕對分鐘 T）還在不在（還沒處理、也還沒走）。傳說待到 until；有 at 的從牠來的那一刻算滿 rules.arrive.stayHours 就走；
+ *  上一版留下來的（carry）不設期限；升級前就給出來的（沒有 at）照舊只在給出來的那個時辰紀錄裡（inCur＝牠在此刻這個時辰的紀錄）。 */
+function alive(x, T, inCur) {
+  if (x.status !== "wait") return false;
+  if (x.legend && Number.isFinite(x.until)) return T < x.until;
+  if (Number.isFinite(x.at)) return T < x.at + W.arr.stay;
+  return !!x.carry || inCur;
+}
+/** 這一處還在的話，哪一刻走（絕對分鐘）；不設期限的回 null。 */
+const leaveAt = (x) => (x.legend && Number.isFinite(x.until) ? x.until : Number.isFinite(x.at) ? x.at + W.arr.stay : null);
+const absNow = (gc) => dayN(gc.date) * 1440 + gc.t;
 
 /** dayOf(日序) → 那一天的世界（world.js openNow 看天氣一變、遷徙日、沒打開的日子的傳說）；一次打開裡同一天只算一次。 */
 function dayOfFn(day) {
@@ -672,33 +701,45 @@ export async function look() {
   const o = E.openNow(W, st, day, ctx, dev, dayOfFn(day));
   if (hold) st.today.music = false;
   const rec = slotRec(day.date, o.slot, gc.t);
-  rec.next = o.next; // 下一個可能有新東西的時刻：觀測鏡、首頁小鏡過了這一刻再看一次
+  const T = day.n * 1440 + gc.t;
   const had = (key) => hadKey(day.date, key);
-  const pinned = (key) => pinRec(day.date, key); // 稀有現身推播（三、13）：推過的那一處照推的時候抽的（不管在哪個時辰給出來）
+  // 稀有現身推播（三、13）：推過的那一隻照推的時候抽的（種子與牠來的那一刻都一樣，只防預報、收藏在這之間變了）；
+  //   夜裡看到的第一隻（曲子招來的那一隻看打開那一刻）照這次抽，推播偷看不替牠定種類
+  const pinned = (key) => pinRec(day.date, key);
   for (const s of [...carry, ...o.stirs]) {
     if (had(s.key)) continue;
-    const p = pinned(s.key);
+    const p = s.music ? null : pinned(s.key);
     rec.stirs.push(p ? copy(p) : drawOne(day, ctx, s, s.kind, mu));
   }
   for (const id of o.legends) {
     if (legendToday(day.date, id)) continue;
     const p = pinned(`legend:${id}`);
-    rec.stirs.push(p ? copy(p) : drawLegend(day, ctx, id));
+    rec.stirs.push(p ? copy(p) : drawLegend(day, ctx, id, o.legendWhen[id]));
   }
   const pin = pinOf(day.date, o.slot);
-  if (pin) { // 推過的那個時辰打開：釘住的每一隻都在（預報改了、那一場還沒到就先開了也在：推了點開一定是牠、不會錯過；之後時鐘再給同一個 key 不重抽）
+  if (pin) { // 推過的那個時辰打開：推的時候有、這次卻沒給的（預報改了：天氣一變那一場沒了、傳說的窗口沒了），只要牠已經來了、還沒走就照給，推了點開才一定是牠。
+    //          時鐘的場跟預報無關（這次沒給＝還沒來、已經走了、或超過 6 場算走掉了），不補；還沒來的不提早給
+    const left = new Set(o.left || []);
     for (const x of pin.recs) {
       if (had(x.key) || (x.legend && legendToday(day.date, x.id))) continue;
+      if (!x.legend && (x.kind !== "weather" || left.has(String(x.key).replace(/\.\d+$/, "")))) continue;
+      if (!(Number.isFinite(x.at) && x.at <= T && alive(x, T, false))) continue;
       rec.stirs.push(copy(x));
       if (x.legend) { st.legend.hit[x.id] = true; st.legend.pend = (st.legend.pend || []).filter((y) => y.id !== x.id); } // 這一片算現身過了，擲中的那一筆不再給
     }
   }
   prune(day.date);
+  // 畫面上的：這個時辰的紀錄（收到、逃走的，與還在的）在前，再來是別的時辰給出來、還在的
+  const list = rec.stirs.filter((x) => shown(x) && (x.status !== "wait" || alive(x, T, true)));
+  for (const r of Object.values(S.slots)) if (r !== rec) for (const x of r.stirs) if (alive(x, T, false)) list.push(x);
+  let nx = o.next; // 下一個可能有變化的時刻：觀測鏡、首頁小鏡過了這一刻再看一次（多一處來、或哪一隻滿四小時走了）
+  for (const x of list) { const e = x.status === "wait" ? leaveAt(x) : null; if (e != null && e > T && (nx == null || e - day.n * 1440 < nx)) nx = e - day.n * 1440; }
+  rec.next = nx;
   synth(before, fx);
   save();
   const sp = slotSpan(day.date, gc.t);
   const g = 24 + Math.floor(gc.t / 60);
-  const stirs = rec.stirs.filter(shown).map(stirView);
+  const stirs = list.map(stirView);
   return {
     date: day.date, t: gc.t, slot: sp.slot, until: sp.until, cal: { date: cal.date, minutes: cal.minutes },
     wx: { cat: ctx.cat, temp: ctx.temp, code: day.hours[g] ? day.hours[g].code : null, rise: day.rise, set: day.set, moonAge: ctx.moonAge,
@@ -711,9 +752,12 @@ export async function look() {
 // ───────────── 稀有現身推播（三、13，編輯部自訂；社長 12-05 23:4x 留「稀有現身推播」） ─────────────
 // 存檔、裝置 id 都只在手機上，iPhone 也不在背景跑：所以 app 每次打開（任何一頁，app.js 呼叫 notify.js tellBailing），
 // 手機先替今天還沒打開過的時辰「偷看」推播那一刻（world.js pushTick）打開會遇到什麼——跟 look() 同一套：存檔副本、beginDay、openNow（來的時鐘
-// 走到那一刻）、drawStir、曲子保留——有稀有（抽到的種是稀有）或傳說，就把那一刻登記到後院 Worker（只送時刻，不送種名）。
-// 半小時接力到那一格才由 scripts/push.py bailing 推出去。偷看的結果照「那一隻」（key＝第幾場第幾隻）釘進存檔 S.pins：之後不管在哪個時辰把那一隻給出來，
-// 都是推的時候那一隻（預報改了、晚一點才開也一樣），推了點開不會不是稀有。同一隻只推一次：前面的時辰釘過的，後面的時辰不再算。
+// 走到那一刻）、drawStir——有稀有（抽到的種是稀有）或傳說，就把那一刻登記到後院 Worker（只送時刻，不送種名）。
+// 半小時接力到那一格才由 scripts/push.py bailing 推出去。一隻的級別與種類只看裝置＋這一場＋牠來的那一刻（world.js openNow），所以一隻只抽一次（peekOne），
+// 在哪個時辰偷看都一樣，也等於真的打開會抽到的（2026-12-15 審查：之前每個時辰各抽一次、有稀有就釘，訂了推播的手機稀有變多）。
+// 偷看的結果照「那一隻」（key＝第幾場第幾隻）釘進存檔 S.pins：之後不管在哪個時辰把那一隻給出來，都是推的時候那一隻（預報改了也一樣）；
+// 推的時候在、這次預報改了沒給的（天氣一變那一場、傳說），在推的那個時辰打開照給（look()）。牠一樣只待四小時，太晚才開就走了。
+// 同一隻只推一次：前面的時辰釘過的，後面的時辰不再算。
 // 在那個時辰自己先打開過，或釘的那幾隻都已經給出來了（早一點自己開了），下次登記就不再列（推播只給沒開的時辰）。
 // 限制：那一天一次都沒打開 app，就沒有人替那一天算，那天不會有推播。
 const pinOf = (date, slot) => (S && S.pins && S.pins.date === date && S.pins.slots && S.pins.slots[slot]) || null;
@@ -752,6 +796,7 @@ export async function pushPlan() {
   }
   const old = S.pins && S.pins.date === day.date ? S.pins.slots || {} : {};
   const slots = {}, at = [], claimed = new Set();
+  const drawn = new Map(); // 一隻只抽一次（key → 存檔紀錄｜null）：種子與 ctx 都是牠來的那一刻，在哪個時辰偷看都一樣
   for (const p of Object.values(old)) for (const x of (p && p.recs) || []) claimed.add(x.legend ? `legend:${x.id}` : x.key);
   const soon = (t) => t > gc.t + 1; // 這一格的接力還沒跑過（過了的格不再登記）
   const gone = (x) => (x.legend ? legendToday(day.date, x.id) : hadKey(day.date, x.key)); // 釘的那一隻已經給出來了
@@ -765,19 +810,16 @@ export async function pushPlan() {
     if (base.today.done[sl]) continue;
     const t = E.pushTick(W, day, dev, sl); // 這一天這個時辰固定一格（不隨現在幾點換）；已經過了就不排
     if (t == null || !soon(t)) continue;
-    const st = E.cloneState(base);
     const ctx = ctxAt(day, t, mu.comp);
-    const hold = mu.state === "wait" && !st.today.music;
-    if (hold) st.today.music = true;
-    const o = E.openNow(W, st, day, ctx, dev, dayOf);
-    if (hold) st.today.music = false;
+    const o = E.openNow(W, E.cloneState(base), day, ctx, dev, dayOf); // 推的那一刻還在的有哪幾隻（來了還不到四小時）
     const recs = [];
     for (const s of o.stirs) {
       if (claimed.has(s.key) || hadKey(day.date, s.key)) continue; // 前面的時辰已經為牠推過、或已經給出來了
-      const r = E.drawStir(W, st, ctx, E.makeRng(E.slotSeed(dev, day.date, s.seed)), s);
-      if (r && r.tier === "rare") recs.push(stirRecord(day.date, s.key, s.i, s.kind, r, ctx, mu));
+      if (!drawn.has(s.key)) drawn.set(s.key, peekOne(day, base, s, mu));
+      const x = drawn.get(s.key);
+      if (x && x.tier === "rare") recs.push(x);
     }
-    for (const id of o.legends) if (!claimed.has(`legend:${id}`) && !legendToday(day.date, id)) recs.push(drawLegend(day, ctx, id));
+    for (const id of o.legends) if (!claimed.has(`legend:${id}`) && !legendToday(day.date, id)) recs.push(drawLegend(day, ctx, id, o.legendWhen[id]));
     if (!recs.length) continue;
     for (const x of recs) claimed.add(x.legend ? `legend:${x.id}` : x.key);
     slots[sl] = { t, recs };
@@ -786,6 +828,14 @@ export async function pushPlan() {
   S.pins = { date: day.date, slots };
   save();
   return { date: day.date, at };
+}
+
+/** 推播偷看抽一隻：跟 look() 的 drawOne 同一個種子、同一個 ctx（牠來的那一刻）、同一份收藏，所以抽到的＝真的打開會抽到的。
+ *  不替曲子那一隻定種類（music 一律當 false；真的打開時夜裡看到的第一隻照那一刻抽，look() 不用這份），級別照樣一樣。 */
+function peekOne(day, st, s, mu) {
+  const ctx = moonCtx(s.ctx);
+  const r = E.drawStir(W, st, ctx, E.makeRng(E.stirSeed(dev, day, s)), { ...s, music: false });
+  return r ? stirRecord(day.date, s.key, s.i, s.kind, r, ctx, mu, s) : null;
 }
 
 /** 驗收台「琥珀馬上復原」：送在學會的每一塊現在就復原。挑法照 world.js beginDay 的琥珀那一段（pickAmber：沒收過的加權、obtain via amber）。 */
@@ -802,7 +852,9 @@ function writeGlance() {
   const sp = slotSpan(gc.date, gc.t);
   const rec = S.slots[`${gc.date}|${sp.slot}`];
   if (!rec) return; // 這個時辰還沒打開過：不知道
-  const waiting = rec.stirs.filter((x) => x.status === "wait").length;
+  const T = absNow(gc);
+  let waiting = 0; // 此刻還在的（不管哪個時辰給出來的，來了還不到四小時）
+  for (const r of Object.values(S.slots)) for (const x of r.stirs) if (alive(x, T, r === rec)) waiting++;
   const [rise, set] = riseSet(gc.date);
   lsSet(KEYS.glance, JSON.stringify({ date: gc.date, slot: sp.slot, until: sp.until, waiting, next: rec.next ?? null, rise: Math.round(rise), set: Math.round(set) }));
 }
@@ -913,13 +965,13 @@ function nextEvolver(ln) {
 }
 
 // ───────────── 遭遇 ─────────────
-function findStir(uid) {
+function findStir(uid, withRec = false) {
   if (typeof uid !== "string") return null;
   const date = uid.slice(0, 10), key = uid.slice(11);
   for (const rec of Object.values(S.slots)) {
     if (rec.date !== date) continue;
     const x = rec.stirs.find((y) => y.key === key);
-    if (x) return x;
+    if (x) return withRec ? { x, rec } : x;
   }
   return null;
 }
@@ -927,8 +979,10 @@ function findStir(uid) {
 /** 開始遭遇（見檔頭）。 */
 export function meet(uid, { nectar = 0 } = {}) {
   need();
-  const stir = findStir(uid);
+  const f = findStir(uid, true), stir = f && f.x;
   if (!stir || stir.status !== "wait") return null;
+  const gc = gameClock();
+  if (!alive(stir, absNow(gc), f.rec === S.slots[`${gc.date}|${slotSpan(gc.date, gc.t).slot}`])) return null; // 來了滿四小時，已經走了
   stir.tries = (stir.tries || 0) + 1;
   if (stir.legend && stir.tries === 1) S.lg[stir.id] = (S.lg[stir.id] || 0) + 1; // 傳說遇過幾次（同一處走開再回來不重算）
   const fx = [];

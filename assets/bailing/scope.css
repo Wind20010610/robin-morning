@@ -173,22 +173,22 @@ html.bl-sc-zoom .dock { z-index: 32; }
 .bl-sc .bl-sc-help { position: absolute; z-index: 2; pointer-events: auto; }
 .bl-sc-help svg { position: absolute; left: 8px; top: 8px; width: 34px; height: 34px; }
 
-/* 道具托盤（社長 12-15 點樣張「甲一」）：方位盤底下，不能點。油畫解碼好才 is-on 淡入（scope.js showTray）；矮手機整組等比縮（fit）。
+/* 道具托盤（社長 12-15 點樣張「甲一」）：方位盤底下，不能點。油畫解碼好才 is-on 淡入（scope.js showTray）；矮手機托盤與四樣各自等比縮、字放大（fit）。
    播放列開著（html.dock-on，spotify.js 設）淡出、關掉淡入，同宮殿房名帶（style.css .pl-name）。
-   字照樣張：米金 #f1dca6、黑色陰影、不墊底；名字 11 px、數量 13.5 px、碎片 10.5 px（比檔頭「字最小 12 px」小，照社長點的樣張） */
-.bl-sc-tray { position: absolute; z-index: 1; pointer-events: none; transform-origin: 50% 0; opacity: 0; transition: opacity .4s ease-out, visibility 0s; }
-.bl-sc-tray[hidden] { display: none; }
+   字照樣張：米金 #f1dca6、黑色陰影、不墊底；名字 11 px、數量 13.5 px、碎片 10.5 px（比檔頭「字最小 12 px」小，照社長點的樣張）；
+   舞台縮了的手機乘 --tf（fit() 設），實際不小於 10 px */
+.bl-sc-tray { --tf: 1; position: absolute; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .4s ease-out, visibility 0s; }
 .bl-sc-tray.is-on { opacity: 1; }
 html.dock-on .bl-sc-tray { opacity: 0 !important; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
-.bl-sc-tray-bed, .bl-sc-tray-it { position: absolute; }
+.bl-sc-tray-bed, .bl-sc-tray-it { position: absolute; transform-origin: 50% 0; }
 .bl-sc-tray-bed svg, .bl-sc-tray-it svg { width: 100%; height: 100%; }
 .bl-sc .bl-sc-tray-it img { object-fit: contain; }
 .bl-sc-tray-it { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .55)); }
 .bl-sc-tray-lb { position: absolute; transform: translateX(-50%); text-align: center; white-space: nowrap; color: #f1dca6; line-height: 1.25;
   text-shadow: 0 1px 1px #000, 0 0 6px rgba(0, 0, 0, .95); }
-.bl-sc-tray-nm { display: block; font-size: 11px; letter-spacing: .08em; opacity: .92; }
-.bl-sc-tray-n { display: block; font-size: 13.5px; font-weight: 700; letter-spacing: .04em; }
-.bl-sc-tray-sh { font-size: 10.5px; font-weight: 400; opacity: .9; }
+.bl-sc-tray-nm { display: block; font-size: calc(11px * var(--tf)); letter-spacing: .08em; opacity: .92; }
+.bl-sc-tray-n { display: block; font-size: calc(13.5px * var(--tf)); font-weight: 700; letter-spacing: .04em; }
+.bl-sc-tray-sh { font-size: calc(10.5px * var(--tf)); font-weight: 400; opacity: .9; }
 
 /* ——— 三、11 天象員：月色、星圖、星夜獸的星光、遷徙日、學會的信（不寫字；會動的只有 transform 與 opacity） ——— */
 /* 月色：新月再暗一層、滿月一層偏銀的月光（中心對著月亮）；只在夜裡 */

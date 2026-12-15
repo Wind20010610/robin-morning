@@ -180,8 +180,8 @@ function oneRun(r) {
     G.R.event_n += new Set(o.stirs.map((s) => s.key.replace(/\.\d+$/, ""))).size;
     const tiers = [];
     for (const s of o.stirs) {
-      const st2 = E.drawStir(W, G.S, ctx, E.makeRng(E.slotSeed(dev, day.date, s.seed)), s);
-      if (st2) { tiers.push(st2.tier); encounter(st2, ctx, fx); }
+      const st2 = E.drawStir(W, G.S, ctx, E.makeRng(E.stirSeed(dev, day, s)), s); // 照牠來的那一刻抽（s.ctx），種子跟 game.js 同一支
+      if (st2) { tiers.push(st2.tier); encounter(st2, s.ctx || ctx, fx); }
     }
     for (const id of o.legends) { tiers.push("legendary"); encounter(E.legendStir(W, id, E.makeRng(E.slotSeed(dev, day.date, `legend-size:${id}`))), ctx, fx); }
     return tiers;

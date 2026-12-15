@@ -27,7 +27,7 @@ console.log("1 同一支手機、同一刻打開一樣；不同手機不一樣")
   const roll = (dev, n, t) => {
     const d = dayOf(n), s = fresh(d), ctx = E.makeCtx(W, d, t, { musicKey: "debussy" });
     const o = E.openNow(W, s, d, ctx, dev, dayOf);
-    return JSON.stringify([o.stirs.map((x) => x.key), o.stirs.map((x) => E.drawStir(W, s, ctx, E.makeRng(E.slotSeed(dev, d.date, x.seed)), x))]);
+    return JSON.stringify([o.stirs.map((x) => x.key), o.stirs.map((x) => E.drawStir(W, s, ctx, E.makeRng(E.stirSeed(dev, d, x)), x))]);
   };
   let same = true, diff = 0;
   for (let n = 1; n <= 28; n++) for (const t of [480, 700, 1050, 1300]) {
@@ -38,7 +38,7 @@ console.log("1 同一支手機、同一刻打開一樣；不同手機不一樣")
   ok(diff > 100, `換一支手機，112 個裡有 ${diff} 個不一樣`);
 }
 
-console.log("1c 來的時鐘（2026-12-15，rules.arrive）：平均三小時一場、最多六場在等、看過從那一刻重新起算");
+console.log("1c 來的時鐘（2026-12-15，rules.arrive）：平均 meanHours 一場、一直走；只給來了還不到 stayHours 的、最多最新 cap 場");
 {
   // 第一次用：當作 firstBackMin 分鐘前開過一次
   let firstOk = true, firstN = 0;
@@ -46,10 +46,11 @@ console.log("1c 來的時鐘（2026-12-15，rules.arrive）：平均三小時一
     const d = dayOf(3), s = fresh(d), T = d.n * 1440 + 700;
     const o = E.openNow(W, s, d, E.makeCtx(W, d, 700), "dev-f" + k, dayOf);
     firstN += ents(o).length;
-    if (o.stirs.some((x) => x.at <= 700 - W.arr.back || x.at > 700) || s.arrive.last !== T || !(s.arrive.nxt > T)) firstOk = false;
+    if (o.stirs.some((x) => x.at <= 700 - Math.min(W.arr.back, W.arr.stay) || x.at > 700) || s.arrive.last !== T || !(s.arrive.nxt > T)) firstOk = false;
   }
-  ok(firstOk, "第一次打開：給的都在此刻往回 firstBackMin 分鐘之內；時鐘記到此刻、下一場在此刻之後");
-  ok(firstN / 200 > 2.5 && firstN / 200 < 4.5, `第一次打開平均 ${(firstN / 200).toFixed(2)} 場（十小時、平均三小時一場，約 3.3，含天氣一變）`);
+  ok(firstOk, "第一次打開：給的都在此刻往回 min(firstBackMin, stayHours) 之內；時鐘記到此刻、下一場在此刻之後");
+  const wantFirst = W.arr.stay / W.arr.meanMin;
+  ok(Math.abs(firstN / 200 - wantFirst) < 0.4, `第一次打開平均 ${(firstN / 200).toFixed(2)} 場（只算來了還不到四小時的：${W.arr.stay / 60}÷${W.arr.meanMin / 60}＝${wantFirst.toFixed(2)}）`);
   // 勤開（每 10 分鐘）：一天約 24/meanHours 場時鐘來的；同一刻再開沒有新的；next 在此刻之後
   let clock = 0, wx = 0, groups = 0, animals = 0, againOk = true, nextOk = true, keyOk = true;
   const s = fresh(dayOf(1)), seen = new Set(), days = 60;
@@ -66,20 +67,42 @@ console.log("1c 來的時鐘（2026-12-15，rules.arrive）：平均三小時一
   const g = animals / groups, gw = W.arr.group.reduce((a, p, i) => a + p * (i + 1), 0);
   ok(Math.abs(g - gw) < 0.05, `一場平均 ${g.toFixed(3)} 隻（設定 ${gw.toFixed(2)}）`);
   ok(againOk && nextOk && keyOk, "同一刻再開沒有新的；next 一定在此刻之後；每一場只給一次");
-  // 最多六場在等：開一次、隔三天才開 → 只給 cap 場；之後時鐘從那一刻重新起算
-  let capOk = true, restartOk = true;
+  // 隔三天才開：只給來了還不到 stayHours 的（更早的走掉了）；時鐘一直照走、場號連著往下，跟什麼時候打開無關
+  let stayOk = true, contOk = true, cNone = 0;
   for (let k = 0; k < 50; k++) {
     const dev = "dev-cap" + k, s2 = fresh(dayOf(5));
     openAtT(s2, 5, 600, dev);
     const kBefore = s2.arrive.k, T = 8 * 1440 + 600;
     const o = openAtT(s2, 8, 600, dev);
-    if (ents(o).length !== W.arr.cap || ents(o).filter((e) => e.startsWith("a")).length !== W.arr.cap) capOk = false;
-    if (s2.arrive.k !== kBefore + W.arr.cap || !(s2.arrive.nxt > T) || s2.arrive.nxt - T > 72 * 60) restartOk = false;
-    const o2 = openAtT(s2, 8, 601, dev);
-    if (o2.stirs.length && ents(o2).some((e) => e.startsWith("a") && e !== `a${kBefore + W.arr.cap}`)) restartOk = false;
+    if (o.stirs.some((x) => x.abs <= T - W.arr.stay || x.abs > T) || ents(o).length > W.arr.cap) stayOk = false;
+    const bases = ents(o).filter((e) => e.startsWith("a")).map((e) => +e.slice(1));
+    if (bases.length && bases[bases.length - 1] !== s2.arrive.k - 1) contOk = false; // 給的是最後來的那幾場
+    if (!bases.length) cNone++;
+    if (s2.arrive.k - kBefore < 20 || !(s2.arrive.nxt > T) || s2.arrive.nxt - T > 48 * 60) contOk = false; // 三天裡的場照樣走過去（平均約 43 場）
+    // 同一支手機、同一條時鐘：中間有沒有多開幾次，第幾場在哪一刻來都一樣
+    const s3 = fresh(dayOf(5));
+    openAtT(s3, 5, 600, dev);
+    for (const [n, t] of [[6, 700], [7, 1300], [7, 1600]]) openAtT(s3, n, t, dev);
+    const o3 = openAtT(s3, 8, 600, dev);
+    if (JSON.stringify(o3.stirs.map((x) => [x.key, x.abs])) !== JSON.stringify(o.stirs.map((x) => [x.key, x.abs])) || s3.arrive.k !== s2.arrive.k || s3.arrive.nxt !== s2.arrive.nxt) contOk = false;
   }
-  ok(capOk, `隔三天才開：只給 ${W.arr.cap} 場（滿了時鐘停，天氣一變也不再加）`);
-  ok(restartOk, "清空以後時鐘從打開那一刻重新起算，場號接著往下");
+  ok(stayOk, `隔三天才開：給的都是來了還不到 ${W.arr.stay / 60} 小時的，最多 ${W.arr.cap} 場`);
+  ok(contOk, `時鐘一直照走：三天裡的場號照樣往下（${cNone} 台這一刻剛好沒有），中間多開幾次，第幾場在哪一刻來都一樣`);
+  // 一次最多給最新的 cap 場（平均間隔調短，四小時裡一定超過 cap 場）
+  {
+    const D2 = JSON.parse(JSON.stringify(D)); D2.rules.arrive.meanHours = 0.25;
+    const W2 = E.prepare(D2);
+    let capOk = true, n = 0;
+    for (let k = 0; k < 30; k++) {
+      const s4 = fresh(dayOf(5)), d = dayOf(5);
+      E.openNow(W2, s4, d, E.makeCtx(W2, d, 500), "dev-c2" + k, dayOf);
+      const o = E.openNow(W2, s4, d, E.makeCtx(W2, d, 900), "dev-c2" + k, dayOf);
+      const es = ents(o), last = es.filter((e) => e.startsWith("a")).map((e) => +e.slice(1));
+      n += es.length;
+      if (es.length !== W2.arr.cap || !o.left.length || last[last.length - 1] !== s4.arrive.k - 1 || o.left.some((e) => es.includes(e))) capOk = false;
+    }
+    ok(capOk, `四小時裡來了超過 ${W2.arr.cap} 場：只給最新的 ${W2.arr.cap} 場，其餘算走掉了（left）`);
+  }
   // 時間倒回去：什麼都不給，天氣一變也不重擲
   const s3 = fresh(dayOf(2)), a1 = ents(openAtT(s3, 2, 1300, "dev-back"));
   const back = openAtT(s3, 2, 900, "dev-back"), fwd = ents(openAtT(s3, 2, 1310, "dev-back"));
@@ -91,11 +114,11 @@ console.log("1c 來的時鐘（2026-12-15，rules.arrive）：平均三小時一
     openAtT(s4, 10, 1000, dev);
     const o = openAtT(s4, 10, 1440 + 120, dev, { musicKey: "debussy" }); // 隔天 02:00，遊戲日期還是第 10 天
     if (o.slot !== "night") musicOk = false;
-    if (o.stirs.length) { mN++; if (!o.stirs[0].music || o.stirs.slice(1).some((x) => x.music)) musicOk = false; }
     const o2 = openAtT(s4, 10, 1440 + 300, dev, { musicKey: "debussy" });
-    if (o2.stirs.some((x) => x.music)) musicOk = false;
+    const all = [...o.stirs, ...o2.stirs]; // 那一晚看到的第一隻帶曲子，之後不再帶
+    if (all.length) { mN++; if (!all[0].music || all.slice(1).some((x) => x.music)) musicOk = false; }
   }
-  ok(musicOk && mN > 20, `過午夜的夜（${mN} 支手機有東西）：第一場的第一隻帶曲子，同一晚之後不再帶`);
+  ok(musicOk && mN > 20, `過午夜的夜（${mN} 支手機有東西）：那一晚看到的第一隻帶曲子，同一晚之後不再帶`);
 }
 
 console.log("1d 傳說（2026-12-15）：窗口裡每天擲一次，中了偏早來、待到那個時辰結束；連成一片的中過一次就不再擲");
@@ -156,13 +179,13 @@ console.log("1e 舊存檔（2026-12-15 前，上一版的時辰內陸續來）�
   ok(E.legacyCarry(W, fresh(d), d, E.makeCtx(W, d, 900), "dev-o").length === 0, "新版的存檔：legacyCarry 什麼都不給");
 }
 
-console.log("1b 同一隻，天氣中途變了：引擎不替畫面記，給出來那一刻就要把抽到的存起來");
+console.log("1b 同一隻，牠來的那一刻天氣不一樣（預報改了）：引擎不替畫面記，給出來那一刻就要把抽到的存起來");
 {
   const roll = (n, cat) => {
     const d = dayOf(n), s = fresh(d);
-    const ctx = { ...E.makeCtx(W, d, 1050, { musicKey: "debussy" }), cat };
+    const ctx = E.makeCtx(W, d, 1050, { musicKey: "debussy" });
     const o = E.openNow(W, s, d, ctx, "dev-a", dayOf);
-    return JSON.stringify(o.stirs.map((x) => E.drawStir(W, s, ctx, E.makeRng(E.slotSeed("dev-a", d.date, x.seed)), x)));
+    return JSON.stringify(o.stirs.map((x) => E.drawStir(W, s, ctx, E.makeRng(E.stirSeed("dev-a", d, x)), { ...x, ctx: { ...x.ctx, cat } })));
   };
   let n = 0, same = true, diff = 0;
   for (let k = 30; k <= 57; k++) {

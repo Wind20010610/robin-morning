@@ -1,7 +1,8 @@
 // 稀有現身推播（三、13，2026-12-10，編輯部自訂）：game.js pushPlan 與釘子的單元測。跑法：bun scripts/bailing/push.test.mjs（全過 exit 0）
 // 假 localStorage／fetch／window 照 game.test.mjs（天氣用固定檔 fixtures/wx_2026-12-08.json）。很多支裝置各跑一次，
 // 驗：沒玩過的不算；登記的時辰沒打開過、時刻在 07:00–23:30 的整點半點；偷看不動存檔（釘子以外）；
-// 推了之後在那個時辰打開（推的那一刻、更晚、更早、天氣改了）一定遇到推的那一隻；釘子＝不釘時在推的那一刻真的打開會抽到的。
+// 推了之後在那個時辰打開（推的那一刻、天氣改了）一定遇到推的那一隻；更晚才開：牠還沒滿四小時就在，滿了就走了；更早開：還沒來的不提早給，
+// 到了推的那一刻再開就在（2026-12-15 待四小時起）；釘子＝不釘時在推的那一刻真的打開會抽到的。
 import { readFileSync } from "node:fs";
 
 const here = decodeURIComponent(new URL(".", import.meta.url).pathname);
@@ -39,6 +40,10 @@ const raw = () => JSON.parse(LS().getItem(K.save));
 const DATE = "2026-12-08";
 const toMin = (m) => +m.slice(0, 2) * 60 + +m.slice(2);
 const sig = (x) => JSON.stringify([x.key, x.id, x.tier, x.legend, x.shiny, x.size, x.form, x.habitat, x.temper]);
+const BASE = Math.round(Date.UTC(2026, 11, 8) / 864e5) * 1440; // DATE 那天 00:00 的絕對分鐘
+let STAY = 240;
+/** 釘的那一隻在絕對分鐘 T 打開時該不該在：來了、還沒走（一般的待四小時，傳說待到 until）。 */
+const due = (w, T) => (w.legend ? w.at <= T && T < w.until : w.at <= T && T < w.at + STAY);
 
 async function device(id, ls = new FakeLS()) {
   clearOv();
@@ -56,6 +61,7 @@ at(DATE, 450);
 ok((await G.pushPlan()) === null && LS().getItem(K.save) === null, "pushPlan 回 null，也沒寫存檔");
 
 console.log("2. 很多支手機：07:30 開過觀測鏡，再登記今天其餘時辰");
+await device("push-stay"); STAY = G.world().arr.stay;
 let planned = 0, slotsPlanned = 0, legends = 0, lie = 0, mismatch = 0, laterLie = 0, earlyLie = 0, wxLie = 0, badTick = 0, touched = 0, openedListed = 0;
 const N = 400;
 for (let k = 0; k < N; k++) {
@@ -77,20 +83,25 @@ for (let k = 0; k < N; k++) {
     if (t < 420 || t > 1410 || t % 30 !== 0) badTick++;
     if (a.slot === "dawn") openedListed++;
     const want = pins.slots[a.slot].recs;
-    const hit = async (ls, minutes, wx) => {
+    const hit = async (ls, minutes, wx, then = null) => {
       await device(id, ls);
       at(DATE, minutes);
       if (wx) window.__blWx = wx;
-      const sc = await G.look();
+      let sc = await G.look();
       if (sc.slot !== a.slot) return null; // 已經不在那個時辰：不算
-      return want.every((w) => sc.stirs.some((s) => s.id === w.id && s.key === w.key));
+      if (then != null) { // 乙之二：先開的那一次還沒來的不提早給；到了推的那一刻再開
+        if (want.some((w) => !due(w, BASE + minutes) && sc.stirs.some((s) => s.key === w.key))) return false;
+        at(DATE, then); sc = await G.look();
+        minutes = then;
+      }
+      return want.every((w) => due(w, BASE + minutes) === sc.stirs.some((s) => s.id === w.id && s.key === w.key));
     };
     // 甲：推的那一刻打開
     if ((await hit(copyLS(base), t)) !== true) lie++;
-    // 乙：晚 20 分鐘才開（還在同一個時辰才算）
+    // 乙：晚 20 分鐘才開（還在同一個時辰才算）：還沒滿四小時的在、滿了的走了
     if ((await hit(copyLS(base), t + 20)) === false) laterLie++;
-    // 乙之二：推之前 20 分鐘就自己開了（同一個時辰才算）
-    if ((await hit(copyLS(base), t - 20)) === false) earlyLie++;
+    // 乙之二：推之前 20 分鐘就自己開了（同一個時辰才算）：還沒來的不提早給，推的那一刻再開就在
+    if ((await hit(copyLS(base), t - 20, null, t)) === false) earlyLie++;
     // 丙：推的那一刻、天氣整個改了（晴↔雨）
     if ((await hit(copyLS(base), t, want.some((w) => w.ctx && (w.ctx.cat === "rain" || w.ctx.cat === "storm")) ? "clear" : "rain")) !== true) wxLie++;
     // 丁：釘子＝不釘時在推的那一刻真的打開抽到的（偷看跟真的一樣）
@@ -109,8 +120,8 @@ ok(touched === 0, "偷看不動存檔（釘子以外逐字相同）");
 ok(badTick === 0, "推的時刻都在 07:00–23:30 的整點半點");
 ok(openedListed === 0, "已經打開過的時辰（晨）不登記");
 ok(lie === 0, `推的那一刻打開，一定遇到推的那一隻（${lie} 次不是）`);
-ok(laterLie === 0, `晚 20 分鐘才開也一樣（${laterLie} 次不是）`);
-ok(earlyLie === 0, `推之前 20 分鐘就自己開了也一樣（${earlyLie} 次不是）`);
+ok(laterLie === 0, `晚 20 分鐘才開：還沒滿四小時的還在、滿了的走了（${laterLie} 次不對）`);
+ok(earlyLie === 0, `推之前 20 分鐘就自己開了：還沒來的不提早給，推的那一刻再開就在（${earlyLie} 次不對）`);
 ok(wxLie === 0, `天氣改了也一樣（${wxLie} 次不是）`);
 ok(mismatch === 0, `釘子跟「不釘、推的那一刻真的打開」抽到的一模一樣（${mismatch} 處不同）`);
 
@@ -137,7 +148,7 @@ console.log("3. 自己先打開那個時辰：下次登記就不列；舊釘子�
   }
 }
 
-console.log("5. 真的路徑：昨晚玩過、今天 07:30 只開報紙就登記（還沒開觀測鏡）；之後重算（過了那一格、預報改成整天下雨）釘子不動，到時辰最後幾分鐘才開也一樣");
+console.log("5. 真的路徑：昨晚玩過、今天 07:30 只開報紙就登記（還沒開觀測鏡）；之後重算（過了那一格、預報改成整天下雨）釘子不動，到時辰最後幾分鐘才開：還沒滿四小時的還是那一隻");
 {
   const WX0 = JSON.stringify(WX);
   const rainAll = () => { WX.hourly.weather_code = WX.hourly.weather_code.map(() => 63); WX.hourly.precipitation = WX.hourly.precipitation.map(() => 3); };
@@ -176,8 +187,8 @@ console.log("5. 真的路徑：昨晚玩過、今天 07:30 只開報紙就登記
       const end = G.clock().until; // 這個時辰到幾點
       at(DATE, Math.min(end - 3, 1439));
       const sc = await G.look();
-      const want = JSON.parse(pins0)[a.slot].recs;
-      if (sc.slot === a.slot && !want.every((w) => sc.stirs.some((s) => s.id === w.id && s.key === w.key))) lost++;
+      const want = JSON.parse(pins0)[a.slot].recs, T = BASE + Math.min(end - 3, 1439);
+      if (sc.slot === a.slot && !want.every((w) => due(w, T) === sc.stirs.some((s) => s.id === w.id && s.key === w.key))) lost++;
     }
   }
   Object.assign(WX, JSON.parse(WX0));
@@ -185,7 +196,7 @@ console.log("5. 真的路徑：昨晚玩過、今天 07:30 只開報紙就登記
   ok(devs > 0 && curSlot > 0, "這條路有跑到（含當下的時辰也排）");
   ok(twoTicks === 0, `重算不換格、一個時辰只一則（${twoTicks} 次換了或多了）`);
   ok(pinMoved === 0, `過了那一格、預報改了，釘子原樣（${pinMoved} 次動了）`);
-  ok(lost === 0, `到時辰最後幾分鐘、天氣已經變了才開，還是那一隻（${lost} 次不是）`);
+  ok(lost === 0, `到時辰最後幾分鐘、天氣已經變了才開：還沒滿四小時的還是那一隻、滿了的走了（${lost} 次不對）`);
 }
 
 console.log("4. 過了 23:30 沒有可推的格");
