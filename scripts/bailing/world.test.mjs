@@ -152,12 +152,52 @@ console.log("1d 傳說（2026-12-15）：窗口裡每天擲一次，中了偏早
   const asked = new Set();
   E.beginDay(W1, s3, d1, E.makeCtx(W1, d1, 450), fixed(0.5), null);
   E.rollLegends(W1, s3, d1, "dev-L3", (n) => { asked.add(n); return dof(n); });
-  ok(s3.legend.day === 100 && asked.has(98) && asked.has(99) && !asked.has(97), "上次擲到第 97 天、第 100 天才開：補擲第 98、99 天（再加今天）");
+  ok(s3.legend.day === 100 && asked.has(97) && asked.has(98) && asked.has(99) && !asked.has(96), "上次看到第 97 天、第 100 天才開：第 97 天重看（窗口可能是之後的預報才有）、補擲第 98、99 天（再加今天）");
   // chance 照資料：用正式的 chance，很多支手機在同一天擲，中的比例接近 chance
   const o = W.byId.alraune, N = 2000;
   let hit = 0;
   for (let k = 0; k < N; k++) { const st = E.newState(0); E.rollLegends(W, st, E.dayWorld(W, { date: "2026-12-21", n: 100, rise: 400, set: 1050, nextRise: 401, hours, rainDays3: [false, false, false] }), "dev-c" + k, null); if (st.legend.pend.some((x) => x.id === "alraune")) hit++; }
   ok(Math.abs(hit / N - o.chance) < 0.04, `冬至那天 ${N} 支手機擲 alraune：${(100 * hit / N).toFixed(1)}% 中（chance ${o.chance}）`);
+}
+
+console.log("1d2 看天氣的傳說：窗口之後的預報才出現也照擲，一天只擲一次（2026-12-15 審查第 3 項）");
+{
+  // legwx 的情境：A＝07:30 的預報就有傍晚雷雨；B＝07:30 的預報沒有、18:30 的預報才有。每一支手機擲中與否、來的時刻要一樣
+  const mk = (storm) => Array.from({ length: 72 }, (_, g) => ({ code: storm && g % 24 >= 17 ? 95 : 1, temp: 28, precip: storm && g % 24 >= 17 ? 5 : 0, visibility: 20000, cape: storm ? 2000 : 0 }));
+  const day = (storm) => E.dayWorld(W, { date: "2026-07-15", n: 100, rise: 320, set: 1130, nextRise: 321, hours: mk(storm), rainDays3: [false, false, false] });
+  const fire = W.legends.find((o) => o.window === "summerStorm");
+  const dS = day(true), dC = day(false);
+  const pendOf = (s) => JSON.stringify(s.legend.pend.filter((x) => x.id === fire.id));
+  // 擲出來的那一筆：還在 pend 裡的、或這次打開已經來了（legendWhen）的
+  const rec = (s, o) => JSON.stringify([!!s.legend.hit[fire.id], s.legend.pend.find((x) => x.id === fire.id) || (o && o.legendWhen[fire.id] ? { id: fire.id, ...o.legendWhen[fire.id] } : null)]);
+  let hitA = 0, diff = 0, twice = 0, pushDiff = 0, back = 0;
+  const N = 2000;
+  for (let i = 0; i < N; i++) {
+    const dev = "lw-" + i;
+    const a = E.newState(0); E.beginDay(W, a, dS, E.makeCtx(W, dS, 450), E.makeRng(1), null); E.openNow(W, a, dS, E.makeCtx(W, dS, 450), dev, () => dS);
+    const b = E.newState(0); E.beginDay(W, b, dC, E.makeCtx(W, dC, 450), E.makeRng(1), null); E.openNow(W, b, dC, E.makeCtx(W, dC, 450), dev, () => dC);
+    if (b.legend.lastQ[fire.id] != null || b.legend.pend.some((x) => x.id === fire.id)) diff++; // 07:30 還沒有窗口：還沒擲
+    // 推播：18:30 在存檔副本上先算（看到窗口、擲一次），不動存檔；19:00 真的打開，結果一樣
+    const c = E.cloneState(b), oc = E.openNow(W, c, dS, E.makeCtx(W, dS, 1110), dev, () => dS);
+    const ob = E.openNow(W, b, dS, E.makeCtx(W, dS, 1140), dev, () => dS);
+    if (!!a.legend.hit[fire.id]) hitA++;
+    if (rec(a, null) !== rec(b, ob)) diff++;
+    if (rec(c, oc) !== rec(b, ob)) pushDiff++;
+    // 同一天再開幾次：不再擲（pend 不多一筆、擲過沒中的不會變中）
+    const before = pendOf(a) + a.legend.hit[fire.id];
+    for (const t of [1200, 1300]) E.openNow(W, a, dS, E.makeCtx(W, dS, t), dev, () => dS);
+    if (a.legend.pend.filter((x) => x.id === fire.id).length > 1 || (!a.legend.hit[fire.id] && before.endsWith("true")) || (a.legend.hit[fire.id] && before.endsWith("false"))) twice++;
+    // 時間倒回去（前一天）：不擲
+    const z = E.cloneState(a), dP = E.dayWorld(W, { date: "2026-07-14", n: 99, rise: 320, set: 1130, nextRise: 321, hours: mk(true), rainDays3: [false, false, false] });
+    const lq = z.legend.lastQ[fire.id];
+    E.rollLegends(W, z, dP, dev, () => dP);
+    if (z.legend.lastQ[fire.id] !== lq) back++;
+  }
+  ok(Math.abs(hitA / N - fire.chance) < 0.04, `${fire.id}（chance ${fire.chance}）：一早預報就有雷雨，${N} 支手機 ${(100 * hitA / N).toFixed(1)}% 擲中`);
+  ok(diff === 0, `預報到傍晚才有雷雨：07:30 那次不擲，18:30 以後窗口出現才擲；每一支手機擲中與否、來的時刻都跟一早就有雷雨一樣（${diff} 支不同）`);
+  ok(pushDiff === 0, `推播在存檔副本上先看到窗口、擲一次：跟之後真的打開擲的一樣（${pushDiff} 支不同）`);
+  ok(twice === 0, `同一天再開幾次：一隻只擲一次（${twice} 支多擲）`);
+  ok(back === 0, `時間倒回去：不擲（${back} 支擲了）`);
 }
 
 console.log("1e 舊存檔（2026-12-15 前，上一版的時辰內陸續來）：留下來的照舊給完，之後只走新的時鐘");

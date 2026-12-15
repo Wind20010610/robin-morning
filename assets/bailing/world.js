@@ -407,7 +407,7 @@ export function newState(startN = 0) {
     eggs: [],       // 每顆蛋經歷了幾次遭遇
     amber: [],      // 琥珀復原的日序
     letter: { key: null, prog: 0, done: false },
-    legend: { hit: {}, lastQ: {}, day: null, pend: [] }, // 這一片中過沒（oncePerRun，擲中就算）、最後一天符合的日序、擲到哪一天了、
+    legend: { hit: {}, lastQ: {}, day: null, pend: [] }, // 這一片中過沒（oncePerRun，擲中就算）、最後一天符合的日序（＝那一天這隻擲過了）、看到哪一天了、
                     //   擲中了還沒見到的 [{ id, at, until }]（絕對分鐘＝日序×1440＋分鐘；到了、還沒過 until 打開就遇見）
     arrive: null,   // 來的時鐘（2026-12-15，openNow）：{ last: 上次打開的絕對分鐘, nxt: 下一場來的絕對分鐘（待四小時起不再停；W2b 存檔的 null＝停著，從 last 接著走）, k: 下一場是第幾場 }；
                     //   null＝還沒用過，第一次打開當作 rules.arrive.firstBackMin 分鐘前開過一次
@@ -595,15 +595,18 @@ function groupSize(W, deviceId, key) {
   return n;
 }
 
-/** 傳說擲骰（就地改 state.legend）：從上次擲到的隔天起到 d 這一天，窗口有開的日子每隻各擲一次 chance（種子：裝置＋那天日期＋`legend:${id}`）。
+/** 傳說擲骰（就地改 state.legend）：從上次看到的那一天起到 d 這一天，窗口有開的日子每隻各擲一次 chance（種子：裝置＋那天日期＋`legend:${id}`）。
+ *  每一隻記「那一天擲過沒」（lastQ[id]＝那一天的日序）：等牠的窗口在那一天第一次出現（看天氣的＝那一刻的預報有那種天氣）才擲，一天只擲一次；
+ *  今天、上次看到的那一天每次打開都重看（2026-12-15 審查第 3 項：原本一天第一次打開就把每一隻都擲完，那時預報沒有雷雨、之後才有的，那天就不擲）。
+ *  什麼時候打開、推播有沒有先算，擲的種子都一樣，所以同一天結果一樣（窗口的時辰跟著預報變的，挑的時辰可能不同，推播靠釘子）。
  *  連成一片的窗口中過一次就不再擲（擲中就算，沒看到也算）；隔了 runBreakDays 整天沒有符合的才算下一片。
- *  中了：那天窗口的時辰裡挑一個，在時辰起點＋u^legendSkew×(min(時辰終點, legendUntil)−起點) 來（偏早），待到那個時辰結束（state.legend.pend）。
+ *  中了：那天窗口的時辰裡挑一個（不看此刻過了沒），在時辰起點＋u^legendSkew×(min(時辰終點, legendUntil)−起點) 來（偏早），待到那個時辰結束（state.legend.pend）。
  *  第一次（新玩家、2026-12-15 前的存檔）從 d 這一天起；好幾天沒開，最多往回補 DEFAULTS.legendCatchUpDays 天（dayOf 給那幾天的世界）。 */
 export function rollLegends(W, state, d, deviceId, dayOf) {
   const L = state.legend;
   L.hit ||= {}; L.lastQ ||= {};
   if (!Array.isArray(L.pend)) L.pend = [];
-  const i0 = L.day == null ? d.n : Math.max(L.day + 1, d.n - DEFAULTS.legendCatchUpDays);
+  const i0 = L.day == null ? d.n : L.day > d.n ? d.n + 1 : Math.max(L.day, d.n - DEFAULTS.legendCatchUpDays); // 上次看到的那一天也重看（窗口可能是之後的預報才有）；時間倒回去不擲
   for (let i = i0; i <= d.n; i++) {
     const di = i === d.n ? d : dayOf ? dayOf(i) : null;
     if (!di) continue;
@@ -611,6 +614,7 @@ export function rollLegends(W, state, d, deviceId, dayOf) {
       const sl = di.legendSlots[o.id] || [];
       if (!sl.length) continue;
       const lq = L.lastQ[o.id];
+      if (lq != null && lq >= i) continue; // 這一天這隻擲過了（或還沒中、或中過了這一片不再擲）
       if (lq == null || i - lq >= 1 + W.runBreak) L.hit[o.id] = false;
       L.lastQ[o.id] = i;
       if (W.oncePerRun && L.hit[o.id]) continue;

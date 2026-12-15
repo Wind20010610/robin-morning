@@ -1306,7 +1306,7 @@ export function legends() {
 // G.legendWeek(n = 7)   從今天（遊戲日期：過午夜還算前一天的夜）起 n 天裡，傳說還有機會出沒的時候。
 //   回 [{ id, window, line: 出沒那一句（不寫名字）, tag: 短稱, days: [{ date, slots }] }]：同一隻連著的日子併成一段，照第一個時候排；沒有就 []。
 //   日期、月相的窗口照算；看天氣的（寒流、雷雨…）照預報算——預報只有今天起三天，沒有預報的時數 dayInputOf 補成 20°C、陰，所以那幾天不會列。
-//   不列：今天已經過去的時辰；今天已經擲過、沒中的（2026-12-15 起每天擲一次，今天第一次 look() 時擲：沒中，今天就不會來了；
+//   不列：今天已經過去的時辰；今天已經擲過、沒中的（2026-12-15 起每天擲一次，那一隻的窗口今天第一次出現時的 look() 擲：沒中，今天就不會來了；
 //   中了還沒來的照列，此刻起的時辰都有機會）；這一片已經現身過的（oncePerRun：連成一片的窗口中過一次，這一片剩下的日子不再擲；隔了 runBreakDays 整天才算下一片）。
 //   列出來的是「有機會」不是「一定」：每一天另外照各隻的 chance 擲（world.js rollLegends）。
 //   圖鑑的傳說星曆用 legends() 的 run（同一套規矩，legendDays），所以便條上有的，星曆也蓋「這週」。
@@ -1351,12 +1351,13 @@ export function legendWhen(days, today = null) {
 }
 // 一隻傳說從今天起還有機會出沒的日子（便條 legendWeek 與傳說星曆 legends().run 共用這一套規矩，見上面「不列」）。
 // cx＝legendCx()；slotsAt(k)＝第 k 天（0＝今天）這隻的 { date, slots }；看到第 maxK 天為止；firstRun＝只要最近的一片（連著的日子）就停。
-// 2026-12-15 起傳說每天擲一次（world.js rollLegends，今天第一次打開觀測鏡或首頁小鏡時擲）：擲中的在 state.legend.pend 等著來（還沒來不算現身過）。
-//   rolled＝今天擲過了沒；waiting＝擲中、還沒來或還在的那幾隻（照 id）。
+// 2026-12-15 起傳說每天擲一次（world.js rollLegends，那一隻的窗口今天第一次出現時打開觀測鏡或首頁小鏡擲）：擲中的在 state.legend.pend 等著來（還沒來不算現身過）。
+//   rolled＝今天已經擲過的那幾隻（lastQ[id]＝今天；照 id）；waiting＝擲中、還沒來或還在的那幾隻（照 id）。
 function legendCx() {
   const { gc, day } = nowMoment(), st = S.state, slotNow = slotSpan(gc.date, gc.t).slot, n = dayN(gc.date), T = n * 1440 + gc.t;
   const waiting = new Set((st.legend.pend || []).filter((x) => x.until > T).map((x) => x.id));
-  return { gc, day, slotNow, at: E.SLOTS.indexOf(slotNow), rolled: st.legend.day != null && st.legend.day >= n, waiting };
+  const rolled = new Set(W.legends.filter((o) => st.legend.lastQ[o.id] != null && st.legend.lastQ[o.id] >= n).map((o) => o.id));
+  return { gc, day, slotNow, at: E.SLOTS.indexOf(slotNow), rolled, waiting };
 }
 /** 這一片已經現身過（擲中而且已經來過、或來了又走了）：oncePerRun，這一片剩下的日子不再擲。擲中、還沒來的不算。 */
 const legendSpent = (id, cx) => !!(W.oncePerRun && S.state.legend.hit[id] && !cx.waiting.has(id));
@@ -1372,7 +1373,7 @@ function legendDays(o, cx, slotsAt, maxK, firstRun) {
     lastN = dn;
     if (spent && same) continue;
     spent = false;
-    if (k === 0) sl = cx.rolled && !cx.waiting.has(o.id) ? [] : sl.filter((x) => E.SLOTS.indexOf(x) >= cx.at); // 今天擲過沒中＝今天不會來了；擲中還沒來、還沒擲＝此刻起的時辰都有機會
+    if (k === 0) sl = cx.rolled.has(o.id) && !cx.waiting.has(o.id) ? [] : sl.filter((x) => E.SLOTS.indexOf(x) >= cx.at); // 今天擲過沒中＝今天不會來了；擲中還沒來、還沒擲＝此刻起的時辰都有機會
     if (!sl.length) continue;
     if (firstRun && prev != null && dn - prev > 1) break;
     out.push({ date, dn, slots: [...sl] });
@@ -1404,7 +1405,7 @@ export function legendWeek(n = 7) {
 const runCache = new Map();
 function legendRun(o, cx, kind, near) {
   const st = S.state;
-  const ck = [o.id, cx.gc.date, Math.floor(cx.gc.t / 60), cx.slotNow, !!st.legend.hit[o.id], st.legend.lastQ[o.id], cx.rolled, cx.waiting.has(o.id)].join("|");
+  const ck = [o.id, cx.gc.date, Math.floor(cx.gc.t / 60), cx.slotNow, !!st.legend.hit[o.id], st.legend.lastQ[o.id], cx.rolled.has(o.id), cx.waiting.has(o.id)].join("|");
   if (runCache.has(ck)) return copy(runCache.get(ck));
   const slotsAt = (k) => {
     if (k < 7) { const d = near(k); return { date: d.date, slots: d.legendSlots[o.id] }; }
