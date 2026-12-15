@@ -1,0 +1,427 @@
+{
+  "column": "civilization",
+  "date": "2026-12-16",
+  "title": "晚餐桌上刪掉一半，這封電報換來一場戰爭",
+  "dek": "國王在電報最後說：要不要公開，你決定。俾斯麥決定公開，只是先刪掉一半。刪掉的那一半，到底是什麼？",
+  "brief": "1870 年 7 月 13 日晚上，普魯士首相俾斯麥在晚餐桌上把國王那邊發來的一封電報刪掉一半，當晚登報、發給各國。電報裡的事他幾乎沒動，動的是口氣：一場還在談的交涉，讀起來像普魯士國王把法國大使拒於門外。六天後法國宣戰，最後皇帝被俘、割地賠款，德意志帝國在凡爾賽宮成立。",
+  "form": "compare",
+  "voice": "lecturer",
+  "topic_key": "civilization:prussia-bismarck-ems-dispatch-1870",
+  "updated_at": "2026-12-16T02:12:04+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "kind": "portrait",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Bismarck_Rusz.jpg/1280px-Bismarck_Rusz.jpg",
+    "width": 1280,
+    "height": 1309,
+    "alt": "黑白木口版畫的胸像。一名頭頂稀疏、兩側留著灰髮的中年男子，濃密的八字鬍垂過嘴角，眼袋明顯，目光看向畫面右前方；他穿深色外套、白色高領，脖子上繫著寬大的深色領巾。肖像左右兩側隱約透出報紙的文字欄，左下角刻著簽名 RUSZ。",
+    "caption": "**俾斯麥**，匈牙利畫報《星期日報》（Vasárnapi Ujság）1870 年 7 月 24 日刊出的肖像。這時他 55 歲，是普魯士首相兼北德意志邦聯總理；五天前，法國剛向普魯士宣戰。魯斯・卡羅伊（Károly Rusz）刻版。",
+    "credit": "魯斯・卡羅伊（Károly Rusz）刻版；《星期日報》（Vasárnapi Ujság），1870 年 7 月 24 日",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bismarck_Rusz.jpg",
+    "made": "1870"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1870 年 7 月 13 日晚上，普魯士首相**俾斯麥**在柏林和參謀總長、陸軍大臣一起吃晚飯。飯桌上有一封很長的電報，他當著兩人的面拿起筆，把它刪掉一半。刪完的版本，9 點左右登上柏林報紙的號外。當時的報導說，10 點王宮前的廣場已經擠滿了人，喊著「到萊茵河去！」六天後，法國向普魯士宣戰。"
+    },
+    {
+      "type": "p",
+      "text": "俾斯麥就是課本上的「鐵血宰相」，這年 55 歲，1862 年起當普魯士首相。那時德意志還沒統一：普魯士只帶著北半邊的邦國組成「北德意志邦聯」，南邊巴伐利亞等四個邦還沒加入。"
+    },
+    {
+      "type": "p",
+      "text": "電報是從溫泉小鎮**埃姆斯**發來的，普魯士國王正在那裡度假。兩國吵的是西班牙空著的王位：國王家族有位王子要去坐，法國怕西南邊也被普魯士的親戚包圍，大力抗議，王子前一天剛放棄。那天早上，法國大使在散步道上還要國王保證：永遠不准這家族的人再去當西班牙國王。國王拒絕了，下午也不再見他。國王身邊的文官把經過打成電報，最後一句說：要不要告訴普魯士駐外使節和報紙，請首相判斷。俾斯麥決定公開，但先刪掉一半。後來法國皇帝被俘、割地賠款，德意志帝國在凡爾賽宮成立。問題就在這裡：**一封電報幾乎沒加什麼，只是刪掉一半，怎麼就讓兩個國家打起來？**"
+    },
+    {
+      "type": "facts",
+      "title": "主角：奧托・馮・俾斯麥",
+      "items": [
+        [
+          "全名",
+          "奧托・馮・俾斯麥（Otto von Bismarck）"
+        ],
+        [
+          "生卒",
+          "1815 年 4 月 1 日 – 1898 年 7 月 30 日"
+        ],
+        [
+          "1870 年的職位",
+          "普魯士首相兼外交大臣（1862 年起）、北德意志邦聯總理（1867 年起）"
+        ],
+        [
+          "這篇的時刻",
+          "1870 年 7 月 13 日晚上，在柏林刪改一封從埃姆斯發來的電報"
+        ],
+        [
+          "後來",
+          "1871 年 3 月 21 日成為德意志帝國第一任宰相；1890 年 3 月 20 日被威廉二世解職"
+        ]
+      ]
+    },
+    {
+      "type": "facts",
+      "title": "同一天的其他人",
+      "items": [
+        [
+          "威廉一世",
+          "普魯士國王，那幾天在溫泉小鎮埃姆斯度假"
+        ],
+        [
+          "貝內代蒂",
+          "法國駐柏林大使（1864–1870 年在任），奉命到埃姆斯找國王"
+        ],
+        [
+          "阿貝肯",
+          "隨國王在埃姆斯的外交部機要文官，替國王擬電報給俾斯麥"
+        ],
+        [
+          "毛奇",
+          "普魯士參謀總長，當晚應俾斯麥之邀一起吃晚飯"
+        ],
+        [
+          "羅恩",
+          "普魯士陸軍大臣，當晚也在座"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "散步道上的那一幕"
+    },
+    {
+      "type": "p",
+      "text": "13 號早上，照國王當天自己的記述，是他在散步道上走向大使，說這件事就此結束。可是大使要的是「永遠」的保證。國王說這種承諾不能永遠許下；大使再問，他退後幾步，說已經講清楚了，「舉了舉帽子，走了」。"
+    },
+    {
+      "type": "p",
+      "text": "下午，國王收到王子父親確認放棄的信，就不再見大使，改派身邊的副官去傳話：消息確認了，國王認為這件事已經了結。副官前後傳了三次話，他的報告最後寫：大使表示對國王的聲明「感到滿意」。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "photo",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/25/Gedenkstein_Emser_Depesche.jpg",
+      "width": 1240,
+      "height": 2529,
+      "alt": "一塊粗糙的深灰色立石，立在鋪白色碎石的花圃裡，正面嵌著一塊方形銘牌，刻著「13. JULI 1870 / 9 UHR 10 MIN / MORGENS」。石頭後面是一棵樹的樹幹和一塊立牌，立牌上分德文、英文、法文三段說明，標題是 Emser Depesche。背景有欄杆、路燈和行人。",
+      "caption": "德國埃姆斯溫泉公園裡的紀念石，標出國王與貝內代蒂談話的地點，刻著「1870 年 7 月 13 日上午 9 點 10 分」。歷史學家洛德依當時的文件估計，談話比較可能在 9 點半左右。2006 年攝。",
+      "credit": "Holger Weinandt 攝",
+      "license": "CC BY-SA 3.0 de",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gedenkstein_Emser_Depesche.jpg",
+      "made": "2006"
+    },
+    {
+      "type": "h",
+      "text": "刪掉的那一半"
+    },
+    {
+      "type": "p",
+      "text": "原電報前半引國王的便條，後半是文官轉述，裡面有國王說的「最後口氣有點嚴肅」，有副官其實是去轉告確認，還有最後把公開與否交給俾斯麥的那一句。俾斯麥只留兩件事：大使要永遠的保證；國王拒絕再見他，派副官說沒有別的話要說。他也添了幾個字：開頭補一句西班牙已正式通知法國，大使「還」提出要求，副官成了「值班副官」。"
+    },
+    {
+      "type": "table",
+      "title": "同一封電報，兩個版本",
+      "head": [
+        "對照點",
+        "阿貝肯的原電報",
+        "俾斯麥改過的新聞稿"
+      ],
+      "rows": [
+        [
+          "誰寫的",
+          "阿貝肯在埃姆斯，奉國王之命擬稿",
+          "俾斯麥在柏林的晚餐桌上刪改，毛奇、羅恩在旁"
+        ],
+        [
+          "什麼時候發出",
+          "7 月 13 日下午 3:50 從埃姆斯發出，6:09 到柏林",
+          "當晚約 9 點登上柏林《北德總匯報》號外；11 點過後電發各地使節"
+        ],
+        [
+          "長度（德文）",
+          "約 205 個詞",
+          "約 102 個詞"
+        ],
+        [
+          "怎麼開頭",
+          "國王的話：「貝內代蒂伯爵在散步道上攔住我」",
+          "西班牙政府已正式通知法國王子放棄之後，法國大使「還」提出要求"
+        ],
+        [
+          "國王怎麼回絕",
+          "國王自述最後「口氣有點嚴肅」：這種承諾不能、也不該「永遠」許下",
+          "不提國王說了什麼，只寫他拒絕再接見大使"
+        ],
+        [
+          "副官帶去的話",
+          "國王已收到親王的確認，和大使早先從巴黎得到的消息一樣；此外沒有別的話要說",
+          "國王沒有別的話要對大使說"
+        ],
+        [
+          "最後一句",
+          "要不要告訴普魯士駐外使節和報紙，國王交給俾斯麥決定",
+          "刪掉"
+        ],
+        [
+          "誰讀到",
+          "收件人只有俾斯麥",
+          "德國報紙讀者；德意志各邦政府；倫敦、聖彼得堡、維也納等九個首都的普魯士使節，多半註明要「立即」轉告駐在國政府"
+        ],
+        [
+          "聽起來像什麼",
+          "俾斯麥自己說：一場還沒談完、要回柏林接著談的談判片段",
+          "俾斯麥說：已經定案；毛奇說：回應挑戰的號角"
+        ]
+      ],
+      "caption": "依 GHDI 刊出的兩個版本德文原文（俾斯麥全集 Friedrichsruh 版第 6b 卷）、俾斯麥《思考與回憶》第二卷與 Lord（1924）整理；詞數為本文依德文本自算，不含抬頭與署名。"
+    },
+    {
+      "type": "p",
+      "text": "俾斯麥晚年在回憶錄裡說，那天兩位客人本來很沮喪。他把新版本唸給他們聽，參謀總長毛奇說："
+    },
+    {
+      "type": "quote",
+      "text": "這樣聽起來就不一樣了。剛才聽著像要求談判的鼓號，現在像回應挑戰的號角。",
+      "original": "So hat das einen andern Klang, vorher klang es wie Chamade, jetzt wie eine Fanfare in Antwort auf eine Herausforderung.",
+      "cite": "毛奇聽完俾斯麥唸出刪改版後的話，據俾斯麥《思考與回憶》第二卷（1898）頁 87–92；Chamade 是軍中表示要求談判或投降的鼓號；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "俾斯麥後來解釋，他沒換更兇的字眼，換的是讀起來的樣子：原版像還要回柏林接著談，刪過的像事情已經定案。要是不只給報紙，也發給所有使館，那麼："
+    },
+    {
+      "type": "quote",
+      "text": "……午夜以前巴黎就會知道，而且不只因為內容，也因為散發的方式，它在那裡的效果會像紅布對高盧公牛。",
+      "original": "…so wird er vor Mitternacht in Paris bekannt sein und dort nicht nur wegen des Inhaltes, sondern auch wegen der Art der Verbreitung den Eindruck des rothen Tuches auf den gallischen Stier machen.",
+      "cite": "俾斯麥在晚餐桌上對毛奇、羅恩的解釋，據他自己的《思考與回憶》第二卷（1898）頁 87–92；高盧指法國；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "他說不想不戰而敗，就非打不可，重要的是讓普魯士當**被攻擊的那一方**。照他的說法，兩位將軍聽完，突然又吃得下了。"
+    },
+    {
+      "type": "h",
+      "text": "一個晚上傳遍歐洲"
+    },
+    {
+      "type": "p",
+      "text": "當晚 11 點過後，改過的版本電發德意志各邦，以及倫敦、維也納等九個首都的普魯士使節。國王本人看來是隔天早上看報，才第一次讀到。巴黎 14 號收到消息，部長們一開始就把它看成蓄意侮辱；當天晚上又聽說，普魯士使節正把電報正式轉告各國政府。深夜 11 點半左右，內閣幾乎已經決定開戰。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/21/Depesche.jpg",
+      "width": 860,
+      "height": 1156,
+      "alt": "一頁德文手寫電報稿。左上角寫著「Berlin, 13 Juli 1870」，右上角有編號「A. 2301」、拉丁文「Cito」（急件）和數字 212。左欄是編了 1 到 7 號的收件人與城市名，第 8 行被劃掉；右欄是一長段直排而下的德文草書正文。左下角有幾行劃改過的註記和「No. 1216」。",
+      "caption": "俾斯麥改過的版本，1870 年 7 月 13 日當晚從柏林發給德意志各邦的普魯士使節。左欄是七個收件處，依本文判讀為駐德勒斯登、慕尼黑、斯圖加特、卡爾斯魯厄、達姆施塔特、漢堡、威瑪；左下角記著晚上 11 點 15 分送電報局。右欄正文就是俾斯麥改過的那段新聞稿。",
+      "credit": "北德意志邦聯外交部電報稿，柏林；影像取自 Wikimedia Commons（未註明原件收藏處）",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Depesche.jpg",
+      "made": "1870"
+    },
+    {
+      "type": "p",
+      "text": "7 月 19 日，法國遞交宣戰書，理由之一就是拒見大使的事被「通知各國政府」。俾斯麥發通函說，這種通知從來沒發生過。可是 13 號深夜那一批電報，發的就是這件事，而且多半註明要「立即」轉告當地政府。"
+    },
+    {
+      "type": "h",
+      "text": "誰付了代價"
+    },
+    {
+      "type": "p",
+      "text": "俾斯麥要的，是讓普魯士看起來像被侵略的一方，好讓其他大國別插手。這一步他做到了：歐洲輿論把破壞和平的帳算在法國皇帝拿破崙三世頭上。9 月在色當，拿破崙三世被俘，兩天後法國推翻帝制。隔年 5 月的和約，法國割讓**阿爾薩斯和一部分洛林**，賠款五十億法郎。從那時起到一戰，把這兩塊地拿回來，一直是法國外交的核心目標之一。"
+    },
+    {
+      "type": "timeline",
+      "title": "從散步道到鏡廳",
+      "items": [
+        {
+          "when": "1870.7.2",
+          "label": "霍亨索倫家族的王子參選西班牙王位",
+          "note": "消息公開，法國強烈抗議"
+        },
+        {
+          "when": "1870.7.12",
+          "label": "利奧波德王子放棄候選",
+          "note": "由父親卡爾・安東代為宣布"
+        },
+        {
+          "when": "7.13 上午",
+          "label": "埃姆斯散步道上的談話",
+          "note": "貝內代蒂要求「永遠」的保證，國王拒絕"
+        },
+        {
+          "when": "7.13 下午",
+          "label": "國王改派副官傳話，不再接見",
+          "note": "副官三次往返；最後一次後，大使表示對國王的聲明滿意"
+        },
+        {
+          "when": "7.13 15:50",
+          "label": "阿貝肯的電報從埃姆斯發出",
+          "note": "6:09 到柏林，解碼後送到俾斯麥的晚餐桌"
+        },
+        {
+          "when": "7.13 21:00",
+          "label": "柏林號外刊出俾斯麥的版本",
+          "note": "約 9 點；11 點過後電發各邦與九個首都"
+        },
+        {
+          "when": "1870.7.14",
+          "label": "巴黎讀到電報",
+          "note": "當晚約 11 點半，法國內閣幾乎決定開戰"
+        },
+        {
+          "when": "1870.7.15",
+          "label": "法國立法院通過動員經費",
+          "note": "五千萬法郎，只有 10 票反對"
+        },
+        {
+          "when": "1870.7.19",
+          "label": "法國遞交宣戰書",
+          "note": "理由之一：拒見大使的事被「通知各國政府」"
+        },
+        {
+          "when": "1870.9.2",
+          "label": "色當之役，拿破崙三世被俘",
+          "note": "兩天後法國推翻帝制"
+        },
+        {
+          "when": "1871.1.18",
+          "label": "凡爾賽宮鏡廳宣布德意志皇帝",
+          "note": "威廉一世稱帝，德意志帝國成立"
+        },
+        {
+          "when": "1871.5.10",
+          "label": "法蘭克福和約",
+          "note": "法國割讓阿爾薩斯與部分洛林，賠款五十億法郎"
+        },
+        {
+          "when": "1898.11",
+          "label": "俾斯麥回憶錄出版",
+          "note": "他死後三個多月出版，書裡詳寫 7 月 13 日那一晚"
+        }
+      ],
+      "caption": "依 Lord（1924）、美國國務院《對外關係文件》1870 年卷、GHDI 與德國歷史博物館 LeMO 整理。"
+    },
+    {
+      "type": "h",
+      "text": "哪些可信，哪些要打折扣"
+    },
+    {
+      "type": "p",
+      "text": "這故事最生動的部分，沮喪、號角、紅布，全出自俾斯麥自己事後的講述，最完整的在他死後出版的回憶錄裡，要打個折扣看。歷史學家洛德翻過德國檔案，認為那頓飯的氣氛很可能非常不同：俾斯麥在餐桌上就擬電報給國王，要向法國提出質問，原本寫「最後通牒」又劃掉。洛德推論，就算法國沒來要保證，仗大概還是會打，只是侵略的一方會換成普魯士。不過他也說，俾斯麥把刪電報這段講了快三十年都一致，大體可信。"
+    },
+    {
+      "type": "p",
+      "text": "俾斯麥一直說他只刪，沒加也沒改。洛德同意他幾乎沒改字，但「還」和「值班」這幾個字確實是新添的。洛德的評語是：國王對大使的客氣刪得一點不剩，整封電報縮成一句驚人的話：「普魯士國王拒絕接見法國大使」。至於責任，法國當年的總理說戰爭真正的作者是俾斯麥，洛德則認為法國自己也有錯。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Original and Edited Versions of the Ems Dispatch (July 13, 1870)",
+      "publisher": "German History in Documents and Images（GHDI），German Historical Institute Washington",
+      "date": "未註明",
+      "url": "https://germanhistorydocs.org/en/forging-an-empire-bismarckian-germany-1866-1890/ghdi:document-1819",
+      "note": "兩個版本英譯全文（Louis L. Snyder 編 Documents of German History，1958，頁 215–16）與編者摘要、註；摘要說利奧波德 7 月 2 日撤回、註說阿貝肯是駐巴黎使館人員，與其他來源不合，未採用；2026-12-15 查閱"
+    },
+    {
+      "title": "Die ursprüngliche und bearbeitete Fassung der Emser Depesche (13. Juli 1870)",
+      "publisher": "German History in Documents and Images（GHDI），German Historical Institute Washington",
+      "date": "未註明",
+      "url": "https://germanhistorydocs.org/de/reichsgruendung-bismarcks-deutschland-1866-1890/die-urspruengliche-und-bearbeitete-fassung-der-emser-depesche-13-juli-1870",
+      "note": "兩個版本德文原文（Bismarck, Die gesammelten Werke, Friedrichsruh 版第 6b 卷 1612 號，頁 369、371）；表格的逐句對照與詞數依此本"
+    },
+    {
+      "title": "Bismarck Remembers the Evening the Ems Dispatch was Edited (July 13, 1870)",
+      "publisher": "German History in Documents and Images（GHDI），German Historical Institute Washington",
+      "date": "未註明",
+      "url": "https://germanhistorydocs.org/en/forging-an-empire-bismarckian-germany-1866-1890/ghdi:document-1818",
+      "note": "俾斯麥回憶錄該段英譯（Theodore S. Hamerow 編 The Age of Bismarck，1973，頁 93–95）；註 1 記電報下午 3:50 在埃姆斯交發、6:09 到柏林；編者提醒回憶錄要打折扣看"
+    },
+    {
+      "title": "Bismarcks Erinnerungen an die Ereignisse des Abends, an dem die Emser Depesche redigiert wurde (13. Juli 1870)",
+      "publisher": "German History in Documents and Images（GHDI），German Historical Institute Washington",
+      "date": "未註明",
+      "url": "https://germanhistorydocs.org/de/reichsgruendung-bismarcks-deutschland-1866-1890/bismarcks-erinnerungen-an-die-ereignisse-des-abend-an-dem-die-emser-depesche-redigiert-wurde-13-juli-1870",
+      "note": "德文原文（Bismarck, Gedanken und Erinnerungen, Cotta 1898，卷二頁 87–92）；毛奇的 Chamade／Fanfare、俾斯麥的紅布與高盧公牛、羅恩與毛奇的話皆依此本自譯"
+    },
+    {
+      "title": "Ems Dispatch, Bismarck's Edited Version (Page 1) (July 13, 1870)",
+      "publisher": "German History in Documents and Images（GHDI），German Historical Institute Washington",
+      "date": "未註明",
+      "url": "https://germanhistorydocs.org/en/forging-an-empire-bismarckian-germany-1866-1890/ghdi:image-1392",
+      "note": "只讀影像說明：刪改版是發給其他各邦普魯士使節、也給大眾看的版本，原件在德國外交部政治檔案館；影像屬 bpk，本文未使用"
+    },
+    {
+      "title": "Baron Gerolt to Mr. Fish, August 11, 1870（Document 175，附普魯士官方〈埃姆斯經過〉、國王副官報告、俾斯麥 7 月 19 日通函、法國宣戰書）",
+      "publisher": "U.S. Department of State, Office of the Historian, Papers Relating to the Foreign Relations of the United States, 1870",
+      "date": "1870",
+      "url": "https://history.state.gov/historicaldocuments/frus1870/d175",
+      "note": "副官報告（下午約 2 點與 5 點半傳話、大使表示滿意）、國王 14 日在火車站與大使道別、宣戰書「notification made to the cabinets」、俾斯麥反駁「never taken place」"
+    },
+    {
+      "title": "The Origins of the War of 1870: New Documents from the German Archives",
+      "publisher": "Robert Howard Lord，Harvard University Press（archive.org 全文）",
+      "date": "1924",
+      "url": "https://archive.org/details/originsofwarof1800lord",
+      "note": "讀了第一章（頁 3–6，責任問題、卡普里維 1892 年公開兩版本）、第六章（頁 82–106，13 日埃姆斯與柏林的經過、對刪改的評語、號外與電發各國）、第七章（頁 107–115，國王讀報、巴黎 14–15 日的決定）"
+    },
+    {
+      "title": "Die \"Emser Depesche\"",
+      "publisher": "Deutsches Historisches Museum，LeMO（Burkhard Asmuss、Arnulf Scriba）",
+      "date": "2015-10-19",
+      "url": "https://www.dhm.de/lemo/kapitel/kaiserreich/aussenpolitik/emser",
+      "note": "7 月 2 日公開候選、7 月 12 日撤回、7 月 19 日宣戰、俾斯麥把普魯士塑造成受害者的算盤成功"
+    },
+    {
+      "title": "Otto von Bismarck 1815–1898",
+      "publisher": "Deutsches Historisches Museum，LeMO（Dorlis Blume）",
+      "date": "2014-09-14",
+      "url": "https://www.dhm.de/lemo/biografie/otto-von-bismarck",
+      "note": "生卒、1862 年任首相兼外交大臣與「鐵和血」演說、1867 年任北德意志邦聯總理、1871 年任帝國宰相、1890 年解職、1898 年回憶錄出版"
+    },
+    {
+      "title": "Der Deutsch-Französische Krieg 1870/71",
+      "publisher": "Deutsches Historisches Museum，LeMO（Steffen Hennicke）",
+      "date": "2014-09-14",
+      "url": "https://www.dhm.de/lemo/kapitel/kaiserreich/reich/krieg1870",
+      "note": "兩軍兵力、色當與拿破崙三世被俘、9 月 4 日推翻帝制、巴黎被圍與投降、法蘭克福和約"
+    },
+    {
+      "title": "Die Reichsgründung 1871",
+      "publisher": "Deutsches Historisches Museum，LeMO（Arnulf Scriba）",
+      "date": "2014-08-25",
+      "url": "https://www.dhm.de/lemo/kapitel/kaiserreich/reich/reichsgruendung",
+      "note": "北德意志邦聯、南德各邦加入、1871 年 1 月 18 日凡爾賽宮鏡廳稱帝"
+    },
+    {
+      "title": "File:Bismarck Rusz.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "1870-07-24",
+      "url": "https://commons.wikimedia.org/wiki/File:Bismarck_Rusz.jpg",
+      "note": "頭圖；Károly Rusz 刻版，Vasárnapi Ujság 1870 年 7 月 24 日，公版"
+    },
+    {
+      "title": "File:Depesche.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "未註明",
+      "url": "https://commons.wikimedia.org/wiki/File:Depesche.jpg",
+      "note": "正文圖；1870 年 7 月 13 日柏林發出的電報稿影像，Commons 標公版、未註原件收藏處；收件城市與送發時間為本文依影像判讀，與 Lord 頁 104「11 點過後電發各邦」相符"
+    },
+    {
+      "title": "File:Gedenkstein Emser Depesche.jpg",
+      "publisher": "Wikimedia Commons（Holger Weinandt）",
+      "date": "2006-05-07",
+      "url": "https://commons.wikimedia.org/wiki/File:Gedenkstein_Emser_Depesche.jpg",
+      "note": "正文圖；CC BY-SA 3.0 de"
+    }
+  ]
+}
