@@ -1,0 +1,225 @@
+{
+  "column": "news",
+  "date": "2026-12-16",
+  "title": "俄烏換俘首日各放 500 人，海地剿幫派近 300 人死亡",
+  "dek": "俄羅斯與烏克蘭在白俄羅斯開始史上最大一次戰俘交換；聯合國說海地剿幫派行動至少 297 人死亡，G20 宣言沒點名烏克蘭戰爭。",
+  "brief": "俄羅斯和烏克蘭各交換 500 名戰俘，是戰爭以來最大一次換俘的第一階段。聯合國說海地剿幫派行動近 300 人死亡。台灣方面，民進黨催總預算盡快三讀，好讓普發 1 萬元趕上春節。",
+  "topic_key": "news:2026-12-16",
+  "form": "timeline",
+  "voice": "wire",
+  "status": "update",
+  "updated_at": "2026-12-16T05:26:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "12 月 15 日，俄羅斯和烏克蘭在白俄羅斯各交換 **500 名戰俘**，是這場戰爭最大一次換俘的第一階段。"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "俄烏各換 500 名戰俘",
+          "summary": "兩邊各放 500 人，美國和阿拉伯聯合大公國居中斡旋。川普說這星期每邊約 1,702 人，最後人數 16 日確認。澤倫斯基說被放的人有重病或重傷者，下一階段要近期繼續。",
+          "source": "中央社、半島電視台、法國 24 電視台",
+          "url": "https://www.cna.com.tw/news/aopl/202612160004.aspx",
+          "when": "12 月 15 日，白俄羅斯戈梅利州；最後人數 12 月 16 日公布",
+          "place": [
+            "RU",
+            "UA",
+            "BY"
+          ]
+        },
+        {
+          "headline": "G20 閉幕　宣言沒點名烏戰",
+          "summary": "《Doral 宣言》沒直接提俄國打烏克蘭，只說世界經濟面對「進行中的戰爭與衝突」仍有韌性。美國貿易代表葛里爾說，美中貿易休戰 **1 月 10 日**到期，他預期會延長。川普和習近平 15 日晚餐，結果尚未公布。",
+          "source": "法國 24 電視台、中央社",
+          "url": "https://www.france24.com/en/americas/20261215-live-g20-summit-enters-final-day-with-ai-and-trump-xi-talks-in-focus",
+          "when": "12 月 15 日，美國佛羅里達州",
+          "place": [
+            "US",
+            "CN"
+          ]
+        },
+        {
+          "headline": "海地剿幫派　近 300 人死亡",
+          "summary": "聯合國人權事務高級專員 Volker Türk 說，12 月 2 到 10 日太子港郊區的剿幫派行動，**至少 297 人死亡**。聯合國說用了直升機掃射和武裝無人機，可能違反國際法，要求調查。海地人權組織說，居民正是要這種強力介入。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/15/un-rights-chief-decries-death-toll-of-nearly-300-in-haiti-anti-gang-drive",
+          "when": "12 月 15 日，海地；死亡數是 12 月 2 到 10 日",
+          "place": "HT"
+        },
+        {
+          "headline": "印度煤礦　死亡升到 6 人",
+          "summary": "西孟加拉邦煤礦 12 月 13 日爆炸，死亡升到 6 人，受困者至少 50 人。營運公司一名董事和一名員工被捕。救援隊進了 1,190 公尺，仍聯絡不上受困者。澳洲團隊預計 16 日抵達。",
+          "source": "法國 24 電視台、半島電視台",
+          "url": "https://www.france24.com/en/live-news/20261215-india-rescuers-face-unbearable-heat-in-race-to-save-trapped-miners",
+          "when": "12 月 13 日起，印度西孟加拉邦",
+          "place": "IN"
+        },
+        {
+          "headline": "北韓說要重設核防禦態勢",
+          "summary": "北韓執政黨官員 15 日說，要因應美、韓、日軍事合作，「重設自衛態勢」，強化核盾。這件事會列入年底的黨中央全會，沒給細節。",
+          "source": "法國 24 電視台",
+          "url": "https://www.france24.com/en/asia-pacific/20261215-north-korea-to-revise-nuclear-posture-over-threats-from-south-korea-and-japan",
+          "when": "12 月 15 日，北韓",
+          "place": "KP"
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "普發 1 萬元　三讀倒數",
+          "summary": "行政院說，總預算 **1 月 5 日**前三讀，1 萬元才趕得上春節前發放。民進黨說期限只剩 21 天，呼籲國民黨、民眾黨別再拖，又說在野黨主張的 2 萬元違憲。以上是民進黨與行政院的說法，報導沒引藍白回應。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/aipl/202612150156.aspx",
+          "when": "12 月 15 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "卓榮泰：賣場沒囤油",
+          "summary": "卓榮泰說，檢調查訪賣場，確定沒有囤貨抬價，「現在不是缺貨」。國民黨立委吳宗憲說批發蛋價 52 元，近蛋荒時的 55 元；農業部說是加工和年前烘焙備貨，他反駁年節每年都有。農業部預估 1 月蛋價趨穩。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/aipl/202612150206.aspx",
+          "when": "12 月 15 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "事後避孕藥擬雙軌制",
+          "summary": "衛福部長石崇良說，事後避孕藥除了醫師處方，要在部分地點試辦**藥師評估後可賣**，2027 年第一季公布計畫。藥師公會建議先上網填問卷；婦產科醫學會說先前反對，現在參加討論。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/ahel/202612150298.aspx",
+          "when": "12 月 15 日，台灣時間",
+          "place": "TW"
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "接下來幾個日子",
+      "items": [
+        {
+          "when": "12.16",
+          "label": "換俘最後人數；澳洲團隊抵印度"
+        },
+        {
+          "when": "12.24",
+          "label": "俄軍假期停火第一段開始"
+        },
+        {
+          "when": "2027.1.5",
+          "label": "總預算三讀期限"
+        },
+        {
+          "when": "2027.1.10",
+          "label": "美中貿易休戰到期"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "俄烏大規模換俘首日　雙方各釋500名戰俘",
+      "publisher": "中央社",
+      "date": "2026-12-16",
+      "url": "https://www.cna.com.tw/news/aopl/202612160004.aspx",
+      "note": "W1：各 500 人、斡旋者、1,702 人說法、後續"
+    },
+    {
+      "title": "Russia and Ukraine conduct largest prisoner swap of war",
+      "publisher": "半島電視台",
+      "date": "2026-12-15",
+      "url": "https://www.aljazeera.com/news/2026/12/15/russia-and-ukraine-conduct-largest-prisoner-swap-of-war",
+      "note": "W1：戈梅利、澤倫斯基說後續階段"
+    },
+    {
+      "title": "Russia, Ukraine exchange 500 prisoners of war each in first leg of major swap",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-15",
+      "url": "https://www.france24.com/en/europe/20261215-russia-and-ukraine-begin-largest-prisoner-swap-of-war-russian-state-media-says",
+      "note": "W1：俄國防部原話、川普 1,702 人"
+    },
+    {
+      "title": "Live: Trump-hosted G20 summit declaration avoids mention of Ukraine war",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-15",
+      "url": "https://www.france24.com/en/americas/20261215-live-g20-summit-enters-final-day-with-ai-and-trump-xi-talks-in-focus",
+      "note": "W2：Doral 宣言、AI 發言（直播頁）"
+    },
+    {
+      "title": "美官員：美中貿易休戰期有望延長",
+      "publisher": "中央社",
+      "date": "2026-12-15",
+      "url": "https://www.cna.com.tw/news/aopl/202612153008.aspx",
+      "note": "W2：葛里爾、1 月 10 日到期"
+    },
+    {
+      "title": "G20峰會能源場次　川普稱計劃和習近平達成煉油協議",
+      "publisher": "中央社",
+      "date": "2026-12-16",
+      "url": "https://www.cna.com.tw/news/aopl/202612160008.aspx",
+      "note": "W2：煉油協議說法"
+    },
+    {
+      "title": "UN rights chief decries death toll of nearly 300 in Haiti anti-gang drive",
+      "publisher": "半島電視台",
+      "date": "2026-12-15",
+      "url": "https://www.aljazeera.com/news/2026/12/15/un-rights-chief-decries-death-toll-of-nearly-300-in-haiti-anti-gang-drive",
+      "note": "W3：297 人死亡、聯合國要求"
+    },
+    {
+      "title": "Haiti's population 'held hostage' by gangs, despite armed intervention",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-15",
+      "url": "https://www.france24.com/en/americas/20261215-haiti-population-still-hostage-gangs-armed-intervention",
+      "note": "W3：居民與人權組織說法"
+    },
+    {
+      "title": "India rescuers face 'unbearable' heat in race to save trapped miners",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-15",
+      "url": "https://www.france24.com/en/live-news/20261215-india-rescuers-face-unbearable-heat-in-race-to-save-trapped-miners",
+      "note": "W4：死亡 6 人、被捕、澳洲團隊"
+    },
+    {
+      "title": "At least 50 miners trapped in an Indian coal mine 36 hours after blast",
+      "publisher": "半島電視台",
+      "date": "2026-12-15",
+      "url": "https://www.aljazeera.com/news/2026/12/15/at-least-50-miners-trapped-in-an-indian-coal-mine-36-hours-after-blast",
+      "note": "W4：通風到第 27 層、救援進度"
+    },
+    {
+      "title": "North Korea to revise nuclear posture over threats from South Korea and Japan",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-15",
+      "url": "https://www.france24.com/en/asia-pacific/20261215-north-korea-to-revise-nuclear-posture-over-threats-from-south-korea-and-japan",
+      "note": "W5：北韓聲明"
+    },
+    {
+      "title": "綠：總預算三讀期限倒數21天　籲藍白民生優先別再拖",
+      "publisher": "中央社",
+      "date": "2026-12-15",
+      "url": "https://www.cna.com.tw/news/aipl/202612150156.aspx",
+      "note": "T1：1 月 5 日、1 萬元"
+    },
+    {
+      "title": "卓榮泰：檢調已查訪賣場無囤油　蛋價下月會趨穩定",
+      "publisher": "中央社",
+      "date": "2026-12-15",
+      "url": "https://www.cna.com.tw/news/aipl/202612150206.aspx",
+      "note": "T2：卓榮泰答詢、蛋價"
+    },
+    {
+      "title": "事後避孕藥擬試辦雙軌制　醫藥團體籲兼顧隱私安全",
+      "publisher": "中央社",
+      "date": "2026-12-15",
+      "url": "https://www.cna.com.tw/news/ahel/202612150298.aspx",
+      "note": "T3：石崇良、藥師公會、婦產科醫學會"
+    }
+  ]
+}
