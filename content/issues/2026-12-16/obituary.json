@@ -4,11 +4,11 @@
  "status": "update",
  "form": "reverse",
  "voice": "eulogist",
- "title": "Raoni 過世，他出生的土地還差最後批准",
- "dek": "二十歲左右才第一次看到白人，後來見過教宗，也站上總統就職典禮。他走時，最後一件事還差一道批准。",
- "brief": "Kayapó 人的酋長 Raoni Metuktire，估計 94 歲，巴西時間 2026 年 12 月 14 日在 Mato Grosso 州的醫院過世。他和英國歌手 Sting 巡迴世界，替亞馬遜原住民的土地發聲。他走前不到一個月，總統 Lula 才簽下他出生地的土地宣告令，最後批准還沒下來。",
+ "title": "Raoni 過世，他出生的土地劃界還沒走完",
+ "dek": "二十歲左右才第一次看到白人，後來見過教宗，也站上總統就職典禮。他走時，出生地的劃界程序還沒走完。",
+ "brief": "Kayapó 人的酋長 Raoni Metuktire，估計 94 歲，巴西時間 2026 年 12 月 14 日在 Mato Grosso 州的醫院過世。他和英國歌手 Sting 巡迴世界，替亞馬遜原住民的土地發聲。他走前不到一個月，總統 Lula 才簽下他出生地的土地宣告令。宣告令只是劃界程序的一步，後面的批准程序，到他過世時還沒走完。",
  "topic_key": "obituary:raoni-2026",
- "updated_at": "2026-12-16T05:27:34+08:00",
+ "updated_at": "2026-12-16T05:33:24+08:00",
  "spoiler": null,
  "disclaimer": null,
  "hero": {
@@ -17,7 +17,7 @@
   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Raoni_Metuktire_2023.jpg/1280px-Raoni_Metuktire_2023.jpg",
   "width": 1280,
   "height": 1706,
-  "alt": "一位白髮的老先生的臉部特寫：戴著綠色羽毛編成的大圓頭冠，頂上插著一支橘紅色羽毛，下唇嵌著一個很大的圓形木盤，穿白襯衫，背景是模糊的米色布幕。",
+  "alt": "一位白髮的老先生的臉部特寫：戴著綠色羽毛編成的大圓頭冠，頂上插著幾支橘紅色羽毛，下唇嵌著一個很大的圓形木盤，穿白襯衫，背景是模糊的米色活動背板。",
   "caption": "Raoni Metuktire。2023 年 6 月 5 日世界環境日典禮上拍攝，巴西總統府（Palácio do Planalto）提供，攝影署名 Ricardo Stuckert。",
   "credit": "Palácio do Planalto（Wikimedia Commons）",
   "license": "CC BY 2.0",
@@ -28,7 +28,7 @@
  "body": [
   {
    "type": "p",
-   "text": "**Raoni Metuktire** 是巴西亞馬遜 **Kayapó** 人的酋長，也是全世界最有名的亞馬遜守護者之一。他在巴西時間 **2026 年 12 月 14 日**（週一）下午 1 點 52 分，在巴西中西部馬托格羅索州（Mato Grosso）北部的 Peixoto de Azevedo 過世，估計 **94 歲**。巴西比台灣晚 11 小時，換成台灣時間，已是 12 月 15 日凌晨。"
+   "text": "**Raoni Metuktire** 是巴西原住民族 **Kayapó** 的酋長，也是全世界最有名的亞馬遜守護者之一。Kayapó 住在亞馬遜的 **Xingu 河**一帶。他在巴西時間 **2026 年 12 月 14 日**（週一）下午 1 點 52 分，在巴西中西部馬托格羅索州（Mato Grosso）北部的 Peixoto de Azevedo 過世，估計 **94 歲**。巴西比台灣晚 11 小時，換成台灣時間，已是 12 月 15 日凌晨。"
   },
   {
    "type": "p",
@@ -36,11 +36,11 @@
   },
   {
    "type": "p",
-   "text": "他 12 月 12 日（週六）被送進當地的地區醫院。醫院的醫療公報寫，死因是**肺部細菌感染引起的敗血性休克，合併急性腎功能不全**。這份公報是 Revista Fórum 轉述的，AFP 引醫院的說法也一致。另外，他 9 月就被診斷出消化道癌症，之後在家接受安寧照護，這是他名下的 Instituto Raoni 在 9 月 14 日對外公布的。"
+   "text": "他 12 月 12 日（週六）被送進當地的地區醫院。醫院的醫療公報寫，死因是**肺部細菌感染引起的敗血性休克，合併急性腎功能不全**。這份公報是 Revista Fórum 轉述的，AFP 引醫院的說法也一致。另外，他名下的 Instituto Raoni 在 9 月 14 日公布，他得了消化道癌症，在家接受安寧照護。"
   },
   {
    "type": "p",
-   "text": "Kayapó 住在 **Xingu 河**流域。這條河是亞馬遜河的大支流，流經 Mato Grosso 和 Pará 兩州。AP 寫，這一族和農場主、橡膠採集工爭地多年，如今只剩幾千人，以強悍抵抗出名。Raoni 很好認：下唇嵌著一個圓形木盤，頭上戴黃色羽毛頭冠。NPR 說，這讓他成了原住民抵抗與雨林保育「一眼就認得出來的象徵」。"
+   "text": "Xingu 河是亞馬遜河的大支流，流經 Mato Grosso 和 Pará 兩州。AP 寫，這一族和農場主、橡膠採集工爭地多年，如今只剩幾千人，以強悍抵抗出名。Raoni 很好認：下唇嵌著一個圓形木盤，頭上戴黃色羽毛頭冠。NPR 說，這讓他成了原住民抵抗與雨林保育「一眼就認得出來的象徵」。"
   },
   {
    "type": "h",
@@ -57,62 +57,45 @@
   {
    "type": "timeline",
    "title": "Raoni 的幾個時刻",
-   "caption": "年份與事件依 NPR、AP、AFP、Agência Brasil 與巴西媒體報導；出生年不明，估計 1930 年代。",
+   "caption": "依 NPR、AP、AFP、Agência Brasil 與巴西媒體報導；出生年不明，估計 1930 年代。",
    "items": [
     {
      "when": "1950 年代",
      "label": "在 Xingu 一帶第一次接觸非原住民",
-     "note": "Villas-Bôas 兄弟的探險隊到了那一帶，他在這時學葡萄牙語（NPR；Agência Brasil 寫 1954 年）。"
+     "note": "探險隊到了那一帶（Agência Brasil 寫 1954 年）。"
     },
     {
      "when": "1978 年",
      "label": "紀錄片《Raoni》",
-     "note": "英語版由 Marlon Brando 旁白，入圍奧斯卡（NPR、AP）。"
+     "note": "入圍奧斯卡。"
     },
     {
      "when": "1984 年",
      "label": "在巴西利亞把一根棍棒送給內政部長",
-     "note": "Kayapó 戰士封路逾一個月之後（AP）。"
+     "note": "戰士封路逾一個月後（AP 寫是 1980 年事件的四年後）。"
     },
     {
      "when": "1987 年",
-     "label": "Sting 訪問 Xingu，第一次見到他",
-     "note": "NPR、AP。"
-    },
-    {
-     "when": "1988 年",
-     "label": "巴西新憲法制定",
-     "note": "他在制憲期間為原住民權利遊說（AP、Agência Brasil）。"
+     "label": "Sting 訪問 Xingu，第一次見到他"
     },
     {
      "when": "1989 年",
-     "label": "與 Sting 巡迴世界",
-     "note": "NPR：十幾個國家；AP：美國、歐洲、日本。"
-    },
-    {
-     "when": "2019 年",
-     "label": "回應 Bolsonaro 在聯合國大會的指控",
-     "note": "NPR、AP。"
-    },
-    {
-     "when": "2020 年",
-     "label": "獲提名諾貝爾和平獎",
-     "note": "NPR、AFP。"
+     "label": "與 Sting 巡迴世界"
     },
     {
      "when": "2023 年",
      "label": "Lula 就任，他站在 Lula 身旁",
-     "note": "他同時要求「劃定土地」（NPR）。"
+     "note": "同時要求「劃定土地」。"
     },
     {
      "when": "2026.11.19",
      "label": "Lula 簽署 Kapôt Nhĩnore 土地宣告令",
-     "note": "約 36.2 萬公頃，Fórum、Pretessências、AP。"
+     "note": "約 36.2 萬公頃。"
     },
     {
      "when": "2026.12.14",
      "label": "在 Peixoto de Azevedo 過世",
-     "note": "醫院公布時間為巴西時間 13:52（AFP、Fórum）。"
+     "note": "巴西時間 13:52。"
     }
    ]
   },
@@ -122,7 +105,7 @@
   },
   {
    "type": "p",
-   "text": "**2026 年 11 月 19 日**，Lula 到 Peixoto de Azevedo 看他，簽下 **Kapôt Nhĩnore** 土地的宣告令。這塊地約 36.2 萬公頃，橫跨 Mato Grosso 和 Pará，是 Raoni 出生、祖先埋葬的地方。宣告令只是劃界程序的一步，後面還要總統批准。到 12 月 14 日，這一步還沒完成。AFP 引 Lula 當時的話，我自己翻成中文：「沒有比 Raoni 更道地的巴西人了。他代表過去和現在，他的想法代表這個國家原住民的未來。」"
+   "text": "**2026 年 11 月 19 日**，Lula 到 Peixoto de Azevedo 看他，簽下 **Kapôt Nhĩnore** 土地的宣告令。這塊地約 36.2 萬公頃，橫跨 Mato Grosso 和 Pará，是 Raoni 出生、祖先埋葬的地方。宣告令是劃界程序的一步。簽了以後，後面還有批准的程序要走，到 12 月 14 日還沒走完。AFP 引 Lula 當時的話，我自己翻成中文：「沒有比 Raoni 更道地的巴西人了。他代表過去和現在，他的想法代表這個國家原住民的未來。」"
   },
   {
    "type": "h",
@@ -189,7 +172,7 @@
   },
   {
    "type": "p",
-   "text": "一個是 **1978 年的紀錄片《Raoni》**。一個是 NPR 的報導，附有 4 分 45 秒的音檔，和他 2023 年的訪談，可以直接聽他說話。還有一個是 **Kapôt Nhĩnore** 那塊地：2023 年他對 Lula 喊「劃定土地」，三年多後 Lula 簽了宣告令，最後的批准，到他過世那天還沒下來。"
+   "text": "一個是 **1978 年的紀錄片《Raoni》**。一個是 NPR 的報導，附有 4 分 45 秒的音檔，和他 2023 年的訪談，可以直接聽他說話。還有一個是 **Kapôt Nhĩnore** 那塊地：2023 年他對 Lula 喊「劃定土地」，三年多後 Lula 簽了宣告令，但宣告令之後的批准程序，到他過世那天還沒走完。"
   },
   {
    "type": "quote",
