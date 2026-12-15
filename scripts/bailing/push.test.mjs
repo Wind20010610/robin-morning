@@ -69,6 +69,7 @@ for (let k = 0; k < N; k++) {
   if (!p || !p.at.length) continue;
   planned++;
   const pins = raw().pins;
+  const base = cloneLS(); // 登記完那一刻的存檔（每個時辰都從這裡開始試；2026-12-15 前每圈重抓，抓到上一圈「不釘」那份）
   for (const a of p.at) {
     slotsPlanned++;
     if (a.legend) legends++;
@@ -76,7 +77,6 @@ for (let k = 0; k < N; k++) {
     if (t < 420 || t > 1410 || t % 30 !== 0) badTick++;
     if (a.slot === "dawn") openedListed++;
     const want = pins.slots[a.slot].recs;
-    const base = cloneLS();
     const hit = async (ls, minutes, wx) => {
       await device(id, ls);
       at(DATE, minutes);

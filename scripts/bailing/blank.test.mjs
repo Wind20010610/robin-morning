@@ -75,8 +75,8 @@ console.log("A1 引擎：抽得到牠們");
     for (const t of [480, 700, 1050, 1300]) {
       const ctx = E.makeCtx(W, d, t, { musicKey: "debussy" });
       const dev = "dev-" + (k % 7);
-      const o = E.openAt(W, s, d, ctx, dev);
-      for (const x of o.stirs) { const r = E.drawStir(W, s, ctx, E.makeRng(E.slotSeed(dev, date, x.key)), x); if (r?.id) seen.add(r.id); }
+      const o = E.openNow(W, s, d, ctx, dev, (n) => (n === d.n ? d : null));
+      for (const x of o.stirs) { const r = E.drawStir(W, s, ctx, E.makeRng(E.slotSeed(dev, date, x.seed)), x); if (r?.id) seen.add(r.id); }
     }
   }
   ok(seen.has(F1.id), `一般抽籤抽得到第一階（240 天 × 4 個時辰）`);

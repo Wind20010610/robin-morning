@@ -274,20 +274,20 @@ console.log("8 重複收到給靈露、滴數到了能進化、進化後新的�
 {
   const id = "fuenfton1", to = "fuenfton2";
   const drops = [];
-  for (let k = 0; k < 3; k++) {
+  for (let k = 0; k < 6; k++) {
     const r = await catchOne(id);
     const e = r.fx.find((x) => x.t === "drop");
     drops.push(e ? e.n : null);
   }
   const d = G.dex(id);
-  ok(JSON.stringify(drops) === "[1,2,3]" && d.drops === 3 && d.need === 3, `三次重複收到：靈露 ${drops.join("→")} 滴（要 ${d.need}）`);
+  ok(JSON.stringify(drops) === "[1,2,3,4,5,6]" && d.drops === 6 && d.need === 6, `六次重複收到（第一階一次 1 滴）：靈露 ${drops.join("→")} 滴（要 ${d.need}）`);
   ok(G.canEvolve(id) === to && d.evolveTo === to, `能進化成 ${to}`);
   ok(G.dex(to).view === "silhouette" && G.canEvolve(to) === null, `${to} 還沒有、自己不能進化`);
   const ev = G.evolveNow(id);
   ok(ev && ev.to === to && ev.fx.some((e) => e.t === "evolve" && e.from === id && e.to === to) && ev.fx.some((e) => e.t === "new" && e.id === to), "長按進化：fx 有 evolve 與 new");
   const d2 = G.dex(to);
   ok(d2.view === "engraving" && d2.rep && d2.rep.via === "evolve" && G.dex(id).drops === 0 && G.canEvolve(id) === null, `新的一頁 ${d2.zh}：銅版，代表是進化來的；靈露歸零`);
-  ok(G.dex(id).count === 4 && G.dex(id).keep.length <= 1, `原本那一種收到 ${G.dex(id).count} 次，只留代表＋最新一隻（keep ${G.dex(id).keep.length}）`);
+  ok(G.dex(id).count === 7 && G.dex(id).keep.length <= 1, `原本那一種收到 ${G.dex(id).count} 次，只留代表＋最新一隻（keep ${G.dex(id).keep.length}）`);
 }
 
 console.log("9 代表、取名");
@@ -334,15 +334,14 @@ console.log("10 傳說逃走留蹤跡、蛋孵化、琥珀：照存、不丟例�
   const sc = await G.look();
   const nw = sc.fx.find((e) => e.t === "new" && e.via === "amber");
   ok(nw && G.dex(nw.id).rep && G.dex(nw.id).rep.via === "amber", `琥珀復原：${nw && nw.id} 進圖鑑（個體 via amber）`);
-  // 蛋送來（每 7 天）：把起始日往前挪 7 天、今天還沒開過
-  const s4 = raw();
-  const eggs0 = s4.state.eggs.length;
-  s4.state.startN = s4.state.today.n - 7; s4.state.today = { ...s4.state.today, date: "1999-01-01", n: s4.state.today.n - 1 };
-  LS().setItem(K.save, JSON.stringify(s4));
-  await reopen();
-  at(m.date, m.minutes + 5);
-  const sc2 = await G.look();
-  ok(sc2.fx.some((e) => e.t === "egg") && raw().state.eggs.length === eggs0 + 1, `第 7 天送來一顆蛋（fx egg，存檔 eggs ${eggs0}→${raw().state.eggs.length}）`);
+  // 蛋送來（2026-12-15 起每天 1/7，不保底）：往後一天一天開，40 天內會送來（照裝置、日期的種子）
+  const eggs0 = raw().state.eggs.length;
+  let eggDay = null;
+  for (let k = 1; k <= 40 && eggDay == null; k++) {
+    at(addDays(m.date, k), 450);
+    if ((await G.look()).fx.some((e) => e.t === "egg")) eggDay = k;
+  }
+  ok(eggDay != null && raw().state.eggs.length === eggs0 + 1, `蛋每天 1/7：往後第 ${eggDay} 天送來一顆（fx egg，存檔 eggs ${eggs0}→${raw().state.eggs.length}）`);
 }
 
 console.log("11 沒網路也開得起來");
@@ -484,10 +483,10 @@ console.log("14b 對不上的曲子由音叉一線回應；抓取中先保留；
     at(date, 600); await G.look(); await settle(); // 那一天白天先開
     at(date, 1200);
     const sc = await G.look();
-    if (sc.stirs.some((x) => x.kind === "base" && x.key.startsWith("night:"))) fork = { sc, date };
+    if (sc.stirs.some((x) => x.music)) fork = { sc, date };
   }
   const fb = G.world().R.music.fallback;
-  const f0 = fork.sc.stirs.find((x) => x.kind === "base" && x.key.startsWith("night:")); // 白天留下來的那幾處（key 是 day:…）不是曲子那一處
+  const f0 = fork.sc.stirs.find((x) => x.music); // 2026-12-15 起：夜裡那一晚第一場的第一隻（不管是白天就來了、夜裡才看到）
   ok(fork.sc.music.state === "fork" && f0.music && f0.fork && fb.includes(f0.id) && f0.tune && f0.tune.key === "music:nobody-op1" && f0.tune.comp === null,
     `${fork.date} 夜：報紙到了但沒有作曲家對得上（state fork）→ 第一處由音叉一線回應：${f0.id}（music ${f0.music}、fork ${f0.fork}）`);
   ok(fork.sc.stirs.filter((x) => x.music).length === 1, "音叉只回應一處");
@@ -512,7 +511,7 @@ console.log("14b 對不上的曲子由音叉一線回應；抓取中先保留；
   window.__blMusic = "music:nobody-op9";
   const c0 = muCalls;
   const o = await nightWithStirs("2026-12-01");
-  const o0 = o.sc.stirs.find((x) => x.kind === "base");
+  const o0 = o.sc.stirs.find((x) => x.music);
   ok(muCalls === c0 && o.sc.music.source === "override" && o.sc.music.state === "fork" && o0.fork && o0.tune.key === "music:nobody-op9",
     `__blMusic="music:nobody-op9"：沒有抓報紙，當今天的曲子（${o.sc.music.state}），${o0.id} 由音叉回應`);
   window.__blMusic = BEET;
@@ -543,10 +542,13 @@ console.log("15 遷徙日");
   at("2026-12-22", 720);
   ok(G.migration().today && !G.migration().forced && G.migration().next === "2027-03-20", "12-22 是（真的），下一個 2027-03-20");
   at("2026-12-08", 720);
+  const plain = (await G.look()).stirs.filter((x) => x.kind === "base").length;
+  await fresh("test-dev-0018");
+  at("2026-12-08", 720);
   window.__blMig = true;
   const sc = await G.look();
   const base = raw().slots[`${sc.date}|${sc.slot}`].stirs.filter((x) => x.kind === "base").length;
-  ok(G.migration().today && G.migration().forced && sc.mig === true && base >= 2, `__blMig=true：今天當遷徙日（forced），這個時辰抽到 ${base} 處（遷徙日 2–4 處）`);
+  ok(G.migration().today && G.migration().forced && sc.mig === true && base >= plain && base > 0, `__blMig=true：今天當遷徙日（forced），第一次打開來了 ${base} 隻（同一支手機不是遷徙日 ${plain} 隻；遷徙日來得快 1.5 倍）`);
   delete window.__blMig;
   ok(G.migration().today === false, "拿掉 __blMig 回到真的");
 }
@@ -608,12 +610,12 @@ console.log("17 琥珀：撿到就送學會、到期復原");
 console.log("18 傳說與追蹤");
 {
   await fresh("test-dev-0021");
-  cursor = 0;
+  cursor = 8; // 從 12-09 07:00 往後找（2026-12-15 起時間倒回去不會來新的：要在下面先打開的 12-08 20:00 之後）
   at("2026-12-08", 1200);
   await G.look();
   const Ls = G.legends();
   const by = Object.fromEntries(Ls.map((x) => [x.id, x]));
-  ok(Ls.length === N_LEGEND && Ls.every((x) => x.meets === 0 && x.traces === 0 && x.nextIdx === 0 && x.nextP === 0.05 && !("sure" in x)), `${N_LEGEND} 隻（species.json 數的），都還沒遇過：下次 5%；沒有「必收」欄`);
+  ok(Ls.length === N_LEGEND && Ls.every((x) => x.meets === 0 && x.traces === 0 && x.nextIdx === 0 && x.nextP === 0.2 && !("sure" in x)), `${N_LEGEND} 隻（species.json 數的），都還沒遇過：下次 20%；沒有「必收」欄`);
   ok(by.einhorn.kind === "date" && by.einhorn.next.date === "2026-12-24" && by.einhorn.open.length === 0, `平安夜獨角獸：今天不開，下一次 ${by.einhorn.next.date}（${by.einhorn.next.slots}）`);
   ok(by.sternschnuppe.next.date === "2026-12-13" && by.alraune.next.date === "2026-12-21" && by.pummerin.next.date === "2026-12-31" && by.goldhahn.next.date === "2027-03-28",
     `流星螢 ${by.sternschnuppe.next.date}、曼德拉草王 ${by.alraune.next.date}、普默林 ${by.pummerin.next.date}、金雞（復活節）${by.goldhahn.next.date}`);
@@ -631,7 +633,7 @@ console.log("18 傳說與追蹤");
     else if (r.caught) break;
   }
   const fw = G.legends().find((x) => x.id === "frostwolf");
-  ok(fw.meets >= fled && fw.meets >= 1 && fw.traces === fled && fw.nextIdx === Math.min(fled, 2) && fw.nextP === [0.05, 0.15, 0.35][Math.min(fled, 2)] && !("sure" in fw),
+  ok(fw.meets >= fled && fw.meets >= 1 && fw.traces === fled && fw.nextIdx === Math.min(fled, 2) && fw.nextP === [0.2, 0.35, 0.5][Math.min(fled, 2)] && !("sure" in fw),
     `北風霜狼：遇過 ${fw.meets} 次、蹤跡 ${fw.traces}、下次第 ${fw.nextIdx} 格 ${fw.nextP}`);
   await reopen();
   ok(G.legends().find((x) => x.id === "frostwolf").meets === fw.meets, "遇過幾次存在存檔裡（重開還在）");
@@ -643,7 +645,7 @@ console.log("19 天象：月相、頭頂的星座、星夜獸");
   at("2026-12-09", 30); // 12-08 的夜，00:30
   const k1 = G.sky();
   const ori = k1.stars.find((x) => x.key === "Ori");
-  ok(k1.stars.length === 7 && k1.night && ori.up && ori.alt >= k1.minAlt && k1.up.includes("Ori"), `12-09 00:30：獵戶座 ${ori.alt}° 在頭頂；頭頂的：${k1.up.join("、")}`);
+  ok(k1.stars.length === Object.keys(SP.stars).length && k1.night && ori.up && ori.alt >= k1.minAlt && k1.up.includes("Ori"), `12-09 00:30：獵戶座 ${ori.alt}° 在頭頂；頭頂的：${k1.up.join("、")}`);
   const hund = k1.astra.find((x) => x.id === "hund3");
   ok(hund && hund.star === "Ori" && hund.up === true && hund.starZh === "獵戶座", `獵戶星犬：星座在頭頂（此刻出得來 ${hund.now}，還看季節天氣）`);
   at("2026-12-08", 720);
@@ -692,8 +694,14 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
   const w0 = G.legendWeek();
   ok(fmt().includes("meteor:12-13/night,12-14/night") && w0.every((x) => x.line && !/[a-z]/i.test(x.line)), `12-11 白天：流星雨 12/13、12/14 夜兩夜併成一段；出沒句是中文、不寫名字 → ${fmt()}`);
   ok(!fmt().includes("solstice") && !fmt().includes("fullMoon"), "七天以外（冬至 12/21、滿月 12/23）不列");
+  // 2026-12-15 起傳說每天擲一次（今天第一次 look() 擲）：先佈置成「12-13 已經擲過、沒中」，再佈置「擲中、還沒來」
+  const n13 = Math.round(Date.UTC(2026, 11, 13) / 864e5), met = G.legends().find((l) => l.window === "meteor").id;
+  { const sv = raw(); sv.state.legend.day = n13; sv.state.legend.lastQ[met] = n13; LS().setItem(K.save, JSON.stringify(sv)); await reopen(); }
   at("2026-12-13", 21 * 60); await G.look();
-  ok(fmt().includes("meteor:12-14/night") && !fmt().includes("12-13/night"), `12-13 夜裡打開過：這一刻已經抽過，只剩 12/14 → ${fmt()}`);
+  ok(fmt().includes("meteor:12-14/night") && !fmt().includes("12-13/night"), `12-13 夜裡打開過、今天擲過沒中：只剩 12/14 → ${fmt()}`);
+  { const sv = raw(); sv.state.legend.hit[met] = true; sv.state.legend.pend = [{ id: met, at: n13 * 1440 + 23 * 60, until: n13 * 1440 + 1800 }]; LS().setItem(K.save, JSON.stringify(sv)); await reopen(); }
+  ok(fmt().includes("meteor:12-13/night") && !fmt().includes("12-14"), `擲中、還沒來（23:00 才來）：列今晚，這一片的 12/14 不再列 → ${fmt()}`);
+  { const sv = raw(); sv.state.legend.hit[met] = false; sv.state.legend.pend = []; LS().setItem(K.save, JSON.stringify(sv)); await reopen(); }
   at("2026-12-14", 60); await G.look();
   ok(G.clock().date === "2026-12-13" && fmt().includes("meteor:12-14/night"), "12-14 凌晨一點還算 12-13 的夜（遊戲日期）");
   at("2026-12-18", 10 * 60); await G.look();
@@ -740,10 +748,10 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
   ok(wrong.length === 0, `寫法五種都對（流星雨、今天明天、平安夜跨夜、春分四天兩個時辰、滿月三夜）${wrong.length ? "；" + wrong.join("；") : ""}`);
 }
 
-// ───────────── 動靜陸續來（2026-12-15）：推播釘子與留下來的那一處不重給 ─────────────
+// ───────────── 動靜陸續來（2026-12-15）：推播釘子與留下來的那一隻不重給 ─────────────
 {
   console.log("\n動靜陸續來 × 推播釘子");
-  // 早上算了推播、釘了一處還沒到的；牠還沒到就先開了那個時辰（釘子先放進去），當天不再開，隔天第一次打開：昨天留下來的不能再給同一處
+  // 早上算了推播、釘了還沒來的那一隻；牠還沒來就先開了那個時辰（釘子先放進去），之後時鐘真的走到牠：同一隻不再給
   const D = "2026-12-08", D1 = "2026-12-09", BEGIN = { day: 600, dusk: 985, night: 1075 };
   let tried = 0, dup = 0;
   for (let k = 0; k < 400 && tried < 3; k++) {
@@ -751,19 +759,21 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
     at(D, 400); await G.look();
     await G.pushPlan();
     const pins = raw().pins?.slots || {};
-    const sl = Object.keys(pins).find((x) => BEGIN[x] && pins[x].recs.some((r) => r.kind === "base"));
+    const sl = Object.keys(pins).find((x) => BEGIN[x] && pins[x].recs.some((r) => !r.legend));
     if (!sl) continue;
     at(D, BEGIN[sl]); await G.look();
-    const early = pins[sl].recs.filter((r) => r.kind === "base" && r.i >= raw().state.today.given[sl]);
+    const keys0 = Object.values(raw().slots).flatMap((r) => r.stirs.map((x) => x.key));
+    const early = pins[sl].recs.filter((r) => !r.legend && keys0.includes(r.key));
     if (!early.length) continue;
     tried++;
+    for (const t of [BEGIN[sl] + 60, 1300, 1410]) { at(D, t); await G.look(); }
     at(D1, 420); await G.look();
-    const keys = Object.values(raw().slots).flatMap((r) => r.stirs.map((x) => x.key));
-    dup += early.filter((r) => keys.includes(`${D}:${sl}:${r.i}`)).length;
+    const keys = Object.values(raw().slots).filter((r) => r.date === D).flatMap((r) => r.stirs.map((x) => x.key));
+    dup += early.filter((r) => keys.filter((x) => x === r.key).length !== 1).length;
   }
-  ok(tried === 3 && dup === 0, `釘子提早放進去的那一處，隔天不會當成昨天留下來的再給一次（試 ${tried} 台、重給 ${dup} 處）`);
+  ok(tried === 3 && dup === 0, `釘子提早放進去的那一隻，之後時鐘走到牠、隔天第一次打開，都不會再給一次（試 ${tried} 台、重給 ${dup} 隻）`);
 
-  // 2026-12-15 前算好的釘子：天氣一變那一處的 key 是 \`${時辰}:${編號}\`，載入時換成新版的 \`${時辰}:w0\`
+  // 2026-12-15 前算好的釘子：天氣一變那一處的 key 是 \`${時辰}:${編號}\`，載入時換成 \`${時辰}:w0\`
   await fresh("oldwxpin");
   at(D, 400); await G.look();
   const sv = raw();
@@ -771,7 +781,7 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
   LS().setItem(K.save, JSON.stringify(sv));
   await reopen();
   at(D, 410); await G.look();
-  ok(raw().pins?.slots?.dusk?.recs?.[0]?.key === "dusk:w0", "舊版算好的天氣一變釘子，載入後 key 換成 dusk:w0（跟新版給的同一處）");
+  ok(raw().pins?.slots?.dusk?.recs?.[0]?.key === "dusk:w0", "舊版算好的天氣一變釘子，載入後 key 換成 dusk:w0");
 
   // 舊版已經開過那個時辰、天氣那一處用舊 key 給了：釘子照留舊 key，上線後同一時辰再開不再放第二隻
   await fresh("oldwxpin2");
@@ -785,8 +795,86 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
   await reopen();
   at(D, 1050); await G.look();
   const r2 = raw().slots[`${D}|dusk`];
-  ok(raw().pins?.slots?.dusk?.recs?.[0]?.key === "dusk:2" && r2.wc <= 1 && r2.stirs.filter((x) => x.kind === "weather" && x.status !== "skip").length === 1,
-    `舊版已給過的天氣那一處，釘子照留舊 key，上線後同一時辰再開不重給（天氣一變 ${r2.wc} 處）`);
+  ok(raw().pins?.slots?.dusk?.recs?.[0]?.key === "dusk:2" && r2.stirs.filter((x) => x.key === "dusk:2").length === 1,
+    "舊版已給過的天氣那一處，釘子照留舊 key，上線後同一時辰再開不重給");
+
+  // 新版的釘子 key（a3.1、w20795.420.0）載入時不動
+  await fresh("newpin");
+  at(D, 400); await G.look();
+  const sv3 = raw();
+  sv3.pins = { date: D, slots: { dusk: { t: 1050, recs: [{ key: "w20795.420.0", i: 0, kind: "weather", id: sid, status: "wait", date: D }, { key: "a3.1", i: 1, kind: "base", id: sid, status: "wait", date: D }] } } };
+  LS().setItem(K.save, JSON.stringify(sv3));
+  await reopen();
+  at(D, 410); await G.look();
+  ok(raw().pins.slots.dusk.recs.map((x) => x.key).join() === "w20795.420.0,a3.1", "新版釘子的 key 載入後原樣");
+}
+
+// ───────────── 一次遇見最多拋 3 次（rules.catch.maxThrows，2026-12-15） ─────────────
+{
+  console.log("\n一次遇見最多拋 3 次");
+  await fresh("maxthrow");
+  cursor = 0;
+  let fled3 = 0, over = 0, carried = 0;
+  for (let k = 0; k < 30 && fled3 < 2; k++) {
+    const { s } = await nextWaiting();
+    if (!G.meet(s.uid, { nectar: 0 })) continue;
+    let r = G.throwBell(s.uid, { item: "bronze", timing: false }), n = 1;
+    if (r.result !== "stay") continue;
+    r = G.throwBell(s.uid, { item: "bronze", timing: false }); n++;
+    if (r.result !== "stay") continue;
+    await reopen(); // 走開、重開 app：拋過幾次記在那一隻的紀錄上
+    if (!G.meet(s.uid, { nectar: 0 })) continue;
+    r = G.throwBell(s.uid, { item: "bronze", timing: false }); n++;
+    carried++;
+    if (r.result === "stay") over++;
+    if (r.result === "fled") fled3++;
+  }
+  ok(carried > 0 && over === 0 && fled3 > 0, `拋了兩次、重開 app 再拋第三次：沒收到就走了（${carried} 隻裡 ${fled3} 隻第三拋走掉、${over} 隻還能再拋）`);
+}
+
+// ───────────── 舊存檔（120 種時代、上一版「時辰內陸續來」，3131b062 的 game.js 產生的 fixtures） ─────────────
+{
+  console.log("\n舊存檔：讀進來、開幾次、存回去，收藏與道具一樣不少；上一版留下來的照舊給完");
+  const tally = (sv) => ({
+    got: Object.keys(sv.state.got), items: sv.state.items, drops: sv.state.drops, traces: sv.state.traces, eggs: sv.state.eggs.length,
+    party: (sv.house && sv.house.party) || [], dex: Object.fromEntries(Object.entries(sv.dex || {}).map(([id, e]) => [id, (e.keep || []).length + (e.shiny || []).length])),
+  });
+  const notLess = (a, b) => {
+    const bad = [];
+    for (const id of a.got) if (!b.got.includes(id)) bad.push("got:" + id);
+    for (const [k, v] of Object.entries(a.items)) if ((b.items[k] ?? 0) < v) bad.push(`items.${k} ${v}→${b.items[k]}`);
+    for (const [k, v] of Object.entries(a.drops)) if ((b.drops[k] ?? 0) < v) bad.push(`drops.${k} ${v}→${b.drops[k]}`);
+    for (const [k, v] of Object.entries(a.traces)) if ((b.traces[k] ?? 0) < v) bad.push(`traces.${k}`);
+    if (b.eggs < a.eggs) bad.push(`eggs ${a.eggs}→${b.eggs}`);
+    for (const id of a.party) if (!b.party.includes(id)) bad.push("party:" + id);
+    for (const [id, n] of Object.entries(a.dex)) if ((b.dex[id] ?? 0) < n) bad.push(`dex.${id} ${n}→${b.dex[id]}`);
+    return bad;
+  };
+  for (const [file, opens, label] of [
+    ["old_save_120_sameday.json", [["2026-12-08", 1000], ["2026-12-08", 1100], ["2026-12-08", 1300]], "上線當天、今天已開過（晨、晝）"],
+    ["old_save_120_nextday.json", [["2026-12-08", 450], ["2026-12-08", 900], ["2026-12-08", 1250]], "隔天第一次打開（昨晚還有沒來的）"],
+  ]) {
+    const fx0 = JSON.parse(readFileSync(here + "fixtures/" + file, "utf8"));
+    clearOv();
+    globalThis.localStorage = new FakeLS();
+    for (const [k, v] of Object.entries(fx0.ls)) LS().setItem(k, v);
+    const old = JSON.parse(fx0.ls[K.save]), before = tally(old);
+    const oldKeys = Object.values(old.slots).flatMap((r) => r.stirs.map((x) => `${r.date}|${x.key}`));
+    G.reload(); await G.ready();
+    ok(G.status().ready && !G.status().blocked && raw().v === old.v, `${label}：讀得進來（存檔版本 ${old.v} 沒升）`);
+    // 上一版留下來、還沒給的（照舊版的 key）：第一次打開一併給（第一次打開都在那幾個開過的時辰結束以後，所以全部都來了）
+    const y = old.state.today, carryN = Object.keys(y.done || {}).filter((a) => y.done[a]).reduce((n, a) => n + Math.max(0, (y.n0[a] ?? 0) - (y.given[a] ?? 0)), 0);
+    at(...opens[0]); await G.look();
+    const s1 = raw();
+    const newKeys = Object.values(s1.slots).flatMap((r) => r.stirs.map((x) => `${r.date}|${x.key}`));
+    const legacy = newKeys.filter((k) => !oldKeys.includes(k) && /\|(\d{4}-\d\d-\d\d:)?(dawn|day|dusk|night):\d+$/.test(k));
+    ok(legacy.length === carryN && new Set(newKeys).size === newKeys.length && !("given" in s1.state.today) && s1.state.arrive && Number.isFinite(s1.state.arrive.last),
+      `${label}：第一次打開，上一版還沒給的 ${legacy.length}／${carryN} 隻照舊給（${y.date} ${JSON.stringify(y.given)}）；沒有重複；接上新的時鐘`);
+    for (const m of opens.slice(1)) { at(...m); await G.look(); }
+    G.reload(); await G.ready();
+    const bad = notLess(before, tally(raw()));
+    ok(bad.length === 0, `${label}：開了 ${opens.length} 次、存回去：收藏、個體、道具、靈露、蹤跡、蛋、隨行一樣不少${bad.length ? "；少了：" + bad.join("、") : ""}`);
+  }
 }
 
 console.log(`\n${pass} 過、${fail} 沒過`);
