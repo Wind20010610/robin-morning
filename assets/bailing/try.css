@@ -224,3 +224,23 @@ html.bl-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播放
   .bl-try:not(.is-met) .bl-glint { display: block; animation: bl-dot 2.4s steps(1) infinite !important; }
   @keyframes bl-dot { 0% { opacity: 1; } 50% { opacity: .15; } }
 }
+
+/* 觀測鏡的內徑仍為 340，繪製的鎏金框之外留一條黃銅側緣。 */
+.bl-bezel:has([data-bl-object="bezel"]) {
+  clip-path: circle(50%);
+  background: radial-gradient(circle closest-side, transparent 88%, #47331e 89%, #231509 93%, #825729 96%, #e4bb6c 97%, #6e4117 98.4%, #241606 99%, transparent 100%);
+}
+
+.bl-try .bl-cr-gait:has([data-bl-oil-part]) {filter:drop-shadow(0 2px 2px rgb(30 12 5 / .30))}
+.bl-try .bl-plate .bl-pv[data-bl-oil] { object-fit:contain; box-sizing:border-box; padding: 12.5% 3% 13%; }
+.bl-try .bl-sp[hidden] { display:none!important; }
+.bl-try .bl-bell-svg {transform:scale(.91);transform-origin:50% 92%}
+
+.bl-try .bl-plaque-svg { overflow: hidden; }
+.bl-try .bl-plaque-svg, .bl-meet .bl-mt-np-bg svg { filter: drop-shadow(0 2px 1px rgba(21,10,0,.75)); }
+.bl-try .bl-next { overflow: visible; }
+.bl-try .bl-next > img { object-fit: contain; }
+.bl-try .bl-next::before {
+  content: ""; position: absolute; inset: -16% -12.5%;
+  background: var(--bl-oil-next,none) center/100% 100% no-repeat; pointer-events: none;
+}

@@ -1,3 +1,4 @@
+import { objectURL, paintedImage, painted, hasObject } from "./objects.js";
 // 百靈誌「學會」：委託信的信、琥珀送學會與復原（三、11 第二波學會員；編輯部自訂，2026-12-08）。
 //
 // 介面（接力單_附件/三11_1208/介面.md；觀測鏡 scope.js、遭遇 meet.js 只呼叫，不改）：
@@ -155,6 +156,7 @@ function sprig(x, y, ang, len, side) {
 }
 // 信頭的徽（80×80）：橢圓金框、裡面百靈、底下兩枝月桂、頂上一顆星
 function emblemSvg() {
+  if (hasObject("society")) return painted("society", "bl-so-emblem-svg", 80, 80);
   let beads = ""; for (let i = 0; i < 36; i++) { const a = (i / 36) * Math.PI * 2; beads += `<circle cx="${f1(40 + 23.2 * Math.cos(a))}" cy="${f1(39 + 27.2 * Math.sin(a))}" r=".55"/>`; }
   return `<svg class="bl-so-emblem-svg" viewBox="0 0 80 80" aria-hidden="true">
 <ellipse cx="40" cy="39" rx="25.6" ry="29.6" fill="#f3e6c6"/>
@@ -169,6 +171,7 @@ ${sprig(30, 71, 200, 20, -1)}${sprig(50, 71, -20, 20, 1)}
 }
 // 火漆（120×120）：深紅蠟、外圈珠紋、中間壓一隻百靈（凸紋：暗邊、亮邊、本色）
 function waxSvg() {
+  if (hasObject("wax-society")) return painted("wax-society", "bl-so-wax-svg", 120, 120);
   const outer = blobPath(60, 60, 53, 34, 3.4, 23), lip = blobPath(60, 61.6, 51.6, 34, 3.2, 23);
   let pearls = ""; for (let i = 0; i < 40; i++) { const [x, y] = polar(60, 60, 33.6, (i / 40) * Math.PI * 2); pearls += `<circle cx="${x}" cy="${y}" r="1.25"/>`; }
   const emb = (body) => `<g transform="translate(29.4 28) scale(1.04)"><g transform="translate(-.8 -.8)" opacity=".9">${body("#300207")}</g><g transform="translate(.7 .7)" opacity=".7">${body("#e1616a")}</g>${body("#9a1822")}</g>`;
@@ -185,6 +188,7 @@ ${emb(bird)}
 }
 // 金色「已完成」印（120×120）：兩圈描金、一圈珠、上緣學會的德文名、正中三個字
 function stampSvg() {
+  if (hasObject("stamp")) return painted("stamp","bl-so-stamp-svg",120,120, `<g transform="translate(8 74)"><path d="M0 2Q52 -3 104 2L104 31Q52 25 0 31Z" fill="#792221" stroke="#ffd589" stroke-width="2"/><text x="52" y="22" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="18" font-weight="700" letter-spacing="2" fill="#ffedbd">已完成</text></g>`);
   let beads = ""; for (let i = 0; i < 48; i++) { const [x, y] = polar(60, 60, 43.6, (i / 48) * Math.PI * 2); beads += `<circle cx="${x}" cy="${y}" r=".9"/>`; }
   const word = (dx, dy, fill, op = 1) => `<text x="${60 + dx}" y="${69.4 + dy}" text-anchor="middle" font-family="'Shippori Mincho B1', 'Noto Serif TC', serif" font-weight="700" font-size="24" letter-spacing="2" fill="${fill}"${op < 1 ? ` opacity="${op}"` : ""}>已完成</text>`;
   return `<svg class="bl-so-stamp-svg" viewBox="0 0 120 120" aria-hidden="true">
@@ -203,6 +207,7 @@ ${word(0.8, 1, "#4a2a06", 0.55)}${word(-0.5, -0.6, "#fff6dc", 0.7)}${word(0, 0, 
 }
 // 金笛秘印（160×64）：金橫笛（吹口、六個按孔、箍）、中間一個深紅緞帶結、笛尾細繩掛一枚金印
 function fluteSvg() {
+  if (hasObject("award")) return painted("award", "bl-so-flute-svg", 160, 64);
   let holes = "";
   [48, 56.4, 64.8, 92, 100.4, 108.8].forEach((x) => { holes += `<ellipse cx="${x}" cy="27.6" rx="1.7" ry="1.4" fill="#2a1704"/><ellipse cx="${x}" cy="27.6" rx="2.4" ry="2" fill="none" stroke="#fff3c8" stroke-opacity=".4" stroke-width=".5"/>`; });
   const band = (x) => `<rect x="${x}" y="22.2" width="3.6" height="10.8" rx="1.2" fill="url(#bl-giltA)"/><path d="M${x + 0.9} 23V32.2" stroke="#fff6dc" stroke-opacity=".6" stroke-width=".5"/>`;
@@ -232,11 +237,12 @@ ${band(30)}${band(76)}${band(124)}<rect x="6.8" y="22.2" width="5" height="11" r
 </svg>`;
 }
 // 信紙四角的描金小花（28×28，左上那一個；其他三角用 CSS 翻）
-const cornerSvg = `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 25V9C3 5.6 5.6 3 9 3H25" fill="none" stroke="url(#bl-giltLine)" stroke-width="1.1"/><path d="M6.4 25V11C6.4 8.4 8.4 6.4 11 6.4H25" fill="none" stroke="#a8741f" stroke-width=".45" opacity=".8"/><path d="M9.4 9.4C12.6 9.8 14.6 12 14.4 15.4C11.6 15 9.6 12.8 9.4 9.4Z" fill="url(#bl-giltA)"/><circle cx="16.6" cy="9" r="1.1" fill="url(#bl-giltA)"/><circle cx="9" cy="16.6" r="1.1" fill="url(#bl-giltA)"/></svg>`;
+const cornerSvg = painted("corner","bl-so-oil-corner",28,28) || `<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 25V9C3 5.6 5.6 3 9 3H25" fill="none" stroke="url(#bl-giltLine)" stroke-width="1.1"/><path d="M6.4 25V11C6.4 8.4 8.4 6.4 11 6.4H25" fill="none" stroke="#a8741f" stroke-width=".45" opacity=".8"/><path d="M9.4 9.4C12.6 9.8 14.6 12 14.4 15.4C11.6 15 9.6 12.8 9.4 9.4Z" fill="url(#bl-giltA)"/><circle cx="16.6" cy="9" r="1.1" fill="url(#bl-giltA)"/><circle cx="9" cy="16.6" r="1.1" fill="url(#bl-giltA)"/></svg>`;
 // 署名底下的一筆花押
 const flourishSvg = `<svg class="bl-so-flourish" viewBox="0 0 150 22" aria-hidden="true"><path d="M4 14C30 9 60 6 92 8C112 9.4 128 12 134 14.6C138 16.4 136 19.4 130 18C120 15.6 112 9 120 5.4C126 2.8 140 6 146 10" fill="none" stroke="#2b1d12" stroke-width="1.1" stroke-linecap="round" opacity=".82"/></svg>`;
 // 信封（48×40）：未完成＝封口、紅火漆；已完成＝封口打開、信抽出一截、信上一枚金印
 function sealIconSvg(done) {
+  if (hasObject("letter")) return painted("letter","bl-so-letter-icon",48,40,done ? paintedImage("stamp",26,17,22,23) : "");
   const body = `<rect x="2.6" y="15.6" width="44" height="24" rx="1.4" fill="#2a1605" opacity=".45"/><rect x="2" y="14" width="44" height="24" rx="1.2" fill="url(#bl-env)" stroke="#7a5a2c" stroke-width=".6"/>`;
   const front = `<path d="M2.4 37.6L20.6 25.4M45.6 37.6L27.4 25.4" stroke="#7a5a2c" stroke-width=".55" opacity=".7"/><rect x="4" y="16" width="40" height="20" fill="none" stroke="url(#bl-giltLine)" stroke-width=".5"/>`;
   if (!done) return `<svg viewBox="0 0 48 40" aria-hidden="true">${body}${front}
@@ -266,6 +272,7 @@ const AMBER_DEFS = `<radialGradient id="bl-amb" cx=".38" cy=".32" r=".78"><stop 
 <linearGradient id="bl-walnutTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3416"/><stop offset="1" stop-color="#8e5d2e"/></linearGradient>
 <linearGradient id="bl-manila" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#efe0b8"/><stop offset="1" stop-color="#d6bd86"/></linearGradient>`;
 function amberSvg() {
+  if (hasObject("amber")) return `<svg class="bl-so-amber-svg" viewBox="0 0 140 120" aria-hidden="true">${paintedImage("case",0,73,140,47)}${paintedImage("amber",17,0,106,95)}</svg>`;
   const outer = blobPath(70, 60, 45, 9, 6.4, 5), inner = blobPath(68, 56, 28, 8, 5, 9);
   let bubbles = ""; [[50, 74, 2.2], [88, 44, 1.6], [92, 76, 2.6], [60, 40, 1.2], [80, 86, 1.4], [44, 56, 1.1]].forEach(([x, y, r]) => { bubbles += `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff6d8" fill-opacity=".18" stroke="#fff6d8" stroke-opacity=".7" stroke-width=".5"/><circle cx="${f1(x - r * 0.35)}" cy="${f1(y - r * 0.35)}" r="${f1(r * 0.3)}" fill="#fff"/>`; });
   return `<svg class="bl-so-amber-svg" viewBox="0 0 140 120" aria-hidden="true">
@@ -291,8 +298,8 @@ function grain(w, y0, y1, k) {
   return `<path d="${d}" fill="none" stroke="#1e0f04" stroke-width=".7" opacity=".35"/>`;
 }
 const corner = (x, y, sx, sy) => `<path d="M${x} ${y}h${sx * 16}v${sy * 4}h${-sx * 12}v${sy * 12}h${-sx * 4}Z" fill="url(#bl-brassV)" stroke="#3b2306" stroke-width=".5"/><circle cx="${x + sx * 2.6}" cy="${y + sy * 2.6}" r="1" fill="#3b2306" opacity=".7"/>`;
-const crateBackSvg = `<svg viewBox="0 0 230 44" aria-hidden="true"><path d="M22 6H208L220 40H10Z" fill="url(#bl-walnutTop)" stroke="#1e0f04" stroke-width=".6"/><path d="M30 10H200L209 37H21Z" fill="url(#bl-velvet)"/><path d="M30 10H200L209 37H21Z" fill="none" stroke="#120602" stroke-opacity=".75"/><path d="M31 11H199" stroke="#000" stroke-opacity=".5" stroke-width="2"/></svg>`;
-const crateFrontSvg = `<svg viewBox="0 0 230 112" aria-hidden="true">
+const crateBackSvg = painted("wood","bl-so-oil-back",230,44) || `<svg viewBox="0 0 230 44" aria-hidden="true"><path d="M22 6H208L220 40H10Z" fill="url(#bl-walnutTop)" stroke="#1e0f04" stroke-width=".6"/><path d="M30 10H200L209 37H21Z" fill="url(#bl-velvet)"/><path d="M30 10H200L209 37H21Z" fill="none" stroke="#120602" stroke-opacity=".75"/><path d="M31 11H199" stroke="#000" stroke-opacity=".5" stroke-width="2"/></svg>`;
+const crateFrontSvg = painted("crate","bl-so-oil-crate",230,112) || `<svg viewBox="0 0 230 112" aria-hidden="true">
 <ellipse cx="115" cy="108" rx="112" ry="4" fill="#000" opacity=".4"/>
 <rect x="10" y="2" width="210" height="100" fill="url(#bl-walnut)"/>${grain(230, 6, 98, 9)}
 <path d="M10 2.6H220" stroke="#d4a868" stroke-width=".9" opacity=".5"/><path d="M10 101.4H220" stroke="#0e0602" stroke-width="1.2" opacity=".7"/>
@@ -305,7 +312,7 @@ ${corner(10, 2, 1, 1)}${corner(220, 2, -1, 1)}${corner(10, 102, 1, -1)}${corner(
 <text x="115" y="55" text-anchor="middle" font-family="'Shippori Mincho B1', 'Noto Serif TC', serif" font-weight="700" font-size="12.5" letter-spacing="2.4" fill="#33200a">百靈博物學會</text>
 <circle cx="115" cy="82" r="3" fill="url(#bl-brassV)" stroke="#3b2306" stroke-width=".5"/><path d="M115 81.4V86" stroke="#1e0f04" stroke-width="1.1" stroke-linecap="round"/>
 </svg>`;
-const lidSvg = `<svg viewBox="0 0 230 48" aria-hidden="true">
+const lidSvg = painted("lid","bl-so-oil-lid",230,48) || `<svg viewBox="0 0 230 48" aria-hidden="true">
 <path d="M22 8H208L220 30H10Z" fill="url(#bl-walnutTop)" stroke="#1e0f04" stroke-width=".6"/>
 <path d="M30 12C80 10 150 10 200 12" fill="none" stroke="#2a1606" stroke-width=".6" opacity=".4"/><path d="M24 20C80 18 150 18 206 20" fill="none" stroke="#2a1606" stroke-width=".6" opacity=".35"/>
 <ellipse cx="115" cy="19" rx="30" ry="7.4" fill="none" stroke="url(#bl-giltLine)" stroke-width="1"/><ellipse cx="115" cy="19" rx="26" ry="5.6" fill="none" stroke="#a8741f" stroke-width=".4"/>
@@ -314,7 +321,7 @@ const lidSvg = `<svg viewBox="0 0 230 48" aria-hidden="true">
 ${corner(10, 30, 1, 1).replace(/v[\d.]+h/, "v4h")}${corner(220, 30, -1, 1).replace(/v[\d.]+h/, "v4h")}
 <rect x="106" y="38" width="18" height="8" rx="1" fill="url(#bl-brassV)" stroke="#3b2306" stroke-width=".5"/>
 </svg>`;
-const tagSvg = `<svg viewBox="0 0 92 58" aria-hidden="true">
+const tagSvg = painted("tag","bl-so-oil-tag",92,58) || `<svg viewBox="0 0 92 58" aria-hidden="true">
 <path d="M14 4H86L90 8V50L86 54H14L2 29Z" fill="#1e0f04" opacity=".35" transform="translate(1.4 2)"/>
 <path d="M14 4H86L90 8V50L86 54H14L2 29Z" fill="url(#bl-manila)" stroke="#8a6a3a" stroke-width=".6"/>
 <circle cx="13" cy="29" r="3.2" fill="#3a2410"/><circle cx="13" cy="29" r="4.6" fill="none" stroke="#a8741f" stroke-width="1.2"/>
@@ -328,7 +335,7 @@ const twineSvg = `<svg viewBox="0 0 230 160" aria-hidden="true"><g fill="none" s
 const raysSvg = (() => { let d = ""; for (let i = 0; i < 18; i++) { const a = (i / 18) * Math.PI * 2, b = a + (i % 2 ? 0.035 : 0.055); d += `M100 100L${f1(100 + 100 * Math.cos(a))} ${f1(100 + 100 * Math.sin(a))}L${f1(100 + 100 * Math.cos(b))} ${f1(100 + 100 * Math.sin(b))}Z`; } return `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="bl-rayF" cx=".5" cy=".5" r=".5"><stop offset=".12" stop-color="#ffe6a8" stop-opacity=".34"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></radialGradient></defs><path d="${d}" fill="url(#bl-rayF)"/></svg>`; })();
 const glowSvg = `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="url(#bl-ambGlow)"/></svg>`;
 // 金色小星（迸出來的金屑）
-const sparkSvg = `<svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -9L1.6 -1.6L9 0L1.6 1.6L0 9L-1.6 1.6L-9 0L-1.6 -1.6Z" fill="#fff1c4"/><circle r="2.2" fill="#fffaf0"/></svg>`;
+const sparkSvg = painted("star","bl-so-oil-star",20,20) || `<svg viewBox="-10 -10 20 20" aria-hidden="true"><path d="M0 -9L1.6 -1.6L9 0L1.6 1.6L0 9L-1.6 1.6L-9 0L-1.6 -1.6Z" fill="#fff1c4"/><circle r="2.2" fill="#fffaf0"/></svg>`;
 
 // ——— 委託信 ———
 function letterData(f) {
@@ -700,6 +707,11 @@ const EGG_PATH = "M42 4C21 4 8 40 8 63C8 85 23 97 42 97S76 85 76 63C76 40 63 4 4
 const ZIG = "8,57 17,50 26,58 35,49 44,57 53,48 62,56 71,50 80,57";
 function eggHalfSvg(top) {
   const clip = top ? `0,0 84,0 84,57 ${ZIG.split(" ").reverse().join(" ")}` : `${ZIG} 84,57 84,100 0,100 0,57`;
+  if (hasObject("egg")) {
+    const cut="bl-eggC"+(top?"t":"b");
+    return `<svg viewBox="0 0 84 100" aria-hidden="true"><defs><clipPath id="${cut}"><polygon points="${clip}"/></clipPath></defs>
+      <g clip-path="url(#${cut})">${paintedImage("egg",4,3,76,94)}</g></svg>`;
+  }
   const dots = [[29, 31, 1.5], [49, 20, 1.1], [60, 38, 1.7], [20, 46, 1.2], [38, 42, .9], [16, 72, 1.3], [66, 64, 1], [52, 79, 1.4], [27, 86, .9], [58, 92, .8]];
   return `<svg viewBox="0 0 84 100" aria-hidden="true"><defs><clipPath id="bl-eggC${top ? "t" : "b"}"><polygon points="${clip}"/></clipPath></defs>`
     + `<g clip-path="url(#bl-eggC${top ? "t" : "b"})"><path d="${EGG_PATH}" fill="url(#bl-egg)" stroke="#4e3a1e" stroke-width="1.2"/>`
@@ -711,6 +723,8 @@ function eggHalfSvg(top) {
 // 裂痕：兩段，先左半、再右半（快孵那一道跟圖鑑苔巢裡的同一個位置）
 const crackSvg = (i) => `<svg viewBox="0 0 84 100" aria-hidden="true"><polyline points="${ZIG.split(" ").slice(i ? 4 : 0, i ? 9 : 5).join(" ")}" fill="none" stroke="#2e1d0a" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 function nestPartSvg(front) {
+  if (hasObject("nest")) return `<svg viewBox="0 0 260 100" aria-hidden="true">
+    <g style="${front ? "clip-path:inset(58% 0 0)" : ""}">${paintedImage("nest", 0, 0, 260, 100)}</g></svg>`;
   // 苔巢：一圈交錯的細枝（前緣在蛋前面、後緣在蛋後面），枝間塞著苔；銅版線刻＋淡彩
   let h = 7;
   const rnd = () => { h = (h * 9301 + 49297) % 233280; return h / 233280; };

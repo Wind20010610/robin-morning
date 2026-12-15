@@ -1,3 +1,4 @@
+import { objectURL, paintedImage, painted, hasObject, fieldArt } from "./objects.js";
 // 百靈誌樣張「30 秒遭遇頁」（#/bailing/try；編輯部自訂，2026-12-07）。
 // 劇本照 Gemini 第三輪第五節（借玩法），數字照《百靈誌_系統設計_v0》第 5、6、8 節；字照種類表（下面 SP）。
 // 只有這個檔、try.css、sw.js 的 SHELL 與 app.js drawRoute 的一行屬於這頁；class 前綴 bl-，儲存鍵 rm.bailing.。
@@ -5,7 +6,7 @@
 // 動畫只動 transform 與 opacity；prefers-reduced-motion 時直接切換。離開這頁（app.js 的 cleanup）時拆掉所有監聽、
 // 計時器、動畫，關掉 AudioContext。
 // 生靈（molch2）的圖一律經 art.js 讀（三、10 起；新舊兩種 manifest 都對）；場景、紙、molch3 剪影照這裡原本的讀法。
-import { artInfo, artEl, artSrcs, layerUrl, decodeUrls, decodeEl, SHINY as SHINY_COLOR } from "./art.js";
+import { artInfo, artEl, artSrcs, layerUrl, decodeUrls, decodeEl, oilFile, SHINY as SHINY_COLOR } from "./art.js";
 
 // 抄自 sp4 1afd2e5 assets/bailing/species.json：molch2、families.pluvia、rarity uncommon＝少見（v0 第 4 節）。
 // 種類表定稿、整套做的時候改讀那份檔，這裡不再抄。
@@ -130,6 +131,7 @@ function screw(cx, cy, r, rot) {
 }
 // 觀測鏡的銅框（380×380，鏡片半徑 170）
 export function bezelSvg() {
+  if (hasObject("bezel")) return painted("bezel", "bl-bezel", 380, 380);
   const C = 190;
   let knurl = "", knurlHi = "", rosette = "", beads = "";
   for (let i = 0; i < 200; i++) {
@@ -166,6 +168,7 @@ ${screws}${jewels}
 export function glassSvg() {
   return `<svg class="bl-glass" viewBox="0 0 340 340" aria-hidden="true">
 <circle cx="170" cy="170" r="170" fill="url(#bl-lensVig)"/>
+<g opacity=".4">${paintedImage("glint",30,10,118,82)}</g>
 <path d="M170 0A170 170 0 0 0 0 170A170 170 0 0 1 170 8A170 170 0 0 1 340 170A170 170 0 0 0 170 0Z" fill="#0a0602" opacity=".5"/>
 <path d="M36 128C54 66 112 26 176 22C120 40 70 84 52 144C46 140 40 134 36 128Z" fill="url(#bl-lensHi)"/>
 <path d="M246 40C262 46 278 58 288 70C286 74 282 76 278 74C268 62 256 52 242 46C242 42 244 40 246 40Z" fill="#fff" opacity=".16"/>
@@ -177,6 +180,7 @@ export function radarSvg() {
   let wins = "";
   RADAR.cells.forEach((x) => { wins += `<rect x="${x - 3}" y="${RADAR.cy - 3}" width="${RADAR.cs + 6}" height="${RADAR.cs + 6}" rx="7" fill="url(#bl-brassD)"/><rect x="${x - 1.2}" y="${RADAR.cy - 1.2}" width="${RADAR.cs + 2.4}" height="${RADAR.cs + 2.4}" rx="6" fill="#0c0703"/><rect x="${x - 3}" y="${RADAR.cy - 3}" width="${RADAR.cs + 6}" height="${RADAR.cs + 6}" rx="7" fill="none" stroke="url(#bl-bevel)" stroke-width="1.2" transform="rotate(180 ${x + RADAR.cs / 2} ${RADAR.cy + RADAR.cs / 2})"/>`; });
   const scroll = (x, flip) => `<g transform="translate(${x} 36) scale(${flip ? -1 : 1} 1)" fill="none" stroke-linecap="round"><path d="M0 -14C-8 -14 -10 -4 -4 -2C0 -1 1 -6 -2 -7M0 14C-8 14 -10 4 -4 2C0 1 1 6 -2 7M-6 0H6" stroke="#3b2306" stroke-opacity=".7" stroke-width=".9"/><path d="M0 -14C-8 -14 -10 -4 -4 -2C0 -1 1 -6 -2 -7M0 14C-8 14 -10 4 -4 2C0 1 1 6 -2 7M-6 0H6" stroke="#fff3c8" stroke-opacity=".35" stroke-width=".5" transform="translate(.5 .6)"/></g>`;
+  if (hasObject("radar")) return painted("radar","bl-radar-plate",236,72,wins);
   return `<svg class="bl-radar-plate" viewBox="0 0 236 72" aria-hidden="true">
 <rect x="0" y="0" width="236" height="72" rx="10" fill="url(#bl-brassA)"/>
 <rect x="0" y="0" width="236" height="72" rx="10" fill="url(#bl-brassB)" opacity=".6"/>
@@ -189,6 +193,7 @@ ${wins}${screw(12.5, 36, 4.2, 30)}${screw(223.5, 36, 4.2, 110)}${scroll(10.5, fa
 export const cellGlass = `<svg class="bl-cell-glass" viewBox="0 0 52 52" aria-hidden="true"><path d="M3 18C6 9 13 4 24 3C14 7 8 12 6 22Z" fill="#fff" opacity=".22"/><rect x=".5" y=".5" width="51" height="51" rx="5.5" fill="none" stroke="#000" stroke-opacity=".7"/></svg>`;
 // 托盤：黃銅框、酒紅絨布（340×100）
 export function traySvg() {
+  if (hasObject("tray")) return painted("tray", "bl-tray-svg", 340, 100);
   return `<svg class="bl-tray-svg" viewBox="0 0 340 100" aria-hidden="true">
 <rect x="0" y="10" width="340" height="88" rx="10" fill="#120804" opacity=".55"/>
 <rect x="0" y="6" width="340" height="88" rx="10" fill="url(#bl-brassA)"/><rect x="0" y="6" width="340" height="88" rx="10" fill="url(#bl-brassB)" opacity=".55"/>
@@ -202,6 +207,7 @@ ${screw(7.5, 50, 3.4, 15)}${screw(332.5, 50, 3.4, 75)}
 }
 // 雨露花蜜小瓶（56×104）：軟木塞、封蠟、麻繩、銅頸圈、玻璃（折射、高光）、琥珀液面
 export function vialSvg() {
+  if (hasObject("nectar")) return painted("nectar", "bl-vial-svg", 56, 104, '<g class="bl-liq"><ellipse cx="28" cy="62" rx="13" ry="3" fill="#ffeb9a" opacity=".23"/><path d="M21 65Q27 71 33 64" fill="none" stroke="#fff0b3" opacity=".65" stroke-width="1.4"/></g>' );
   const body = "M21 31L21 40C21 46 4 50 4 70C4 90 16 101 28 101C40 101 52 90 52 70C52 50 35 46 35 40L35 31Z";
   const inner = "M23 41C23 47 7 51 7 70C7 88 17 98.4 28 98.4C39 98.4 49 88 49 70C49 51 33 47 33 41Z";
   let pores = ""; const R = seeded(7); for (let i = 0; i < 14; i++) pores += `<circle cx="${f1(20 + R() * 16)}" cy="${f1(7 + R() * 12)}" r="${f1(0.35 + R() * 0.5)}"/>`;
@@ -225,6 +231,7 @@ export function vialSvg() {
 }
 // 黃銅鈴（90×120）：烏木柄、銅頸圈、鈴身、刻花、鈴舌
 export function bellSvg() {
+  if (hasObject("bronze")) return painted("bronze", "bl-bell-svg", 90, 120);
   const body = "M30 43C28 58 24 74 16 92C12 100 8 104 6 108C6 111 12 113.4 45 113.4C78 113.4 84 111 84 108C82 104 78 100 74 92C66 74 62 58 60 43Z";
   const eng = (d) => `<path d="${d}" fill="none" stroke="#2e1a03" stroke-opacity=".82" stroke-width=".78" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff2c4" stroke-opacity=".42" stroke-width=".4" stroke-linecap="round" transform="translate(.45 .55)"/>`;
   let petals = ""; for (let i = 0; i < 8; i++) petals += `<ellipse cx="45" cy="74.4" rx="1.9" ry="4.4" transform="rotate(${i * 45} 45 79)"/>`;
@@ -248,6 +255,7 @@ ${eng(vine)}<g fill="none" stroke="#3a2205" stroke-opacity=".7" stroke-width=".5
 }
 // 銀響環（64×64）：銀圈（管狀的明暗）、鏨花帶、頂上一顆藍寶石、裡面掛三顆小響鈴
 export function silverSvg() {
+  if (hasObject("silver")) return painted("silver", "bl-silver-svg", 64, 64);
   let jingles = "";
   [242, 270, 298].forEach((deg, i) => {
     const a = (deg * Math.PI) / 180, [x, y] = polar(32, 30, 17.2, a), by = y + (i === 1 ? 7.4 : 6);
@@ -268,6 +276,7 @@ ${jingles}
 }
 // 黃金共鳴環（200×200）
 export function ringSvg() {
+  if (hasObject("ring")) return `<svg viewBox="0 0 200 200" aria-hidden="true">${paintedImage("ring",9,9,182,182)}</svg>`;
   let ticks = "";
   for (let i = 0; i < 48; i++) { const a = (i / 48) * Math.PI * 2, [x0, y0] = polar(100, 100, i % 4 ? 85.6 : 83.4, a), [x1, y1] = polar(100, 100, 88.6, a); ticks += `M${x0} ${y0}L${x1} ${y1}`; }
   let diamonds = "";
@@ -278,9 +287,10 @@ export function ringSvg() {
 }
 export const ringGlowSvg = `<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="100" fill="url(#bl-ringGlow)"/></svg>`;
 // 細金星（四角星＋光芒）
-export const starSvg = `<svg viewBox="-30 -30 60 60" aria-hidden="true"><circle r="16" fill="url(#bl-star)"/><path d="M0 -29L3 -3L29 0L3 3L0 29L-3 3L-29 0L-3 -3Z" fill="#f8e2a8"/><path d="M0 -20L1.4 -1.4L20 0L1.4 1.4L0 20L-1.4 1.4L-20 0L-1.4 -1.4Z" fill="#fffaf0"/><path d="M0 -14L1.2 -1.2L14 0L1.2 1.2L0 14L-1.2 1.2L-14 0L-1.2 -1.2Z" fill="#fff" transform="rotate(45)"/></svg>`;
+export const starSvg = painted("star","bl-oil-star",60,60) || `<svg viewBox="-30 -30 60 60" aria-hidden="true"><circle r="16" fill="url(#bl-star)"/><path d="M0 -29L3 -3L29 0L3 3L0 29L-3 3L-29 0L-3 -3Z" fill="#f8e2a8"/><path d="M0 -20L1.4 -1.4L20 0L1.4 1.4L0 20L-1.4 1.4L-20 0L-1.4 -1.4Z" fill="#fffaf0"/><path d="M0 -14L1.2 -1.2L14 0L1.2 1.2L0 14L-1.2 1.2L-14 0L-1.2 -1.2Z" fill="#fff" transform="rotate(45)"/></svg>`;
 // 深紅蠟印（120×120）：不規則的蠟緣、厚度、壓下去的凹面、珠邊、水滴裡盤著一隻蠑螈（雨滴印，sp4 families.pluvia.seal.look）
 export function sealSvg(id) {
+  if (hasObject("wax-pluvia")) return painted("wax-pluvia", "bl-seal-svg", 120, 120, "", id ? `id="${id}"` : "");
   const outer = blobPath(60, 60, 53, 34, 3.4, 11), lip = blobPath(60, 61.6, 51.6, 34, 3.2, 11);
   let pearls = ""; for (let i = 0; i < 40; i++) { const [x, y] = polar(60, 60, 33.6, (i / 40) * Math.PI * 2); pearls += `<circle cx="${x}" cy="${y}" r="1.25"/>`; }
   const drop = "M60 33C66 44 77 55 77 68C77 79.4 69.4 87 60 87C50.6 87 43 79.4 43 68C43 55 54 44 60 33Z";
@@ -306,7 +316,7 @@ export function postmarkSvg(date) {
   return `<svg class="bl-pm-svg" viewBox="0 0 120 120" role="img" aria-label="${date}・台中・微雨・首次收錄"><defs>
 <path id="bl-pmTop" d="M24 62A36 36 0 0 1 96 62"/><path id="bl-pmBot" d="M22 60A38 38 0 0 0 98 60"/></defs>
 <g filter="url(#bl-ink)" fill="#2b2440" stroke="#2b2440">
-<circle cx="60" cy="60" r="52" fill="none" stroke-width="2.6"/><circle cx="60" cy="60" r="47" fill="none" stroke-width=".9"/>
+${paintedImage("postmark",1,1,118,118) || '<circle cx="60" cy="60" r="52" fill="none" stroke-width="2.6"/><circle cx="60" cy="60" r="47" fill="none" stroke-width=".9"/>'}
 <path d="M14 47H106M14 73H106" stroke-width="1.1" fill="none"/>
 <text x="60" y="66.4" text-anchor="middle" stroke="none" font-family="'Old Standard TT', 'Cormorant Garamond', serif" font-size="15.4" letter-spacing=".4">${date}</text>
 <text stroke="none" font-family="'Noto Serif TC', serif" font-size="12" font-weight="600" letter-spacing="3"><textPath href="#bl-pmTop" xlink:href="#bl-pmTop" startOffset="50%" text-anchor="middle">台中・微雨</textPath></text>
@@ -317,6 +327,9 @@ export function postmarkSvg(date) {
 // 刻字銅牌（再來一次）
 export function plaqueSvg(text, w, h) {
   const fs = 17;
+  if (hasObject("plaque")) return `<svg class="bl-plaque-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">
+${paintedImage("plaque",0,-h*.52,w,h*2.04,"stretch")}
+<text x="${w / 2}" y="${h / 2 + fs * .36}" text-anchor="middle" font-family="'Shippori Mincho B1','Noto Serif TC',serif" font-weight="700" font-size="${fs}" letter-spacing="5" stroke="#f6dfad" stroke-opacity=".75" stroke-width="1.4" paint-order="stroke" fill="#301903">${text}</text></svg>`;
   return `<svg class="bl-plaque-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true">
 <path d="M8 0H${w - 8}L${w} 8V${h - 8}L${w - 8} ${h}H8L0 ${h - 8}V8Z" fill="#120804" opacity=".5" transform="translate(1.4 2.4)"/>
 <path d="M8 0H${w - 8}L${w} 8V${h - 8}L${w - 8} ${h}H8L0 ${h - 8}V8Z" fill="url(#bl-brassV)"/>
@@ -334,11 +347,11 @@ const stylePlateSvg = `<svg class="bl-sp-svg" viewBox="0 0 78 34" aria-hidden="t
 <path d="M5 0H73L78 5V29L73 34H5L0 29V5Z" fill="url(#bl-brassV)"/><path d="M5 0H73L78 5V29L73 34H5L0 29V5Z" fill="url(#bl-brassB)" opacity=".5"/>
 <path d="M5.3 .7H72.7L77.3 5.3V28.7L72.7 33.3H5.3L.7 28.7V5.3Z" fill="none" stroke="url(#bl-bevel)" stroke-width="1"/>
 <path d="M39 7V27" stroke="#3b2306" stroke-opacity=".7" stroke-width=".8"/><path d="M39.6 7V27" stroke="#fff3c8" stroke-opacity=".4" stroke-width=".5"/>
-<g class="bl-sp-k"><text x="20.5" y="23.4" text-anchor="middle" font-family="'Shippori Mincho B1', 'Noto Serif TC', serif" font-weight="700" font-size="16" fill="#fff3c8" opacity=".5">甲</text><text class="bl-sp-t" x="20.5" y="22.6" text-anchor="middle" font-family="'Shippori Mincho B1', 'Noto Serif TC', serif" font-weight="700" font-size="16">甲</text></g>
-<g class="bl-sp-o"><text x="57.5" y="23.4" text-anchor="middle" font-family="'Shippori Mincho B1', 'Noto Serif TC', serif" font-weight="700" font-size="16" fill="#fff3c8" opacity=".5">乙</text><text class="bl-sp-t" x="57.5" y="22.6" text-anchor="middle" font-family="'Shippori Mincho B1', 'Noto Serif TC', serif" font-weight="700" font-size="16">乙</text></g>
+<g class="bl-sp-k"><text x="20.5" y="23.4" text-anchor="middle" font-family="'Shippori Mincho B1', 'Noto Serif TC', serif" font-weight="700" font-size="16" fill="#fff3c8" opacity=".5">典</text><text class="bl-sp-t" x="20.5" y="22.6" text-anchor="middle" font-family="'Shippori Mincho B1', 'Noto Serif TC', serif" font-weight="700" font-size="16">典</text></g>
+<g class="bl-sp-o"><text x="57.5" y="23.4" text-anchor="middle" font-family="'Shippori Mincho B1', 'Noto Serif TC', serif" font-weight="700" font-size="16" fill="#fff3c8" opacity=".5">金</text><text class="bl-sp-t" x="57.5" y="22.6" text-anchor="middle" font-family="'Shippori Mincho B1', 'Noto Serif TC', serif" font-weight="700" font-size="16">金</text></g>
 </svg>`;
 // 關閉：圓銅鈕、刻一個 ✕
-export const closeSvg = `<svg class="bl-x-svg" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17.6" cy="18.6" r="15" fill="#120804" opacity=".5"/><circle cx="17" cy="17" r="15" fill="url(#bl-brassA)"/><circle cx="17" cy="17" r="15" fill="none" stroke="url(#bl-bevel)" stroke-width="1.1"/><circle cx="17" cy="17" r="11.2" fill="url(#bl-brassD)" opacity=".55"/><circle cx="17" cy="17" r="11.2" fill="none" stroke="#fff3c8" stroke-opacity=".4" stroke-width=".5"/>
+export const closeSvg = painted("close","bl-x-svg",34,34) || `<svg class="bl-x-svg" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17.6" cy="18.6" r="15" fill="#120804" opacity=".5"/><circle cx="17" cy="17" r="15" fill="url(#bl-brassA)"/><circle cx="17" cy="17" r="15" fill="none" stroke="url(#bl-bevel)" stroke-width="1.1"/><circle cx="17" cy="17" r="11.2" fill="url(#bl-brassD)" opacity=".55"/><circle cx="17" cy="17" r="11.2" fill="none" stroke="#fff3c8" stroke-opacity=".4" stroke-width=".5"/>
 <path d="M12.4 12.4L21.6 21.6M21.6 12.4L12.4 21.6" stroke="#fff3c8" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round" transform="translate(.4 .6)"/><path d="M12.4 12.4L21.6 21.6M21.6 12.4L12.4 21.6" stroke="#2a1704" stroke-width="1.8" stroke-linecap="round"/></svg>`;
 
 // ——— 維也納的流金（brief「維也納的流金感」）：金是錘紋金箔，光從邊緣流過去。流光是預先畫好的一條光帶，
@@ -356,6 +369,7 @@ export const bellSheenSvg = `<svg class="bl-sheen-svg" viewBox="0 0 90 120" aria
 const leaf = (x, y, rot, len = 9, wd = 3.4) => `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})"><path d="M0 0C${f1(wd)} ${f1(-len * 0.3)} ${f1(wd * 0.9)} ${f1(-len * 0.75)} 0 ${f1(-len)}C${f1(-wd * 0.9)} ${f1(-len * 0.75)} ${f1(-wd)} ${f1(-len * 0.3)} 0 0Z"/><path d="M0 -.6V${f1(-len + 1)}" stroke="#5a3608" stroke-opacity=".55" stroke-width=".45" fill="none"/></g>`;
 // 銀響環的托：鍍金的叉形小座，兩臂托住環的下緣，臂上兩對月桂（80×64，環心在 40,30）
 export function holderSvg() {
+  if (hasObject("holder")) return `<svg class="bl-holder-svg" viewBox="0 0 80 64" aria-hidden="true">${paintedImage("holder",13,31,54,31)}</svg>`;
   const arm = "M40 54C35 54 28 53.6 23.6 49.6C21.6 47.8 20.4 46 20.2 44.4L18 45.6C18.6 48 20 50.4 22.4 52.4C27.4 56.4 34.6 57.4 40 57.4C45.4 57.4 52.6 56.4 57.6 52.4C60 50.4 61.4 48 62 45.6L59.8 44.4C59.6 46 58.4 47.8 56.4 49.6C52 53.6 45 54 40 54Z";
   return `<svg class="bl-holder-svg" viewBox="0 0 80 64" aria-hidden="true">
 <ellipse cx="40" cy="62.2" rx="17" ry="2.4" fill="#000" opacity=".5"/>
@@ -370,6 +384,7 @@ ${leaf(28, 54.6, -64, 8, 2.8)}${leaf(28.6, 55.4, -112, 7, 2.6)}${leaf(52, 54.6, 
 }
 // 蠟印旁的金飾：分離派會館圓頂那種金月桂，兩枝從下方繞上來、底下一個小結（150×150，圓心 75,75 對蠟印中心）
 export function laurelSvg() {
+  if (hasObject("laurel")) return painted("laurel", "bl-laurel-svg", 150, 150);
   let leaves = "";
   for (const side of [-1, 1]) {
     for (let i = 0; i < 9; i++) {
@@ -384,7 +399,7 @@ export function laurelSvg() {
 }
 
 // 書桌：深金褐的木紋（靜態，一張圖）
-export const WOOD = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="402" height="874" viewBox="0 0 402 874"><filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .09" numOctaves="4" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  1.6 -.6 0 0 -.18"/></filter><filter id="v" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0025 .012" numOctaves="2" seed="21"/><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .3  0 0 0 0 .12  0 0 0 1.4 -.55"/></filter><filter id="p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .03" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 .03  0 0 0 0 .01  0 0 0 0 0  0 0 0 1 -.4"/></filter><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><rect width="402" height="874" fill="#3b2411"/><rect width="402" height="874" filter="url(#v)"/><rect width="402" height="874" filter="url(#w)"/><rect width="402" height="874" filter="url(#p)"/><g><rect y="0" width="402" height="218" fill="url(#s)"/><rect y="218" width="402" height="218" fill="url(#s)"/><rect y="436" width="402" height="218" fill="url(#s)"/><rect y="654" width="402" height="220" fill="url(#s)"/></g><path d="M0 218.5H402M0 436.5H402M0 654.5H402" stroke="#120802" stroke-width="1.4" opacity=".8"/><path d="M0 220H402M0 438H402M0 656H402" stroke="#c99a5a" stroke-width=".6" opacity=".22"/></svg>`);
+export const WOOD = objectURL("scene-desk") || "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="402" height="874" viewBox="0 0 402 874"><filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .09" numOctaves="4" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 .1  0 0 0 0 .05  0 0 0 0 .02  1.6 -.6 0 0 -.18"/></filter><filter id="v" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0025 .012" numOctaves="2" seed="21"/><feColorMatrix type="matrix" values="0 0 0 0 .55  0 0 0 0 .3  0 0 0 0 .12  0 0 0 1.4 -.55"/></filter><filter id="p" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .03" numOctaves="2" seed="3"/><feColorMatrix type="matrix" values="0 0 0 0 .03  0 0 0 0 .01  0 0 0 0 0  0 0 0 1 -.4"/></filter><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".06"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><rect width="402" height="874" fill="#3b2411"/><rect width="402" height="874" filter="url(#v)"/><rect width="402" height="874" filter="url(#w)"/><rect width="402" height="874" filter="url(#p)"/><g><rect y="0" width="402" height="218" fill="url(#s)"/><rect y="218" width="402" height="218" fill="url(#s)"/><rect y="436" width="402" height="218" fill="url(#s)"/><rect y="654" width="402" height="220" fill="url(#s)"/></g><path d="M0 218.5H402M0 436.5H402M0 654.5H402" stroke="#120802" stroke-width="1.4" opacity=".8"/><path d="M0 220H402M0 438H402M0 656H402" stroke="#c99a5a" stroke-width=".6" opacity=".22"/></svg>`);
 
 // ——— 聲音：Web Audio 合成，第一次點擊後才開 ———
 export function makeAudio() {
@@ -528,7 +543,7 @@ export function mountTry() {
   </div>
 </div></div>
 <div class="bl-top">
-  <div class="bl-sp">${stylePlateSvg}<button type="button" class="bl-sp-b" data-style="kupfer" aria-label="甲 銅版淡彩"></button><button type="button" class="bl-sp-b" data-style="oel" aria-label="乙 濃彩寫實"></button></div>
+  <div class="bl-sp">${stylePlateSvg}<button type="button" class="bl-sp-b" data-style="kupfer" aria-label="宮廷油畫"></button><button type="button" class="bl-sp-b" data-style="oel" aria-label="金箔異色"></button></div>
   <button type="button" class="bl-x" aria-label="關閉">${closeSvg}</button>
 </div>
 <label class="bl-hap" aria-hidden="true"><input type="checkbox" switch tabindex="-1"></label>
@@ -583,25 +598,38 @@ export function mountTry() {
   // manifest 的 bytes 有的寫 "body.svg"、有的寫 "scene/bg.svg"，兩種都認；沒有 bytes 就當全交了
   const has = (m, file, part) => !m?.bytes || [file, `${part}/${file}`].some((k) => Object.prototype.hasOwnProperty.call(m.bytes, k));
   const urlOf = (s, part, file, m) => {
+    const painted = fieldArt(part + "/" + file); if (painted) return painted;
     const dir = partDir(s, part);
     const real = !dir.startsWith("_stub") && has(m, file, part);
     return new URL(`./art/${real ? dir : `_stub/${part}`}/${file}`, import.meta.url).href;
   };
   let M = { molch2: {}, scene: {}, page: {}, molch3: {} }, A = null; // A＝molch2 這種畫法的圖資訊（art.js artInfo）
   async function loadStyle(s) {
-    const [info, sc, pg] = await Promise.all([artInfo("molch2", { style: s }), manifest(s, "scene"), manifest(s, "page")]);
-    return { info, molch2: info.manifest, scene: sc, page: pg, molch3: {} }; // 下一階剪影照頁面 next 框擺，不讀它的 manifest
+    const [info,sc,pg] = await Promise.all([artInfo("molch2"),manifest("kupfer","scene"),manifest("kupfer","page")]);
+    return { info, molch2:{...info.manifest, pivots:info.pivots, viewBox:info.viewBox}, scene:sc, page:pg, molch3:{} }; // 下一階剪影照頁面 next 框擺，不讀它的 manifest
   }
-  // 蠑螈的分層與剪影：網址問 art.js（層名照這頁的骨架；manifest 沒有那層才退回替身）
-  const molchUrl = (info, file) => (file === "silhouette.svg" ? artSrcs(info, { view: "silhouette" })[0] : layerUrl(info, file.replace(/\.svg$/, "")))
-    || new URL(`./art/_stub/molch2/${file}`, import.meta.url).href;
+  // 早期試玩入口繼續保留兩個展示鈕，分別是新典藏與金箔異色。
+  const sampleArt = (info, img, file, mode) => {
+    if (file === "silhouette.svg") return oilFile("molch2","silhouette");
+    const part = file.slice(0,-4);
+    if (!info.order.includes(part)) { img.hidden=true; img.style.display="none"; return null; }
+    img.dataset.blOilPart=part;
+    if (info.clips?.[part]) { img.style.clipPath=info.clips[part];img.style.webkitClipPath=info.clips[part]; }
+    return layerUrl(info,part,mode);
+  };
   async function applyStyle(s, first) {
     const mm = await loadStyle(s);
     if (dead) return;
     const srcs = new Map();
-    $$("img[data-art]").forEach((img) => { const [part, file] = img.dataset.art.split(":"); srcs.set(img, part === "molch2" ? molchUrl(mm.info, file) : urlOf(s, part, file, mm[part])); });
+    const mode = { view:"plate", shiny:s === "oel" ? "gold" : "" };
+    $$("img[data-art]").forEach(img=>{
+      const [part,file] = img.dataset.art.split(":");
+      const src = part === "molch2" ? sampleArt(mm.info,img,file,mode)
+        : part === "molch3" ? oilFile("molch3","silhouette") : urlOf("kupfer",part,file,mm[part]);
+      if(src)srcs.set(img,src);
+    });
     // 雷達中格翻開後的典藏：art.js 給的新元素（新格式是幾層疊起來的 <div>）
-    const cellPlate = artEl(mm.info, { view: "plate" }); cellPlate.classList.add("bl-cell-plate");
+    const cellPlate = artEl(mm.info,mode); cellPlate.classList.add("bl-cell-plate");
     // 一次最多解 4 張（art.js 的隊；畫師的圖一張幾百 KB；同時要太多，預覽用的小伺服器會斷線）
     await Promise.race([Promise.all([decodeUrls([...srcs.values()]), decodeEl(cellPlate)]), new Promise((r) => later(r, first ? 4000 : 2600))]);
     if (dead || s !== style) return;
@@ -679,6 +707,7 @@ export function mountTry() {
     const box = (el, r) => { el.style.left = `${f1(r.x)}px`; el.style.top = `${f1(r.y)}px`; el.style.width = `${f1(r.w)}px`; el.style.height = `${f1(r.h)}px`; };
     sheet.style.left = `${SHEET.x}px`; sheet.style.width = `${SHEET.w}px`; sheet.style.height = `${f1(pvb[1] * ps)}px`;
     box($(".bl-plate"), rc); box($(".bl-ttl"), rt); box($(".bl-next"), rn);
+    $(".bl-next").style.setProperty("--bl-oil-next", `url("${objectURL("nextframe")}")`);
     const tabs = $(".bl-tabs"); tabs.style.left = `${f1(rc.x)}px`; tabs.style.width = `${f1(rc.w)}px`; tabs.style.top = `${f1(rc.y + 8)}px`;
     // 甲：蠟印（含月桂，半徑約 31）整塊收在內框線（frame.inner）裡、身長脾氣讓到它右邊、郵戳往下讓開後腳；
     // 出處那段的下緣停在內框左下角的角花上面（角花約 62 單位見方）。乙照原本。

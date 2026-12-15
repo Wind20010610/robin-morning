@@ -49,6 +49,9 @@
 //   const el = artEl(info, { view: "plate", shiny: "gold", alt: sp.zh }); el.classList.add("xx-pv");
 //   await decodeEl(el, { timeout: 2500 }); 舊的.after(el); 淡入 el、淡出舊的，淡完拿掉舊的。
 
+// 油畫沿用現有物種 id 與儲存格式。先查打包索引，首屏免等一百多份舊檔的 manifest。
+import { oilFile, oilInfo, oilLayerURL } from "./oils.js";
+export { oilFile };
 const BASE = new URL("./art/", import.meta.url);
 const STAND_IN = "molch2"; // 沒有自己圖的種借它
 export const SHINY = Object.freeze({ moon: "#EEF0F4", gold: "#D9A93C", blue: "#2F5597" }); // 月光白→金箔→青花
@@ -92,6 +95,8 @@ const frag = (v) => { const s = typeof v === "string" ? v.trim() : ""; return s 
 
 export async function artInfo(id, { style = "kupfer" } = {}) {
   const sid = String(id ?? "");
+  const oil = oilInfo(sid, style);
+  if (oil) return oil;
   const idx = /^[\w-]+$/.test(style) ? await getIndex(style) : null;
   const listed0 = (x) => !idx || idx.has(x); // 沒有清單＝每種都探
   const own = /^[\w-]+$/.test(sid) && listed0(sid) ? await getManifest(style, sid) : null;
@@ -133,6 +138,13 @@ function resolve(info, o = {}) {
   if (!info.views.includes(view)) view = FALLBACK.find((v) => info.views.includes(v)) || null;
   if (!view) return { view: "", srcs: [], stacked: false, shiny: "", form: "" };
   if (view === "silhouette" && !info.real) return { view, srcs: [], stacked: false, shiny: "", form: "", empty: true }; // 替身不借剪影
+  if (info.oil) {
+    const k = ALIAS[o.shiny] || o.shiny;
+    const shiny = view === "plate" && info.shiny.includes(k) ? k : "";
+    const form = view === "plate" && !shiny && info.forms.includes(o.form) ? o.form : "";
+    const key = shiny || (form ? "form-" + form : view);
+    return { view, srcs: [oilFile(info.id, key)], stacked: false, shiny, form };
+  }
   if (view !== "plate") return { view, srcs: [fileUrl(info, `${view}.svg`)], stacked: false, shiny: "", form: "" };
   const k = ALIAS[o.shiny] || o.shiny;
   const shiny = info.shiny.includes(k) ? k : "";
@@ -163,6 +175,7 @@ export function artEl(info, o = {}) {
   else { el = document.createElement("div"); el.style.cssText = FILL; el.dataset.blEmpty = ""; } // 替身的剪影，或連 molch2 都讀不到：中性的空位，不壞版面
   el.dataset.blArt = r.srcs.join(" ");
   el.dataset.blView = r.view;
+  if (info.oil) el.dataset.blOil = info.id;
   if (r.shiny) el.dataset.blShiny = r.shiny;
   if (r.form) el.dataset.blForm = r.form;
   return el;
@@ -170,6 +183,7 @@ export function artEl(info, o = {}) {
 
 export function layerUrl(info, name, o = {}) {
   if (!info.order.includes(name)) return null;
+  if (info.oil) return oilLayerURL(info, name, resolve(info, { ...o, view: "plate" }));
   let h = "";
   if (info.format === "stack") {
     const k = ALIAS[o.shiny] || o.shiny;
@@ -183,7 +197,7 @@ export function layers(info, o = {}) {
   return info.order.map((name) => {
     const follow = typeof info.follow[name] === "string" ? info.follow[name] : null;
     const p = nums(info.pivots[name], 2) || (follow && nums(info.pivots[follow], 2)) || null;
-    return { name, url: layerUrl(info, name, o), pivot: p, follow };
+    return { name, url: layerUrl(info, name, o), pivot: p, follow, clip: info.clips?.[name] };
   });
 }
 

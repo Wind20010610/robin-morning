@@ -1,3 +1,4 @@
+import { objectURL, paintedImage, painted, hasObject, fieldArt } from "./objects.js";
 // 百靈誌「完整觀測鏡」（#/bailing；首頁小黃銅觀測鏡點進來；三、10 第二波，2026-12-08，編輯部自訂；v0 第 2、3 節）。
 // 從黃銅鏡筒看出去，是此刻台中的窗外：三處棲地（窗簷 eaves／溫室林緣 edge／露台 terrace）排成一條，左右滑（或點鏡子下面
 // 方位盤上的三枚銅章）轉過去，指針跟著手轉；時辰與晴雨畫在畫面裡（場景色調、夜空、月相、雨、霧、書桌的暗），不寫字。
@@ -71,7 +72,7 @@ const f1 = (v) => Math.round(v * 10) / 10;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const P = (cx, cy, r, a) => [f1(cx + r * Math.cos(a)), f1(cy + r * Math.sin(a))];
 const num = (v, d) => (typeof v === "number" && Number.isFinite(v) ? v : d);
-const ART = (p) => new URL(`./art/kupfer/${p}`, import.meta.url).href;
+const ART = (p) => fieldArt(p) || new URL(`./art/kupfer/${p}`, import.meta.url).href;
 const fileOf = (v) => (typeof v === "string" ? v : v && typeof v === "object" ? v.file || v.src || v.svg || v.url || null : null);
 const urlIn = (dir) => (v) => { const f = fileOf(v); if (!f) return null; return /^(https?:|data:|blob:|\/)/.test(f) ? f : ART(f.startsWith(`${dir}/`) ? f : `${dir}/${f}`); };
 const sceneUrl = urlIn("scene"), traceUrl = urlIn("trace");
@@ -95,6 +96,7 @@ const ZOOM_MS = 560, ZOOM_EASE = "cubic-bezier(.2,.7,.2,1)"; // 0.56 秒、先�
 // ——— 器物（行內 SVG；漸層借 try.js defsSvg 的 bl-*，自己的加 bl-sc- 前綴）———
 // 目鏡的銅框（380×380，鏡片半徑 170）：外緣滾花、刻度環、珠飾；上下兩顆藍寶、左右兩顆石榴石、四顆螺絲
 function bezelSvg() {
+  if (hasObject("bezel")) return painted("bezel","bl-sc-bezel",380,380);
   const C = 190;
   let kn = "", knHi = "", tk = "", tkL = "", beads = "";
   for (let i = 0; i < 220; i++) {
@@ -141,6 +143,7 @@ ${screws}${gems}
 // 鏡片上的玻璃：鏡筒的深（邊緣暗角、內壁一圈影）、銅框落在玻璃上的影子、左上的反光
 const glassSvg = `<svg class="bl-sc-glass" viewBox="0 0 340 340" aria-hidden="true" focusable="false">
 <circle cx="170" cy="170" r="170" fill="url(#bl-lensVig)"/>
+<g opacity=".4">${paintedImage("glint",30,10,118,82)}</g>
 <circle cx="170" cy="170" r="165.5" fill="none" stroke="#0a0602" stroke-opacity=".32" stroke-width="9"/>
 <path d="M170 0A170 170 0 0 0 0 170A170 170 0 0 1 170 9A170 170 0 0 1 340 170A170 170 0 0 0 170 0Z" fill="#0a0602" opacity=".5"/>
 <path d="M38 124C56 64 112 26 174 22C120 40 72 84 54 140C48 136 42 130 38 124Z" fill="url(#bl-lensHi)"/>
@@ -156,13 +159,14 @@ const flowSvg = (() => {
 })();
 
 // 三、15：右下角的問號（說明頁 #/bailing/guide）。黃銅圓鈕，跟右上關閉同一套（try.js closeSvg 的銅與斜面），中間刻一個問號
-const noteStar = `<svg class="bl-sc-note-star" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6L12.1 7.6L18.4 7.9L13.4 11.8L15.2 17.9L10 14.3L4.8 17.9L6.6 11.8L1.6 7.9L7.9 7.6Z" fill="#c9952f" stroke="#6f420c" stroke-width=".7" stroke-linejoin="round"/><path d="M10 4.4L11.3 8.5L7.8 9.2Z" fill="#fff3cf" opacity=".7"/></svg>`;
-const helpSvg = `<svg class="bl-sc-help-svg" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><circle cx="17.6" cy="18.6" r="15" fill="#120804" opacity=".5"/><circle cx="17" cy="17" r="15" fill="url(#bl-brassA)"/><circle cx="17" cy="17" r="15" fill="none" stroke="url(#bl-bevel)" stroke-width="1.1"/><circle cx="17" cy="17" r="11.2" fill="url(#bl-brassD)" opacity=".55"/><circle cx="17" cy="17" r="11.2" fill="none" stroke="#fff3c8" stroke-opacity=".4" stroke-width=".5"/>
+const noteStar = painted("star","bl-sc-note-star",20,20) || `<svg class="bl-sc-note-star" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6L12.1 7.6L18.4 7.9L13.4 11.8L15.2 17.9L10 14.3L4.8 17.9L6.6 11.8L1.6 7.9L7.9 7.6Z" fill="#c9952f" stroke="#6f420c" stroke-width=".7" stroke-linejoin="round"/><path d="M10 4.4L11.3 8.5L7.8 9.2Z" fill="#fff3cf" opacity=".7"/></svg>`;
+const helpSvg = painted("question","bl-sc-help-svg",34,34) || `<svg class="bl-sc-help-svg" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><circle cx="17.6" cy="18.6" r="15" fill="#120804" opacity=".5"/><circle cx="17" cy="17" r="15" fill="url(#bl-brassA)"/><circle cx="17" cy="17" r="15" fill="none" stroke="url(#bl-bevel)" stroke-width="1.1"/><circle cx="17" cy="17" r="11.2" fill="url(#bl-brassD)" opacity=".55"/><circle cx="17" cy="17" r="11.2" fill="none" stroke="#fff3c8" stroke-opacity=".4" stroke-width=".5"/>
 <g transform="translate(.4 .6)" stroke="#fff3c8" stroke-opacity=".55"><path d="M13.3 13.6C13.3 11.3 15 9.9 17.1 9.9C19.3 9.9 20.9 11.3 20.9 13.3C20.9 15.9 17.4 16.4 17.4 19.3V20.1" fill="none" stroke-width="1.9" stroke-linecap="round"/></g><circle cx="17.8" cy="24.6" r="1.35" fill="#fff3c8" opacity=".55"/>
 <path d="M13.3 13.6C13.3 11.3 15 9.9 17.1 9.9C19.3 9.9 20.9 11.3 20.9 13.3C20.9 15.9 17.4 16.4 17.4 19.3V20.1" fill="none" stroke="#2a1704" stroke-width="1.9" stroke-linecap="round"/><circle cx="17.4" cy="24" r="1.35" fill="#2a1704"/></svg>`;
 
 // 圖鑑的入口：一本線刻小書（深酒紅皮面、描金框、中間一隻小鳥的徽記、書口一疊紙）
 const bookSvg = (() => {
+  if (hasObject("book")) return painted("book","bl-sc-book-svg",44,40);
   let hatch = "";
   for (let x = -20; x < 40; x += 1.6) hatch += `M${f1(x)} 36L${f1(x + 26)} 2`;
   return `<svg class="bl-sc-book-svg" viewBox="0 0 44 40" aria-hidden="true" focusable="false"><defs>
@@ -205,6 +209,8 @@ function dialSvg() {
 <path d="${fan}" fill="#120804" opacity=".5" transform="translate(1 2.4)"/>
 <path d="${fan}" fill="url(#bl-sc-dialG)"/>
 <path d="${fan}" fill="url(#bl-brassB)" opacity=".35"/>
+<defs><clipPath id="bl-sc-astrolabe"><path d="${fan}"/></clipPath></defs>
+<g clip-path="url(#bl-sc-astrolabe)">${paintedImage("gauge", cx-R*.92, cy-R-1, R*1.84, R+2, "stretch")}</g>
 <path d="${arc(R - 21.5)}" fill="none" stroke="#2a1704" stroke-opacity=".6" stroke-width=".6"/><path d="${arc(R - 20.9)}" fill="none" stroke="#fff0c0" stroke-opacity=".3" stroke-width=".45"/>
 <path d="${arc(R - 4)}" fill="none" stroke="#2a1704" stroke-opacity=".5" stroke-width=".5"/>
 <path d="${tk}" stroke="#f3d690" stroke-opacity=".62" stroke-width=".55"/><path d="${tkL}" stroke="#fbe7b0" stroke-opacity=".85" stroke-width=".95"/>
@@ -214,7 +220,7 @@ ${scroll(1)}${scroll(-1)}
 <path d="${arc(R - 1.6)}" fill="none" stroke="#fff3d0" stroke-opacity=".55" stroke-width=".5"/>
 </svg>`;
 }
-const needleSvg = `<svg viewBox="0 0 14 50" aria-hidden="true" focusable="false"><path d="M7 .6L10.4 32L7 50L3.6 32Z" fill="#160b02" opacity=".45" transform="translate(.6 1)"/><path d="M7 .6L10.4 32L7 50L3.6 32Z" fill="url(#bl-giltA)" stroke="#2a1704" stroke-opacity=".7" stroke-width=".45" stroke-linejoin="round"/><path d="M7 2.4V48" stroke="#fff6dc" stroke-opacity=".55" stroke-width=".45"/><circle cx="7" cy="31" r="1.6" fill="none" stroke="#2a1704" stroke-opacity=".6" stroke-width=".5"/></svg>`;
+const needleSvg = painted("pointer","bl-oil-pointer",14,50) || `<svg viewBox="0 0 14 50" aria-hidden="true" focusable="false"><path d="M7 .6L10.4 32L7 50L3.6 32Z" fill="#160b02" opacity=".45" transform="translate(.6 1)"/><path d="M7 .6L10.4 32L7 50L3.6 32Z" fill="url(#bl-giltA)" stroke="#2a1704" stroke-opacity=".7" stroke-width=".45" stroke-linejoin="round"/><path d="M7 2.4V48" stroke="#fff6dc" stroke-opacity=".55" stroke-width=".45"/><circle cx="7" cy="31" r="1.6" fill="none" stroke="#2a1704" stroke-opacity=".6" stroke-width=".5"/></svg>`;
 const capSvg = `<svg class="bl-sc-dial-cap" viewBox="0 0 ${DIAL.w} ${DIAL.h}" aria-hidden="true" focusable="false"><circle cx="${DIAL.cx + 0.5}" cy="${DIAL.cy + 0.9}" r="8.4" fill="#120804" opacity=".5"/><circle cx="${DIAL.cx}" cy="${DIAL.cy}" r="8.2" fill="url(#bl-giltA)" stroke="#2a1704" stroke-opacity=".7" stroke-width=".5"/><circle cx="${DIAL.cx}" cy="${DIAL.cy}" r="4.1" fill="url(#bl-garnet)"/><ellipse cx="${DIAL.cx - 1}" cy="${DIAL.cy - 1.2}" rx="1" ry=".7" fill="#fff" opacity=".7"/></svg>`;
 
 // 鏡柱：目鏡底下一根描金銅柱，接到方位盤（22×150；中段兩道環、一顆石榴石）
@@ -244,6 +250,7 @@ const ICON = {
     + [11, 15, 19, 23].map((x) => `<path class="bl-sc-ink-fill" d="M${x - 1.25} 19.3H${x + 1.25}V20C${x + 0.55} 20.5 ${x + 0.5} 21.2 ${x + 0.55} 21.8C${x + 1.55} 22.8 ${x + 1.6} 24.5 ${x + 1.05} 25.6L${x + 1.3} 26.6H${x - 1.3}L${x - 1.05} 25.6C${x - 1.6} 24.5 ${x - 1.55} 22.8 ${x - 0.55} 21.8C${x - 0.5} 21.2 ${x - 0.55} 20.5 ${x - 1.25} 20Z"/>`).join(""),
 };
 function habSvg(h, lit) {
+  if (hasObject("hab-" + h)) return painted("hab-" + h, "bl-sc-hab-" + (lit ? "lit" : "base"), 34,34,"",lit ? "" : 'style="filter:grayscale(.5) brightness(.72)"');
   const ink = lit ? "#3a2408" : "#efcf86";
   return `<svg class="bl-sc-hab-${lit ? "lit" : "base"}" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
 <circle cx="17.5" cy="17.9" r="16" fill="#120804" opacity=".5"/>
@@ -262,9 +269,10 @@ const habDefs = `<svg class="bl-defs" width="0" height="0" aria-hidden="true" fo
 <linearGradient id="bl-sc-lineGilt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9c46e"/><stop offset=".5" stop-color="#fbe7b0"/><stop offset="1" stop-color="#d2a24a"/></linearGradient>
 <linearGradient id="bl-sc-threadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf" stop-opacity=".9"/><stop offset=".7" stop-color="#f0cd78" stop-opacity=".45"/><stop offset="1" stop-color="#f0cd78" stop-opacity="0"/></linearGradient>
 </defs></svg>`;
-const sparkSvg = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="url(#bl-star)" opacity=".7"/><path d="M8 .8L9.1 6.9L15.2 8L9.1 9.1L8 15.2L6.9 9.1L.8 8L6.9 6.9Z" fill="#fff4d0"/></svg>`;
+const sparkSvg = painted("star","bl-oil-star",16,16) || `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="url(#bl-star)" opacity=".7"/><path d="M8 .8L9.1 6.9L15.2 8L9.1 9.1L8 15.2L6.9 9.1L.8 8L6.9 6.9Z" fill="#fff4d0"/></svg>`;
 // 還沒有蹤跡圖時的記號：一圈線刻（描金雙圈、八道刻、中間一顆小菱）
 const ringSvg = (() => {
+  if (hasObject("ring")) return painted("ring","bl-sc-ring",40,40);
   let tk = "";
   for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU - Math.PI / 2, [x0, y0] = P(20, 20, 15.6, a), [x1, y1] = P(20, 20, i % 2 ? 17.6 : 18.8, a); tk += `M${x0} ${y0}L${x1} ${y1}`; }
   return `<svg class="bl-sc-ring" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
@@ -297,7 +305,7 @@ function moonSvg(age, idn) {
 <circle cx="50" cy="50" r="110" fill="url(#bl-sc-moonGlow)" opacity="${f1(0.15 + 0.85 * ill)}"/>${halo}
 <circle cx="50" cy="50" r="50" fill="#141a2c" opacity=".55"/>
 <path d="${hatch}" stroke="#8d99c0" stroke-opacity=".25" stroke-width="1.1" clip-path="url(#bl-sc-moonC-${idn})"/>
-${ph > 0.015 && ph < 0.985 ? `<path d="${lit}" fill="#f4ead0"/><path d="${lit}" fill="none" stroke="#c9ad6c" stroke-width="1.4"/>` : ""}
+${ph > 0.015 && ph < 0.985 ? `<defs><clipPath id="bl-sc-illum-${idn}"><path d="${lit}"/></clipPath></defs><path d="${lit}" fill="#f4ead0"/><g clip-path="url(#bl-sc-illum-${idn})">${paintedImage("moon",0,0,100,100)}</g><path d="${lit}" fill="none" stroke="#c9ad6c" stroke-width="1.4"/>` : ""}
 <g clip-path="url(#bl-sc-moonC-${idn})" fill="#d8c79a" opacity=".55"><circle cx="38" cy="36" r="7"/><circle cx="62" cy="58" r="9"/><circle cx="44" cy="70" r="5"/></g>
 <circle cx="50" cy="50" r="50" fill="none" stroke="#c9ad6c" stroke-opacity=".6" stroke-width="1.2"/>
 </svg>`;
@@ -344,19 +352,21 @@ function starMark(x, y, mag, kin) {
 }
 // 遷徙日的鳥影：一列 V 字（遠處的鳥只是一撇一捺的線刻，翅膀高低不一）
 function flockSvg(n, seed) {
-  let d = "", w = 0;
+  let d = "", w = 0, birds = "";
   for (let i = 0; i < n; i++) {
     const side = i % 2 ? 1 : -1, row = Math.ceil(i / 2), x = 30 + side * row * 13 + ((hash(seed + i) % 5) - 2), y = 6 + row * 7.5 + ((hash(seed + "y" + i) % 4) - 1.5);
     const up = (hash(seed + "w" + i) % 3) - 1, wy = f1(y - 3.6 - up * 1.6), s = 4.4 + (hash(seed + "s" + i) % 3) * 0.5;
     d += `M${f1(x - s)} ${f1(y + up * 0.8)}Q${f1(x - s * 0.45)} ${wy} ${f1(x)} ${f1(y)}Q${f1(x + s * 0.45)} ${wy} ${f1(x + s)} ${f1(y + up * 0.8)}`;
     w = Math.max(w, Math.abs(x - 30) + s);
+    birds += paintedImage("fly",x-s*1.18,y-4+up*.9,s*2.36,6);
   }
+  if (birds) return `<svg viewBox="0 0 60 ${f1(10 + Math.ceil(n / 2) * 7.5)}" aria-hidden="true">${birds}</svg>`;
   return `<svg viewBox="0 0 60 ${f1(10 + Math.ceil(n / 2) * 7.5)}" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="var(--bl-sc-bird)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 // 飄過鏡前的一根羽毛（線刻，羽軸描金）
-const plumeSvg = `<svg viewBox="0 0 24 40" aria-hidden="true" focusable="false"><path d="M12 2C17 8 18.4 18 14 30L12.4 37L11 30C6.4 19 7 8 12 2Z" fill="#efe4c8" fill-opacity=".85" stroke="#3b2a14" stroke-opacity=".6" stroke-width=".6"/><path d="M12 3C12.6 14 12.6 26 12 38" fill="none" stroke="#c89a3c" stroke-width=".9"/><path d="M12.2 9L15.6 6.8M12.3 13L16.6 10.6M12.4 17L17 14.8M12.4 21L16.8 19M12.3 25L15.6 23.6M12.1 9.6L8.8 7.6M12.1 13.6L7.8 11.6M12.1 17.6L7.6 16M12.1 21.6L8 20.4M12 25.6L8.8 24.8" stroke="#3b2a14" stroke-opacity=".38" stroke-width=".45"/></svg>`;
+const plumeSvg = painted("plume","bl-oil-plume",24,40) || `<svg viewBox="0 0 24 40" aria-hidden="true" focusable="false"><path d="M12 2C17 8 18.4 18 14 30L12.4 37L11 30C6.4 19 7 8 12 2Z" fill="#efe4c8" fill-opacity=".85" stroke="#3b2a14" stroke-opacity=".6" stroke-width=".6"/><path d="M12 3C12.6 14 12.6 26 12 38" fill="none" stroke="#c89a3c" stroke-width=".9"/><path d="M12.2 9L15.6 6.8M12.3 13L16.6 10.6M12.4 17L17 14.8M12.4 21L16.8 19M12.3 25L15.6 23.6M12.1 9.6L8.8 7.6M12.1 13.6L7.8 11.6M12.1 17.6L7.6 16M12.1 21.6L8 20.4M12 25.6L8.8 24.8" stroke="#3b2a14" stroke-opacity=".38" stroke-width=".45"/></svg>`;
 // 閃的小金星（星夜獸那一處、星座最亮的那顆）
-const twkSvg = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0L9 7L16 8L9 9L8 16L7 9L0 8L7 7Z" fill="#f6d78e"/><path d="M8 3.2L8.5 7.5L12.8 8L8.5 8.5L8 12.8L7.5 8.5L3.2 8L7.5 7.5Z" fill="#fff8e4"/></svg>`;
+const twkSvg = painted("star","bl-oil-twk",16,16) || `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0L9 7L16 8L9 9L8 16L7 9L0 8L7 7Z" fill="#f6d78e"/><path d="M8 3.2L8.5 7.5L12.8 8L8.5 8.5L8 12.8L7.5 8.5L3.2 8L7.5 7.5Z" fill="#fff8e4"/></svg>`;
 const SEEN_KEY = "rm.bailing.so.seen";
 const readSeen = () => { try { const v = JSON.parse(localStorage.getItem(SEEN_KEY) || "null"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } };
 function writeSeenEgg(rec) {

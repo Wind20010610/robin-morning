@@ -244,3 +244,15 @@ html.bl-sc-zoom .dock { z-index: 32; }
   .bl-sc-flock { transform: translateX(120px); }
   .bl-sc-letter { opacity: 1; }
 }
+
+/* 觀測鏡的內徑仍為 340，繪製的鎏金框之外留一條黃銅側緣。 */
+.bl-sc .bl-sc-bezel:has([data-bl-object="bezel"]) {
+  clip-path: circle(50%);
+  background: radial-gradient(circle closest-side, transparent 88%, #47331e 89%, #231509 93%, #825729 96%, #e4bb6c 97%, #6e4117 98.4%, #241606 99%, transparent 100%);
+}
+
+/* 按鈕的重設樣式原本會吃掉負邊距。讓可按範圍中心、刻度、指針尖與徽章重合。 */
+.bl-sc button.bl-sc-hab, .bl-sc button.bl-sc-mark { margin: -24px 0 0 -24px; }
+.bl-sc .bl-sc-hab svg:not(.bl-oil-star) { width:36px; height:36px; left:6px; top:6px; }
+.bl-sc .bl-sc-hab.is-on .bl-sc-hab-lit { filter: drop-shadow(0 0 3px #fff09c); }
+.bl-sc .bl-sc-mark-in { border-radius:50%; background:radial-gradient(circle,#fff2cfcc,#fae2b678 53%,transparent 65%); }

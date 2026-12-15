@@ -124,3 +124,13 @@
 .bl-so-hatch .bl-so-glow, .bl-so-egg .bl-so-glow { top: 210px; }
 .bl-so-hatch .bl-so-halo { top: 110px; }
 .bl-so-ncap { margin-top: 6px !important; font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 600; font-size: 14px; line-height: 1.4; letter-spacing: .16em; padding-left: .16em; color: #e9cf94; }
+
+/* 原畫帶有上下的透明安全邊，讓箱體、內緣與箱蓋在開闔時一直相接。 */
+.bl-so .bl-so-oil-crate image { transform: translateY(-29px) scaleY(1.52); }
+.bl-so .bl-so-oil-back image { transform: translate(-8px,-2px) scale(1.07,1.2); }
+.bl-so .bl-so-oil-back {
+  clip-path: polygon(9% 0,91% 0,99.5% 90%,99.5% 100%,.5% 100%,.5% 90%);
+  filter: brightness(.66); background: #3e1b0b;
+}
+.bl-so .bl-so-oil-lid image { transform: translateY(-23px) scaleY(1.9); }
+.bl-so .bl-so-fig [data-bl-oil] { object-fit: contain; }

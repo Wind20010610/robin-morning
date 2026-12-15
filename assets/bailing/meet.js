@@ -1,3 +1,5 @@
+import { portraitPose } from "./oils.js";
+import { objectURL, paintedImage, painted, hasObject, fieldArt } from "./objects.js";
 // 百靈誌「遭遇與收服」：觀測鏡裡點一處動靜之後的全螢幕畫面（三、10 第二波；編輯部自訂，2026-12-08）。
 //
 // 介面（觀測鏡 scope.js 照這個呼叫）：
@@ -147,10 +149,11 @@ const moreDefs = `<svg class="bl-defs" width="0" height="0" aria-hidden="true" f
 <radialGradient id="bl-dew" cx=".38" cy=".62" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#e4f4ff"/><stop offset=".72" stop-color="#7fb2d6"/><stop offset="1" stop-color="#2d5878"/></radialGradient>
 </defs></svg>`;
 const DROP_D = "M5 .7C6.7 3.7 9.3 6.5 9.3 8.7A4.3 4.3 0 0 1 .7 8.7C.7 6.5 3.3 3.7 5 .7Z";
-const dropSvg = (on) => `<svg viewBox="0 0 10 13" aria-hidden="true"><path d="${DROP_D}" class="${on ? "bl-mt-dpf" : "bl-mt-dpe"}"/>${on ? '<path d="M3.4 7.6C3.4 6.6 4 5.6 4.6 5" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".9"/>' : ""}</svg>`;
+const dropSvg = (on) => on && hasObject("dew") ? painted("dew", "", 10, 13) : `<svg viewBox="0 0 10 13" aria-hidden="true"><path d="${DROP_D}" class="${on ? "bl-mt-dpf" : "bl-mt-dpe"}"/>${on ? '<path d="M3.4 7.6C3.4 6.6 4 5.6 4.6 5" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".9"/>' : ""}</svg>`;
 
 // 金笛秘印（60×60）：斜放的金橫笛（吹口、六個按孔、兩道箍），笛尾用細繩掛一枚金印
-export function fluteSvg() { // 三、15 說明頁也借它畫金笛
+export function fluteSvg() {
+  if (hasObject("gold")) return painted("gold", "bl-mt-flute-svg", 60, 60); // 三、15 說明頁也借它畫金笛
   let holes = "";
   [21, 25.4, 29.8, 34.2, 45, 49.4].forEach((x) => { holes += `<circle cx="${x}" cy="30.6" r="1.05" fill="#2a1704"/><circle cx="${x}" cy="30.6" r="1.5" fill="none" stroke="#fff3c8" stroke-opacity=".35" stroke-width=".4"/>`; });
   const band = (x) => `<rect x="${x}" y="26.8" width="2.4" height="7.6" rx=".9" fill="url(#bl-giltA)"/><path d="M${x + 0.6} 27.4V33.8" stroke="#fff6dc" stroke-opacity=".6" stroke-width=".4"/>`;
@@ -182,6 +185,7 @@ const EMBLEM = {
   aula: [["M44 77L72.4 48.6", 2.4], ["M71.5 43A5.5 5.5 0 1 0 82.5 43A5.5 5.5 0 1 0 71.5 43Z", 2], ["M49 72L45 68M53 68L50 65", 1.8], ["M76 78L62 64M62 64C57 59 51 53 47 49M62 64C59 57 55 51 51 46", 2]],
 };
 function waxSeal(fam) {
+  if (hasObject("wax-" + fam)) return painted("wax-" + fam, "bl-seal-svg", 120, 120);
   if (!EMBLEM[fam]) return sealSvg();
   const outer = blobPath(60, 60, 53, 34, 3.4, 11), lip = blobPath(60, 61.6, 51.6, 34, 3.2, 11);
   let pearls = ""; for (let i = 0; i < 40; i++) { const [x, y] = polar(60, 60, 33.6, (i / 40) * Math.PI * 2); pearls += `<circle cx="${x}" cy="${y}" r="1.25"/>`; }
@@ -204,7 +208,7 @@ function postmark(date, hm, wx, first) {
   return `<svg class="bl-pm-svg" viewBox="0 0 120 120" role="img" aria-label="${date}・${hm}・${top}"><defs>
 <path id="bl-pmTop" d="M24 62A36 36 0 0 1 96 62"/><path id="bl-pmBot" d="M22 60A38 38 0 0 0 98 60"/></defs>
 <g filter="url(#bl-ink)" fill="#2b2440" stroke="#2b2440">
-<circle cx="60" cy="60" r="52" fill="none" stroke-width="2.6"/><circle cx="60" cy="60" r="47" fill="none" stroke-width=".9"/>
+${paintedImage("postmark",1,1,118,118)}
 <path d="M14 47H106M14 73H106" stroke-width="1.1" fill="none"/>
 <text x="60" y="66.4" text-anchor="middle" stroke="none" font-family="'Old Standard TT', 'Cormorant Garamond', serif" font-size="15.4" letter-spacing=".4">${date}</text>
 <text stroke="none" font-family="'Noto Serif TC', serif" font-size="12" font-weight="600" letter-spacing="3"><textPath href="#bl-pmTop" xlink:href="#bl-pmTop" startOffset="50%" text-anchor="middle">${top}</textPath></text>
@@ -215,7 +219,7 @@ function postmark(date, hm, wx, first) {
 // 這一處的場景（讀法同 scope.js；見檔頭）
 const HABS = ["eaves", "edge", "terrace"];
 const fileOf = (v) => (typeof v === "string" ? v : v && typeof v === "object" ? v.file || v.src || v.svg || v.url || null : null);
-const sceneUrl = (v) => { const f = fileOf(v); if (!f) return null; return /^(https?:|data:|blob:|\/)/.test(f) ? f : new URL(f.replace(/^(\.\/)?scene\//, ""), SCENE).href; };
+const sceneUrl = (v) => { const f = fileOf(v); if (!f) return null; const painted = fieldArt(f); if (painted) return painted; return /^(https?:|data:|blob:|\/)/.test(f) ? f : new URL(f.replace(/^(\.\/)?scene\//, ""), SCENE).href; };
 const rectOf = (r) => (r && [r.x, r.y, r.w, r.h].every(Number.isFinite) ? r : null);
 const inHab = (v, h) => !v || !Array.isArray(v.habitats) || v.habitats.includes(h);
 function sceneOf(sm, habitat, slot, cat) {
@@ -254,7 +258,7 @@ function moonSvg(age) {
 <circle cx="50" cy="50" r="110" fill="url(#bl-mt-moonGlow)" opacity="${f1(0.15 + 0.85 * ill)}"/>
 <circle cx="50" cy="50" r="50" fill="#141a2c" opacity=".55"/>
 <path d="${hatch}" stroke="#8d99c0" stroke-opacity=".25" stroke-width="1.1" clip-path="url(#bl-mt-moonC)"/>
-${ph > 0.015 && ph < 0.985 ? `<path d="${lit}" fill="#f4ead0"/><path d="${lit}" fill="none" stroke="#c9ad6c" stroke-width="1.4"/>` : ""}
+${ph > 0.015 && ph < 0.985 ? `<defs><clipPath id="bl-mt-illum"><path d="${lit}"/></clipPath></defs><path d="${lit}" fill="#f4ead0"/><g clip-path="url(#bl-mt-illum)">${paintedImage("moon",0,0,100,100)}</g><path d="${lit}" fill="none" stroke="#c9ad6c" stroke-width="1.4"/>` : ""}
 <g clip-path="url(#bl-mt-moonC)" fill="#d8c79a" opacity=".55"><circle cx="38" cy="36" r="7"/><circle cx="62" cy="58" r="9"/><circle cx="44" cy="70" r="5"/></g>
 <circle cx="50" cy="50" r="50" fill="none" stroke="#c9ad6c" stroke-opacity=".6" stroke-width="1.2"/>
 </svg>`;
@@ -345,9 +349,9 @@ const orbitSvg = (() => {
   }
   return `<svg viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g fill="none">${c}</g>${n}</svg>`;
 })();
-const noteSvg = `<svg viewBox="0 0 16 22" aria-hidden="true" focusable="false"><ellipse cx="5.6" cy="17.4" rx="4.4" ry="3.2" transform="rotate(-22 5.6 17.4)" fill="#f6dc98"/><path d="M9.6 16.6V2.4C11.6 4.6 14.6 5.6 14.4 9.6" fill="none" stroke="#f6dc98" stroke-width="1.3" stroke-linecap="round"/></svg>`;
+const noteSvg = painted("note","bl-oil-note",16,22) || `<svg viewBox="0 0 16 22" aria-hidden="true" focusable="false"><ellipse cx="5.6" cy="17.4" rx="4.4" ry="3.2" transform="rotate(-22 5.6 17.4)" fill="#f6dc98"/><path d="M9.6 16.6V2.4C11.6 4.6 14.6 5.6 14.4 9.6" fill="none" stroke="#f6dc98" stroke-width="1.3" stroke-linecap="round"/></svg>`;
 // 音叉（銀、線刻，不描金）
-const forkSvg = `<svg viewBox="0 0 24 64" aria-hidden="true" focusable="false"><path d="M7 2V30C7 36 9.6 39 12 39C14.4 39 17 36 17 30V2" fill="none" stroke="#2a2a30" stroke-opacity=".55" stroke-width="4.6" stroke-linecap="round"/><path d="M7 2V30C7 36 9.6 39 12 39C14.4 39 17 36 17 30V2" fill="none" stroke="#e4e7ee" stroke-width="3" stroke-linecap="round"/><path d="M6.4 3V29" stroke="#fff" stroke-opacity=".8" stroke-width=".7"/><path d="M12 39V58" stroke="#2a2a30" stroke-opacity=".55" stroke-width="4.4" stroke-linecap="round"/><path d="M12 39V58" stroke="#d3d7e0" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="12" cy="59.6" rx="3.4" ry="2.2" fill="#c9cdd6" stroke="#2a2a30" stroke-opacity=".5" stroke-width=".6"/></svg>`;
+const forkSvg = painted("fork","bl-oil-fork",24,64) || `<svg viewBox="0 0 24 64" aria-hidden="true" focusable="false"><path d="M7 2V30C7 36 9.6 39 12 39C14.4 39 17 36 17 30V2" fill="none" stroke="#2a2a30" stroke-opacity=".55" stroke-width="4.6" stroke-linecap="round"/><path d="M7 2V30C7 36 9.6 39 12 39C14.4 39 17 36 17 30V2" fill="none" stroke="#e4e7ee" stroke-width="3" stroke-linecap="round"/><path d="M6.4 3V29" stroke="#fff" stroke-opacity=".8" stroke-width=".7"/><path d="M12 39V58" stroke="#2a2a30" stroke-opacity=".55" stroke-width="4.4" stroke-linecap="round"/><path d="M12 39V58" stroke="#d3d7e0" stroke-width="2.8" stroke-linecap="round"/><ellipse cx="12" cy="59.6" rx="3.4" ry="2.2" fill="#c9cdd6" stroke="#2a2a30" stroke-opacity=".5" stroke-width=".6"/></svg>`;
 // 傳說身後的光芒（200×200，細長的描金光芒，長短相間）
 const raysSvg = (() => {
   let d = "", e = "";
@@ -364,8 +368,8 @@ const featherRelic = `<svg viewBox="0 0 26 52" aria-hidden="true" focusable="fal
 const scaleRelic = `<svg viewBox="0 0 36 40" aria-hidden="true" focusable="false"><path d="M18 2C28 4.6 34 12 33 22C32 31 25 37 18 38.6C11 37 4 31 3 22C2 12 8 4.6 18 2Z" fill="url(#bl-giltA)" stroke="#5a3a0c" stroke-width=".7"/>
 <path d="M18 7C25 9 29 14 28.6 21M18 12C22.6 13.4 25 17 24.6 21.6M18 7C11 9 7 14 7.4 21M18 12C13.4 13.4 11 17 11.4 21.6" fill="none" stroke="#6f420c" stroke-opacity=".5" stroke-width=".6"/><path d="M9 6.6C12 4.4 15 3.6 18 3.4" fill="none" stroke="#fff6dc" stroke-opacity=".85" stroke-width="1.1" stroke-linecap="round"/><circle cx="18" cy="27" r="2.2" fill="#fff6dc" opacity=".7"/></svg>`;
 // 曲目牌（個體卡上方、跟異色與形態的小金牌同一排）：今日曲目招來的＝描金牌＋一個音符；音叉一線＝素色紙牌＋一支音叉
-const noteGlyph = `<svg class="bl-mt-tg" viewBox="0 0 10 14" aria-hidden="true"><ellipse cx="3.6" cy="11" rx="2.8" ry="2" transform="rotate(-22 3.6 11)" fill="currentColor"/><path d="M6.1 10.4V1.4C7.4 2.8 9.2 3.4 9 6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>`;
-const forkGlyph = `<svg class="bl-mt-tg" viewBox="0 0 10 14" aria-hidden="true"><path d="M3 1V7C3 8.6 4 9.4 5 9.4C6 9.4 7 8.6 7 7V1M5 9.4V13" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>`;
+const noteGlyph = painted("note","bl-mt-tg",10,14) || `<svg class="bl-mt-tg" viewBox="0 0 10 14" aria-hidden="true"><ellipse cx="3.6" cy="11" rx="2.8" ry="2" transform="rotate(-22 3.6 11)" fill="currentColor"/><path d="M6.1 10.4V1.4C7.4 2.8 9.2 3.4 9 6" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>`;
+const forkGlyph = painted("fork","bl-mt-tg",10,14) || `<svg class="bl-mt-tg" viewBox="0 0 10 14" aria-hidden="true"><path d="M3 1V7C3 8.6 4 9.4 5 9.4C6 9.4 7 8.6 7 7V1M5 9.4V13" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>`;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 // 曲名：tune.title 是報紙文章的標題（不是曲名）。標題裡有《…》就只放那一段（含書名號）；沒有就放作曲家的中文名（鍵對不上才用首字大寫的鍵）
 const COMP_ZH = { beethoven: "貝多芬", vivaldi: "韋瓦第", mozart: "莫札特", "saint-saens": "聖桑", chopin: "蕭邦", prokofiev: "普羅高菲夫", debussy: "德布西", mendelssohn: "孟德爾頌", mussorgsky: "穆索斯基", handel: "韓德爾", stravinsky: "史特拉汶斯基", haydn: "海頓", "strauss-r": "理查・史特勞斯", "strauss-op": "理查・史特勞斯", "strauss-vier": "理查・史特勞斯", "strauss-ii": "小約翰・史特勞斯", "vaughan-williams": "佛漢・威廉斯", mahler: "馬勒", rossini: "羅西尼", bizet: "比才", dvorak: "德弗札克", satie: "薩替", wagner: "華格納", smetana: "史麥塔納", schubert: "舒伯特", grieg: "葛利格", puccini: "普契尼", elgar: "艾爾加", sibelius: "西貝流士", holst: "霍爾斯特", bach: "巴赫", paganini: "帕格尼尼", liszt: "李斯特", orff: "奧福", ravel: "拉威爾", tchaikovsky: "柴可夫斯基", barber: "巴伯", brahms: "布拉姆斯", bruckner: "布魯克納", schumann: "舒曼", rachmaninoff: "拉赫曼尼諾夫", shostakovich: "蕭士塔高維奇", verdi: "威爾第" };
@@ -409,7 +413,7 @@ export function openMeet(uid, { onClose } = {}) {
     ${bezelSvg()}
     <div class="bl-flow">${flowSvg}</div>
   </div>
-  <div class="bl-mt-np"><div class="bl-mt-np-face"><i class="bl-mt-np-sh" aria-hidden="true"></i><i class="bl-mt-np-bg" aria-hidden="true"></i><b class="bl-mt-np-zh"></b><span class="bl-mt-np-rar"></span><span class="bl-mt-np-shiny" hidden><i class="bl-mt-sw"></i>異色</span><span class="bl-mt-np-new" hidden>新</span></div></div>
+  <div class="bl-mt-np"><div class="bl-mt-np-face"><i class="bl-mt-np-sh" aria-hidden="true"></i><i class="bl-mt-np-bg" aria-hidden="true"><svg viewBox="0 0 180 36" preserveAspectRatio="none" aria-hidden="true">${paintedImage("plaque",-3,-19,186,74,"stretch")}</svg></i><b class="bl-mt-np-zh"></b><span class="bl-mt-np-rar"></span><span class="bl-mt-np-shiny" hidden><i class="bl-mt-sw"></i>異色</span><span class="bl-mt-np-new" hidden>新</span></div></div>
   <div class="bl-radar" style="left:${RADAR.x}px;top:${RADAR.y}px;width:${RADAR.w}px;height:${RADAR.h}px" aria-hidden="true">
     ${radarSvg()}${cellHtml}<div class="bl-mt-gauge" data-g="0" hidden></div><div class="bl-mt-gauge" data-g="1" hidden></div>
     <b class="bl-mt-rt" hidden>這條進化線</b>${RADAR.cells.map((x, i) => `<div class="bl-mt-cn" data-i="${i}" style="left:${x + RADAR.cs / 2}px;top:${CN_Y}px" hidden><span class="bl-mt-cn-in"><span class="bl-mt-cn-t"></span></span></div>`).join("")}
@@ -554,6 +558,7 @@ export function openMeet(uid, { onClose } = {}) {
       const outer = mk("div", "bl-mt-ly"), inner = mk("div", "bl-mt-in"), img = mk("img");
       img.alt = ""; img.decoding = "async"; img.draggable = false; img.src = L.url;
       outer.dataset.kind = kindOf(L.name); outer.dataset.name = L.name;
+      if (L.clip) { img.style.clipPath = L.clip; img.style.webkitClipPath = L.clip; }
       inner.append(img); outer.append(inner);
       parts[L.name] = { outer, inner, img, kind: outer.dataset.kind, pivot: L.pivot, follow: L.follow, idx: ly.indexOf(L) };
     }
@@ -683,6 +688,7 @@ export function openMeet(uid, { onClose } = {}) {
     const box = (el, r) => { el.style.left = `${f1(r.x)}px`; el.style.top = `${f1(r.y)}px`; el.style.width = `${f1(r.w)}px`; el.style.height = `${f1(r.h)}px`; };
     sheet.style.left = `${SHEET.x}px`; sheet.style.width = `${SHEET.w}px`; sheet.style.height = `${f1(pvb[1] * ps)}px`;
     box($(".bl-plate"), rc); box($(".bl-ttl"), rt); box($(".bl-next"), rn);
+    $(".bl-next").style.setProperty("--bl-oil-next", `url("${objectURL("nextframe")}")`);
     const tags = $(".bl-mt-tags"); tags.style.left = `${f1(rc.x)}px`; tags.style.width = `${f1(rc.w)}px`; tags.style.top = `${f1(rc.y + 8)}px`;
     const fi = pick(pm.frame?.inner, 4), U = UNDER[fi ? "kupfer" : "oel"];
     if (fi) rx.h = Math.min(rx.h, (fi[3] - 62) * ps - rx.y);
@@ -1079,6 +1085,7 @@ export function openMeet(uid, { onClose } = {}) {
     setPhase("ready");
   }
   function lookBack(deg) {
+    if (headPart && info.oil) deg *= .40;
     if (headPart) return play(headPart.outer, [{ transform: "rotate(0deg)" }, { transform: `rotate(${deg}deg) scale(1.02)` }, { transform: `rotate(${deg * 0.62}deg) scale(1.01)` }], { duration: 520, easing: "cubic-bezier(.3,.7,.3,1)" });
     const w = Object.values(parts)[0];
     return w ? play(w.outer, [{ transform: "rotate(0deg)" }, { transform: `rotate(${deg * 0.25}deg)` }, { transform: "rotate(0deg)" }], { duration: 520, easing: "cubic-bezier(.3,.7,.3,1)" }) : Promise.resolve();
@@ -1387,7 +1394,7 @@ export function openMeet(uid, { onClose } = {}) {
       audio.play("tink");
       const hold2 = { x: SLOT_S.x, y: SLOT_S.y - 4 };
       const jobs = [];
-      for (let i = 0; i < Math.min(sh.n || 1, 4); i++) jobs.push(toss("bl-mt-shard", from, { x: hold2.x + rnd(-10, 10), y: hold2.y + rnd(-6, 6) }, { size: 10, delay: i * 140, dur: 720, lift: 50 }));
+      for (let i = 0; i < Math.min(sh.n || 1, 4); i++) jobs.push(toss("bl-mt-shard", from, { x: hold2.x + rnd(-10, 10), y: hold2.y + rnd(-6, 6) }, { size: 10, delay: i * 140, dur: 720, lift: 50, html: painted("pebble", "", 12, 12) }));
       await Promise.all(jobs);
       if (dead) return;
       await wait(120);
@@ -1564,7 +1571,8 @@ export function openMeet(uid, { onClose } = {}) {
     if (dead) return;
     // 低頭嗅
     audio.play("sniff");
-    if (headPart) await play(headPart.outer, [{ transform: "rotate(5deg) scale(1.01)" }, { transform: "rotate(-11deg)", offset: 0.3 }, { transform: "rotate(-8deg)", offset: 0.45 }, { transform: "rotate(-12deg)", offset: 0.6 }, { transform: "rotate(-9deg)", offset: 0.75 }, { transform: "rotate(2deg)" }], { duration: 1500, easing: "ease-in-out" });
+    if (headPart && info.oil) await play(headPart.outer, [{ transform:"rotate(1.8deg)" },{ transform:"rotate(-4deg)" },{ transform:"rotate(-2deg)" },{ transform:"rotate(-4.5deg)" },{ transform:"rotate(0deg)" }], { duration: 1500, easing:"ease-in-out" });
+    else if (headPart) await play(headPart.outer, [{ transform: "rotate(5deg) scale(1.01)" }, { transform: "rotate(-11deg)", offset: 0.3 }, { transform: "rotate(-8deg)", offset: 0.45 }, { transform: "rotate(-12deg)", offset: 0.6 }, { transform: "rotate(-9deg)", offset: 0.75 }, { transform: "rotate(2deg)" }], { duration: 1500, easing: "ease-in-out" });
     else await wait(900);
     if (dead) return;
     ringState(RING_ST[tension()]);
@@ -1700,7 +1708,8 @@ export function openMeet(uid, { onClose } = {}) {
     active = owns(m.item) ? m.item : "bronze";
     const [inf, sm, pm] = await Promise.all([artInfo(stir.id), getJSON(new URL("scene/manifest.json", ART).href), getJSON(new URL("page/manifest.json", ART).href)]);
     if (dead || finished) return;
-    info = inf; pman = pm || {};
+    info = portraitPose(inf, stir.shiny ? "" : stir.form || ""); pman = pm || {};
+    if (inf.oil) { gait.classList.add("bl-mt-painted"); gait.dataset.species = inf.id; }
     hab = sceneOf(sm, stir.habitat, sc.slot, wx?.cat);
     // 鏡片裡的景：夜空與月、時辰色調、霧、雨、簷滴（座標是場景 viewBox，乘 sc 換成鏡片 px）
     const vb0 = hab.viewBox, sc0 = SCOPE.lens / Math.max(vb0[0], vb0[1]);
@@ -1744,7 +1753,7 @@ export function openMeet(uid, { onClose } = {}) {
     if (hab.rain) wet.insertAdjacentHTML("beforeend", `<div class="bl-rainw bl-rain-a"><div class="bl-rain"><img alt="" src="${hab.rain}"><img alt="" src="${hab.rain}"></div></div><div class="bl-rainw bl-rain-b"><div class="bl-rain"><img alt="" src="${hab.rain}"><img alt="" src="${hab.rain}"></div></div>`);
     if (hab.drip) wet.insertAdjacentHTML("beforeend", `<div class="bl-dripw"><img class="bl-drip-hang" alt="" src="${hab.drip}"><img class="bl-drip-fall" alt="" src="${hab.drip}"></div>`);
     if (hab.moss) mossImg.src = hab.moss; else mossw.hidden = true;
-    root.querySelectorAll(".bl-paper, .bl-cell-paper").forEach((img) => { img.src = new URL("page/paper.svg", ART).href; });
+    root.querySelectorAll(".bl-paper, .bl-cell-paper").forEach((img) => { img.src = objectURL("paper") || new URL("page/paper.svg", ART).href; });
     const crImgs = buildCreature();
     const cellEls = await buildRadar();
     if (dead || finished) return;

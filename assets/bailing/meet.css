@@ -179,3 +179,29 @@
 @media (prefers-reduced-motion: reduce) {
   .bl-meet *, .bl-meet *::before, .bl-meet *::after { animation: none !important; transition: none !important; }
 }
+
+.bl-mt-shard:has([data-bl-object]) {width:12px;height:12px;background:none;border:0;border-radius:0;box-shadow:none;clip-path:none}
+.bl-mt-shard svg{width:100%;height:100%;display:block}
+
+/* 用各生靈自己的關節轉動。重疊處只需小角度就能看見羽片呼吸。 */
+.bl-meet.is-up .bl-mt-painted .bl-mt-ly[data-kind="wing"] > .bl-mt-in { animation: bl-oi-wing 2.8s ease-in-out infinite; --oi-flex: -2.2deg; }
+.bl-meet.is-up .bl-mt-painted .bl-mt-ly[data-name="wingL"] > .bl-mt-in { --oi-flex: 2.2deg; }
+.bl-meet.is-up .bl-mt-painted .bl-mt-ly[data-kind="tail"] > .bl-mt-in { animation: bl-oi-tail 3.7s ease-in-out infinite; }
+@keyframes bl-oi-wing { 0%,100%{transform:none} 42%{transform:rotate(var(--oi-flex))} 55%{transform:rotate(calc(var(--oi-flex) * .4))} 64%{transform:rotate(calc(var(--oi-flex) * .85))} }
+@keyframes bl-oi-tail { 0%,100%{transform:none} 30%{transform:rotate(-1.55deg)} 68%{transform:rotate(.95deg)} }
+.bl-meet .bl-mt-painted { filter:drop-shadow(0px 1.8px 1.4px rgb(33 21 11 / .19)); }
+.bl-meet .bl-bell-svg { transform:scale(.91); transform-origin:50% 92%; }
+@media(prefers-reduced-motion:reduce) { .bl-meet.is-up .bl-mt-painted .bl-mt-ly > .bl-mt-in { animation:none!important } }
+
+.bl-meet .bl-plate > [data-bl-oil] {
+  object-fit: contain; box-sizing: border-box; padding: 0 3% 19.5%;
+}
+.bl-meet .bl-pg:has(.bl-mt-tag) .bl-plate > [data-bl-oil] { padding-top: 12%; }
+.bl-meet .bl-pg:has(.bl-mt-tag-tune:nth-child(n + 2)) .bl-plate > [data-bl-oil] { padding-top: 21%; }
+.bl-meet .bl-mt-np-bg:has([data-bl-object="plaque"]) {
+  background: transparent; outline: none; clip-path: none;
+}
+.bl-meet .bl-mt-np-bg:has([data-bl-object])::before,
+.bl-meet .bl-mt-np-bg:has([data-bl-object])::after { display: none; }
+.bl-meet .bl-mt-np-bg svg { width: 100%; height: 100%; overflow: hidden; }
+.bl-meet .bl-mt-np-sh:has(+ .bl-mt-np-bg [data-bl-object]) { opacity: 0; }

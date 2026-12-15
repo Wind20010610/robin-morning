@@ -1,3 +1,4 @@
+import { objectURL, paintedImage, painted, hasObject, relicArt } from "./objects.js";
 // 百靈誌圖鑑（#/bailing/book 開目錄，#/bailing/book/<id> 直接開那一種；三、4 的三隻示範頁 → 三、10 照存檔走；編輯部自訂，2026-12-08）。
 // 資料只經 game.js（await G.ready() 後 G.dex／G.canEvolve／G.evolveNow／G.setRep／G.rename），字從 species.json 讀，這裡不抄字
 //   （專長的白話 G.SKILL_SAY、傳說出現那一句 G.LEGEND_LINE 也在 game.js，跟說明頁、觀測鏡便條同一份）；
@@ -30,7 +31,7 @@
 // 只有這個檔、book.css 屬於這頁；class 前綴 bl-bk-。動畫只動 transform 與 opacity；
 // prefers-reduced-motion 時直接切換、不閃。離開這頁（app.js 的 cleanup）時拆掉所有監聽、計時器、動畫與 blob 網址。
 import { defsSvg, sealSvg, laurelSvg, postmarkSvg, closeSvg, plaqueSvg, WOOD, VIEWS, UNDER } from "./try.js";
-import { artInfo, artEl, artSrcs, decodeUrls, decodeEl, SHINY } from "./art.js";
+import { artInfo, artEl, artSrcs, decodeUrls, decodeEl, SHINY, oilFile } from "./art.js";
 import * as G from "./game.js";
 import { partyKey } from "./world.js"; // 隨行專長的鍵（安撫記成 soothe:<族>）；G.world() 就是給 world.js 純函式用的
 
@@ -53,6 +54,7 @@ const winLine = (lg) => G.LEGEND_LINE[lg.window] || String(lg.windowZh || "").re
 const TRACE_SHAPE = { 月羽: "feather", 火羽: "feather", 金羽: "feather", 星鱗: "scale", 鱗片: "scale", 落鞘: "sheath", 鬚: "whisker", 鹿角: "antler", 根鬚: "root", 鬃毛: "mane", 霜毛: "mane", 鐘銅: "shard" };
 const TR_ROT = [-14, 9, -5, 15, -10, 4, -16, 11, -3, 13, -8, 6];
 function traceGlyph(kind) {
+  const relic = relicArt(kind); if (relic) return relic;
   const sh = TRACE_SHAPE[kind] || "feather", ink = "#6f420c", hi = "#fff6dc";
   const line = (d, w) => `<path d="${d}" fill="none" stroke="#3b2306" stroke-opacity=".55" stroke-width="${w + 0.9}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="url(#bl-giltLine)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   let g = "";
@@ -90,6 +92,7 @@ function traceGlyph(kind) {
 // 傳說的金框（160×188）：兩圈描金、一圈珠、頂上一顆星、底下兩枝月桂
 let medalC = "";
 const medalSvg = () => medalC || (medalC = (() => {
+  if (hasObject("cameo")) return painted("cameo","bl-bk-medal",160,188);
   let beads = ""; for (let i = 0; i < 56; i++) { const a = (i / 56) * Math.PI * 2; beads += `<circle cx="${f1(80 + 70.4 * Math.cos(a))}" cy="${f1(92 + 83.4 * Math.sin(a))}" r=".9"/>`; }
   let leaves = "";
   for (const side of [-1, 1]) for (let i = 0; i < 6; i++) {
@@ -163,14 +166,18 @@ function whereText(sp, D) {
 function starsSvg(p, id) {
   const s = 13, g = 3, n = 5, w = n * s + (n - 1) * g, v = Math.max(0, Math.min(5, Number(p) || 0));
   const fill = Math.floor(v) * (s + g) + (v % 1 ? s / 2 : 0);
+  if (hasObject("rating")) {
+    const row = Array.from({length:n},(_,i)=>paintedImage("rating",i*(s+g),0,s,s)).join("");
+    return `<svg class="bl-bk-stars" viewBox="0 0 ${w} ${s}" width="${w}" height="${s}" role="img" aria-label="${v} 顆星，滿分 5 顆"><defs><clipPath id="oi-rank-${id}"><rect width="${fill}" height="${s}"/></clipPath></defs><g style="filter:grayscale(1);opacity:.34">${row}</g><g clip-path="url(#oi-rank-${id})">${row}</g></svg>`;
+  }
   const star = (cx) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? s * 0.22 : s * 0.5; d += `${i ? "L" : "M"}${f1(cx + r * Math.cos(a))} ${f1(s / 2 + 0.6 + r * Math.sin(a))}`; } return `<path d="${d}Z"/>`; };
   let all = ""; for (let i = 0; i < n; i++) all += star(s / 2 + i * (s + g));
   return `<svg class="bl-bk-stars" viewBox="0 0 ${w} ${s}" width="${w}" height="${s}" role="img" aria-label="${v} 顆星，滿分 5 顆"><defs><clipPath id="bl-bk-sc-${id}"><rect width="${f1(fill)}" height="${s + 2}"/></clipPath></defs><g fill="none" stroke="#a8741f" stroke-width=".8" stroke-linejoin="round">${all}</g><g fill="#b8862e" stroke="#7a4c10" stroke-width=".4" stroke-linejoin="round" clip-path="url(#bl-bk-sc-${id})">${all}</g></svg>`;
 }
 
 // 圓銅鈕（試玩頁關閉鈕的那一圈）刻上不同的記號
-const brass = closeSvg.split("\n")[0]; // 關閉鈕的第一行＝銅圈本身
-const tocSvg = (() => { // 目錄：九個小方格
+const brass = '<svg class="bl-x-svg" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="url(#bl-brassV)"/>'; // 關閉鈕的第一行＝銅圈本身
+const tocSvg = painted("toc","bl-x-svg",34,34) || (() => { // 目錄：九個小方格
   let sq = ""; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) sq += `<rect x="${f1(11.6 + c * 4)}" y="${f1(11.6 + r * 4)}" width="2.8" height="2.8" rx=".4"/>`;
   return `${brass}<g fill="#fff3c8" fill-opacity=".55" transform="translate(.4 .6)">${sq}</g><g fill="#2a1704">${sq}</g></svg>`;
 })();
@@ -181,6 +188,7 @@ function dropsHtml(n, need, ready) {
   let s = "";
   for (let j = 0; j < need; j++) {
     const x = j * (w + g), c = x + w / 2;
+  if (j < full && hasObject("dew")) { s += paintedImage("dew", x, 0, w, h); continue; }
     const d = `M${f1(c)} .8C${f1(c + 1.6)} 3.8 ${f1(x + w - 0.6)} 6.8 ${f1(x + w - 0.6)} 9.6C${f1(x + w - 0.6)} 12.6 ${f1(c + 2.6)} 14.4 ${f1(c)} 14.4C${f1(c - 2.6)} 14.4 ${f1(x + 0.6)} 12.6 ${f1(x + 0.6)} 9.6C${f1(x + 0.6)} 6.8 ${f1(c - 1.6)} 3.8 ${f1(c)} .8Z`;
     s += j < full
       ? `<path d="${d}" fill="url(#bl-bk-dew)" stroke="#2c4a6e" stroke-width=".7"/><path d="M${f1(x + 3.1)} 10C${f1(x + 3)} 8.2 ${f1(x + 3.8)} 6.6 ${f1(x + 4.8)} 5.4" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width=".9" stroke-linecap="round"/>`
@@ -192,6 +200,8 @@ function dropsHtml(n, need, ready) {
 
 // 速寫頁的天氣：鉛筆畫的小圖
 function wxGlyph(c) {
+  const key = {clear:"sun",cloudy:"cloudy",fog:"mist",rain:"shower",storm:"storm"}[c];
+  if (hasObject(key)) return painted(key, "bl-oil-weather",20,20);
   const cloud = (y) => `<path d="M5.4 ${14.6 + y}H14.8A3.2 3.2 0 0 0 15 ${8.2 + y}A4.6 4.6 0 0 0 6.2 ${9.3 + y}A2.7 2.7 0 0 0 5.4 ${14.6 + y}Z"/>`;
   let g = "";
   if (c === "clear") { g = `<circle cx="10" cy="10" r="3.6"/>`; for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4; g += `<path d="M${f1(10 + 5.6 * Math.cos(a))} ${f1(10 + 5.6 * Math.sin(a))}L${f1(10 + 7.8 * Math.cos(a))} ${f1(10 + 7.8 * Math.sin(a))}"/>`; } }
@@ -285,7 +295,7 @@ function lampsSvg(sets) {
   sets.forEach((x, i) => {
     const cx = n > 1 ? 15 + step * i : 120, y0 = ay(cx), lit = !!x.done, draw = LAMP[x.id] || LAMP.kaffeehaus;
     if (lit) glow += `<circle cx="${f1(cx)}" cy="66" r="19" fill="url(#bl-bk-lglow)"/>`;
-    body += `<path d="M${f1(cx)} ${f1(y0 + 1)}V42" stroke="#6f4a12" stroke-width=".6" stroke-dasharray="1.6 .9"/><g transform="translate(${f1(cx - 12)} 42)">${draw(lit)}</g>`;
+    body += `<path d="M${f1(cx)} ${f1(y0 + 1)}V42" stroke="#6f4a12" stroke-width=".6" stroke-dasharray="1.6 .9"/><g transform="translate(${f1(cx - 12)} 42)">${paintedImage("lamp-" + x.id, -1, -1, 26, 38, lit ? "" : 'style="filter:grayscale(1) brightness(.6);opacity:.64"') || draw(lit)}</g>`;
   });
   return `<svg class="bl-bk-hssvg" viewBox="0 0 240 92" aria-hidden="true"><path d="M2 30Q120 -10 238 30" fill="none" stroke="url(#bl-giltLine)" stroke-width="2.6"/>`
     + `<path d="M2 35Q120 -5 238 35" fill="none" stroke="#6f420c" stroke-width=".6" opacity=".7"/><circle cx="3" cy="31.4" r="3" fill="url(#bl-giltA)"/><circle cx="237" cy="31.4" r="3" fill="url(#bl-giltA)"/>`
@@ -294,6 +304,15 @@ function lampsSvg(sets) {
 // 苔巢與蛋（最多畫三顆；蛋七天一顆、五次遭遇就孵，平常不會超過兩顆）。快孵＝再一次遭遇就孵，殼上一道裂
 function nestSvg(eggs) {
   const shown = eggs.slice(0, 3), xs = [[80], [67, 93], [55, 80, 105]][shown.length - 1] || [];
+  if (hasObject("nest") && hasObject("egg")) {
+    const moss = paintedImage("nest", 8, 10, 144, 52);
+    const ovum = shown.map((e,i) => {
+      const x=xs[i];
+      const crack=e.n >= e.need-1 ? `<path d="M${x-9} 26l4 3 4-3 3 4 4-3 3 2" stroke="#493419" stroke-width="1.15" fill="none"/>` : "";
+      return paintedImage("egg",x-12,10,24,32)+crack;
+    }).join("");
+    return `<svg class="bl-bk-hssvg" viewBox="0 0 160 62" aria-hidden="true">${moss}${ovum}<g style="clip-path:inset(63% 0 0)">${moss}</g></svg>`;
+  }
   let twigs = "";
   for (let i = 0; i < 26; i++) { const a = (i / 26) * Math.PI * 2, x = 80 + 58 * Math.cos(a), y = 44 + 12 * Math.sin(a); twigs += `M${f1(x - 9 * Math.sin(a))} ${f1(y + 2 * Math.cos(a))}Q${f1(x)} ${f1(y - 3)} ${f1(x + 9 * Math.sin(a))} ${f1(y - 2 * Math.cos(a))}`; }
   const egg = (x, e) => {
@@ -334,6 +353,7 @@ const MEDAL = {
   },
 };
 function medalSvgOf(x) {
+  if (x.done && hasObject("medal-" + x.id)) return painted("medal-" + x.id, "bl-bk-hsmed", 48, 48);
   if (!x.done) return `<svg class="bl-bk-hsmed" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20.4" fill="rgba(120,86,40,.06)" stroke="rgba(122,82,30,.38)" stroke-width=".7"/><circle cx="24" cy="24" r="17.6" fill="none" stroke="rgba(122,82,30,.2)" stroke-width=".5"/></svg>`;
   let beads = ""; for (let i = 0; i < 36; i++) { const a = (i / 36) * Math.PI * 2; beads += `<circle cx="${f1(24 + 19.6 * Math.cos(a))}" cy="${f1(24 + 19.6 * Math.sin(a))}" r=".5"/>`; }
   return `<svg class="bl-bk-hsmed" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24.6" cy="25" r="22" fill="#2a1805" opacity=".28"/><circle cx="24" cy="24" r="22" fill="url(#bl-bk-medalg)" stroke="#5b3d10" stroke-width=".6"/>`
@@ -351,6 +371,7 @@ const SEAL = {
   aula: { shape: `<path d="M6 5.6h36v15.6C42 33 33.6 40.6 24 44C14.4 40.6 6 33 6 21.2Z"/>`, face: `<path d="M15 33L32 13.4" ${INK} stroke-width="1.3"/><circle cx="33.6" cy="11.6" r="3" ${INK}/><path d="M17.6 30l-2.4-2.4M19.6 27.6l-1.8-1.8" ${INK}/><path d="M33 33.4L18.6 16.8M18.6 16.8l-3.4-3.8M18.6 16.8l3.8-3.4M15.2 13l1.6-1.4M22.4 13.4l-1.4-1.6M33 33.4l1.6 1.8" ${INK} stroke-width="1.1"/>` },
 };
 function sealSvgOf(fam) {
+  if (hasObject("seal-" + fam)) return painted("seal-" + fam, "bl-oil-fam", 48, 48);
   const s = SEAL[fam]; if (!s) return "";
   const sh = (attrs) => s.shape.replace(/^<(\w+) /, `<$1 ${attrs} `);
   return `<svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(.8 1)" opacity=".3">${sh('fill="#2a1805"')}</g>${sh('fill="url(#bl-bk-medalg)" stroke="#5b3d10" stroke-width=".7"')}`
@@ -475,7 +496,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   ${d.forms.got.length ? `<div class="bl-bk-forms" role="tablist" style="left:${f1(rc.x)}px;width:${f1(rc.w)}px;top:${f1(rc.y + 37)}px">${formsHtml(p)}</div>` : ""}
   <div class="bl-bk-cap" style="left:${f1(rc.x + U.cap)}px;top:${f1(rc.y + rc.h - 30)}px">${capHtml(p)}</div>
   <button type="button" class="bl-bk-pm${p.inds.length > 1 ? " is-many" : ""}" style="left:${f1(rc.x + rc.w + U.pm[0])}px;top:${f1(rc.y + rc.h + U.pm[1])}px" aria-label="${p.inds.length > 1 ? "換一隻當代表" : "郵戳"}"${p.inds.length > 1 ? "" : " tabindex=\"-1\""}>${pmStackHtml(p)}</button>
-  <div class="bl-bk-seal" style="left:${f1(rc.x + U.seal - 25)}px;top:${f1(rc.y + rc.h - 16 - 25)}px"><div class="bl-bk-laurel">${laurelSvg()}</div>${sealSvg()}</div>
+  <div class="bl-bk-seal" style="left:${f1(rc.x + U.seal - 25)}px;top:${f1(rc.y + rc.h - 16 - 25)}px"><div class="bl-bk-laurel">${laurelSvg()}</div>${painted("wax-" + sp.family, "bl-seal-svg", 120, 120) || sealSvg()}</div>
   <div class="bl-bk-ttl" style="${box(rt)}"><h2 class="bl-bk-zh">${esc(sp.zh)}</h2><p class="bl-bk-de">${esc(sp.de)}</p><p class="bl-bk-la">${esc(sp.latin)}</p><p class="bl-bk-fam"><span>${esc(fam.zh)}</span><span class="bl-bk-dot">·</span><span class="bl-bk-famde">${esc(fam.de)}</span><span class="bl-bk-rar">${esc(RAR[sp.rarity] || "")}</span></p></div>
   <div class="bl-bk-txt${evo ? "" : " is-wide"}" style="${box(rx)}">${where ? `<p class="bl-bk-row"><b>出沒</b><span>${esc(where)}</span></p>` : ""}${evoRow ? `<p class="bl-bk-row bl-bk-evorow"><b>進化</b><span>${dropsHtml(d.drops, evo.drops, ready)}${evoTail(d, evo, ready)}</span></p>` : ""}</div>
   ${rsumHtml(p)}
@@ -506,7 +527,9 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   function nextLink(to, nf, rn, q) {
     const pad = 7, o = nf && [nf.cx, nf.cy, nf.rx, nf.ry].every(Number.isFinite) ? { cx: nf.cx * ps, cy: nf.cy * ps, rx: nf.rx * ps, ry: nf.ry * ps } : { cx: rn.x + rn.w / 2, cy: rn.y + rn.h / 2, rx: rn.w / 2 + 6, ry: rn.h / 2 + 6 };
     const w = 2 * (o.rx + pad), h = 2 * (o.ry + pad), nm = nameOf(to);
-    const ring = `<svg viewBox="0 0 ${f1(w)} ${f1(h)}" aria-hidden="true"><ellipse cx="${f1(w / 2)}" cy="${f1(h / 2)}" rx="${f1(o.rx)}" ry="${f1(o.ry)}" fill="none" stroke="#3b2306" stroke-opacity=".45" stroke-width="3.4"/>`
+    const ring = hasObject("nextframe")
+      ? `<svg viewBox="0 0 ${f1(w)} ${f1(h)}" aria-hidden="true">${paintedImage("nextframe",0,0,w,h,"stretch")}</svg>`
+      : `<svg viewBox="0 0 ${f1(w)} ${f1(h)}" aria-hidden="true"><ellipse cx="${f1(w / 2)}" cy="${f1(h / 2)}" rx="${f1(o.rx)}" ry="${f1(o.ry)}" fill="none" stroke="#3b2306" stroke-opacity=".45" stroke-width="3.4"/>`
       + `<ellipse cx="${f1(w / 2)}" cy="${f1(h / 2)}" rx="${f1(o.rx)}" ry="${f1(o.ry)}" fill="none" stroke="url(#bl-giltLine)" stroke-width="2.2"/>`
       + `<ellipse cx="${f1(w / 2)}" cy="${f1(h / 2)}" rx="${f1(o.rx - 2.6)}" ry="${f1(o.ry - 2.6)}" fill="none" stroke="#fff3c8" stroke-opacity=".55" stroke-width=".6"/></svg>`;
     return `<button type="button" class="bl-bk-nxring bl-bk-golink" data-go="${esc(to)}" aria-label="打開${esc(nm)}那一頁" style="left:${f1(o.cx - w / 2)}px;top:${f1(o.cy - h / 2)}px;width:${f1(w)}px;height:${f1(h)}px">${ring}</button>`
@@ -690,7 +713,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   function hothouseHtml() {
     const b = bodyBox(), sets = HS.sets || [], eggs = HS.eggs || [], seals = HS.seals || [];
     const lit = sets.filter((x) => x.done).map((x) => x.zh);
-    const lampIco = (x) => `<svg class="bl-bk-hslico" viewBox="0 -1 24 46" aria-hidden="true">${(LAMP[x.id] || LAMP.kaffeehaus)(!!x.done)}</svg>`;
+    const lampIco = (x) => `<svg class="bl-bk-hslico" viewBox="0 -1 24 46" aria-hidden="true">${paintedImage("lamp-" + x.id, 0, 0, 24, 39, x.done ? "" : 'style="filter:grayscale(1) brightness(.58);opacity:.64"') || (LAMP[x.id] || LAMP.kaffeehaus)(!!x.done)}</svg>`;
     const rows = sets.map((x) => `<li><button type="button" class="bl-bk-hsrow bl-bk-setrow${x.done ? " is-done" : ""}" data-set="${esc(x.id)}" aria-expanded="false">${lampIco(x)}${medalSvgOf(x)}<b>${esc(x.zh)}</b><i class="bl-bk-ixdot" aria-hidden="true"></i>`
       + `<span>${x.done ? `收齊 ${x.have}／${x.total}` : `收了 ${x.have}／${x.total} 種`}</span>${CHEV}</button></li>`).join("");
     const a = leaf(1, "plain", `<div class="bl-bk-hs" style="${box(b)}"><div class="bl-bk-tochead"><h3>溫室</h3><p>Palmenhaus</p></div>`
@@ -765,6 +788,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   }
   // 族印還沒蓋：同一個印形的淡淡壓痕
   function sealBlank(fam) {
+    if (hasObject("seal-" + fam)) return painted("seal-" + fam,"bl-oil-fam",48,48,"",'style="filter:grayscale(1) sepia(.75);opacity:.16"');
     const s = SEAL[fam]; if (!s) return "";
     return `<svg viewBox="0 0 48 48" aria-hidden="true">${s.shape.replace(/^<(\w+) /, '<$1 fill="rgba(120,86,40,.06)" stroke="rgba(122,82,30,.42)" stroke-width="1.2" stroke-dasharray="2.4 2" ')}</svg>`;
   }
@@ -905,7 +929,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     const to = p.evo.to, nd = DX[to], holder = p.el.querySelector(".bl-bk-evo");
     if (!holder) return;
     let el;
-    if (!known(nd) && SIL[to]) { el = document.createElement("img"); el.alt = ""; el.decoding = "async"; el.src = url(`./art/${SIL[to]}`); }
+    if (!known(nd) && SIL[to] && !oilFile(to, "silhouette")) { el = document.createElement("img"); el.alt = ""; el.decoding = "async"; el.src = url(`./art/${SIL[to]}`); }
     else {
       const A = await info(to);
       if (!A) return;
@@ -1274,7 +1298,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       const [, pm, txt] = await Promise.all([
         G.ready(),
         fetch(url("./art/kupfer/page/manifest.json")).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-        fetch(url("./art/kupfer/page/paper.svg")).then((r) => (r.ok ? r.text() : "")).catch(() => ""),
+        hasObject("paper") ? "" : fetch(url("./art/kupfer/page/paper.svg")).then((r) => (r.ok ? r.text() : "")).catch(() => ""),
         cssReady(),
       ]);
       D = G.speciesData(); PM = pm; paperText = txt;
@@ -1284,7 +1308,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     } catch { D = null; /* 讀不到種類表或存檔：只留書桌與關閉 */ }
     if (dead) return;
     if (D) {
-      papers.front = url("./art/kupfer/page/paper.svg");
+      papers.front = objectURL("paper") || url("./art/kupfer/page/paper.svg");
       const blob = (o) => { if (!paperText) return papers.front; const u = URL.createObjectURL(new Blob([stripPaper(paperText, PM, o)], { type: "image/svg+xml" })); blobs.push(u); return u; };
       papers.noOval = blob({ oval: true, rules: false });
       papers.plain = blob({ oval: true, rules: true });

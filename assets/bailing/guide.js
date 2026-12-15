@@ -1,3 +1,4 @@
+import { objectURL, paintedImage, painted, hasObject, fieldArt } from "./objects.js";
 // 百靈誌抓寶說明（#/bailing/guide；觀測鏡右下角的問號點進來；宮殿接力單三、15，2026-12-10，編輯部自訂）。
 // 社長 12-07 21:4x：「首頁以後的觀測鏡點下去後 右下角要有一個問號 點進去要有圖文豐富淺顯易懂的抓寶完整說明」。
 // 讀法照 v0 第 2 節最後一點：完整＝玩的人碰得到的每一項都講到（照 12-10 程式裡真的有的：火漆信、溜出溫室、每週新品種
@@ -18,12 +19,12 @@
 // 才經 art.js 解碼、解完才淡入；同一隻只抓一次。動畫只動 opacity。
 import * as G from "./game.js";
 import { defsSvg, closeSvg, WOOD, bellSvg, silverSvg, vialSvg, ringSvg, sealSvg, postmarkSvg, bezelSvg, twToday } from "./try.js";
-import { artInfo, artEl, decodeEl, SHINY } from "./art.js"; // SHINY：異色色票只寫在 art.js（try.js 那個同名的是舊形狀）
+import { artInfo, artEl, decodeEl, SHINY, oilFile } from "./art.js"; // SHINY：異色色票只寫在 art.js（try.js 那個同名的是舊形狀）
 import { lensFace } from "./lens.js";
 
 const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const ART = (p) => new URL(`./art/kupfer/${p}`, import.meta.url).href;
+const ART = (p) => fieldArt(p) || new URL(`./art/kupfer/${p}`, import.meta.url).href;
 const DEMO = ["molch1", "molch2", "molch3"]; // 示範那條線（雨滴蠑螈幼體 → 赤紋雨蠑螈 → 赤金冠蠑螈）
 
 // ——— 數字講成話（規則照 species.json rules；這裡只管怎麼說） ———
@@ -72,11 +73,20 @@ function slotSvg() { // 四個時辰：一條地平線上太陽走一圈，夜�
   let g = ink("M8 74H232", 0.9) + `<path d="M8 74H232" stroke="#b8862e" stroke-opacity=".5" stroke-width=".5" transform="translate(0 3)"/>`;
   g += `<path d="M30 64Q90 2 150 64" fill="none" stroke="#7d6a4c" stroke-width=".7" stroke-dasharray="2 3"/>`;
   for (const [x, y, t] of P.slice(0, 3)) {
+    if (hasObject("sun")) {
+      g += paintedImage("sun", x-15, y-15, 30, 30, t==="暮" ? 'style="filter:sepia(.35) saturate(2) hue-rotate(-22deg)"' : "");
+      g += `<text x="${x}" y="94" class="bl-gd-svgt">${t}</text>`;
+      continue;
+    }
     let rays = "";
     for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; rays += `M${(x + Math.cos(a) * 10).toFixed(1)} ${(y + Math.sin(a) * 10).toFixed(1)}L${(x + Math.cos(a) * 14).toFixed(1)} ${(y + Math.sin(a) * 14).toFixed(1)}`; }
     g += `<circle cx="${x}" cy="${y}" r="7.5" fill="url(#bl-gold)" stroke="#6f420c" stroke-width=".6"/>${gilt(rays, 0.8)}<text x="${x}" y="94" class="bl-gd-svgt">${t}</text>`;
   }
   const [x, y] = P[3];
+  if (hasObject("moon")) {
+    g += paintedImage("moon",x-11,y-11,22,22)+paintedImage("star",x-21,y-18,9,9)+paintedImage("star",x+13,y+2,6,6);
+    return svg("0 0 240 100",g+`<text x="${x}" y="94" class="bl-gd-svgt">夜</text>`);
+  }
   g += `<path d="M${x + 4} ${y - 10}A10 10 0 1 0 ${x + 4} ${y + 10}A8 8 0 1 1 ${x + 4} ${y - 10}Z" fill="url(#bl-gold)" stroke="#6f420c" stroke-width=".6"/>`;
   for (const [sx, sy, r] of [[x + 16, y - 8, 1.6], [x - 14, y - 16, 1.2], [x + 10, y + 14, 1]]) g += `<circle cx="${sx}" cy="${sy}" r="${r}" fill="#e9c77a"/>`;
   g += `<text x="${x}" y="94" class="bl-gd-svgt">夜</text>`;
@@ -101,7 +111,11 @@ function shakeSvg() { // 搖三下：三道弧，一道比一道亮
   }
   return svg("0 0 240 92", g);
 }
-function legendSvg() { // 傳說頁那張：空的金框橢圓、？？？，底下一根根蹤跡
+function legendSvg() {
+
+  if (hasObject("cameo") && hasObject("relic-schwan")) return svg("0 0 240 150",
+      paintedImage("cameo",76,4,88,104) + '<text x="120" y="64" class="bl-gd-svgq">？？？</text>'
+      + [86,110,134].map((x,i)=>paintedImage("relic-schwan",x,105,20,41,i===2?'opacity=".26"':"")).join("")); // 傳說頁那張：空的金框橢圓、？？？，底下一根根蹤跡
   let g = `<ellipse cx="120" cy="58" rx="44" ry="50" fill="#f3e8cc" stroke="url(#bl-giltLine)" stroke-width="3"/><ellipse cx="120" cy="58" rx="38" ry="44" fill="none" stroke="#b8862e" stroke-opacity=".55" stroke-width=".7"/>`;
   g += `<text x="120" y="66" class="bl-gd-svgq">？？？</text>`;
   const feather = (x, r) => `<g transform="translate(${x} 124) rotate(${r})"><path d="M0 -20C6 -12 7 0 6 10C5 16 2 20 0 22C-2 20 -5 16 -6 10C-7 0 -6 -12 0 -20Z" fill="url(#bl-giltA)" stroke="#6f420c" stroke-width=".55"/>${gilt("M0 -19V24", 0.7)}</g>`;
@@ -112,10 +126,16 @@ function skySvg() { // 月相與一座星：滿月、彎月、新月，右邊一
   let g = `<circle cx="34" cy="40" r="15" fill="#eef0f4" stroke="#66708a" stroke-width=".7"/>`;
   g += `<path d="M86 25A15 15 0 1 0 86 55A11 15 0 1 1 86 25Z" fill="#eef0f4" stroke="#66708a" stroke-width=".7"/>`;
   g += `<circle cx="128" cy="40" r="15" fill="#2a2a3a" stroke="#66708a" stroke-width=".7"/>`;
+  if (hasObject("moon")) {
+    g = paintedImage("moon",18,24,32,32)
+      + '<defs><clipPath id="bl-gd-crescent"><path d="M85 24A16 16 0 1 0 85 56A11 16 0 1 1 85 24Z"/></clipPath></defs>'
+      + `<g clip-path="url(#bl-gd-crescent)">${paintedImage("moon",64,24,32,32)}</g>`
+      + paintedImage("moon",112,24,32,32,'style="filter:brightness(.25) saturate(.7)"');
+  }
   for (const [x, t] of [[34, "滿月"], [80, "彎月"], [128, "新月"]]) g += `<text x="${x}" y="76" class="bl-gd-svgt">${t}</text>`;
   const S = [[168, 18], [186, 30], [204, 22], [214, 44], [194, 58]];
   g += gilt(`M${S.map((p) => p.join(" ")).join("L")}`, 0.8);
-  for (const [x, y] of S) g += `<circle cx="${x}" cy="${y}" r="2.4" fill="#f8e2a8" stroke="#6f420c" stroke-width=".4"/>`;
+  for (const [x, y] of S) g += paintedImage("star",x-4,y-4,8,8) || `<circle cx="${x}" cy="${y}" r="2.4" fill="#f8e2a8" stroke="#6f420c" stroke-width=".4"/>`;
   g += `<text x="192" y="76" class="bl-gd-svgt">星座</text>`;
   return svg("0 0 240 84", g);
 }
@@ -123,17 +143,22 @@ function staffSvg() { // 五線譜一小節，兩個音符
   let g = "";
   for (let i = 0; i < 5; i++) g += ink(`M14 ${20 + i * 8}H226`, 0.7);
   g += gilt("M14 16V60M226 16V60", 1);
+  if (hasObject("note")) return svg("0 0 240 70",g+paintedImage("note",62,8,48,41)+paintedImage("note",130,1,47,42));
   for (const [x, y] of [[70, 44], [104, 36], [138, 28], [172, 40]]) g += `<ellipse cx="${x}" cy="${y}" rx="5.6" ry="4" transform="rotate(-20 ${x} ${y})" fill="#2a1d10"/>${ink(`M${x + 5} ${y - 1}V${y - 26}`, 1.1)}`;
   g += gilt("M75 18L109 10M143 2L177 14", 2.2);
   return svg("0 0 240 70", g);
 }
 function birdsSvg() { // 遷徙日：遠遠飛過的鳥影，一列一列
-  const b = (x, y, s) => `<path d="M${x - 8 * s} ${y}Q${x - 4 * s} ${y - 5 * s} ${x} ${y}Q${x + 4 * s} ${y - 5 * s} ${x + 8 * s} ${y}" fill="none" stroke="#3d2c1c" stroke-width="${(1.3 * s).toFixed(2)}" stroke-linecap="round"/>`;
+  const b = (x, y, s) => paintedImage("fly",x-12*s,y-6*s,24*s,12*s) || `<path d="M${x - 8 * s} ${y}Q${x - 4 * s} ${y - 5 * s} ${x} ${y}Q${x + 4 * s} ${y - 5 * s} ${x + 8 * s} ${y}" fill="none" stroke="#3d2c1c" stroke-width="${(1.3 * s).toFixed(2)}" stroke-linecap="round"/>`;
   let g = ink("M6 74C60 66 120 70 234 64", 0.6);
   [[40, 30, 1], [62, 22, 0.9], [84, 15, 0.8], [106, 10, 0.7], [62, 38, 0.9], [84, 45, 0.8], [150, 44, 0.6], [168, 38, 0.55], [186, 33, 0.5], [204, 29, 0.45]].forEach(([x, y, s]) => { g += b(x, y, s); });
   return svg("0 0 240 80", g);
 }
-function eggSvg() { // 苔巢裡一顆蛋，殼上一道裂
+function eggSvg() {
+  if (hasObject("egg") && hasObject("nest")) return svg("0 0 240 100",
+    paintedImage("nest", 30, 32, 180, 68) + paintedImage("egg", 93, 8, 54, 66)
+    + '<path d="M99 42L108 38L116 44L125 37L133 44L141 39" stroke="#493419" stroke-width="1.4" fill="none"/>'
+    + `<g style="clip-path:inset(65% 0 0)">${paintedImage("nest",30,32,180,68)}</g>`); // 苔巢裡一顆蛋，殼上一道裂
   let moss = "";
   for (let i = 0; i < 26; i++) { const x = 70 + i * 4, y = 74 + Math.sin(i * 1.7) * 3; moss += `M${x} ${y + 8}Q${x + 2} ${y} ${x + 4} ${y + 8}`; }
   const g = `<ellipse cx="120" cy="84" rx="58" ry="12" fill="#5a6a3a" opacity=".55"/>${ink(moss, 0.8)}`
@@ -141,13 +166,16 @@ function eggSvg() { // 苔巢裡一顆蛋，殼上一道裂
     + gilt("M104 50L110 56L116 49L123 57L130 50L136 55", 0.9);
   return svg("0 0 240 100", g);
 }
-function amberSvg() { // 琥珀一塊，裡面一隻小蜻蜓
+function amberSvg() {
+  if (hasObject("amber")) return svg("0 0 240 104",paintedImage("case",52,57,136,46)+paintedImage("amber",76,0,88,81)); // 琥珀一塊，裡面一隻小蜻蜓
   const g = `<path d="M120 12C146 16 162 38 158 62C154 84 134 96 114 92C92 88 78 70 82 48C86 28 100 10 120 12Z" fill="#d9a93c" opacity=".92" stroke="#6f420c" stroke-width=".8"/>`
     + `<path d="M104 30C112 22 128 22 136 28" fill="none" stroke="#fff3cc" stroke-width="2" opacity=".6" stroke-linecap="round"/>`
     + ink("M120 40V76", 1.4) + ink("M120 48C108 40 96 42 94 48C100 52 112 52 120 50M120 48C132 40 144 42 146 48C140 52 128 52 120 50M120 58C110 54 100 58 100 62C106 64 114 62 120 60M120 58C130 54 140 58 140 62C134 64 126 62 120 60", 0.7);
   return svg("0 0 240 104", g);
 }
-function lampSvg() { // 套組：一盞燈、一枚銅章；族印：一枚圓印
+function lampSvg() {
+  if (hasObject("lamp-pastorale") && hasObject("medal-pastorale") && hasObject("seal-avis")) return svg("0 0 240 86",
+    paintedImage("lamp-pastorale",14,4,59,79) + paintedImage("medal-pastorale",87,9,66,66) + paintedImage("seal-avis",165,9,66,66)); // 套組：一盞燈、一枚銅章；族印：一枚圓印
   const g = `<path d="M48 4V20" stroke="#6f420c" stroke-width="1"/><path d="M34 22H62L58 30H38Z" fill="url(#bl-giltA)" stroke="#6f420c" stroke-width=".6"/>`
     + `<path d="M38 30C34 44 36 58 48 62C60 58 62 44 58 30Z" fill="#ffe7a8" stroke="#6f420c" stroke-width=".7"/><circle cx="48" cy="46" r="18" fill="#ffd98a" opacity=".25"/>`
     + `<circle cx="120" cy="40" r="20" fill="url(#bl-gold)" stroke="#6f420c" stroke-width=".8"/><circle cx="120" cy="40" r="15" fill="none" stroke="#fff6dc" stroke-opacity=".6" stroke-width=".6"/>`
@@ -294,7 +322,7 @@ function chapters(D) {
         fig: `<div class="bl-gd-namefig"><span class="bl-gd-pm is-small">${postmarkSvg(twToday())}</span><span class="bl-gd-pm is-small is-under">${postmarkSvg(twToday())}</span></div>`,
         p: ["有些種會隨季節或天氣換樣子；收過的形態，在圖鑑可以切換。", "同一種收了不只一隻，郵戳會疊成一疊；點那一疊，換一隻當代表。"] },
       { key: "shiny", h: "異色",
-        fig: `<div class="bl-gd-shinies">${["moon", "gold", "blue"].map((k) => `<span class="bl-gd-shiny"><span class="bl-gd-plate"><span class="bl-gd-sil" data-mask="${esc(ART("molch2/silhouette.svg"))}" style="background-color:${SHINY[k] || "#ccc"}"></span></span><b>${esc(R.shiny?.kinds?.[{ moon: "moonwhite", gold: "goldleaf", blue: "blueware" }[k]] || "")}</b></span>`).join("")}</div>`,
+        fig: `<div class="bl-gd-shinies">${["moon", "gold", "blue"].map((k) => `<span class="bl-gd-shiny"><span class="bl-gd-plate"><span class="bl-gd-sil" data-mask="${esc(oilFile("molch2", "silhouette") || ART("molch2/silhouette.svg"))}" style="background-color:${SHINY[k] || "#ccc"}"></span></span><b>${esc(R.shiny?.kinds?.[{ moon: "moonwhite", gold: "goldleaf", blue: "blueware" }[k]] || "")}</b></span>`).join("")}</div>`,
         p: [`大約${oneIn(R.shiny?.rate ?? 1 / 120)}隻裡有一隻是異色：${Object.values(R.shiny?.kinds || {}).join("、")}。`, "異色那一頁傾斜手機，光會從牠身上滑過。", "第一次收到異色，學會送你一枚金笛秘印。"] },
     ] },
     { key: "world", title: "天地與日子", secs: [
