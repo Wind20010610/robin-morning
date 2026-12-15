@@ -1,0 +1,259 @@
+{
+ "column": "obituary",
+ "date": "2026-12-16",
+ "status": "update",
+ "form": "reverse",
+ "voice": "eulogist",
+ "title": "Raoni 過世，他出生的土地還差最後批准",
+ "dek": "二十歲左右才第一次看到白人，後來見過教宗，也站上總統就職典禮。他走時，最後一件事還差一道批准。",
+ "brief": "Kayapó 人的酋長 Raoni Metuktire，估計 94 歲，巴西時間 2026 年 12 月 14 日在 Mato Grosso 州的醫院過世。他和英國歌手 Sting 巡迴世界，替亞馬遜原住民的土地發聲。他走前不到一個月，總統 Lula 才簽下他出生地的土地宣告令，最後批准還沒下來。",
+ "topic_key": "obituary:raoni-2026",
+ "updated_at": "2026-12-16T05:27:34+08:00",
+ "spoiler": null,
+ "disclaimer": null,
+ "hero": {
+  "id": "f0",
+  "kind": "photo",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Raoni_Metuktire_2023.jpg/1280px-Raoni_Metuktire_2023.jpg",
+  "width": 1280,
+  "height": 1706,
+  "alt": "一位白髮的老先生的臉部特寫：戴著綠色羽毛編成的大圓頭冠，頂上插著一支橘紅色羽毛，下唇嵌著一個很大的圓形木盤，穿白襯衫，背景是模糊的米色布幕。",
+  "caption": "Raoni Metuktire。2023 年 6 月 5 日世界環境日典禮上拍攝，巴西總統府（Palácio do Planalto）提供，攝影署名 Ricardo Stuckert。",
+  "credit": "Palácio do Planalto（Wikimedia Commons）",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Raoni_Metuktire_2023.jpg",
+  "made": "2023-06-05（攝影）"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "**Raoni Metuktire** 是巴西亞馬遜 **Kayapó** 人的酋長，也是全世界最有名的亞馬遜守護者之一。他在巴西時間 **2026 年 12 月 14 日**（週一）下午 1 點 52 分，在巴西中西部馬托格羅索州（Mato Grosso）北部的 Peixoto de Azevedo 過世，估計 **94 歲**。巴西比台灣晚 11 小時，換成台灣時間，已是 12 月 15 日凌晨。"
+  },
+  {
+   "type": "p",
+   "text": "年紀是估計的。沒有人確定他哪一年出生，NPR 和巴西媒體都寫「1930 年代」，他的巴西護照上記的是 94 歲。"
+  },
+  {
+   "type": "p",
+   "text": "他 12 月 12 日（週六）被送進當地的地區醫院。醫院的醫療公報寫，死因是**肺部細菌感染引起的敗血性休克，合併急性腎功能不全**。這份公報是 Revista Fórum 轉述的，AFP 引醫院的說法也一致。另外，他 9 月就被診斷出消化道癌症，之後在家接受安寧照護，這是他名下的 Instituto Raoni 在 9 月 14 日對外公布的。"
+  },
+  {
+   "type": "p",
+   "text": "Kayapó 住在 **Xingu 河**流域。這條河是亞馬遜河的大支流，流經 Mato Grosso 和 Pará 兩州。AP 寫，這一族和農場主、橡膠採集工爭地多年，如今只剩幾千人，以強悍抵抗出名。Raoni 很好認：下唇嵌著一個圓形木盤，頭上戴黃色羽毛頭冠。NPR 說，這讓他成了原住民抵抗與雨林保育「一眼就認得出來的象徵」。"
+  },
+  {
+   "type": "h",
+   "text": "這幾天"
+  },
+  {
+   "type": "p",
+   "text": "守靈 12 月 14 日晚上在 Peixoto de Azevedo 的市議會開始。依 Metrópoles 的預告，12 月 15 日遺體送回他出生一帶的 **Piaraçú 村**，辦傳統葬禮：全村一起，用身體彩繪、羽飾、歌和舞。年輕人先進林子採 embira，是一種編繩子和飾品的植物纖維。親人替他畫身體、戴上飾物，最後戰士把儀式用的飾物放進墓穴。"
+  },
+  {
+   "type": "p",
+   "text": "總統 **Lula** 宣布全國哀悼三天，在 X 上寫：「Farewell, friend. Farewell, warrior」。法國總統 **Macron** 寫：「The world is losing a great defender of the Amazon. I am losing a friend」。巴西原住民族聯盟 APIB 的聲明則說：「Raoni 成了祖先，但他的奮鬥活在我們每個人身上。」"
+  },
+  {
+   "type": "timeline",
+   "title": "Raoni 的幾個時刻",
+   "caption": "年份與事件依 NPR、AP、AFP、Agência Brasil 與巴西媒體報導；出生年不明，估計 1930 年代。",
+   "items": [
+    {
+     "when": "1950 年代",
+     "label": "在 Xingu 一帶第一次接觸非原住民",
+     "note": "Villas-Bôas 兄弟的探險隊到了那一帶，他在這時學葡萄牙語（NPR；Agência Brasil 寫 1954 年）。"
+    },
+    {
+     "when": "1978 年",
+     "label": "紀錄片《Raoni》",
+     "note": "英語版由 Marlon Brando 旁白，入圍奧斯卡（NPR、AP）。"
+    },
+    {
+     "when": "1984 年",
+     "label": "在巴西利亞把一根棍棒送給內政部長",
+     "note": "Kayapó 戰士封路逾一個月之後（AP）。"
+    },
+    {
+     "when": "1987 年",
+     "label": "Sting 訪問 Xingu，第一次見到他",
+     "note": "NPR、AP。"
+    },
+    {
+     "when": "1988 年",
+     "label": "巴西新憲法制定",
+     "note": "他在制憲期間為原住民權利遊說（AP、Agência Brasil）。"
+    },
+    {
+     "when": "1989 年",
+     "label": "與 Sting 巡迴世界",
+     "note": "NPR：十幾個國家；AP：美國、歐洲、日本。"
+    },
+    {
+     "when": "2019 年",
+     "label": "回應 Bolsonaro 在聯合國大會的指控",
+     "note": "NPR、AP。"
+    },
+    {
+     "when": "2020 年",
+     "label": "獲提名諾貝爾和平獎",
+     "note": "NPR、AFP。"
+    },
+    {
+     "when": "2023 年",
+     "label": "Lula 就任，他站在 Lula 身旁",
+     "note": "他同時要求「劃定土地」（NPR）。"
+    },
+    {
+     "when": "2026.11.19",
+     "label": "Lula 簽署 Kapôt Nhĩnore 土地宣告令",
+     "note": "約 36.2 萬公頃，Fórum、Pretessências、AP。"
+    },
+    {
+     "when": "2026.12.14",
+     "label": "在 Peixoto de Azevedo 過世",
+     "note": "醫院公布時間為巴西時間 13:52（AFP、Fórum）。"
+    }
+   ]
+  },
+  {
+   "type": "h",
+   "text": "死前 25 天"
+  },
+  {
+   "type": "p",
+   "text": "**2026 年 11 月 19 日**，Lula 到 Peixoto de Azevedo 看他，簽下 **Kapôt Nhĩnore** 土地的宣告令。這塊地約 36.2 萬公頃，橫跨 Mato Grosso 和 Pará，是 Raoni 出生、祖先埋葬的地方。宣告令只是劃界程序的一步，後面還要總統批准。到 12 月 14 日，這一步還沒完成。AFP 引 Lula 當時的話，我自己翻成中文：「沒有比 Raoni 更道地的巴西人了。他代表過去和現在，他的想法代表這個國家原住民的未來。」"
+  },
+  {
+   "type": "h",
+   "text": "2019 到 2023：吵過，也站在一起"
+  },
+  {
+   "type": "p",
+   "text": "2019 年，當時的總統 **Bolsonaro** 在聯合國大會說，Raoni 被外國政府操縱。Raoni 到巴西國會回應：「Bolsonaro 說我不是領袖，不是領袖的是他。」Bolsonaro 不肯見他，連 Macron 開口要他見，也被公開拒絕。2023 年 1 月 1 日，Lula 第三度就任，Raoni 站在他身邊，同時對 Lula 喊：「Demarcate the land, Lula」，意思是把土地劃定下來。"
+  },
+  {
+   "type": "p",
+   "text": "他對 Lula 也不是一路支持。Xingu 河上的 **Belo Monte 水壩**，Raoni 反對多年，Lula 第一次當總統時推動它，2016 年開始運轉。2025 年，Lula 支持亞馬遜河口附近的石油探勘，Raoni 說要去「扭 Lula 的耳朵」。"
+  },
+  {
+   "type": "h",
+   "text": "1989：和 Sting 走一圈"
+  },
+  {
+   "type": "p",
+   "text": "英國歌手 **Sting** 是警察樂團的前主唱，1987 年到 Xingu 的原住民公園，第一次見到 Raoni。兩年後，兩人一起巡迴世界，為亞馬遜被砍伐發聲。NPR 說去了十幾個國家；AP 說到了美國、歐洲、日本，見了法國總統 Mitterrand 和教宗若望保祿二世。巴西媒體寫，募到約 150 萬美元，用在原住民土地劃界。幾年後，約 5 萬平方公里的 **Menkragnotire** 原住民保留區劃了出來，AP 說經費來自這次巡迴和各地捐款。"
+  },
+  {
+   "type": "p",
+   "text": "Sting 當年對 NPR 說：「他在自己部落的最前線。我相信他也在替我打一仗，替我的孩子和孫子打。森林要是沒了，就像骨牌，一切都會倒。」"
+  },
+  {
+   "type": "figure",
+   "id": "f1",
+   "kind": "photo",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Raoni_Metuktire_2010.jpg/1280px-Raoni_Metuktire_2010.jpg",
+   "width": 1280,
+   "height": 852,
+   "alt": "一位白髮老人的臉部特寫：頭上戴著黃色羽毛編成的圓形頭冠，額頭繫著一圈白色珠串，下唇嵌著圓形木盤，臉頰上有一道灰藍色的彩繪線條，穿深色外套，窗光從後方照進來。",
+   "caption": "Raoni Metuktire，2010 年 5 月 4 日在巴黎。（圖說依 Commons 檔案描述；此圖與頭圖不是同一天。）",
+   "credit": "Nicolas Richoffer（Wikimedia Commons，Own work）",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Raoni_Metuktire_2010.jpg",
+   "made": "2010-05-04（攝影）"
+  },
+  {
+   "type": "h",
+   "text": "1984、1988、1980"
+  },
+  {
+   "type": "p",
+   "text": "1984 年，Kayapó 戰士封了 Mato Grosso 的一條公路超過一個月，要求劃定部分領土。Raoni 到首都巴西利亞，送內政部長 Mário Andreazza 一根戰士用的棍棒，摸著部長的耳垂說：「I accept to be your friend, but you must listen to the Indigenous.」意思是：我可以當你的朋友，但你得聽原住民的。AP 說，這成了一張代表性的照片。1988 年巴西制訂新憲法，他在制憲期間為原住民權利遊說，新憲法納入了原住民權利與土地劃定。"
+  },
+  {
+   "type": "p",
+   "text": "1980 年的事比較難看。AP 寫，他是一個團體的領導者，這個團體殺死 11 名闖進他們土地的人。AP 引當時一家巴西報紙：那些人在 Kayapó 土地附近砍林，被找到後被棍棒打死。AP 的稿子沒有附上他自己對這件事的說法。"
+  },
+  {
+   "type": "h",
+   "text": "更早"
+  },
+  {
+   "type": "p",
+   "text": "Raoni 年輕時過半遊牧的生活。AFP 寫，他二十歲左右才第一次看到白人，那是 Villas-Bôas 兄弟帶的探險隊到了 Xingu 一帶。兄弟倆是巴西的探險家，後來促成 Xingu 國家公園成立，也教他說葡萄牙語。他平常對外只說 Kayapó 語，靠翻譯。1978 年的紀錄片《**Raoni**》片名就是他的名字，英語版由 Marlon Brando 旁白，入圍奧斯卡，讓全球觀眾第一次認識 Kayapó 和他們的領土爭議。2023 年，Raoni 說比利時導演 Jean-Pierre Dutilleux 從兩人的友誼獲利，Dutilleux 否認（AP）。"
+  },
+  {
+   "type": "h",
+   "text": "今天從哪裡遇見他"
+  },
+  {
+   "type": "p",
+   "text": "一個是 **1978 年的紀錄片《Raoni》**。一個是 NPR 的報導，附有 4 分 45 秒的音檔，和他 2023 年的訪談，可以直接聽他說話。還有一個是 **Kapôt Nhĩnore** 那塊地：2023 年他對 Lula 喊「劃定土地」，三年多後 Lula 簽了宣告令，最後的批准，到他過世那天還沒下來。"
+  },
+  {
+   "type": "quote",
+   "text": "年輕人要繼續我的奮鬥。",
+   "cite": "Raoni Metuktire，對 NPR 說（NPR 英文稿轉引）；本文自譯",
+   "original": "Young people will have to continue my fight."
+  }
+ ],
+ "sources": [
+  {
+   "title": "Brazil's Chief Raoni, who took the fight for the Amazon global, dies at 94",
+   "publisher": "NPR（Júlia Dias Carneiro）",
+   "date": "2026-12-14",
+   "url": "https://www.npr.org/2026/12/14/nx-s1-5884852/brazil-chief-raoni-dies",
+   "note": "全文讀過；死訊、1930 年代出生、Villas-Bôas、1978 紀錄片、Sting、Bolsonaro、2023 年的話"
+  },
+  {
+   "title": "Amazon leader Raoni Metuktire, a fierce defender of Indigenous lands, dies at 94",
+   "publisher": "The Associated Press（ABC News 轉載）",
+   "date": "2026-12-14",
+   "url": "https://abcnews.com/International/wireStory/amazon-leader-raoni-metuktire-fierce-defender-indigenous-lands-138914575",
+   "note": "全文讀過；Instituto Raoni 宣布、1980 年事件、1984 年棍棒、1989 巡迴、Belo Monte、Dutilleux 爭議"
+  },
+  {
+   "title": "Indigenous chief Raoni Metuktire, great defender of the Amazon, dies aged 94",
+   "publisher": "AFP（Le Temps 英文版）",
+   "date": "2026-12-14",
+   "url": "https://www.letemps.ch/en/world/indigenous-chief-raoni-metuktire-great-defender-of-the-amazon-dies-aged-94",
+   "note": "全文讀過；孫子轉告、醫院說明死亡時間與入院診斷、Lula 與 Macron 的悼詞"
+  },
+  {
+   "title": "Cacique Raoni morre aos 94 anos; Lula decreta luto oficial de três dias",
+   "publisher": "Rádio Gov（EBC）",
+   "date": "2026-12-14",
+   "url": "https://radiogov.ebc.com.br/programas/e-noticia/cacique-raoni-morre-aos-94-anos-lula-decreta-luto-oficial-de-tres-dias",
+   "note": "全文讀過；全國哀悼三天、癌症與安寧照護"
+  },
+  {
+   "title": "Raoni: hospital revela o que causou a morte do cacique",
+   "publisher": "Revista Fórum",
+   "date": "2026-12-15",
+   "url": "https://revistaforum.com.br/brasil/raoni-hospital-revela-o-que-causou-a-morte-do-cacique/",
+   "note": "全文讀過；Hospital Regional de Peixoto de Azevedo 的醫療公報（死因）；腺癌與 6 月手術只此一家"
+  },
+  {
+   "title": "Corpo do cacique Raoni segue para ritual de despedida na aldeia Piaraçú",
+   "publisher": "Metrópoles",
+   "date": "2026-12-14",
+   "url": "https://www.metropoles.com/brasil/cacique-raoni-sera-velado-nesta-terca-15-12-na-aldeia-piaracu",
+   "note": "全文讀過；守靈與葬禮儀式的描述"
+  },
+  {
+   "title": "Cacique Raoni Metuktire morre aos 94 anos em Mato Grosso",
+   "publisher": "Agência Brasil（AC24 Agro 轉載）",
+   "date": "2026-12-14",
+   "url": "https://ac24agro.com/2026/12/14/cacique-raoni-metuktire-morre-94-anos/",
+   "note": "全文讀過；原住民族部證實、出生村、1954 年接觸、榮譽軍團勳章；轉載稿，非原稿"
+  },
+  {
+   "title": "Cacique Raoni Metuktire morre aos 94 anos em Mato Grosso e deixa legado de luta pela Amazônia e pelos povos indígenas",
+   "publisher": "Pretessências",
+   "date": "2026-12-14",
+   "url": "https://www.pretessencias.com.br/noticias/cacique-raoni-metuktire-morre-aos-94-anos-em-mato-grosso/",
+   "note": "全文讀過；輔助，APIB 聲明原文"
+  }
+ ]
+}
