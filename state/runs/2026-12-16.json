@@ -1,4 +1,15 @@
 {
+  "1": {
+    "finished_at": "2026-12-16T01:05:45+08:00",
+    "missing": [
+      "football",
+      "news",
+      "civilization",
+      "literature",
+      "mystery"
+    ],
+    "note": "devotion 腓立比書 2:3–4；精簡：music（蕭邦作品 53，flow）；perio 先發班已有，未動"
+  },
   "column": {
     "finished_at": "2026-12-15T22:55:14+08:00",
     "missing": [
