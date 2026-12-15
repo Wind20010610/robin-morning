@@ -673,10 +673,7 @@ export async function look() {
   if (hold) st.today.music = false;
   const rec = slotRec(day.date, o.slot, gc.t);
   rec.next = o.next; // 下一個可能有新東西的時刻：觀測鏡、首頁小鏡過了這一刻再看一次
-  // 同一處已經存過就不再放：照「哪一天、哪一處」比（上一版昨天留下來的 key 帶昨天的日期，`${日期}:${時辰}:${i}`），今天、昨天的時辰紀錄都看
-  //   （時間倒回去〔驗收台〕上一版的 key 可能再給一次；推播的釘子可能已經把那一處提早放進去了）
-  const idOf = (date, key) => (/^\d{4}-\d\d-\d\d:/.test(key) ? key : `${date}:${key}`);
-  const had = (key) => { const id = idOf(day.date, key); return Object.values(S.slots).some((r) => r.stirs.some((x) => idOf(r.date, x.key) === id)); };
+  const had = (key) => hadKey(day.date, key);
   const pinned = (key) => pinRec(day.date, key); // 稀有現身推播（三、13）：推過的那一處照推的時候抽的（不管在哪個時辰給出來）
   for (const s of [...carry, ...o.stirs]) {
     if (had(s.key)) continue;
@@ -728,7 +725,11 @@ function pinRec(date, key) {
 }
 /** 這隻傳說今天（遊戲日期）已經給出來過沒（一天最多擲中一次；舊版釘子的傳說 key 帶時辰，照 id 比）。 */
 const legendToday = (date, id) => Object.values(S.slots).some((r) => r.date === date && r.stirs.some((x) => x.legend && x.id === id));
-const givenKey = (date, key) => Object.values(S.slots).some((r) => r.date === date && r.stirs.some((x) => x.key === key));
+// 同一處已經存過沒：今天、昨天的時辰紀錄都看（推播的釘子可能已經把那一處提早放進去了，甚至是昨天放的：當天沒再開、隔天才走到那一場）。
+//   新版的 key（a${場}.${隻}、w${日序}.${分鐘}.${隻}）一支手機只會出現一次，不管日期直接比；上一版的 key 照「哪一天、哪一處」比
+//   （`${時辰}:${i}` 補上那筆紀錄的日期；上一版昨天留下來的帶昨天的日期，`${日期}:${時辰}:${i}`）。
+const keyId = (date, key) => (/^[aw]\d+\./.test(key) || /^\d{4}-\d\d-\d\d:/.test(key) ? key : `${date}:${key}`);
+const hadKey = (date, key) => { const id = keyId(date, key); return Object.values(S.slots).some((r) => r.stirs.some((x) => keyId(r.date, x.key) === id)); };
 
 /** 替今天還沒打開過的時辰算推播：回 { date, at: [{ m: "HHMM", slot, legend }] }（at 照時刻排）；沒玩過（沒存檔）、存檔讀不出來回 null。
  *  就地寫 S.pins 並存檔（已經打開過的時辰，舊的釘子照留）。存檔還沒有來的時鐘（新版第一次）：時鐘從這一刻起算、記進真的存檔，偷看才跟之後真的打開一樣。 */
@@ -753,7 +754,7 @@ export async function pushPlan() {
   const slots = {}, at = [], claimed = new Set();
   for (const p of Object.values(old)) for (const x of (p && p.recs) || []) claimed.add(x.legend ? `legend:${x.id}` : x.key);
   const soon = (t) => t > gc.t + 1; // 這一格的接力還沒跑過（過了的格不再登記）
-  const gone = (x) => (x.legend ? legendToday(day.date, x.id) : givenKey(day.date, x.key)); // 釘的那一隻已經給出來了
+  const gone = (x) => (x.legend ? legendToday(day.date, x.id) : hadKey(day.date, x.key)); // 釘的那一隻已經給出來了
   for (const sl of E.SLOTS) {
     // 已經釘過的時辰原樣留著（推的那一刻、那一隻都不重看）：預報改了、這一格過了也一樣，推了點開才一定是那一隻、一個時辰最多一則
     if (old[sl]) {
@@ -772,7 +773,7 @@ export async function pushPlan() {
     if (hold) st.today.music = false;
     const recs = [];
     for (const s of o.stirs) {
-      if (claimed.has(s.key) || givenKey(day.date, s.key)) continue; // 前面的時辰已經為牠推過
+      if (claimed.has(s.key) || hadKey(day.date, s.key)) continue; // 前面的時辰已經為牠推過、或已經給出來了
       const r = E.drawStir(W, st, ctx, E.makeRng(E.slotSeed(dev, day.date, s.seed)), s);
       if (r && r.tier === "rare") recs.push(stirRecord(day.date, s.key, s.i, s.kind, r, ctx, mu));
     }

@@ -773,6 +773,28 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
   }
   ok(tried === 3 && dup === 0, `釘子提早放進去的那一隻，之後時鐘走到牠、隔天第一次打開，都不會再給一次（試 ${tried} 台、重給 ${dup} 隻）`);
 
+  // 同上，但提早放進去以後當天不再開、直接隔天早上才開：那一場是在昨天來的，今天才給，也只算一次（數全部的紀錄）
+  let tried2 = 0, dup2 = 0, extra2 = 0;
+  for (let k = 0; k < 400 && tried2 < 3; k++) {
+    await fresh("carrypin2-" + k);
+    at(D, 400); await G.look();
+    await G.pushPlan();
+    const pins = raw().pins?.slots || {};
+    const sl = Object.keys(pins).find((x) => BEGIN[x] && pins[x].recs.some((r) => !r.legend && /^a\d/.test(r.key)));
+    if (!sl) continue;
+    at(D, BEGIN[sl]); await G.look();
+    const kNow = raw().state.arrive.k;
+    const early = pins[sl].recs.filter((r) => !r.legend && /^a\d/.test(r.key) && Number(r.key.slice(1).split(".")[0]) >= kNow); // 時鐘還沒走到的
+    if (!early.length) continue;
+    tried2++;
+    const n0 = Object.values(raw().slots).reduce((s, r) => s + r.stirs.length, 0);
+    at(D1, 420); await G.look();
+    const all = Object.values(raw().slots).flatMap((r) => r.stirs.map((x) => x.key));
+    dup2 += early.filter((r) => all.filter((x) => x === r.key).length !== 1).length;
+    extra2 += all.length - n0;
+  }
+  ok(tried2 === 3 && dup2 === 0, `釘子提早放進去、當天沒再開、隔天才開：那一隻不會在隔天再給一次（試 ${tried2} 台、重給 ${dup2} 隻；隔天早上共多 ${extra2} 隻）`);
+
   // 2026-12-15 前算好的釘子：天氣一變那一處的 key 是 \`${時辰}:${編號}\`，載入時換成 \`${時辰}:w0\`
   await fresh("oldwxpin");
   at(D, 400); await G.look();
@@ -850,10 +872,12 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
     for (const [id, n] of Object.entries(a.dex)) if ((b.dex[id] ?? 0) < n) bad.push(`dex.${id} ${n}→${b.dex[id]}`);
     return bad;
   };
-  for (const [file, opens, label] of [
+  // app 一打開先算推播（pushPlan，任何一頁），再進溫室打開（look）：兩種先後都走一遍
+  for (const [file, opens, label0] of [
     ["old_save_120_sameday.json", [["2026-12-08", 1000], ["2026-12-08", 1100], ["2026-12-08", 1300]], "上線當天、今天已開過（晨、晝）"],
     ["old_save_120_nextday.json", [["2026-12-08", 450], ["2026-12-08", 900], ["2026-12-08", 1250]], "隔天第一次打開（昨晚還有沒來的）"],
-  ]) {
+  ]) for (const pushFirst of [false, true]) {
+    const label = label0 + (pushFirst ? "，先算推播" : "");
     const fx0 = JSON.parse(readFileSync(here + "fixtures/" + file, "utf8"));
     clearOv();
     globalThis.localStorage = new FakeLS();
@@ -864,15 +888,19 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
     ok(G.status().ready && !G.status().blocked && raw().v === old.v, `${label}：讀得進來（存檔版本 ${old.v} 沒升）`);
     // 上一版留下來、還沒給的（照舊版的 key）：第一次打開一併給（第一次打開都在那幾個開過的時辰結束以後，所以全部都來了）
     const y = old.state.today, carryN = Object.keys(y.done || {}).filter((a) => y.done[a]).reduce((n, a) => n + Math.max(0, (y.n0[a] ?? 0) - (y.given[a] ?? 0)), 0);
-    at(...opens[0]); await G.look();
+    at(...opens[0]);
+    if (pushFirst) await G.pushPlan();
+    await G.look();
     const s1 = raw();
     const newKeys = Object.values(s1.slots).flatMap((r) => r.stirs.map((x) => `${r.date}|${x.key}`));
     const legacy = newKeys.filter((k) => !oldKeys.includes(k) && /\|(\d{4}-\d\d-\d\d:)?(dawn|day|dusk|night):\d+$/.test(k));
     ok(legacy.length === carryN && new Set(newKeys).size === newKeys.length && !("given" in s1.state.today) && s1.state.arrive && Number.isFinite(s1.state.arrive.last),
       `${label}：第一次打開，上一版還沒給的 ${legacy.length}／${carryN} 隻照舊給（${y.date} ${JSON.stringify(y.given)}）；沒有重複；接上新的時鐘`);
-    for (const m of opens.slice(1)) { at(...m); await G.look(); }
+    for (const m of opens.slice(1)) { at(...m); if (pushFirst) await G.pushPlan(); await G.look(); }
     G.reload(); await G.ready();
-    const bad = notLess(before, tally(raw()));
+    const sN = raw(), allKeys = Object.values(sN.slots).flatMap((r) => r.stirs.map((x) => (/^[aw]\d/.test(x.key) ? x.key : `${r.date}|${x.key}`)));
+    ok(new Set(allKeys).size === allKeys.length, `${label}：開了 ${opens.length} 次，沒有同一隻給兩次（共 ${allKeys.length} 隻）`);
+    const bad = notLess(before, tally(sN));
     ok(bad.length === 0, `${label}：開了 ${opens.length} 次、存回去：收藏、個體、道具、靈露、蹤跡、蛋、隨行一樣不少${bad.length ? "；少了：" + bad.join("、") : ""}`);
   }
 }
