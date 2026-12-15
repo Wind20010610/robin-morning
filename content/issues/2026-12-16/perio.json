@@ -1,0 +1,236 @@
+{
+  "column": "perio",
+  "date": "2026-12-16",
+  "title": "什麼都不放，翻開清乾淨能換回 1.65 毫米",
+  "dek": "骨內缺損不放再生材料、只做翻瓣清創，27 個試驗合起來的答案是 1.65 毫米。那保住乳頭的切法，到底有沒有多換到？",
+  "brief": "Graziani 等 2012 年合併 27 個隨機試驗、647 人：骨內缺損只做翻瓣清創，一年後附著多 1.65 毫米，牙齒留下 98%。乳頭保留瓣的區間看起來高，但和一般翻瓣重疊，還不能說它較好。歐洲指引說：只清創時，選哪種瓣證據不足、不給建議；要做再生手術就強建議保住乳頭。",
+  "takeaway": "骨內缺損只做翻瓣清創、不放材料，一年後附著平均多 1.65 毫米、探測深度少 2.80 毫米，牙齒留下 98%；沒專科又不能轉介時，歐洲指引最低要求是重做齦下清創，翻不翻瓣都行。",
+  "chairside": "您這顆牙旁邊的骨頭凹下去一個坑，這種坑比較深，醫師可能建議把牙齦翻開、看著清乾淨。研究裡一年後牙周囊袋平均淺了 2.80 毫米，98% 的牙都留得住，牙齦平均會退縮 1.26 毫米。",
+  "topic_key": "perio:doi:10.1111/j.1600-051x.2011.01815.x",
+  "form": "qa",
+  "voice": "colleague",
+  "updated_at": "2026-12-15T22:54:00+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "type": "svg",
+    "title": "乳頭保留瓣的切口與翻瓣",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 470\">\n<rect class=\"paper\" x=\"0\" y=\"0\" width=\"720\" height=\"470\"/>\n<text x=\"20\" y=\"30\" font-size=\"17\" font-weight=\"bold\">乳頭保留瓣：切口與翻瓣（由咬合面往下看）</text>\n<text class=\"muted\" x=\"20\" y=\"52\" font-size=\"12\">示意，不按比例；兩顆相鄰的牙，骨內缺損在兩牙之間、乳頭下方</text>\n<text class=\"muted\" x=\"220\" y=\"86\" font-size=\"13\" text-anchor=\"middle\">腭（舌）側</text>\n<rect class=\"soft\" x=\"40\" y=\"100\" width=\"360\" height=\"290\" rx=\"34\"/>\n<rect class=\"paper\" stroke-width=\"2\" x=\"62\" y=\"150\" width=\"128\" height=\"176\" rx=\"48\"/>\n<rect class=\"paper\" stroke-width=\"2\" x=\"250\" y=\"150\" width=\"128\" height=\"176\" rx=\"48\"/>\n<text class=\"muted\" x=\"126\" y=\"243\" font-size=\"13\" text-anchor=\"middle\">牙齒</text>\n<text class=\"muted\" x=\"314\" y=\"243\" font-size=\"13\" text-anchor=\"middle\">牙齒</text>\n<rect class=\"gold\" fill-opacity=\"0.45\" x=\"190\" y=\"162\" width=\"60\" height=\"156\"/>\n<circle class=\"ink line\" stroke-width=\"1.6\" stroke-dasharray=\"4 3\" cx=\"220\" cy=\"236\" r=\"22\"/>\n<path class=\"accent line\" stroke-width=\"3\" stroke-dasharray=\"7 4\" d=\"M66 296 Q76 336 126 336 Q176 336 190 318\"/>\n<path class=\"accent line\" stroke-width=\"3\" stroke-dasharray=\"7 4\" d=\"M250 318 Q264 336 314 336 Q364 336 374 296\"/>\n<line class=\"accent\" stroke-width=\"3.5\" x1=\"190\" y1=\"318\" x2=\"250\" y2=\"318\"/>\n<line class=\"accent\" stroke-width=\"2.5\" x1=\"220\" y1=\"206\" x2=\"220\" y2=\"124\"/>\n<polygon class=\"accent\" points=\"211,128 229,128 220,112\"/>\n<text class=\"accent\" x=\"232\" y=\"132\" font-size=\"12\">④ 乳頭往腭側剝離、整片掀起</text>\n<line class=\"ink\" stroke-width=\"2\" x1=\"126\" y1=\"346\" x2=\"126\" y2=\"378\"/>\n<polygon class=\"ink\" points=\"118,374 134,374 126,388\"/>\n<text x=\"140\" y=\"374\" font-size=\"12\">③ 頰側翻全厚瓣</text>\n<line class=\"muted\" stroke-width=\"1\" x1=\"220\" y1=\"320\" x2=\"262\" y2=\"412\"/>\n<text class=\"accent\" x=\"266\" y=\"416\" font-size=\"12\">① 乳頭頰側的水平切口</text>\n<line class=\"muted\" stroke-width=\"1\" x1=\"74\" y1=\"318\" x2=\"44\" y2=\"412\"/>\n<text class=\"accent\" x=\"46\" y=\"428\" font-size=\"12\">② 接牙齦溝內切口</text>\n<text class=\"muted\" x=\"220\" y=\"452\" font-size=\"13\" text-anchor=\"middle\">頰側</text>\n<text x=\"440\" y=\"96\" font-size=\"14\" font-weight=\"bold\">一次手術的順序</text>\n<text x=\"440\" y=\"124\" font-size=\"12.5\">1　頰側水平切口，在乳頭基部稍冠方</text>\n<text x=\"440\" y=\"150\" font-size=\"12.5\">2　接著沿牙齦溝切</text>\n<text x=\"440\" y=\"176\" font-size=\"12.5\">3　掀起頰側全厚瓣</text>\n<text x=\"440\" y=\"202\" font-size=\"12.5\">4　乳頭往腭側剝離，整片掀起</text>\n<text x=\"440\" y=\"228\" font-size=\"12.5\">5　清掉肉芽組織，放大 2.5 倍下</text>\n<text x=\"462\" y=\"246\" font-size=\"12.5\">用超音波、再用刮匙清根面</text>\n<text x=\"440\" y=\"272\" font-size=\"12.5\">6　進不去或張力太大，</text>\n<text x=\"462\" y=\"290\" font-size=\"12.5\">加一條小的垂直減張切口</text>\n<text x=\"440\" y=\"316\" font-size=\"12.5\">7　瓣復位，4-0 絲線縫合，</text>\n<text x=\"462\" y=\"334\" font-size=\"12.5\">第 7 天拆線</text>\n<line class=\"accent\" stroke-width=\"3\" stroke-dasharray=\"7 4\" x1=\"440\" y1=\"370\" x2=\"470\" y2=\"370\"/>\n<text class=\"muted\" x=\"478\" y=\"374\" font-size=\"11.5\">切口</text>\n<rect class=\"gold\" fill-opacity=\"0.45\" x=\"530\" y=\"363\" width=\"16\" height=\"13\"/>\n<text class=\"muted\" x=\"552\" y=\"374\" font-size=\"11.5\">牙間乳頭</text>\n<circle class=\"ink line\" stroke-width=\"1.4\" stroke-dasharray=\"4 3\" cx=\"452\" cy=\"398\" r=\"8\"/>\n<text class=\"muted\" x=\"466\" y=\"402\" font-size=\"11.5\">骨內缺損的位置（在乳頭下方）</text>\n<text class=\"muted\" x=\"440\" y=\"430\" font-size=\"11.5\">只做翻瓣清創時不放材料；做再生手術時</text>\n<text class=\"muted\" x=\"440\" y=\"447\" font-size=\"11.5\">在縫合前放膜或釉質基質衍生物</text>\n</svg>",
+    "caption": "由咬合面往下看的示意圖，不按比例。切口從乳頭頰側、基部稍冠方橫切，再接兩顆牙的牙齦溝內切口；頰側翻全厚瓣，乳頭往腭側剝離、整片掀起，清完根面再把瓣放回縫合。步驟依 Ho 等 2025 年隨機試驗對照組（改良或簡化式乳頭保留瓣，未放再生材料）的術式描述繪製；材料一行依 EFP 2020 年 S3 指引 R3.8。",
+    "credit": "本報原創圖解"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，先丟一個數字給你：**1.65 毫米**。骨內缺損把瓣翻開、根面清乾淨、什麼材料都不放，縫回去，一年後用牙周探針量的臨床附著，平均多這麼多。"
+    },
+    {
+      "type": "p",
+      "text": "數字來自義大利比薩大學 Graziani 等人 2012 年的系統性回顧，就是把同一題的試驗找齊、合起來算。他們只收追蹤 12 個月的隨機試驗，共 27 個、647 人、734 處缺損。今天星期三講手術，挑它是因為歐洲牙周病學會 2020 年的指引，有兩條建議就站在它上面。"
+    },
+    {
+      "type": "h",
+      "text": "只翻開清乾淨，一年換到多少？"
+    },
+    {
+      "type": "p",
+      "text": "一年後牙齒留下 **98%**，探測深度少 2.80 毫米，牙齦退縮多 1.26 毫米。追蹤更久的試驗，結果差不多。退縮那 1.26 毫米，開刀前就該讓病人知道。"
+    },
+    {
+      "type": "table",
+      "title": "骨內缺損只做翻瓣清創，12 個月後",
+      "head": [
+        "項目",
+        "結果"
+      ],
+      "rows": [
+        [
+          "牙齒留下來",
+          "98%（四分位距 96.77–100）"
+        ],
+        [
+          "臨床附著增加",
+          "1.65 毫米（95% CI 1.37–1.94）"
+        ],
+        [
+          "探測深度減少",
+          "2.80 毫米（CI 2.43–3.18）"
+        ],
+        [
+          "牙齦退縮增加",
+          "1.26 毫米（CI 0.94–1.49）"
+        ],
+        [
+          "附著增加的信賴區間：乳頭保留瓣",
+          "1.44–3.52 毫米"
+        ],
+        [
+          "附著增加的信賴區間：一般翻瓣",
+          "1.25–1.89 毫米"
+        ]
+      ],
+      "caption": "依 Graziani 等 2012 年系統性回顧摘要（27 個隨機試驗、647 人、734 處骨內缺損，追蹤 12 個月）整理，非原表轉載。兩種翻瓣的次群組摘要只給信賴區間，沒有平均值；兩個區間重疊。"
+    },
+    {
+      "type": "h",
+      "text": "這個證據有多硬？"
+    },
+    {
+      "type": "p",
+      "text": "隨機試驗合起來的平均，在牙周手術裡算站得穩。附著增加的信賴區間是 1.37 到 1.94 毫米，意思是真正的平均大概在這段，連低的那頭都超過 1 毫米。可惜摘要沒有報告證據確定性的評級。"
+    },
+    {
+      "type": "h",
+      "text": "乳頭保留瓣真的比一般翻瓣好嗎？"
+    },
+    {
+      "type": "p",
+      "text": "回顧把翻瓣分開算：乳頭保留瓣落在 1.44 到 3.52 毫米，一般翻瓣 1.25 到 1.89 毫米。兩段重疊，分不出誰高。作者只說「可能因翻瓣種類而不同」，我不會講成乳頭保留瓣比較好。"
+    },
+    {
+      "type": "p",
+      "text": "指引也分兩種情況。只做翻瓣清創，選哪種瓣，證據不夠、不給建議，直接比的試驗只有 1 個，囊袋減少也沒有明顯差別。要做再生手術，口氣就變了：**強建議用保留乳頭的翻瓣**，A 級。"
+    },
+    {
+      "type": "quote",
+      "text": "我們建議使用特定的翻瓣設計，盡量保留牙間軟組織，例如乳頭保留瓣。在某些特定情況下，我們也建議限制翻瓣範圍，以增加傷口穩定、減少不適與併發症。",
+      "original": "We recommend the use of specific flap designs with maximum preservation of interdental soft tissue such as papilla preservation flaps. Under some specific circumstances, we also recommend limiting flap elevation to optimize wound stability and reduce morbidity.",
+      "cite": "Sanz 等 2020，EFP 第 I–III 期牙周炎 S3 指引 R3.9（A 級強建議，依系統性回顧與專家意見）；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "不過這條的依據是兩篇系統性回顧加專家意見，研究裡偏差風險低的只有 5 個，不明的有 15 個。"
+    },
+    {
+      "type": "h",
+      "text": "乳頭保留瓣怎麼切、怎麼縫？"
+    },
+    {
+      "type": "p",
+      "text": "做法照香港大學 Ho 等 2025 年隨機試驗的對照組。頰側在乳頭基部稍冠方橫切一刀，接兩顆牙的牙齦溝內切口。頰側掀全厚瓣，乳頭往腭側剝離、整片掀起，不從中間劈開。清掉肉芽組織，2.5 倍放大下用超音波清根面，再用 Gracey 刮匙補。進不去或張力太大，加一條小的垂直減張切口。瓣放回去，4-0 絲線縫，第 7 天拆線。這是不放材料的版本。做再生時，縫之前放屏障膜或釉質基質衍生物，可再加骨移植材料；簡化式另用改良式褥式縫合，把頰側瓣往冠方無張力蓋住牙間。他們這組 32 人，一年附著增加 1.8 毫米。"
+    },
+    {
+      "type": "h",
+      "text": "這套切法是怎麼來的？"
+    },
+    {
+      "type": "p",
+      "text": "乳頭保留術是 Takei 等 1985 年提出的。1995 年，Cortellini（當時在西恩納大學）與 Pini Prato、Tonetti 把它改良，為的是在膜上方把牙間組織完整關起來。時間線上 4.8、4.9、5.3 毫米很好看，但都放了再生材料，不能跟 1.65 毫米比。"
+    },
+    {
+      "type": "timeline",
+      "title": "保住乳頭的切法，1995 年起的改良",
+      "items": [
+        {
+          "when": "1995.4",
+          "label": "改良式乳頭保留術（MPPT）",
+          "note": "Cortellini 與 Pini Prato、Tonetti；15 人放鈦強化膜，93% 做到初期閉合，73% 蓋到第 6 週取膜"
+        },
+        {
+          "when": "1995.9",
+          "label": "45 人對照試驗",
+          "note": "同一組人；1 年附著增加：MPPT 加鈦強化膜 5.3 毫米、傳統膜 4.1 毫米、單純翻瓣清創 2.5 毫米"
+        },
+        {
+          "when": "1999.12",
+          "label": "簡化式乳頭保留瓣（SPPF）",
+          "note": "給窄的牙間與後牙用；改良式褥式縫合讓頰側瓣往冠方無張力閉合；18 人，1 年附著增加 4.9 毫米"
+        },
+        {
+          "when": "2007.1",
+          "label": "微創手術技術（MIST）",
+          "note": "Cortellini 與 Tonetti；縮小翻瓣範圍，配釉質基質衍生物、手術顯微鏡；13 人，1 年附著增加 4.8 毫米，作者稱是初步結果"
+        },
+        {
+          "when": "2012.2",
+          "label": "Graziani 等系統性回顧",
+          "note": "27 個隨機試驗合併：翻瓣清創 12 個月附著增加 1.65 毫米，牙齒存留 98%"
+        },
+        {
+          "when": "2020.7",
+          "label": "EFP S3 指引 R3.9",
+          "note": "做再生手術時，強建議（A 級）用盡量保留牙間軟組織的翻瓣，例如乳頭保留瓣"
+        }
+      ],
+      "caption": "MPPT 原始報告、SPPF、MIST 是發明者自己的小型病例系列，沒有對照組。5.3 毫米出自同一組人的 45 人隨機試驗，有翻瓣清創對照組（2.5 毫米），但兩組放了膜、三組術後都有嚴格的專業潔牙。這些數字都不能和 2012 年回顧的平均值直接比。依各篇 PubMed 摘要與 EFP 2020 年指引全文整理。"
+    },
+    {
+      "type": "h",
+      "text": "順手複習：什麼時候不該只翻開清乾淨？"
+    },
+    {
+      "type": "p",
+      "text": "分界是 3 毫米。殘留深囊袋合併 3 毫米以上的骨內缺損，**強建議做再生手術**，依據 22 個隨機試驗、1,000 名病人。沒專科又不能轉介時，最低要求是重做齦下清創，翻不翻瓣都行。另外，病人口腔衛生維持不住，就不要開刀。"
+    },
+    {
+      "type": "paper",
+      "citation": "Graziani F, Gennai S, Cei S, Cairo F, Baggiani A, Miccoli M, Gabriele M, Tonetti M. Clinical performance of access flap surgery in the treatment of the intrabony defect. A systematic review and meta-analysis of randomized clinical trials. *J Clin Periodontol*. 2012;39(2):145–156.",
+      "doi": "10.1111/j.1600-051X.2011.01815.x",
+      "pmid": "22117895",
+      "link": "https://doi.org/10.1111/j.1600-051X.2011.01815.x",
+      "evidence": "系統性回顧與統合分析：27 個隨機試驗、647 人、734 處骨內缺損",
+      "design": "系統性回顧與統合分析：只收追蹤 12 個月的骨內缺損隨機試驗；主要結果為牙齒存留、附著增加、探測深度減少、牙齦退縮增加；另依翻瓣種類做次群組分析",
+      "sample": "27 個隨機試驗、647 名受試者、734 處骨內缺損；追蹤至少 24 個月的試驗另看長期結果",
+      "question": "骨內缺損只做翻瓣清創、不放再生材料，12 個月後牙齒留得住多少、附著與囊袋改善多少？",
+      "access": "依 PubMed 摘要（全文未讀），及 EFP 2020 年 S3 指引全文引用本回顧的 R3.5、R3.9 段落整理"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Clinical performance of access flap surgery in the treatment of the intrabony defect. A systematic review and meta-analysis of randomized clinical trials",
+      "publisher": "Journal of Clinical Periodontology（Graziani F、Gennai S、Cei S、Cairo F、Baggiani A、Miccoli M、Gabriele M、Tonetti M）",
+      "date": "2011-11-27",
+      "url": "https://doi.org/10.1111/j.1600-051X.2011.01815.x",
+      "note": "主角文獻。J Clin Periodontol 2012;39(2):145–156（PubMed 22117895 efetch 與 Crossref 核對；date 為線上先行日）。讀 PubMed 摘要；Wiley 全文頁回 403，未讀全文。"
+    },
+    {
+      "title": "Treatment of stage I–III periodontitis—The EFP S3 level clinical practice guideline",
+      "publisher": "Journal of Clinical Periodontology（Sanz M、Herrera D、Kebschull M、Chapple I、Jepsen S、Berglundh T、Sculean A、Tonetti MS）",
+      "date": "2020-07-27",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/",
+      "note": "J Clin Periodontol 2020;47 Suppl 22:4–60（PMID 32383274，Crossref 核對）。讀 Europe PMC 全文：表 4 建議分級、7.1–7.5 節（R3.1、R3.2、R3.5–R3.9，含翻瓣分類定義與各條的依據、證據品質、利弊與適用）。"
+    },
+    {
+      "title": "Flap technique for periodontal bone implants. Papilla preservation technique",
+      "publisher": "Journal of Periodontology（Takei HH、Han TJ、Carranza FA Jr、Kenney EB、Lekovic V）",
+      "date": "1985-04-01",
+      "url": "https://doi.org/10.1902/jop.1985.56.4.204",
+      "note": "J Periodontol 1985;56(4):204–210（PMID 3889270，PubMed efetch 與 Crossref 核對）。只讀 PubMed 摘要：新的翻瓣設計，用於往骨缺損放移植材料，附代表病例照片；date 的日為代填。"
+    },
+    {
+      "title": "The modified papilla preservation technique. A new surgical approach for interproximal regenerative procedures",
+      "publisher": "Journal of Periodontology（Cortellini P、Pini Prato G、Tonetti MS）",
+      "date": "1995-04-01",
+      "url": "https://doi.org/10.1902/jop.1995.66.4.261",
+      "note": "J Periodontol 1995;66(4):261–266（PMID 7782979）。只讀 PubMed 摘要；Crossref 只到 1995 年 4 月，date 的日為代填。"
+    },
+    {
+      "title": "Periodontal regeneration of human intrabony defects with titanium reinforced membranes. A controlled clinical trial",
+      "publisher": "Journal of Periodontology（Cortellini P、Pini Prato G、Tonetti MS）",
+      "date": "1995-09-01",
+      "url": "https://doi.org/10.1902/jop.1995.66.9.797",
+      "note": "J Periodontol 1995;66(9):797–803（PMID 7500246）。只讀 PubMed 摘要（摘要在 250 字處截斷）；date 的日為代填。"
+    },
+    {
+      "title": "The simplified papilla preservation flap. A novel surgical approach for the management of soft tissues in regenerative procedures",
+      "publisher": "International Journal of Periodontics & Restorative Dentistry（Cortellini P、Pini Prato G、Tonetti MS）",
+      "date": "1999-12-01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10815597/",
+      "note": "Int J Periodontics Restorative Dent 1999;19(6):589–599（PMID 10815597，無 DOI）。只讀 PubMed 摘要（E-utilities efetch）；date 的日為代填。"
+    },
+    {
+      "title": "A minimally invasive surgical technique with an enamel matrix derivative in the regenerative treatment of intra-bony defects: a novel approach to limit morbidity",
+      "publisher": "Journal of Clinical Periodontology（Cortellini P、Tonetti MS）",
+      "date": "2006-11-24",
+      "url": "https://doi.org/10.1111/j.1600-051X.2006.01020.x",
+      "note": "J Clin Periodontol 2007;34(1):87–93（PMID 17243998，Crossref 核對；date 為線上先行日）。只讀 PubMed 摘要。"
+    },
+    {
+      "title": "Endoscopic Re-Instrumentation of Intrabony Defect-Associated Deep Residual Periodontal Pockets Is Non-Inferior to Papilla Preservation Flap Surgery: A Randomized Trial",
+      "publisher": "Journal of Clinical Periodontology（Ho KLD、Ho KLR、Pelekos G、Leung WK、Tonetti MS）",
+      "date": "2024-10-17",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11743056/",
+      "note": "J Clin Periodontol 2025;52(2):289–298（DOI 10.1111/jcpe.14075，PMID 39419270，CC BY-NC）。讀 Europe PMC 全文：作者單位、2.1 收案條件、2.5 對照組乳頭保留瓣術式（切口、翻瓣、清創、縫合）、2.6 術後照護、摘要結果。"
+    }
+  ]
+}
