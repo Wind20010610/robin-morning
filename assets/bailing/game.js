@@ -988,7 +988,8 @@ export function meet(uid, { nectar = 0 } = {}) {
   const f = findStir(uid, true), stir = f && f.x;
   if (!stir || stir.status !== "wait") return null;
   const gc = gameClock();
-  const resumed = reLeft.has(uid) && Math.abs(absNow(gc) - reLeft.get(uid)) <= 1;
+  // 寬限只給撒花蜜那一次（meet.js commitNectar 一次遭遇只做一次、花蜜照扣）：不撒花蜜的 leave→meet 照看走了沒，免得一直續（第三輪審查）
+  const resumed = nectar > 0 && reLeft.has(uid) && Math.abs(absNow(gc) - reLeft.get(uid)) <= 1;
   reLeft.delete(uid);
   if (!resumed && !alive(stir, absNow(gc), f.rec === S.slots[`${gc.date}|${slotSpan(gc.date, gc.t).slot}`])) return null; // 來了滿四小時，已經走了
   stir.tries = (stir.tries || 0) + 1;

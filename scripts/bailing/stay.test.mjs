@@ -232,6 +232,23 @@ console.log("5. 遭遇一開始就算數：跨過走的那一刻，撒花蜜再�
     }
     ok(tries > 5 && deducted === tries, `跨過走的那一刻撒 1 口花蜜：遭遇帶著 1 口、花蜜 3 → 2（${deducted}／${tries}）`);
   }
+  // 寬限不能白續（第三輪審查）：跨過走的那一刻，沒撒花蜜的 leave→meet 照看走了沒，回 null
+  {
+    let tries = 0, refused = 0;
+    for (let i = 0; i < 12; i++) {
+      await device("stay-edge-renew" + i);
+      at("2026-12-08", 600); await G.look();
+      const x = Object.values(raw().slots).flatMap((r) => r.stirs).find((y) => y.status === "wait" && Number.isFinite(y.at) && !y.legend);
+      if (!x) continue;
+      const uid = `${x.date}|${x.key}`, leaveAt = x.at + STAY, m1 = Math.floor(leaveAt - 2 - base), m2 = Math.ceil(leaveAt + 1 - base);
+      if (m1 < 600 || m2 > 1439) continue;
+      at("2026-12-08", m1 - 1); if (!G.meet(uid, { nectar: 0 })) continue;
+      tries++;
+      at("2026-12-08", m2); G.leave(uid);
+      if (G.meet(uid, { nectar: 0 }) === null) refused++;
+    }
+    ok(tries > 5 && refused === tries, `跨過走的那一刻不撒花蜜就 leave 再 meet：照「走了」不給（${refused}／${tries}）`);
+  }
   // 傳說：擲中、待到 until，跨過 until 才撒花蜜再拋；／不撒直接拋
   for (const mode of ["nectar", "plain"]) {
     await device("stay-edge-legend");
