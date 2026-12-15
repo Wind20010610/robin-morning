@@ -7,6 +7,8 @@ import { objectURL, paintedImage, painted, hasObject, fieldArt } from "./objects
 // 收到或逃走的那處就空了；這個時辰什麼都沒有，就是一扇靜止的窗。不放提示小字、計數、百分比、倒數（v0 第 12 節）。
 // 例外：傳說便條（2026-12-11，社長 12-11 勾選「觀測鏡便條」）：今天起七天裡傳說還有機會出沒的時候（G.legendWeek），
 //   寫日期、時辰與短稱，不寫名字；七天裡沒有就不出現。不能點（pointer-events: none），蹤跡紙條掛出來時讓開。見 drawNote()。
+// 例外：道具托盤（2026-12-15，社長 12-15 點樣張「甲一」）：方位盤底下一個托盤放四樣道具，底下寫名字與數量（G.items()），
+//   字直接寫在木頭上、不墊底。不能點；播放列開著（html.dock-on）時淡出。見 TRAY、trayHtml()、drawTray()。
 // 左上角線刻書本到圖鑑（#/bailing/book），右上角關閉回首頁（跟試玩頁、圖鑑頁同一個位置）。右下角是問號，到說明頁（#/bailing/guide，三、15）。
 //
 // 只有這個檔與 scope.css 屬於這頁；路由在 app.js（#/bailing → mountScope()，回收拾函式）。全螢幕掛在 body 上
@@ -38,8 +40,8 @@ import { objectURL, paintedImage, painted, hasObject, fieldArt } from "./objects
 //     演過的記在 localStorage rm.bailing.so.seen 的 amber 欄 { date: 遊戲日期, uids: [...] }（game 存檔外；同一隻同一天只演一次，別的欄不動）。
 //   進遭遇：點記號／紙條那一下（使用者手勢裡）先叫 meet.js 的 prime()，讓遭遇的聲音在 iPhone 上一現身就響得出來。
 import * as G from "./game.js";
-import { defsSvg, closeSvg, WOOD, SCOPE as TRY_SCOPE } from "./try.js";
-import { decodeUrls } from "./art.js";
+import { defsSvg, closeSvg, WOOD, SCOPE as TRY_SCOPE, traySvg, vialSvg, bellSvg, silverSvg } from "./try.js";
+import { decodeUrls, decodeEl } from "./art.js";
 import { jdLocalMidnight } from "./astro.js";
 
 const HABS = ["eaves", "edge", "terrace"];
@@ -65,6 +67,22 @@ const MIG_AT = { eaves: [[250, 9, 0.95, 23, -6, false], [360, 7, 0.62, 33, -21, 
 const HELP = { x: 340, y: 582, w: 50, h: 50 }; // 三、15 問號：右下角（x ≥ 330、y 556～640；熱區 50，避開底下播放列與 home 條）
 const NOTE = { x: 56, y: 438, w: 290 }; // 傳說便條：鏡下（蹤跡紙條那一處，紙條掛出來時讓開；社長 12-11 挑「鏡下便條」）
 const LETTER = { x: 10, y: 560, w: 66, h: 60 }; // 學會的信：書桌左下、方位盤左邊（右下角 x ≥ 330、y ≥ 556 是三、15 的問號）
+// 道具托盤（社長 12-15 點的樣張「甲一」，402×874 的手機框減上安全區 62）：方位盤下緣 y 640 底下一整組高 135，不能點。
+// 托盤 51,643 300×100；字的頂在 743。方位盤下到底（扣 home 條）不夠 135 整組等比縮、不夠 70 不畫（fit()；NEED_H 不動）。
+const TRAY = { y: DIAL.y + DIAL.h, h: 135, min: 70, bed: { x: 51, y: 3, w: 300, h: 100 }, ly: 103 };
+// 四樣照遭遇托盤的順序：[道具, 名字, 圖框 x, y（從整組頂算）, 寬, 高, 字的中心 x]；寬高照油畫原比例，沒有油畫用遭遇同一套 SVG
+const TRAY_IT = [["nectar", "雨露花蜜", 86, 8, 41, 76, 106], ["gold", "金笛秘印", 134, 25, 56, 56, 162], ["bronze", "黃銅鈴", 192, 4, 60, 80, 222], ["silver", "銀響環", 262, 24, 58, 58, 291]];
+const TRAY_SRCS = ["tray", ...TRAY_IT.map((t) => t[0])].filter(hasObject).map(objectURL);
+function trayHtml() {
+  const oil = (k) => `<img alt="" data-tsrc="${esc(objectURL(k))}">`; // data-tsrc：不跟景一起給圖（showImgs），解碼好才給（showTray）
+  const art = (k) => (hasObject(k) ? oil(k) : k === "nectar" ? vialSvg() : k === "bronze" ? bellSvg() : k === "silver" ? silverSvg() : ""); // 金笛的 SVG 在 meet.js，載到才補（mountScope 的 meetP）
+  const b = TRAY.bed;
+  return `<div class="bl-sc-tray" style="left:0;top:${TRAY.y}px;width:${W0}px;height:${TRAY.h}px">`
+    + `<div class="bl-sc-tray-bed" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px">${hasObject("tray") ? oil("tray") : traySvg()}</div>`
+    + TRAY_IT.map(([k, , x, y, w, h]) => `<i class="bl-sc-tray-it" data-it="${k}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${art(k)}</i>`).join("")
+    + TRAY_IT.map(([k, zh, , , , , lx]) => `<span class="bl-sc-tray-lb" style="left:${lx}px;top:${TRAY.ly}px"><span class="bl-sc-tray-nm">${zh}</span><b class="bl-sc-tray-n" data-it="${k}"></b></span>`).join("")
+    + `</div>`;
+}
 
 const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TAU = Math.PI * 2;
@@ -429,6 +447,7 @@ export function mountScope(zoom) {
     ${capSvg}
     ${HABS.map((h, i) => `<button type="button" class="bl-sc-hab" data-h="${h}" aria-label="${HAB_ZH[h]}" style="left:${habPos[i][0]}px;top:${habPos[i][1]}px">${habSvg(h, false)}${habSvg(h, true)}<i class="bl-sc-spark">${sparkSvg}</i></button>`).join("")}
   </div>
+  ${trayHtml()}
   <button type="button" class="bl-sc-letter" style="left:${LETTER.x}px;top:${LETTER.y}px;width:${LETTER.w}px;height:${LETTER.h}px" aria-label="學會的信" hidden></button>
   <button type="button" class="bl-sc-help" style="left:${HELP.x}px;top:${HELP.y}px;width:${HELP.w}px;height:${HELP.h}px" aria-label="怎麼玩">${helpSvg}</button>
 </div>
@@ -440,7 +459,7 @@ export function mountScope(zoom) {
 
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   const stage = $(".bl-sc-stage"), lens = $(".bl-sc-lens"), strip = $(".bl-sc-strip"), needle = $(".bl-sc-needle");
-  const slip = $(".bl-sc-slip"), slipIn = $(".bl-sc-slip-in"), fogw = $(".bl-sc-fogw"), note = $(".bl-sc-note");
+  const slip = $(".bl-sc-slip"), slipIn = $(".bl-sc-slip-in"), fogw = $(".bl-sc-fogw"), note = $(".bl-sc-note"), tray = $(".bl-sc-tray");
   const panes = Object.fromEntries($$(".bl-sc-pane").map((p) => [p.dataset.h, p]));
   const habBtns = Object.fromEntries($$(".bl-sc-hab").map((b) => [b.dataset.h, b]));
 
@@ -570,6 +589,7 @@ export function mountScope(zoom) {
   let meeting = null, meetOff = null, shown = false, touched = false;
   let meetMod = null;
   const meetP = import("./meet.js").then((m) => { meetMod = m; return m; }, () => null); // 先載好，點下去才快
+  if (!hasObject("gold")) meetP.then((m) => { const el = tray.querySelector('.bl-sc-tray-it[data-it="gold"]'); if (!dead && el && m && typeof m.fluteSvg === "function") el.innerHTML = m.fluteSvg(); }); // 沒有金笛油畫：托盤用遭遇同一套 SVG
 
   function setSlot(s) {
     const was = slot;
@@ -834,6 +854,25 @@ export function mountScope(zoom) {
     sparks();
     drawWorld(); // 三、11：星圖、月色、星夜獸的星光、遷徙日、學會的信
     drawNote();
+    drawTray();
+  }
+
+  // ——— 道具托盤的數量（社長 12-15 點「甲一」）：開頁與遭遇結束重看（apply）時照 G.items() 重寫；黃銅鈴用不完 ———
+  function drawTray() {
+    let it = null, need = 0;
+    try { it = G.items(); } catch { return; }
+    try { need = num(G.speciesData().rules.silverRing.shards, 0); } catch { need = 0; } // 幾片碎片換一個銀環（rules.silverRing.shards）
+    const say = { nectar: `×${it.nectar}`, gold: `×${it.gold}`, bronze: "用不完", silver: `×${it.silver} <span class="bl-sc-tray-sh">碎片 ${it.shards}${need > 0 ? `/${need}` : ""}</span>` };
+    for (const el of tray.querySelectorAll(".bl-sc-tray-n")) { const h = say[el.dataset.it]; if (h != null && el.innerHTML !== h) el.innerHTML = h; }
+  }
+  // 托盤的油畫解碼好才給圖、整組淡入（開頁那一下不跟景搶解碼；排在景後面，見開頁）
+  let trayP = null;
+  async function showTray() {
+    await capped(trayP || Promise.resolve(), 4000);
+    if (dead) return;
+    tray.querySelectorAll("img[data-tsrc]").forEach((im) => { if (im.getAttribute("src") !== im.dataset.tsrc) im.src = im.dataset.tsrc; });
+    await capped(decodeEl(tray), 1500);
+    if (!dead) raf(() => tray.classList.add("is-on"));
   }
 
   // ——— 傳說便條（社長 12-11 勾選）：今天起七天裡傳說還有機會出沒的時候；沒有就不出現 ———
@@ -851,7 +890,7 @@ export function mountScope(zoom) {
   async function refresh() {
     const my = ++seq;
     let r = null;
-    try { await G.ready(); r = await G.look(); } catch { r = null; } // 沒網路、存檔壞了：game.js 自己照常開；真的出錯就維持原樣，不跳訊息
+    try { await G.ready(); if (!dead) drawTray(); r = await G.look(); } catch { r = null; } // 沒網路、存檔壞了：game.js 自己照常開；真的出錯就維持原樣，不跳訊息（托盤的數量先寫，不等天氣）
     if (dead || my !== seq) return null;
     if (r) { at = `${r.date}|${r.slot}`; nextAt = Number.isFinite(r.next) ? r.next : null; apply(r); maybeOpenings(); }
     return r;
@@ -1022,6 +1061,10 @@ export function mountScope(zoom) {
     k = Math.min(1, vw / W0, (vh - st - sb) / NEED_H);
     stage.style.transform = `translateX(-50%) scale(${k})`;
     stage.style.height = `${f1((vh - st) / k)}px`;
+    // 道具托盤：方位盤下到底（扣 home 條）有多高（舞台座標）；不夠 135 整組等比縮、不夠 70 不畫
+    const room = (vh - st - sb) / k - TRAY.y, ts = room >= TRAY.h ? 1 : room >= TRAY.min ? room / TRAY.h : 0;
+    tray.hidden = !ts;
+    tray.style.transform = ts > 0 && ts < 1 ? `scale(${ts.toFixed(4)})` : "";
   }
 
   // ——— 監聽：全部綁在這頁自己的元素上（window 的幾個另外拆） ———
@@ -1108,7 +1151,9 @@ export function mountScope(zoom) {
     const start = w ? habOf(w) : lastHab || "eaves";
     if (!touched) goTo(HABS.indexOf(start), true);
     if (!touched) HABS.forEach((h, i) => { if (i !== cur) panes[h].classList.add("is-later"); });
-    await capped(decodeUrls(srcs), 4000);
+    const sceneP = decodeUrls(srcs);
+    trayP = decodeUrls(TRAY_SRCS); // 托盤的油畫排在景後面解（整個百靈誌共用一個隊）；不等它開頁
+    await capped(sceneP, 4000);
     if (dead) return;
     if (Z) {
       // 放大走完：清底下的首頁 → 換 bl-sc-on → 景解碼好就給圖，隔兩格（畫上去了）才把撐著的小鏡面淡掉，再一處一處亮另兩處。
@@ -1126,6 +1171,7 @@ export function mountScope(zoom) {
       await frame(); await frame();
       if (dead) return;
       shown = true;
+      showTray();
       if (!r) first.then((r2) => { if (dead || !r2 || touched || moving || pos !== cur) return; const w2 = (r2.stirs || []).find((s) => s.status === "wait"); if (w2) goTo(HABS.indexOf(habOf(w2))); });
       later(tick, 30000);
       const ph = $(".bl-sc-ph");
@@ -1146,6 +1192,7 @@ export function mountScope(zoom) {
     await frame(); await frame();
     if (dead) return;
     shown = true;
+    showTray();
     play(root, [{ opacity: 0 }, { opacity: 1 }], { duration: 380 }).then(() => { if (!dead) revealLater(); });
     later(() => loadSociety().then(() => { if (!dead) { updateLetter(); maybeOpenings(); } }), 800); // 學會的信：開頁淡入完才載（不拖慢開頁）
     // 第一份 look 比淡入晚到（天氣慢）：記號到了自己淡入；還沒碰過畫面的話，鏡子順順轉到有動靜的那一處

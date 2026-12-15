@@ -292,7 +292,7 @@ function chapters(D) {
           `抓準環最亮的那一下放手，機會多${tenths(CR.timing ?? 1.3)}（少見的銅鈴一拋 ${pct(one("uncommon", "bronze"))} 變 ${pct(Math.min(cap, one("uncommon", "bronze") * (CR.timing ?? 1.3)))}）；第一次拋之前每撒一口雨露花蜜，再多${tenths(CR.nectar ?? 1.2)}（最多${zhNum(nectarMax)}口）；隨行有「${esc(sk.soothe?.zh || "安撫同族")}」的夥伴、遇到同一族，又多${tenths(skn.soothe ?? 1.2)}。全部疊起來，一拋最多 ${pct(cap)}。`,
           `隨行有「${esc(sk.linger?.zh || "留住")}」的夥伴，逃走的機會少${tenths(skn.linger ?? 0.8)}。`,
           "遇到時，鏡框上方的黃銅名牌寫著牠的稀有度；還不認得、名字寫「？？？」的，也照寫。圖鑑裡牠那一頁，名字底下也有。",
-          "傳說另有一套：第一次見面很難收，每逃走一次就好收一點，見下面「傳說」。圖鑑寫「琥珀」的，是學會從琥珀裡復原的古生靈，窗外遇不到。",
+          `傳說另有一套：第一次見面銅鈴一拋 ${pct(meetC[0])}，每逃走一次就好收一點，見下面「傳說」。圖鑑寫「琥珀」的，是學會從琥珀裡復原的古生靈，窗外遇不到。`,
           "有些種多在特別的時候出來，見下面「天地與日子」。"] },
       { key: "caught", h: "收到以後",
         fig: `<div class="bl-gd-row"><span class="bl-gd-seal">${sealSvg("molch2")}</span><span class="bl-gd-pm">${postmarkSvg(twToday())}</span></div>`,
@@ -339,8 +339,8 @@ function chapters(D) {
         p: [`傳說一共${zhNum(legends)}隻，各有出現的時候，例如月亮最圓的那幾夜、寒流的清晨、平安夜。圖鑑的「傳說」頁寫著每一隻的那一句。`,
           "只有那段時候才遇得到牠，也不是每次都會來；來的時候是多出來的一處動靜，不占原本的。",
           `接下來七天裡有這種時候，觀測鏡下面會釘一張便條，寫哪幾天、什麼時辰；只說可能，不說是哪一隻。那個時辰過了、或今天已經看過窗外而牠今天不會來（首頁小鏡也算），便條上就拿掉。`,
-          `第一次見面很難收。每逃走一次，留下一根蹤跡，下次就好收一點——銅鈴一拋：${meetC.map((p, i) => `${i ? `${zhNum(i)}根${i === meetC.length - 1 ? "以上" : ""}` : "還沒有蹤跡"} ${pct(p)}`).join("、")}；沒收到，有 ${pct(fl.legendary ?? 0.5)} 會逃。按 × 先走開不算逃走，不留蹤跡。`,
-          `留了${zhNum(meetC.length - 1)}根以上、帶著金笛秘印最有把握：一拋 ${pct(goldLast)}，抓準時機最多 ${pct(goldTiming)}。`] },
+          `每逃走一次，留下一根蹤跡，下次就好收一點——銅鈴一拋：${meetC.map((p, i) => `${i ? `${zhNum(i)}根${i === meetC.length - 1 ? "以上" : ""}` : "還沒有蹤跡"} ${pct(p)}`).join("、")}；沒收到，有 ${pct(fl.legendary ?? 0.5)} 會逃。按 × 先走開不算逃走，不留蹤跡。`,
+          `留了${zhNum(meetC.length - 1)}根以上、帶著金笛秘印最有把握：一拋 ${pct(goldLast)}${pct(goldTiming) !== pct(goldLast) ? `，抓準時機最多 ${pct(goldTiming)}` : ""}。`] }, // 抓準時機也封頂在同一個數時只寫一次
     ] },
     { key: "keep", title: "夥伴與收藏", secs: [
       { key: "party", h: "帶牠隨行", fig: partySvg(),
