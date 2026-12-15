@@ -128,7 +128,8 @@ console.log("A2 遊戲層（game.js）：圖鑑看得到、收得進去");
   };
   for (const id of FAKE_IDS) ok(await catchOne(id), `強制遇到 ${id} 並收到（走 meet → throwBell → 圖鑑）`);
   delete window.__blForce;
-  for (const id of FAKE_IDS) { const d = G.dex(id); ok(d.got && d.seen && d.view === "engraving", `${id} 進了圖鑑：收到、看法＝銅版`); }
+  // 傳說收到 1 次就研究滿（rules.research.count.legendary，2026-12-15 深夜放寬），看法＝典藏；其餘收到 1 次還是銅版
+  for (const id of FAKE_IDS) { const d = G.dex(id), want = d.rarity === "legendary" ? "plate" : "engraving"; ok(d.got && d.seen && d.view === want, `${id} 進了圖鑑：收到、看法＝${want === "plate" ? "典藏（傳說收到即研究滿）" : "銅版"}`); }
   ok(G.house().seals.length === Object.keys(SPECIES.families).length, "族印數照 families 數");
 }
 

@@ -915,5 +915,78 @@ console.log("21 傳說便條（G.legendWeek，社長 12-11 勾選觀測鏡便條
   }
 }
 
+console.log("研究滿放寬：dex() 的 research 旗子（次數從 rules.research.count 讀；2026-12-15 深夜）");
+{
+  const C = SP.rules.research.count, pick = (r, forms) => SP.species.find((x) => x.rarity === r && !!(x.forms || []).length === forms);
+  const put = async (id, count, seen, extra = {}) => { // 造一個「這一種收到 count 次、遇過 seen 天氣」的存檔
+    await fresh("dex-dev-" + id + count + seen.length);
+    at(START, 420); await G.look();
+    const sv = raw(); const st = sv.state;
+    st.count[id] = count; st.got[id] = { n: 1, via: "catch" }; st.seen[id] = seen.slice();
+    for (const [k, v] of Object.entries(extra)) st[k] = { ...st[k], ...v };
+    LS().setItem(K.save, JSON.stringify(sv)); await reopen();
+    return G.dex(id);
+  };
+  const u = pick("uncommon", false), n = C.uncommon;
+  let d = await put(u.id, n, ["clear", "rain"]);
+  ok(d.research.count && d.research.weathers && d.research.full && d.view === "plate", `少見（${u.id}）收到 ${n} 次、兩種天氣：count 真、full 真、view plate`);
+  d = await put(u.id, n - 1, ["clear", "rain"]);
+  ok(!d.research.count && !d.research.full && d.view === "engraving", `少見：收到 ${n - 1} 次：count 假、full 假、view engraving`);
+  const c = pick("common", false);
+  d = await put(c.id, C.common, ["clear", "rain"]);
+  const d2 = await put(c.id, C.common - 1, ["clear", "rain"]);
+  ok(d.research.full && !d2.research.count && !d2.research.full, `常見（${c.id}）收到 ${C.common} 次滿、${C.common - 1} 次不滿`);
+  const L = SP.species.find((x) => x.rarity === "legendary");
+  d = await put(L.id, C.legendary, []);
+  ok(d.research.full && d.view === "plate" && d.research.count && d.research.trace === null && d.research.weathers === null && d.research.forms === null,
+    `傳說（${L.id}）收到 ${C.legendary} 次、沒有天氣沒有蹤跡：full 真、view plate、trace／weathers／forms 都是 null`);
+  d = await put(L.id, C.legendary, ["clear", "rain"], { traces: { [L.id]: 3 } });
+  ok(d.research.full && d.research.trace === null, "傳說：有蹤跡也不多出蹤跡那一格（trace 還是 null）");
+  const A9 = pick("amber", false);
+  d = await put(A9.id, C.amber, []);
+  ok(d.research.weathers === null && d.research.full && d.view === "plate", `古生靈（${A9.id}）收到 ${C.amber} 次、沒遇過天氣：weathers null、full 真`);
+  d = await put(A9.id, C.amber - 1, []);
+  ok(d.research.weathers === null && !d.research.full, `古生靈：收到 ${C.amber - 1} 次不滿`);
+}
+
+console.log("G.likelyNow（圖鑑好用_規格 3.8）：純讀——不抽、不寫存檔、不看等著的動靜");
+{
+  const E = await import("../../assets/bailing/world.js");
+  const W0 = E.prepare(JSON.parse(SPECIES)), snap = () => JSON.stringify([...LS().m.entries()]);
+  const sigOf = (sc) => sig(sc.stirs);
+  const moments = [["2026-12-08", 450], ["2026-12-08", 760], ["2026-12-08", 1100], ["2026-12-09", 1290]];
+  let samePure = true, sameLook = true, nList = 0;
+  for (const [dt, mi] of moments) {
+    await fresh("lk-dev"); at(dt, mi);
+    const base = await G.look(); const s0 = sigOf(base);
+    await fresh("lk-dev"); at(dt, mi);
+    const b4 = snap(); const l1 = G.likelyNow(); const l2 = G.likelyNow(); nList += l1.list.length;
+    if (snap() !== b4) samePure = false;               // 整個 localStorage（所有鍵）一個字都沒變
+    if (JSON.stringify(l1) !== JSON.stringify(l2)) samePure = false; // 同一刻兩次一樣
+    const sc = await G.look();
+    if (sigOf(sc) !== s0) sameLook = false;             // 呼叫過 likelyNow 再 look()，結果跟沒呼叫過逐筆一樣
+  }
+  ok(samePure && nList > 0, `呼叫前後 localStorage 所有鍵不變、同一刻兩次一樣（4 個時刻，共 ${nList} 筆）`);
+  ok(sameLook, "先呼叫 likelyNow 再 look()：給出的（key、級、種…）跟沒呼叫過逐筆一樣（4 個時刻）");
+  await fresh("lk-dev"); at("2026-12-08", 760);
+  const r = G.likelyNow();
+  const basic = (o) => (!o.slot.size || o.slot.has(r.slot)) && (!o.season.size || o.season.has(r.season)) && (!o.weather.size || E.wxOk(W0, r.cat, o.weather));
+  ok(r.list.every((x) => { const o = W0.byId[x.id]; return o.rarity !== "legendary" && o.rarity !== "amber" && basic(o); }), "沒有傳說、琥珀；每一筆的時辰、季節、天氣都對得上（matchOf）");
+  const plain = W0.sp.filter((o) => o.rarity !== "legendary" && o.rarity !== "amber" && basic(o) && !o.star && !o.moon && !o.after && !o.vienna && !o.drawnBy.length);
+  ok(plain.length > 0 && plain.every((o) => r.list.some((x) => x.id === o.id)), `沒有星座、月相、雨後、整點、生態鏈限制又對得上的 ${plain.length} 種全在清單裡`);
+  ok(r.list.every((x, i) => i === 0 || r.list[i - 1].p >= x.p) && r.list.every((x) => x.p > 0 && x.p < 1), "照 p 由大到小，每個 p 在 0～1 之間");
+  const tot = {}; for (const x of r.list) tot[W0.byId[x.id].rarity] = (tot[W0.byId[x.id].rarity] || 0) + x.p;
+  ok(Object.entries(tot).every(([t, v]) => v <= SP.rules.tiers[t] + 1e-9 || t === "common"), "每一級的 p 加起來不超過那一級的機率");
+  const lk = (cat) => { window.__blWx = cat; return JSON.stringify(G.likelyNow().list); };
+  ok(lk("clear") !== lk("rain") && G.likelyNow().cat === "rain", "__blWx 改天氣：清單跟著換");
+  // 等著的動靜不洩漏：有動靜在等的存檔 vs 一樣收藏、沒開過的存檔，清單一模一樣
+  // 重開以後天氣快取還沒讀（兩邊都照陰天算），所以能比：一邊存檔裡有動靜等著，一邊是沒開過的新手機，收藏一樣
+  await fresh("lk-dev"); at("2026-12-08", 760); const sc2 = await G.look();
+  const waiting = sc2.stirs.filter((x) => x.status === "wait").length;
+  await reopen(); at("2026-12-08", 760); const withStirs = JSON.stringify(G.likelyNow());
+  await fresh("lk-dev-other"); at("2026-12-08", 760);
+  ok(waiting > 0 && JSON.stringify(G.likelyNow()) === withStirs, `存檔裡有 ${waiting} 隻等著，跟沒開過的新手機（收藏一樣）清單一模一樣——看不出等著的是誰`);
+}
+
 console.log(`\n${pass} 過、${fail} 沒過`);
 process.exit(fail ? 1 : 0);

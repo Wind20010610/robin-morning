@@ -61,7 +61,7 @@
 //     收到＝銅版／研究滿＝典藏，研究滿照 world.js researchFull）, seen, got, count: 收到幾次（含重複、進化、孵蛋、琥珀）,
 //     weathers: 遇過的天氣類別, drops: 這條線的靈露, need: 這一種進化要幾滴|null, evolveTo: 現在就能進化成的 id|null,
 //     next／prev: 進化線的下一階／上一階 id, forms: { all, got }, rep: 代表那一隻|null, keep: 留著的其他個體, shiny: [異色個體],
-//     research: { count, weathers, trace, forms, full }（trace／forms 不適用時 null）, trace: { kind, text, known },
+//     research: { count, weathers, trace, forms, full }（不適用時 null：傳說的 weathers、trace、forms，古生靈的 weathers；次數看 species.json rules.research.count）, trace: { kind, text, known },
 //     follows: [生態鏈：先要收到其中一種牠才會來], followsMet: bool, brings: [收到牠以後才會來的], legendTraces: 傳說留的蹤跡數 }
 //   個體＝{ uid, id, via: catch|evolve|hatch|amber|gift, date, hm, wx, temp（郵戳：真的日期、時刻、收到那一刻台中的天氣類別與氣溫）,
 //           gd: 遊戲日期, size, shiny, form, temper, name? }
@@ -1103,9 +1103,10 @@ export function dex(id) {
     forms: { all: formsAll, got: formsAll.filter((k) => st.forms[`${id}:${k}`] !== undefined) },
     rep: copy(rep), keep: copy(e.keep.filter((x) => x !== rep)), shiny: copy(e.shiny),
     research: {
-      count: count >= 3, weathers: weathers.length >= 2,
-      trace: o.rarity === "legendary" ? (st.traces[id] || 0) > 0 : null,
-      forms: formsAll.length ? formsAll.every((k) => st.forms[`${id}:${k}`] !== undefined) : null,
+      count: count >= W.R.research.count[o.rarity],
+      weathers: o.rarity === "legendary" || o.rarity === "amber" ? null : weathers.length >= 2,
+      trace: null,
+      forms: o.rarity !== "legendary" && formsAll.length ? formsAll.every((k) => st.forms[`${id}:${k}`] !== undefined) : null,
       full,
     },
     trace: traceOf(id),
@@ -1225,6 +1226,25 @@ export function sky() {
       form: o.forms.length ? E.formOf(W, o, ctx) : null, got: S.state.got[o.id] !== undefined,
     })),
   };
+}
+
+/** 此刻多半會來（圖鑑近況紙，圖鑑好用_規格 3.8）：{ slot, cat, season, src, list: [{ id, p }] }。
+ *  純讀：不抽亂數、不寫存檔、不讀等著的動靜（S.slots、state.arrive、state.legend.pend），所以不會洩漏等著的是誰。
+ *  list＝非傳說、非琥珀、E.matchOf && E.dynOk 的種；p＝下一處抽到牠的相對機會＝級的機率（rules.tiers，含雨夜現形）
+ *  × weightOf ÷ 同級全部種的 weightOf 之和（drawStir 的候選就是同級全部）；由大到小，同值照 species.json 的順序。 */
+export function likelyNow() {
+  need();
+  const { ctx } = nowMoment(), st = S.state, t = W.R.tiers, k = E.tierK(W, st, ctx);
+  const pr = { rare: t.rare * k, uncommon: t.uncommon * k, common: 1 - (t.rare + t.uncommon) * k };
+  const sum = {};
+  for (const o of W.sp) if (pr[o.rarity] !== undefined) sum[o.rarity] = (sum[o.rarity] || 0) + E.weightOf(W, st, ctx, o);
+  const list = [];
+  for (const o of W.sp) {
+    if (pr[o.rarity] === undefined || !E.matchOf(W, o, ctx) || !E.dynOk(W, st, o, ctx)) continue;
+    list.push({ id: o.id, p: (pr[o.rarity] * E.weightOf(W, st, ctx, o)) / sum[o.rarity] });
+  }
+  list.sort((a, b) => b.p - a.p);
+  return { slot: ctx.slot, cat: ctx.cat, season: ctx.season, src: wxSrc, list };
 }
 
 /** 遷徙日：今天（遊戲日期）是不是、下一個是哪天。window.__blMig = true：今天當遷徙日（還沒打開過的時辰照遷徙日抽 2–4 處、候鳥加權）。 */
