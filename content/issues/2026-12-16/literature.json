@@ -1,0 +1,598 @@
+{
+ "column": "literature",
+ "date": "2026-12-16",
+ "title": "「這門親事辦不得」，是貼著耳朵說的",
+ "dek": "1628 年一個膽小的鄉下神父散步回家，在岔路口被兩個打手攔下。一句威脅，為什麼要湊在耳邊、用命令的口氣說？",
+ "brief": "曼佐尼的歷史小說《約婚夫婦》第一章，1628 年 11 月 7 日傍晚，神父唐·阿邦迪奧在岔路口被兩個打手攔下。打手湊在他耳邊，用命令的口氣說：「這門親事辦不得，明天不行，永遠都不行。」這一句從 1827 年第一版到 1840 年修訂版一字沒改，改的是它四周的字。",
+ "topic_key": "literature:manzoni-promessi-sposi-1840-i",
+ "form": "walk",
+ "voice": "correspondent",
+ "updated_at": "2026-12-16T02:55:00+08:00",
+ "spoiler": "本文最後談到《約婚夫婦》的結局",
+ "disclaimer": null,
+ "hero": {
+  "id": "hero",
+  "kind": "illustration",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/I_promessi_sposi_-_ch1.jpg/1280px-I_promessi_sposi_-_ch1.jpg",
+  "width": 1280,
+  "height": 1189,
+  "alt": "黑白木刻版畫。一條兩側有矮石牆的山路，盡頭立著一座方形小神龕，龕面畫著火焰裡的人形，頂上有十字架。神龕左邊一個留長髮、蓄鬍的男人跨坐在矮牆上，一條腿垂下；右邊一個男人雙臂交叉、靠著石牆站著，腰間掛劍。前景一個披斗篷、戴寬邊帽的人背對畫面，朝他們走去。遠處是山。",
+  "caption": "1628 年 11 月 7 日傍晚，神父轉過彎，看見神龕前有兩個人在等。這是《約婚夫婦》1840 年修訂版第一章第 16 頁的插圖，左邊那個跨坐在矮牆上，右邊那個雙臂交叉靠牆。",
+  "credit": "Francesco Gonin 繪，刻工署名 Bernard、Sacchi；曼佐尼《I promessi sposi》，米蘭 Guglielmini e Redaelli，1840 年版",
+  "license": "Public domain",
+  "license_url": "",
+  "source_url": "https://commons.wikimedia.org/wiki/File:I_promessi_sposi_-_ch1.jpg",
+  "made": "1840",
+  "depicts": "1628 年（小說情節）"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "社長，這次我劃線的是一句威脅，而且是一句悄悄話。說話的人是一個打手，他把嘴湊到一個鄉下神父的耳朵旁邊，口氣卻像在宣讀命令。他說的是這個："
+  },
+  {
+   "type": "quote",
+   "original": "“Or bene,” gli disse il bravo, all’orecchio, ma in tono solenne di comando, “questo matrimonio non s’ha da fare, nè domani, nè mai.”",
+   "text": "「好，」那個打手湊在他耳邊說，口氣卻是莊嚴的命令，「這門親事辦不得，明天不行，永遠都不行。」",
+   "cite": "曼佐尼《約婚夫婦》（I promessi sposi）第一章，1840 年修訂版第 18 頁；原文據 Wikisource 轉錄並以該版掃描核對；本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "這句話出自**《約婚夫婦》**，作者是義大利作家**亞歷山德羅·曼佐尼**。他是米蘭人，1785 年生，1873 年過世。書名照字面翻是「訂了婚的兩個人」。這是一部長篇歷史小說，故事放在 1628 到 1630 年西班牙統治下的倫巴底，也就是義大利北部米蘭一帶，一路寫到 1630 年的大瘟疫。"
+  },
+  {
+   "type": "p",
+   "text": "主線一句話就講得完：一對鄉下年輕人要結婚，當地一個小領主不准。他的辦法，是去嚇唬那個負責證婚的神父。義大利的 Treccani 百科在曼佐尼的人物條目裡這樣摘要，原話就叫那位神父「膽小的」。上面那一句，就是這個威脅在書裡第一次說出口，出現在第一章，1840 年修訂版第 18 頁。"
+  },
+  {
+   "type": "p",
+   "text": "這本書在台灣不算常見。在義大利不一樣，義大利文維基百科說它被視為義大利文學最偉大的傑作之一。還有，曼佐尼花了大約十年，照佛羅倫斯人的說法把整部小說的用字改過一遍，所以它印出來有兩個版本：1827 年上市的第一版，和 1840 年開始出的修訂版。Treccani 的語言百科說，曼佐尼這樣寫，帶動了義大利語走向現代。"
+  },
+  {
+   "type": "facts",
+   "title": "作品與版本資料",
+   "items": [
+    [
+     "作者",
+     "亞歷山德羅·曼佐尼（Alessandro Manzoni，1785–1873），米蘭人"
+    ],
+    [
+     "作品",
+     "《約婚夫婦》（I promessi sposi），長篇歷史小說"
+    ],
+    [
+     "故事時空",
+     "1628–1630 年，西班牙統治下的倫巴底（科莫湖南端的萊科一帶與米蘭）"
+    ],
+    [
+     "初稿",
+     "1821 年 4 月 24 日動筆，1823 年 9 月 17 日完稿（後稱 Fermo e Lucia）"
+    ],
+    [
+     "第一版",
+     "米蘭 Vincenzo Ferrario 印，三冊，冊上年份 1825、1825、1826，1827 年 6 月上市（人稱 ventisettana）"
+    ],
+    [
+     "修訂版",
+     "1840 年 11 月至 1842 年 11 月出版，曼佐尼自費，Guglielmini e Redaelli 印，Francesco Gonin 設計插圖（人稱 quarantana）"
+    ],
+    [
+     "引句位置",
+     "第一章，1840 年版第 18 頁；1827 年版同一句在第一冊第 22 頁"
+    ],
+    [
+     "本文依據的版本",
+     "1840 年版：Wikisource《I promessi sposi (1840)》轉錄，以 Commons 所存該版 DjVu 掃描（第 24 頁＝印刷第 18 頁）核對；1827 年版：Wikisource《I promessi sposi (Ferrario)》轉錄"
+    ],
+    [
+     "譯文",
+     "義大利文引文的中文皆本文自譯"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "這一句在第 18 頁，可是第一章是從第 9 頁的一座湖寫起的。我們照曼佐尼的路走一次。"
+  },
+  {
+   "type": "h",
+   "text": "湖在這裡變成河"
+  },
+  {
+   "type": "p",
+   "text": "第一章第一句是這樣開頭的："
+  },
+  {
+   "type": "quote",
+   "original": "Quel ramo del lago di Como, che volge a mezzogiorno, tra due catene non interrotte di monti, tutto a seni e a golfi, a seconda dello sporgere e del rientrare di quelli, vien, quasi a un tratto, a ristringersi, e a prender corso e figura di fiume",
+   "text": "科莫湖朝南的那一道湖汊，夾在兩列不間斷的山中間，順著山勢一進一出，全是灣和汊，到這裡幾乎是一下子收窄，有了河的流向和樣子",
+   "cite": "《約婚夫婦》第一章第一句（前半），1840 年版第 9 頁；本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "它講的是科莫湖朝南的一道湖汊，到某個地方突然收窄，變得像一條河。同一句接著說，那裡有一座橋，標出湖到這裡為止、阿達河從這裡重新開始。1840 年版在這一句正上方，印了一座多拱石橋和一座破塔，就是下面這張。"
+  },
+  {
+   "type": "figure",
+   "id": "f1",
+   "kind": "illustration",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/I_promessi_sposi_-_Bridge.jpg/960px-I_promessi_sposi_-_Bridge.jpg",
+   "width": 960,
+   "height": 470,
+   "alt": "黑白版畫，橫長形。一座很長的多拱石橋橫過水面，左端岸上是一座長滿草的殘破方塔，塔下有拱門；橋後是房舍與陡峭的山，橋下有一條小船，船上兩個人。左下角署名 L. RICCARDI INV.，右下角 SACCHI E BERNARD。",
+   "caption": "第一章開頭的頭飾，印在 1840 年版第 9 頁「Quel ramo del lago di Como」那一句正上方。第一句寫到湖收窄成河的地方有一座橋，標出湖到此為止、阿達河重新開始。",
+   "credit": "Luigi Riccardi 繪；曼佐尼《I promessi sposi》1840 年版第 9 頁",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:I_promessi_sposi_-_Bridge.jpg",
+   "made": "1840"
+  },
+  {
+   "type": "p",
+   "text": "湖岸靠著兩座山，其中一座當地方言叫 Resegone，因為一排山頭讓它看起來像一把鋸子。山下的大鎮是萊科，故事那時是一座有西班牙兵駐守的城堡。"
+  },
+  {
+   "type": "p",
+   "text": "寫這些西班牙兵，曼佐尼用的是反話。原文說，他們「教村裡的姑娘婦女端莊」，夏末還「去疏葡萄，替農民減輕採收的辛勞」。書上沒有直說他們幹了什麼。我讀成這樣：這些兵調戲婦女，順手偷人家的葡萄。"
+  },
+  {
+   "type": "p",
+   "text": "接著是山坡上的小路，有些陷在兩道牆中間，抬頭只看得到一塊天。這一大段有個小地方我很喜歡：敘述者一直稱讀者「您」，說「您正在散步的那座山腳」。他不是在介紹風景，是讓你自己走在這條路上。下一個走上來的，就是我們的神父。"
+  },
+  {
+   "type": "h",
+   "text": "一個散步回家的神父"
+  },
+  {
+   "type": "p",
+   "text": "原文是這樣讓他出場的：1628 年 11 月 7 日傍晚，在其中一條小路上，**唐·阿邦迪奧**散完步，慢悠悠往家走；他是上面提到的那些村子裡，某一村的本堂神父。本堂神父，就是一個鄉下教區的神父，村裡的人要結婚，由他主持。"
+  },
+  {
+   "type": "p",
+   "text": "在義大利文裡，這個長句先講路，再講時間，人名差不多擺到最後。這是字面上看得到的。我自己是這樣讀的：曼佐尼先把你放在小路上、放進傍晚的天色裡，然後才讓這個人走進來。",
+   "tag": "詮釋"
+  },
+  {
+   "type": "p",
+   "text": "那是哪一村？他姓什麼？敘述者說，手稿裡沒有。整本書假裝是從一份 17 世紀無名氏的手稿裡找出來、再重寫的，所以曼佐尼可以一本正經地說他也不知道。"
+  },
+  {
+   "type": "p",
+   "text": "神父一邊走，一邊念每天該念的經。念到一個段落，他把經本闔上，右手食指夾在裡面當書籤，雙手背在身後，眼睛看地，看到絆腳的小石子就踢到牆邊去。"
+  },
+  {
+   "type": "h",
+   "text": "轉彎，六十步，一個 Y"
+  },
+  {
+   "type": "p",
+   "text": "他走到一個轉彎。原文特別交代：他每次走到這裡，都會從書上抬起眼睛看前面，「那天也一樣」。轉過去，路直直走大概六十步，然後像字母 Y 一樣分成兩條。右邊往山上，通到他住的地方。左邊往下，到谷底的溪，那一側的牆矮到只到行人的腰。"
+  },
+  {
+   "type": "svg",
+   "title": "從轉彎到 Y 字路口",
+   "svg": "<svg viewBox=\"0 0 360 300\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"sans-serif\"><rect class=\"paper\" x=\"0\" y=\"0\" width=\"360\" height=\"300\"/><path class=\"soft\" d=\"M20 262 L150 262 Q172 262 172 240 L172 160 L60 40 L80 30 L180 140 L280 30 L300 40 L188 160 L188 240 Q188 278 150 278 L20 278 Z\"/><path class=\"muted\" fill=\"none\" stroke-width=\"1.5\" d=\"M20 262 L150 262 Q172 262 172 240 L172 160 L60 40\"/><path class=\"muted\" fill=\"none\" stroke-width=\"1.5\" d=\"M20 278 L150 278 Q188 278 188 240 L188 160 L300 40\"/><path class=\"muted\" fill=\"none\" stroke-width=\"1.5\" d=\"M80 30 L180 140 L280 30\"/><rect class=\"gold\" x=\"171\" y=\"112\" width=\"18\" height=\"22\"/><text class=\"ink\" x=\"196\" y=\"118\" font-size=\"10\">神龕（畫著火焰與煉獄的靈魂）</text><circle class=\"accent\" cx=\"164\" cy=\"156\" r=\"6\"/><circle class=\"accent\" cx=\"196\" cy=\"156\" r=\"6\"/><text class=\"accent\" x=\"12\" y=\"150\" font-size=\"10\">打手甲：跨坐在矮牆上</text><text class=\"accent\" x=\"206\" y=\"168\" font-size=\"10\">打手乙：靠牆站，雙臂交叉</text><circle class=\"ink\" cx=\"60\" cy=\"270\" r=\"5\"/><path class=\"ink\" fill=\"none\" stroke-width=\"1.5\" d=\"M70 270 L110 270 M104 265 L110 270 L104 275\"/><text class=\"ink\" x=\"20\" y=\"295\" font-size=\"10\">唐·阿邦迪奧從這裡走來，邊走邊念經</text><text class=\"ink\" x=\"196\" y=\"258\" font-size=\"10\">轉彎處：他每次都在這裡抬頭</text><text class=\"ink\" x=\"196\" y=\"205\" font-size=\"10\">直路，約六十步</text><text class=\"ink\" x=\"232\" y=\"22\" font-size=\"10\">右：上山，通往神父住所</text><text class=\"ink\" x=\"8\" y=\"22\" font-size=\"10\">左：下到谷底的溪</text><text class=\"muted\" x=\"8\" y=\"80\" font-size=\"9\">這一側的牆只到腰</text></svg>",
+   "caption": "示意，不按比例。依 1840 年版第一章第 12 頁的文字畫：轉彎後直路約六十步，分成 Y 字兩條，右邊上山通往神父住所，左邊下到谷底的溪，那一側的牆只到腰；兩條路內側的牆收在一座神龕上。兩個打手在岔口面對面，原文說其中一個跨坐在矮牆上。"
+  },
+  {
+   "type": "p",
+   "text": "兩條路中間的牆，沒有收成一個直角，而是收在一座路邊神龕上。曼佐尼寫這座神龕有點壞心：上面畫著長長、彎彎、尖頭的東西，「照畫的人的意思是火焰」；火焰中間是一些「難以形容的人形」，意思是煉獄裡的靈魂。"
+  },
+  {
+   "type": "p",
+   "text": "然後他看見「一樣沒料到、也不願看到的東西」。神龕前有兩個人。一個跨坐在矮牆上，一條腿垂在牆外，另一隻腳踩在路上。另一個靠牆站著，雙手交叉在胸前。這篇最上面那張插圖，畫的就是這一刻。"
+  },
+  {
+   "type": "p",
+   "text": "曼佐尼把他們的打扮一樣一樣列出來：綠色髮網垂到左肩，兩撇捲尖的長鬍子，腰帶上插兩把手槍，褲袋露出刀柄，還有一把大劍。原文說，一眼就看得出他們是 bravi 這「一種」人。"
+  },
+  {
+   "type": "p",
+   "text": "bravo 這個字，一般人想到的是喊「好棒」。這裡的 bravo 是 16、17 世紀替貴族當差的武裝打手，bravi 是它的複數。Treccani 的辭典說，這個意思主要是靠《約婚夫婦》才讓人知道的。"
+  },
+  {
+   "type": "h",
+   "text": "先停下來，讀五頁告示"
+  },
+  {
+   "type": "p",
+   "text": "照常理，下一句該是打手開口了。曼佐尼偏不。他說這一種人現在已經完全絕跡，當時在倫巴底卻「非常興旺」。然後他開始一道一道抄米蘭總督貼出來的禁令。這種告示當時叫 *grida*。"
+  },
+  {
+   "type": "p",
+   "text": "第一道是 1583 年 4 月 8 日，限打手六天內離境，不走的送去划槳船服刑。第二年那道更狠：只要兩個證人說某人「被認為是打手」，沒有罪證也可以拷問。1598 年那道，自稱是「最後的、不容再議的警告」。敘述者說這位總督是在「加重劑量，就像治頑固的病那樣」。"
+  },
+  {
+   "type": "p",
+   "text": "最後的警告之後，又貼了三道。然後是 1627 年 10 月 5 日那一道，原文特地算給你看：它比唐·阿邦迪奧那次散步早了一年一個月又兩天。我數了一下，到散步那天為止，原文列出的禁令一共八道。"
+  },
+  {
+   "type": "timeline",
+   "title": "神父遇到打手之前，米蘭貼過的禁打手告示",
+   "items": [
+    {
+     "when": "1583.4.8",
+     "label": "Carlo d’Aragon 總督",
+     "note": "限打手六天內離境，抗命者送去划槳船服刑"
+    },
+    {
+     "when": "1584.4.12",
+     "label": "同一位總督再發",
+     "note": "只要兩個證人說某人被認為是打手，沒有罪證也可拷問，送去划船三年；原文寫「次年 4 月 12 日」"
+    },
+    {
+     "when": "1593.6.5",
+     "label": "Juan Fernandez de Velasco",
+     "note": "又限六天內離境"
+    },
+    {
+     "when": "1598.5.23",
+     "label": "Velasco 再發",
+     "note": "自稱「最後的、不容再議的警告」"
+    },
+    {
+     "when": "1600.12.5",
+     "label": "Fuentes 伯爵",
+     "note": "又一道嚴令"
+    },
+    {
+     "when": "1612.9.22",
+     "label": "Hynojosa 侯爵",
+     "note": "把「慣用的告示」改了再印"
+    },
+    {
+     "when": "1618.12.24",
+     "label": "Feria 公爵",
+     "note": "更重的打擊"
+    },
+    {
+     "when": "1627.10.5",
+     "label": "Gonzalo Fernandez di Cordova",
+     "note": "原文說：比那次散步早一年一個月又兩天"
+    },
+    {
+     "when": "1628.11.7",
+     "label": "神父散步回家",
+     "note": "在 Y 字路口遇到兩個打手"
+    },
+    {
+     "when": "1632.2.13",
+     "label": "Feria 公爵第二次任總督",
+     "note": "仍說最大的罪惡出自打手"
+    }
+   ],
+   "caption": "日期與人名照 1840 年版第一章第 13–16 頁敘述者抄錄的告示。到散步那天為止共八道。"
+  },
+  {
+   "type": "p",
+   "text": "他還多抄一道 1632 年的，然後下結論：「這就足以證明，在我們講的那個時候，打手照樣還在。」"
+  },
+  {
+   "type": "p",
+   "text": "這五頁裡，故事時間完全沒動：告示前後，神父都還站在路上，打手還在神龕前。我自己的感覺是，曼佐尼讓神父凍在原地，讓你陪他多站五頁；禁令貼了四十幾年，兩個打手還是坐在那裡等他。",
+   "tag": "詮釋"
+  },
+  {
+   "type": "h",
+   "text": "「是他」"
+  },
+  {
+   "type": "p",
+   "text": "兩個人顯然在等人。最讓神父不痛快的，是從某些動作看出來，等的正是他。兩人互看一眼，一起抬頭，原文說那個動作，就像兩人同時說了一聲「是他」。然後兩人朝他走過來。"
+  },
+  {
+   "type": "p",
+   "text": "唐·阿邦迪奧接下來做的事，曼佐尼一步一步寫出來："
+  },
+  {
+   "type": "list",
+   "items": [
+    "把經本照舊攤在面前，像在讀，眼睛往上偷看。",
+    "問自己左右有沒有岔路可以閃。原文：「立刻想起來沒有。」",
+    "很快把自己檢查一遍，看有沒有得罪過有權有勢、會報復的人。良心讓他稍微安心一點。",
+    "把左手食指和中指伸進衣領，像在整理領子，趁轉脖子往後看：沒人。",
+    "看矮牆外的田：沒人。",
+    "看前面的路：沒人，只有打手。"
+   ]
+  },
+  {
+   "type": "figure",
+   "id": "f2",
+   "kind": "illustration",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/I_promessi_sposi-026.jpg/500px-I_promessi_sposi-026.jpg",
+   "width": 500,
+   "height": 501,
+   "alt": "黑白版畫，一個中年男人的半身像。他戴著寬邊圓帽，臉圓，留著小鬍子，眼珠斜向畫面左邊。一隻手舉到下巴，兩根手指勾進白色的寬領子裡。",
+   "caption": "1840 年版第 17 頁的插圖。原文寫神父把左手食指和中指伸進衣領，像在整理領子，趁機回頭看有沒有人來。",
+   "credit": "Francesco Gonin 繪；曼佐尼《I promessi sposi》1840 年版第 17 頁",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:I_promessi_sposi-026.jpg",
+   "made": "1840"
+  },
+  {
+   "type": "p",
+   "text": "這三個「沒人」，原文是同一個字 *nessuno*，第三次後面多了一個尾巴：「只有打手」。我是這樣讀的：前兩次是在找救兵，第三次眼睛轉回前面，能看到的人只剩那兩個。"
+  },
+  {
+   "type": "p",
+   "text": "怎麼辦？原文替他想好了：回頭，來不及；拔腿跑，等於說「來追我」，或者更糟。他乾脆迎上去，理由很老實：那幾刻的不確定太難受，他只想快點結束。他加快腳步，把經念大聲一點，準備好一個微笑。到了兩人面前，他心裡說了一聲「就是這一下了」，停住。"
+  },
+  {
+   "type": "h",
+   "text": "那一句"
+  },
+  {
+   "type": "p",
+   "text": "打手先開口：「神父先生。」眼睛釘在他臉上。神父馬上回答：「您有什麼吩咐？」書還攤在手裡，原文說像擱在讀經架上。"
+  },
+  {
+   "type": "p",
+   "text": "另一個打手接話，一副抓到下人正要幹壞事的兇相：「您打算明天替倫佐·特拉馬利諾和露琪亞·蒙德拉證婚！」這兩個人就是書名裡訂了婚的那一對。第二章交代，倫佐做的是繅絲，家傳的行業，算得上小康。"
+  },
+  {
+   "type": "p",
+   "text": "神父聲音發抖：「這個嘛……」他說這些事是年輕人自己搞的，搞好了就「來找我們，就像去銀行櫃檯領錢」，又說「我們是大家的僕人」。照我讀，他是在說：別找我，我只是辦手續的。"
+  },
+  {
+   "type": "p",
+   "text": "然後第一個打手說了那一句。引出它的那半句是這樣寫的：湊在耳邊，口氣卻是莊嚴的命令。音量很小，口氣很大。路上沒有別人，他用不著喊。"
+  },
+  {
+   "type": "figure",
+   "id": "f3",
+   "kind": "document",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/I_promessi_sposi_%281840%29.djvu/page24-1280px-I_promessi_sposi_%281840%29.djvu.jpg",
+   "src_large": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/I_promessi_sposi_%281840%29.djvu/page24-3840px-I_promessi_sposi_%281840%29.djvu.jpg",
+   "width": 1280,
+   "height": 1939,
+   "alt": "一本舊書的黑白掃描頁，頁眉是頁碼 18 和書名 I PROMESSI SPOSI。上半頁是幾段義大利文對話，引號是 « »。下半頁是一幅版畫：一個戴寬邊帽、披斗篷的老人拿著一本小書站在石牆前，旁邊一個戴髮網的男人把臉湊到他臉旁，另一個同樣裝束的男人站在一旁，腰間掛著劍。",
+   "caption": "1840 年版第 18 頁。那一句印在頁面中段，下面的插圖畫打手湊到神父臉邊說話。",
+   "credit": "曼佐尼《I promessi sposi》，米蘭 Guglielmini e Redaelli，1840；插圖 Francesco Gonin；Google 掃描，經 Internet Archive、Wikimedia Commons",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:I_promessi_sposi_(1840).djvu?page=24",
+   "made": "1840"
+  },
+  {
+   "type": "detail",
+   "of": "f3",
+   "region": [
+    0.2,
+    0.351,
+    0.65,
+    0.042
+   ],
+   "position": "頁面中段，插圖上方第三、四行",
+   "caption": "「Or bene,」gli disse il bravo, all’orecchio……questo matrimonio non s’ha da fare, nè domani, nè mai。湊在耳邊，口氣卻是命令。"
+  },
+  {
+   "type": "p",
+   "text": "再看那幾個字。*non s'ha da fare* 的骨架，是 avere da 加上一個原形動詞。Treccani 的語言百科把這個說法列為義大利文裡最常見的「表示必須」的講法之一，例句是「我得寫功課」。所以這半句照字面是「這門親事不可以被辦」。"
+  },
+  {
+   "type": "p",
+   "text": "這句話裡沒有「我」，也沒有「我們主人」，只有這門親事和一個「不可以」。前面五頁是總督貼出來的命令，這裡是打手貼著耳朵下的命令，聽起來倒更像一條規定。這是我讀出來的，書上沒這樣說。",
+   "tag": "詮釋"
+  },
+  {
+   "type": "p",
+   "text": "後半句是「明天不行，永遠都不行」。另一個打手前一句剛說過神父打算「明天」證婚，這裡又說了一次明天，再接一個永遠。這是字面上的事。我自己的感覺是：打手把對方的日子照抄回去，再一口氣推到永遠，像是把那一天直接劃掉。"
+  },
+  {
+   "type": "h",
+   "text": "說完以後"
+  },
+  {
+   "type": "p",
+   "text": "神父想講道理：「諸位，請設身處地替我想想。」打手回他一句「人已經警告過了……您懂的。」第二個打手插嘴，說婚禮要是辦了，「辦的人不會後悔，因為他沒有時間後悔」。這句話前後各夾一句粗口，敘述者只寫「一句粗口」「又一句粗口」，沒寫出內容。"
+  },
+  {
+   "type": "p",
+   "text": "到這裡，主人是誰還沒說。第一個打手最後才報出名字：「我們主人、尊貴的**唐·羅德里戈**老爺向您親切致意。」這個名字在神父腦子裡，原文說像夜裡大雷雨時的一道閃電，一下子、模模糊糊照亮東西，讓人更怕。"
+  },
+  {
+   "type": "p",
+   "text": "中間打手還損了他一句：「教您？您是懂拉丁文的人！」又交代他不准對任何人說，說了「就跟辦了那場婚禮一樣」。神父最後擠出來的是這幾個字："
+  },
+  {
+   "type": "quote",
+   "original": "“... Disposto... disposto sempre all’ubbidienza.” E, proferendo queste parole, non sapeva nemmen lui se faceva una promessa, o un complimento.",
+   "text": "「……願意……隨時願意聽從。」說這話的時候，他自己也不知道是在許諾，還是在客套。",
+   "cite": "《約婚夫婦》第一章，1840 年版第 20 頁；本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "打手把這句話當成最認真的承諾收下。他們說了聲「晚安」，往神父來時的路走掉，唱著一首敘述者說「我不想抄下來的下流小調」。"
+  },
+  {
+   "type": "p",
+   "text": "好笑的是，剛才他寧可拿一隻眼睛去換，也想躲開這兩個人；現在人要走了，他反而想把話拖長。然後他走上通往自己家的那一條，兩條腿像抽筋了，一步一步勉強往前挪。"
+  },
+  {
+   "type": "p",
+   "text": "敘述者這時才補一句：「唐·阿邦迪奧——讀者早看出來了——生來不是獅子心。」同一章後面，他說神父從小就明白，自己在那個社會裡像一隻陶罐，被迫和許多鐵罐一起上路。他也寫了那個社會的樣子：法律多得像下大雨，逍遙法外卻是有組織的。"
+  },
+  {
+   "type": "h",
+   "text": "同一句，兩個版本"
+  },
+  {
+   "type": "p",
+   "text": "曼佐尼改稿改了大約十年。我把 1827 年第一版和 1840 年修訂版的這一場對話擺在一起看。那一句「這門親事辦不得，明天不行，永遠都不行」，**一個字都沒改**。改的是它四周。"
+  },
+  {
+   "type": "table",
+   "title": "同一場對話，1827 年版和 1840 年版",
+   "head": [
+    "位置",
+    "1827 年第一版",
+    "1840 年修訂版"
+   ],
+   "rows": [
+    [
+     "神父回答「神父先生」",
+     "“Chi mi comanda?”",
+     "“Cosa comanda?”"
+    ],
+    [
+     "打手的指控",
+     "“ella ha intenzione di sposare domani Renzo Tramaglino e Lucia Mondella!”",
+     "“lei ha intenzione di maritar domani Renzo Tramaglino e Lucia Mondella!”"
+    ],
+    [
+     "引出那一句",
+     "“Or bene” disse il bravo con voce sommessa, ma in tuono solenne di comando",
+     "“Or bene,” gli disse il bravo, all’orecchio, ma in tono solenne di comando"
+    ],
+    [
+     "那一句",
+     "“questo matrimonio non s’ha da fare, nè domani, nè mai.”",
+     "“questo matrimonio non s’ha da fare, nè domani, nè mai.”"
+    ],
+    [
+     "神父最後的話",
+     "“.... Disposto.... disposto sempre alla ubbidienza.”",
+     "“... Disposto... disposto sempre all’ubbidienza.”"
+    ]
+   ],
+   "caption": "左欄據 Wikisource《I promessi sposi (Ferrario)》第一章（1825 年第一冊第 22–24 頁），右欄據 Wikisource《I promessi sposi (1840)》第一章（第 17–20 頁）。兩版頁碼各自獨立。"
+  },
+  {
+   "type": "p",
+   "text": "引出那一句的半句，第一版寫打手「壓低聲音」說，修訂版改成「在耳邊」說。神父的回答，第一版是「是誰吩咐我？」，修訂版是「您有什麼吩咐？」。打手稱呼神父的那個「您」，從 ella 換成 lei；「證婚」從 sposare 換成 maritar；「口氣」那個字，從 tuono 換成 tono。"
+  },
+  {
+   "type": "p",
+   "text": "Treccani 沒有逐字解釋每一處為什麼改，只說曼佐尼照佛羅倫斯的用法把語言系統地改過；這幾處改動跟那個方向一致。他修稿時找過佛羅倫斯的 Emilia Luti 和她母親幫忙，Treccani 說她們在日常用語的詞彙和說法上特別有用。"
+  },
+  {
+   "type": "p",
+   "text": "下面只是我自己的感覺。「壓低聲音」講的是音量，「在耳邊」講的是距離，修訂版讓打手的臉貼得更近。「是誰吩咐我？」還帶一點反問，「您有什麼吩咐？」已經是下人回話的口氣。這些是我說的，不是曼佐尼說的。"
+  },
+  {
+   "type": "p",
+   "text": "修訂版是曼佐尼自己出錢印的，插圖請畫家 Francesco Gonin 設計，這篇用的圖都出自那一版。一共印了一萬部，一半以上沒賣出去。Treccani 的評語只有一句：生意上失敗了。"
+  },
+  {
+   "type": "spoiler",
+   "text": "以下談到《約婚夫婦》的結局"
+  },
+  {
+   "type": "h",
+   "text": "這門親事後來"
+  },
+  {
+   "type": "p",
+   "text": "唐·羅德里戈後來死於瘟疫。第 38 章，唐·阿邦迪奧聽到消息，喊出來：「啊！他死了！真的走了！」"
+  },
+  {
+   "type": "p",
+   "text": "全書最後，倫佐和露琪亞在同一座教堂成婚，證婚的正是唐·阿邦迪奧。原文連用了兩個「正是」：兩個訂了婚的人帶著勝利的把握，正是去了那座教堂，正是由唐·阿邦迪奧親口，成了夫妻。"
+  },
+  {
+   "type": "p",
+   "text": "全書最後一句，是敘述者轉過頭對讀者說的：「可要是我們讓您讀煩了，請相信那不是故意的。」"
+  }
+ ],
+ "sources": [
+  {
+   "title": "I promessi sposi (1840)/Capitolo I",
+   "publisher": "Wikisource（義大利文；轉錄 1840 年米蘭 Guglielmini e Redaelli 版，標為已校對）",
+   "date": "1840",
+   "url": "https://it.wikisource.org/wiki/I_promessi_sposi_(1840)/Capitolo_I",
+   "note": "第一章全文，第 9–23 頁：第一句與橋、Resegone、萊科駐軍、小路、1628 年 11 月 7 日、念日課、轉彎與六十步、Y 字路口與神龕、打手裝束、禁打手告示八道與 1632 年那道、「è lui」、兩指勾衣領、三次 nessuno、ci siamo、對話全文、閃電比喻、Disposto、canzonaccia、cuor di leone、vaso di terra cotta；頁碼依轉錄頁標"
+  },
+  {
+   "title": "File:I promessi sposi (1840).djvu",
+   "publisher": "Wikimedia Commons（Google 掃描，Internet Archive 轉存）",
+   "date": "1840",
+   "url": "https://commons.wikimedia.org/wiki/File:I_promessi_sposi_(1840).djvu?page=24",
+   "note": "DjVu 頁＝印刷頁＋6。看了第 15 頁（印刷第 9 頁，橋的頭飾與第一句）、第 17 頁（第 11 頁）、第 22 頁（第 16 頁，神龕插圖）、第 23 頁（第 17 頁，神父半身像）、第 24 頁（第 18 頁，那一句與插圖），逐字對過第 18 頁"
+  },
+  {
+   "title": "I promessi sposi (Ferrario)/Capitolo I",
+   "publisher": "Wikisource（義大利文；轉錄米蘭 Ferrario 版第一冊，掃描 Indice:I promessi sposi (1825) I.djvu）",
+   "date": "1825",
+   "url": "https://it.wikisource.org/wiki/I_promessi_sposi_(Ferrario)/Capitolo_I",
+   "note": "第 22–24 頁：Chi mi comanda、sposare domani、con voce sommessa / tuono、那一句、閃電句（ed in confuso, cresce）、alla ubbidienza；散步句（dal passeggio, in sulla sera, 7 di novembre）"
+  },
+  {
+   "title": "I promessi sposi (1840)/Capitolo II",
+   "publisher": "Wikisource（義大利文）",
+   "date": "1840",
+   "url": "https://it.wikisource.org/wiki/I_promessi_sposi_(1840)/Capitolo_II",
+   "note": "第 33 頁：倫佐出場、家傳繅絲工、算得上小康"
+  },
+  {
+   "title": "I promessi sposi (1840)/Capitolo XXXVIII",
+   "publisher": "Wikisource（義大利文）",
+   "date": "1840",
+   "url": "https://it.wikisource.org/wiki/I_promessi_sposi_(1840)/Capitolo_XXXVIII",
+   "note": "第 732 頁（è morto dunque）、第 739 頁（per bocca di don Abbondio, furono sposi）、第 746 頁（全書最後一句）"
+  },
+  {
+   "title": "MANZONI, Alessandro",
+   "publisher": "Piero Floriani，Dizionario Biografico degli Italiani 第 69 卷，Treccani",
+   "date": "2007",
+   "url": "https://www.treccani.it/enciclopedia/alessandro-manzoni_(Dizionario-Biografico)/",
+   "note": "生卒、1821-04-24 動筆、1823-09-17 完稿、第一版三冊年份與 1827-06-12 上市、1840 年版自費與 Guglielmini e Redaelli、Gonin 設計插圖、10,000 部過半未售、Emilia Luti 母女、佛羅倫斯方向的語言修訂、「un signorotto proibisce minacciando un curato pusillanime」"
+  },
+  {
+   "title": "Manzoni, Alessandro",
+   "publisher": "Silvia Morgana，Enciclopedia dell'Italiano，Treccani",
+   "date": "2011",
+   "url": "https://www.treccani.it/enciclopedia/alessandro-manzoni_(Enciclopedia-dell'Italiano)/",
+   "note": "約十年間系統修訂《約婚夫婦》的語言；曼佐尼的寫作實踐帶動義大利語走向現代"
+  },
+  {
+   "title": "Perifrastiche, strutture",
+   "publisher": "Massimo Cerruti，Enciclopedia dell'Italiano，Treccani",
+   "date": "2011",
+   "url": "https://www.treccani.it/enciclopedia/strutture-perifrastiche_(Enciclopedia-dell'Italiano)/",
+   "note": "avere da＋原形動詞屬最常見的表「必須」的迂說法，例 ho da fare i compiti"
+  },
+  {
+   "title": "bravo",
+   "publisher": "Vocabolario Treccani",
+   "date": "",
+   "url": "https://www.treccani.it/vocabolario/bravo/",
+   "note": "名詞義：16、17 世紀替貴族當差的武裝護衛，這個名稱主要靠《約婚夫婦》為人所知"
+  },
+  {
+   "title": "I promessi sposi",
+   "publisher": "義大利文維基百科",
+   "date": "",
+   "url": "https://it.wikipedia.org/wiki/I_promessi_sposi",
+   "note": "故事時空（1628–1630、西班牙統治、1630 年瘟疫）、Ferrario 三冊 1825 至 1827 年 6 月、修訂版 1840-11 至 1842-11、無名手稿的假設、被視為義大利文學最偉大傑作之一、第 37–38 章內容；只讀到前 100,000 字元；查閱 2026-12-16"
+  },
+  {
+   "title": "亞歷山德羅·曼佐尼",
+   "publisher": "中文維基百科",
+   "date": "",
+   "url": "https://zh.wikipedia.org/wiki/%E4%BA%9E%E6%AD%B7%E5%B1%B1%E5%BE%B7%E7%BE%85%C2%B7%E6%9B%BC%E4%BD%90%E5%B0%BC",
+   "note": "生卒日期、中文書名《約婚夫婦》；查閱 2026-12-16"
+  },
+  {
+   "title": "File:I promessi sposi - Bridge.jpg",
+   "publisher": "Wikimedia Commons",
+   "date": "1840",
+   "url": "https://commons.wikimedia.org/wiki/File:I_promessi_sposi_-_Bridge.jpg",
+   "note": "Luigi Riccardi（1808–1877）繪，1840 年版插圖，公版；以掃描第 9 頁確認位置"
+  },
+  {
+   "title": "File:I promessi sposi - ch1.jpg",
+   "publisher": "Wikimedia Commons",
+   "date": "1840",
+   "url": "https://commons.wikimedia.org/wiki/File:I_promessi_sposi_-_ch1.jpg",
+   "note": "Francesco Gonin（1808–1889）繪，1840 年版插圖，公版；以掃描第 16 頁確認位置"
+  },
+  {
+   "title": "File:I promessi sposi-026.jpg",
+   "publisher": "Wikimedia Commons",
+   "date": "1840",
+   "url": "https://commons.wikimedia.org/wiki/File:I_promessi_sposi-026.jpg",
+   "note": "Francesco Gonin 繪，公版；檔案頁註明缺來源資訊，本報以 1840 年版掃描第 17 頁比對為同一幅"
+  }
+ ]
+}
