@@ -1,11 +1,11 @@
 {
   "column": "football",
   "date": "2026-12-16",
-  "title": "國王盃去第三級球隊家裡，巴薩六個人留在傷兵名單",
+  "title": "國王盃去第三級球隊家裡，巴薩六個人不可用",
   "dek": "Real Zaragoza 現在踢西班牙第三級，十七場不敗。巴薩帶了 22 個人去，Yamal、Pedri、De Jong 都沒在名單上。",
   "brief": "巴薩台灣時間 12-16 凌晨 4 點在國王盃 32 強客場對 Real Zaragoza，這篇寫稿時還沒開球，沒有比分。Flick 帶 22 人，Yamal、Pedri、De Jong 等六人不可用，他說會換人，連門將也可能換。歐洲那邊，Hull 2–0 贏了 Tottenham，Messi 連三年拿 MLS 最有價值球員。",
   "topic_key": "football:2026-12-16",
-  "updated_at": "2026-12-16T02:47:39+08:00",
+  "updated_at": "2026-12-16T02:53:41+08:00",
   "form": "list",
   "voice": "fan",
   "spoiler": null,
@@ -23,7 +23,7 @@
     "src": "https://upload.wikimedia.org/wikipedia/commons/1/18/Ibercaja_Estadio%2C_Zaragoza.jpg",
     "width": 1253,
     "height": 835,
-    "alt": "一座現代體育場的外觀，看台與屋頂的白色結構，前景是停車場與路面。",
+    "alt": "藍色圍板的臨時球場外觀，圍板上有「Ibercaja estadio」和「ZARAGOZA」字樣，後方立著幾座燈塔，背景是光禿的黃土丘陵，前景是空地、小路和混凝土護欄。",
     "caption": "Ibercaja Estadio，Real Zaragoza 的臨時主場，Willtron 拍攝，Exif 拍攝日 2026 年 1 月 6 日。資料照片，非當日比賽畫面。",
     "credit": "Willtron／Wikimedia Commons",
     "license": "CC BY-SA 4.0",
@@ -69,7 +69,7 @@
         [
           "後衛（7）",
           "Cubarsí、Eric García、Gerard Martín、Koundé、Balde、Cancelo、Álex Campos",
-          "Campos 是青訓球員"
+          "Campos 是年輕球員"
         ],
         [
           "中場（6）",
@@ -96,7 +96,7 @@
     },
     {
       "type": "p",
-      "text": "六個人裡，大家最關心的兩個。Yamal 官方 12-3 的說法是輕微右大腿後側肌群傷，預計聖誕假期後回歸全隊訓練。Goal 說他是對 Atlético Madrid 那場 2–1 受傷離場，並估計 1 月 2 日或 3 日對 Espanyol 能回來，但這是 Goal 自己的估計，官方沒給日期。Pedri 上一篇報過，Flick 說要做 MRI，這場對他太早；官網預覽也說 Pedri 和 Espart 接近回來，但預計不上場。"
+      "text": "六個人裡，大家最關心的兩個。Yamal 官方 12-3 的說法是輕微右大腿後側肌群傷，預計聖誕假期後回歸全隊訓練。Goal 說他是對 Atlético Madrid 那場 2–1 受傷離場。Pedri 上一篇報過，官網轉述他要做 MRI 來確定回歸時間，Flick 的做法偏保守；官網預覽說 Pedri 和 Espart 接近回來，但預計不上場。"
     },
     {
       "type": "p",
@@ -165,7 +165,7 @@
       "items": [
         {
           "headline": "Espanyol 1–1 Celta Vigo，補時十二碼踢高了",
-          "summary": "Espanyol 的 Javi Hernández 16 分鐘先進球，Celta 的 Ilaix Moriba 84 分鐘追平。補時 90+7 分鐘，Espanyol 的 Javi Puado 罰十二碼沒進，球踢高了。Celta 門將 Ionuț Radu 前兩天（12-12）家裡遭竊，警方說竊賊拿走現金和珠寶，目前沒有逮捕。Espanyol 就是巴薩 1 月 2 日的客場對手。",
+          "summary": "Espanyol 的 Javi Hernández 16 分鐘先進球，Celta 的 Ilaix Moriba 84 分鐘追平。補時 90+7 分鐘，Espanyol 的 Javi Puado 罰十二碼沒進，球踢高了。Celta 門將 Ionuț Radu 12-12 家中遭竊，警方說竊賊拿走現金和珠寶，目前沒有逮捕。Espanyol 就是巴薩 1 月 2 日的客場對手。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50789850/celta-vigo-ionut-radu-home-robbery-espanyol-match",
           "when": "12 月 14 日",
@@ -173,7 +173,7 @@
         },
         {
           "headline": "Hull City 2–0 Tottenham，De Zerbi 說送了大禮",
-          "summary": "英超的 Hull 贏了 Tottenham。Spurs 門將 Kinsky 10 分鐘處理小角度射門失誤變烏龍，Kudus 在角球時手球，21 分鐘 Oli McBurnie 十二碼進球。Spurs 控球近 80%，Van de Ven 84 分鐘的頭槌打中橫樑。Spurs 教練 De Zerbi 賽後說，他們給了 Hull 一份聖誕大禮。Hull 升到第 6，Spurs 掉到第 12。",
+          "summary": "英超的 Hull 贏了 Tottenham。Spurs 門將 Kinsky 10 分鐘處理小角度射門失誤變烏龍，Kudus 在角球時手球，21 分鐘 Oli McBurnie 十二碼進球。Spurs 控球近 80%，Van de Ven 84 分鐘的頭槌打中橫樑。Spurs 教練 De Zerbi 賽後說，他們給了 Hull 一份聖誕大禮。Hull 升到第 6，Spurs 在第 12。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50783751/de-zerbi-hull-city-tottenham-premier-league",
           "when": "12 月 14 日",
