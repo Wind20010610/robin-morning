@@ -9,5 +9,14 @@
       "wildcard"
     ],
     "note": "精簡：perio（number）、music（scene，芬蘭頌）；devotion 馬可福音 6:30–32；查事實與試讀後各自改過一次；validate 無機器腔 WARN"
+  },
+  "2": {
+    "finished_at": "2026-12-17T02:15:33+08:00",
+    "missing": [
+      "football",
+      "news",
+      "canon"
+    ],
+    "note": "精簡：artwork（compare，拉奧孔）、wildcard（qa，庫魯病）；查事實與試讀後各自改過一次；無機器腔 WARN；第 1 班已回報，無接手"
   }
 }
