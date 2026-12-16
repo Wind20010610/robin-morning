@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "complete": true,
   "note": "",
   "incomplete_since": null,
@@ -178,10 +178,10 @@
     "opentix": {
       "ok": true,
       "note": "",
-      "new": 21,
+      "new": 51,
       "pages": 80,
-      "left": 12,
-      "newest": "2026-12-11"
+      "left": 41,
+      "newest": "2026-12-14"
     },
     "venues": {
       "ok": true,
@@ -189,12 +189,12 @@
       "read": {
         "ntch": {
           "ok": true,
-          "n": 129,
+          "n": 127,
           "note": ""
         },
         "wwy": {
           "ok": true,
-          "n": 117,
+          "n": 118,
           "note": ""
         },
         "ntt": {
@@ -211,12 +211,6 @@
     }
   },
   "log": [
-    {
-      "date": "2026-12-03",
-      "feed": true,
-      "opentix": true,
-      "venues": true
-    },
     {
       "date": "2026-12-04",
       "feed": true,
@@ -291,6 +285,12 @@
     },
     {
       "date": "2026-12-16",
+      "feed": true,
+      "opentix": true,
+      "venues": true
+    },
+    {
+      "date": "2026-12-17",
       "feed": true,
       "opentix": true,
       "venues": true
