@@ -1,0 +1,277 @@
+{
+  "column": "wildcard",
+  "date": "2026-12-17",
+  "title": "沒發燒的腦病，原來是葬禮上傳開的",
+  "dek": "巴布亞紐幾內亞高地的女人和小孩一批批發抖死去，醫生先說是歇斯底里，後來發現病原連 DNA 都沒有。",
+  "brief": "庫魯病是巴布亞紐幾內亞高地 Fore 人的致命腦病，沒發燒、沒發炎，起初被當成歇斯底里和遺傳病。最後查出是葬禮上吃死者傳開的，病原是不含 DNA 或 RNA 的蛋白質。從接觸到發病的潛伏期，最長可能超過 50 年。",
+  "topic_key": "wildcard:medicine-kuru-prion-fore",
+  "updated_at": "2026-12-17T02:03:09+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "qa",
+  "voice": "visitor",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "map",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/OkapaFore.large.jpg/960px-OkapaFore.large.jpg",
+    "width": 960,
+    "height": 750,
+    "alt": "新幾內亞島東部的地圖，海是淺藍色、陸地是淺綠色，西半部和澳洲是灰色；左側一個大框放大 Okapa 一帶，紅字標出 Fore、Gimi、Kamano 等族群，島的中上方有一個小紅框標出放大的位置，在 Goroka 與 Kainantu 之間，另標有 Port Moresby。",
+    "caption": "庫魯病流行的地方：新幾內亞島東部（巴布亞紐幾內亞）高地的 Okapa 一帶。左側大框是放大圖，紅字是受影響的族群，南 Fore（South Fore）與北 Fore（North Fore）都在裡面。",
+    "credit": "John Collinge、Jerome Whitfield、Edward McKintosh、Adam Frosh、Simon Mead、Andrew F Hill、Sebastian Brandner、Dafydd Thomas、Michael P Alpers（Philosophical Transactions of the Royal Society B 363(1510), 2008），經 Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:OkapaFore.large.jpg",
+    "made": "2008"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1957 年 3 月，一位研究者剛到巴布亞紐幾內亞高地的一個地區，隔天就寫信給美國國家衛生院（NIH）的同事，說他看到一種怪病：一群群年輕人不由自主地發抖，然後一路惡化到死亡。"
+    },
+    {
+      "type": "quote",
+      "text": "看到一整群營養良好、健康的年輕人跳來跳去，帶著不由自主的顫抖，看起來歇斯底里遠多於器質性病變，真是一景。可是看到他們穩定地走向神經退化，六個月內，通常是三個月，然後死亡，就是另一回事了，不能一笑置之。",
+      "original": "To see whole groups of well-nourished healthy young adults dancing about, with athetoid tremors, which look far more hysterical than organic, is a real sight. And to see them, however, regularly progress to neurological degeneration in six months, usually three, and to death is another matter and cannot be shrugged off.",
+      "cite": "Carleton Gajdusek 致 NIH 同事的信，1957 年 3 月 15 日，轉引自 Lindenbaum（2015），本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "寫信的人是 **Carleton Gajdusek**，後來拿了 1976 年諾貝爾生理醫學獎。那一帶住著 Fore 人，約 12,000 人；這種病叫**庫魯病（kuru）**，Fore 語的意思是「因發燒或寒冷而發抖」。它最後被查出是傳染病，靠葬禮上吃死去的親人傳開，病原不含 DNA 或 RNA。"
+    },
+    {
+      "type": "h",
+      "text": "庫魯病是什麼病？"
+    },
+    {
+      "type": "p",
+      "text": "腦組織一路被破壞，從第一個症狀算起，6 到 12 個月內死亡。1950 年代中期被發現時，病人主要是**女人和小孩**。沒有發燒，也沒有發炎。諾貝爾新聞稿的說法很直接：這個病沒有任何一項特徵，讓人想到是傳染源造成的。"
+    },
+    {
+      "type": "h",
+      "text": "當時的醫生怎麼想？"
+    },
+    {
+      "type": "p",
+      "text": "1955 年，醫師 Vincent Zigas 看到一個女病人，其他方面都健康，暫時診斷為「急性歇斯底里」。1958 年又有人說是遺傳病：這病一家一家地出，又集中在一小群彼此通婚的人身上。我要是站在當時，大概也會這樣猜。"
+    },
+    {
+      "type": "h",
+      "text": "誰先想到是傳染病？"
+    },
+    {
+      "type": "p",
+      "text": "是一位美國獸醫，William Hadlow。他在倫敦一個醫學博物館的展覽上，看到庫魯病的腦組織切片，覺得很像羊的 scrapie（羊搔癢症），那是羊的一種緩慢的腦退化病。1959 年 7 月，他寫信給 Gajdusek，依 Liberski 的轉引，建議照 scrapie 的研究辦法來做庫魯病。"
+    },
+    {
+      "type": "p",
+      "text": "Gajdusek 於是把實驗改到較大的動物身上。1965 年，他把庫魯病人的腦組織打進黑猩猩的腦，意外讓黑猩猩得了和人一樣的病，隔了 1.5 到 3 年才出現第一個症狀。"
+    },
+    {
+      "type": "h",
+      "text": "怎麼傳的？"
+    },
+    {
+      "type": "p",
+      "text": "答案在喪禮上。Fore 人的習俗是親屬把過世的人分解後吃掉：膽囊太苦丟掉，其餘的肉、內臟和腦都吃。吃的是自己的親人，不是敵人。準備死者當喪宴的時候，女人和小孩接觸到了傳染源。"
+    },
+    {
+      "type": "p",
+      "text": "人類學家 Shirley Lindenbaum 寫過把這兩件事接起來的那一刻。1963 年初，神經科醫師 Hornabrook 問她和同事：成年女人和兩性的小孩，做了什麼是成年男人不做的事？她寫他們的回答是：「They ate the dead」。"
+    },
+    {
+      "type": "p",
+      "text": "東部高地許多族群都有這個習俗，卻從沒出現庫魯病，它只限 Fore 語族群和相鄰的幾個族群。為什麼只有這一區，我讀到的資料沒有答案。"
+    },
+    {
+      "type": "p",
+      "text": "諾貝爾獎的致詞還特別聲明，獎不是因為 Gajdusek 證明了食人的危險，而是因為找到一整類由獨特傳染源造成的人類新疾病。"
+    },
+    {
+      "type": "timeline",
+      "title": "庫魯病從發現到最後一例",
+      "items": [
+        {
+          "when": "1955 年",
+          "label": "Zigas 在 Kainantu 看到病例",
+          "note": "暫時診斷為急性歇斯底里"
+        },
+        {
+          "when": "1957.3",
+          "label": "Gajdusek 第一次到 Fore 地區",
+          "note": "3 月 14 日抵達，3 月 15 日寫信回 NIH"
+        },
+        {
+          "when": "1958 年",
+          "label": "有人提出是遺傳病",
+          "note": "Bennett、Rhodes、Robson"
+        },
+        {
+          "when": "1959.7.21",
+          "label": "Hadlow 寫信說像羊的 scrapie",
+          "note": "獸醫，在 Rocky Mountain Laboratory"
+        },
+        {
+          "when": "1950 年代末",
+          "label": "食人喪禮停止",
+          "note": "諾貝爾新聞稿寫 1959，Lindenbaum 寫 1960"
+        },
+        {
+          "when": "1965–66",
+          "label": "黑猩猩發病",
+          "note": "1965 年得到病，1966 年發表於 Nature"
+        },
+        {
+          "when": "1968 年",
+          "label": "〈Kuru and cannibalism〉發表",
+          "note": "Mathews、Glasse、Lindenbaum，《Lancet》"
+        },
+        {
+          "when": "1976 年",
+          "label": "Gajdusek 與 Blumberg 獲諾貝爾生理醫學獎",
+          "note": ""
+        },
+        {
+          "when": "1982 年",
+          "label": "Prusiner 提出 prion 一詞",
+          "note": "1997 年獲諾貝爾獎"
+        },
+        {
+          "when": "2009 年",
+          "label": "最後一個病例；G127V 抗病變異發表",
+          "note": "NEJM，2009 年 11 月"
+        }
+      ],
+      "caption": "各節點的日期出自 Lindenbaum（2015）、Liberski（2013）、諾貝爾獎官網新聞稿與原論文摘要；食人喪禮停止的年份各來源不同，故寫「1950 年代末」。"
+    },
+    {
+      "type": "h",
+      "text": "病原為什麼沒有 DNA？"
+    },
+    {
+      "type": "p",
+      "text": "我原本以為，傳染病就是細菌、病毒這類帶著遺傳物質的東西。1997 年的諾貝爾新聞稿說，當年有人主張病原沒有核酸，是個轟動的假說，因為所有已知的傳染源都含 DNA 或 RNA。"
+    },
+    {
+      "type": "p",
+      "text": "提出的人是 Stanley Prusiner。他 1982 年發表，依摘要，scrapie 的病原含有蛋白質，對多數會破壞核酸的處理都不起反應，所以他取了新名詞 **prion**，是「蛋白質的傳染性顆粒」的縮寫。照新聞稿的說法，prion 平常是細胞裡無害的蛋白質，可它能把自己變成一種非常穩定的有害形狀，再把身邊正常的蛋白質一個個扳成同樣的形狀，像連鎖反應。它怎麼扳的，我沒讀懂。庫魯病、瘋牛症和羊的 scrapie，都歸在這一類。"
+    },
+    {
+      "type": "h",
+      "text": "喪禮停了以後呢？"
+    },
+    {
+      "type": "p",
+      "text": "喪禮在 1950 年代末停了。1976 年的新聞稿預期一代人之內庫魯病就會消失，但也提醒，當時還有成人病例，從接觸到發病可能隔好幾十年。"
+    },
+    {
+      "type": "p",
+      "text": "後面這點說中了。依 Collinge 團隊 2006 年論文的摘要，1996 到 2004 年間，南 Fore 確認了 11 位病人，全都出生在習俗結束之前。最短估計的潛伏期（從被傳染到出現症狀中間隔的時間）是 34 到 41 年；男性病人可能是 39 到 56 年。"
+    },
+    {
+      "type": "svg",
+      "title": "從接觸到發病，隔了多久",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 290\" role=\"img\" aria-label=\"從接觸病原到發病的時間：黑猩猩 1.5 到 3 年，庫魯病人最短估計 34 到 41 年，其中男性可能 39 到 56 年\"><rect class=\"paper\" x=\"0\" y=\"0\" width=\"640\" height=\"290\"/><line class=\"muted\" x1=\"30.0\" y1=\"30\" x2=\"30.0\" y2=\"232\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"30.0\" y=\"254\" font-size=\"14\" text-anchor=\"middle\">0</text><line class=\"muted\" x1=\"126.7\" y1=\"30\" x2=\"126.7\" y2=\"232\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"126.7\" y=\"254\" font-size=\"14\" text-anchor=\"middle\">10</text><line class=\"muted\" x1=\"223.3\" y1=\"30\" x2=\"223.3\" y2=\"232\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"223.3\" y=\"254\" font-size=\"14\" text-anchor=\"middle\">20</text><line class=\"muted\" x1=\"320.0\" y1=\"30\" x2=\"320.0\" y2=\"232\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"320.0\" y=\"254\" font-size=\"14\" text-anchor=\"middle\">30</text><line class=\"muted\" x1=\"416.7\" y1=\"30\" x2=\"416.7\" y2=\"232\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"416.7\" y=\"254\" font-size=\"14\" text-anchor=\"middle\">40</text><line class=\"muted\" x1=\"513.3\" y1=\"30\" x2=\"513.3\" y2=\"232\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"513.3\" y=\"254\" font-size=\"14\" text-anchor=\"middle\">50</text><line class=\"muted\" x1=\"610.0\" y1=\"30\" x2=\"610.0\" y2=\"232\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"610.0\" y=\"254\" font-size=\"14\" text-anchor=\"middle\">60</text><text class=\"muted\" x=\"320.0\" y=\"278\" font-size=\"13\" text-anchor=\"middle\">從接觸到發病，年</text><text class=\"ink\" x=\"30\" y=\"46\" font-size=\"15\">黑猩猩：腦組織打進腦裡，1.5 到 3 年發病</text><rect class=\"gold\" x=\"44.5\" y=\"60\" width=\"14.5\" height=\"18\" fill=\"currentColor\"/><text class=\"ink\" x=\"30\" y=\"116\" font-size=\"15\">庫魯病人（11 位）：最短估計 34 到 41 年</text><rect class=\"accent\" x=\"358.7\" y=\"130\" width=\"67.6\" height=\"18\" fill=\"currentColor\"/><text class=\"ink\" x=\"30\" y=\"186\" font-size=\"15\">其中男性病人：可能 39 到 56 年</text><rect class=\"accent\" x=\"407.0\" y=\"200\" width=\"164.3\" height=\"18\" fill=\"currentColor\"/></svg>",
+      "caption": "黑猩猩的數字出自 1976 年諾貝爾獎新聞稿（1965 年實驗）；人的數字出自 Collinge 等人 2006 年《Lancet》摘要（1996 年 7 月至 2004 年 6 月確診的 11 位南 Fore 病人，34 到 41 年是各人最短估計，男性 39 到 56 年是可能範圍）。長條依年數按比例畫。",
+      "credit": "原創示意圖，依上述來源繪製"
+    },
+    {
+      "type": "p",
+      "text": "Lindenbaum 寫，2009 年的最後一個病例，結束了這場曾威脅 Fore 人存亡的流行。"
+    },
+    {
+      "type": "h",
+      "text": "活下來的人有什麼不一樣？"
+    },
+    {
+      "type": "p",
+      "text": "依 Mead 等人 2009 年的摘要，他們分析了 3,000 多位東部高地居民，在製造 prion 蛋白質的基因上，找到一個新的變異 **G127V**，也就是基因裡一個字母的差異。它只出現在庫魯病流行地區；暴露最重的地區，原本特別易感的女性裡有一半帶有；病人身上找不到。"
+    },
+    {
+      "type": "p",
+      "text": "作者的結論是，它不是引發流行的突變，而是流行期間被選出來的抗病因子，是人類近期一次很強的天擇。"
+    },
+    {
+      "type": "p",
+      "text": "2015 年 Asante 等人在小鼠上測試：基因轉殖鼠帶 G127V 與一般型各一份，就對庫魯病的 prion 完全抵抗；只帶 G127V 的，對所有測試的 prion 都抵抗。"
+    },
+    {
+      "type": "p",
+      "text": "作者推論，流行最嚴重的中心區，也許已經由抗庫魯病的人重新填滿。",
+      "tag": "推論"
+    }
+  ],
+  "sources": [
+    {
+      "title": "The Nobel Prize in Physiology or Medicine 1976 - Press release",
+      "publisher": "Karolinska Institutet / NobelPrize.org",
+      "date": "1976-10-14",
+      "url": "https://www.nobelprize.org/prizes/medicine/1976/press-release/",
+      "note": "讀全文；庫魯病段落（症狀、黑猩猩、喪禮、死亡人數）"
+    },
+    {
+      "title": "The Nobel Prize in Physiology or Medicine 1976 - Award ceremony speech（Erling Norrby）",
+      "publisher": "NobelPrize.org（Nobel Lectures 1971–1980）",
+      "date": "1976",
+      "url": "https://www.nobelprize.org/prizes/medicine/1976/ceremony-speech/",
+      "note": "讀全文"
+    },
+    {
+      "title": "An annotated history of kuru",
+      "publisher": "Medicine Anthropology Theory（Shirley Lindenbaum）",
+      "date": "2015-04-14",
+      "url": "https://journals.ed.ac.uk/index.php/mat/article/view/4590",
+      "note": "讀網頁全文：早期報告、Gajdusek 1957 年信件、食人假說的來歷、最後一例"
+    },
+    {
+      "title": "Kuru: A Journey Back in Time from Papua New Guinea to the Neanderthals' Extinction",
+      "publisher": "Pathogens（Pawel P. Liberski）",
+      "date": "2013-07-18",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4235695",
+      "note": "讀 Europe PMC 全文：Hadlow 信件、Fore 語詞義、死亡率、潛伏期；其中轉引的原始資料未讀"
+    },
+    {
+      "title": "Kuru in the 21st century—an acquired human prion disease with very long incubation periods",
+      "publisher": "The Lancet（Collinge 等）",
+      "date": "2006-06",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16798390/",
+      "note": "只讀摘要；依摘要寫潛伏期"
+    },
+    {
+      "title": "A novel protective prion protein variant that colocalizes with kuru exposure",
+      "publisher": "The New England Journal of Medicine（Mead 等）",
+      "date": "2009-11",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19923577/",
+      "note": "只讀摘要；依摘要寫 G127V"
+    },
+    {
+      "title": "A naturally occurring variant of the human prion protein completely prevents prion disease",
+      "publisher": "Nature（Asante 等）",
+      "date": "2015-06",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4486072",
+      "note": "讀 Europe PMC 全文"
+    },
+    {
+      "title": "The Nobel Prize in Physiology or Medicine 1997 - Press release（Stanley B. Prusiner）",
+      "publisher": "Nobel Assembly at the Karolinska Institute / NobelPrize.org",
+      "date": "1997-10-06",
+      "url": "https://www.nobelprize.org/prizes/medicine/1997/press-release/",
+      "note": "讀全文：prion 的定義與提出經過"
+    },
+    {
+      "title": "Novel proteinaceous infectious particles cause scrapie",
+      "publisher": "Science（Stanley B. Prusiner）",
+      "date": "1982-04",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6801762/",
+      "note": "只讀摘要"
+    },
+    {
+      "title": "File:OkapaFore.large.jpg",
+      "publisher": "Wikimedia Commons（原圖出自 Collinge 等，Phil Trans R Soc B 363(1510)，2008）",
+      "date": "2008-11-27",
+      "url": "https://commons.wikimedia.org/wiki/File:OkapaFore.large.jpg",
+      "note": "頭圖；CC BY-SA 4.0"
+    }
+  ]
+}
