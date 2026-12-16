@@ -173,9 +173,9 @@ export function prepare(data, opts = {}) {
   for (const ln in W.lines) W.lines[ln].sort((a, b) => a.stage - b.stage);
   W.legends = W.sp.filter((o) => o.rarity === "legendary");
   W.ambers = W.sp.filter((o) => o.rarity === "amber");
-  // 傳說寶箱（rules.gift，2026-12-15）：送的日子（MM-DD）、能送的傳說（扣掉 exclude 那幾個窗口的限定傳說）
+  // 傳說寶箱（rules.gift，2026-12-15）：每年送的日子（MM-DD）、只送一次的日子（once，YYYY-MM-DD，2026-12-16 加）、能送的傳說（扣掉 exclude 那幾個窗口的限定傳說）
   const GF = R.gift || {};
-  W.gift = { days: Array.isArray(GF.days) ? GF.days : [], pool: W.legends.filter((o) => !(GF.exclude || []).includes(o.window)) };
+  W.gift = { days: Array.isArray(GF.days) ? GF.days : [], once: Array.isArray(GF.once) ? GF.once : [], pool: W.legends.filter((o) => !(GF.exclude || []).includes(o.window)) };
   // 研究滿的次數（rules.research.count）：表不見或某個稀有度漏了，用 DEFAULTS.researchCount 的數字，免得 researchFull 丟錯或「次數永遠夠」
   const RC = (R.research && R.research.count) || {};
   W.researchCount = Object.fromEntries(Object.entries(DEFAULTS.researchCount).map(([k, d]) => [k, Number.isInteger(RC[k]) && RC[k] >= 1 ? RC[k] : d]));
@@ -477,9 +477,10 @@ export function pickAmber(W, state, rng) {
   return rng.choice(left.length ? left : W.ambers);
 }
 
-/** 傳說寶箱（rules.gift，社長 12-15 晚）：date（"YYYY-MM-DD"，打開那一刻的日曆日）是不是送的日子。 */
+/** 傳說寶箱（rules.gift，社長 12-15 晚）：date（"YYYY-MM-DD"，打開那一刻的日曆日）是不是送的日子（每年的 days，或只送一次的 once）。 */
 export function giftDay(W, date) {
-  return W.gift.days.includes(String(date).slice(5));
+  const d = String(date);
+  return W.gift.days.includes(d.slice(5)) || W.gift.once.includes(d);
 }
 /** 寶箱送哪一隻：W.gift.pool（扣掉限定的）裡還沒收過的均勻抽；都收過了就從整個池子均勻抽（照重複處理）。 */
 export function pickGift(W, state, rng) {
