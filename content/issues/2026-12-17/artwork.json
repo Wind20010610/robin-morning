@@ -1,0 +1,462 @@
+{
+  "column": "artwork",
+  "date": "2026-12-17",
+  "title": "拉奧孔舉向天的那隻手，是後人補的",
+  "dek": "很多複製品上的拉奧孔，右手伸向天空，那是後人補的。真的那條手臂，1903 年出現在羅馬一家石匠鋪。",
+  "brief": "《拉奧孔群像》是梵蒂岡博物館裡的古代大理石像，刻特洛伊祭司和兩個兒子被巨蛇纏死。父親往天上伸直的那條右臂，是 1532 年後人補的。真正的手臂 1903 年在羅馬石匠鋪被買下，1957 年才裝回，彎在頭後。",
+  "topic_key": "artwork:hagesander-athenodoros-polydoros-laocoon",
+  "name_zh": "拉奧孔群像",
+  "form": "compare",
+  "voice": "appraiser",
+  "updated_at": "2026-12-17T02:03:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "artwork",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Laocoon_Pio-Clementino_Inv1059-1064-1067.jpg/1280px-Laocoon_Pio-Clementino_Inv1059-1064-1067.jpg",
+    "src_large": "https://upload.wikimedia.org/wikipedia/commons/1/17/Laocoon_Pio-Clementino_Inv1059-1064-1067.jpg",
+    "width": 1280,
+    "height": 1362,
+    "alt": "一組白色大理石群像，背景是灰褐色的壁龕。中間一個留鬍子的壯年男人赤裸著，半坐在一座方形祭壇上，頭往後仰、眉頭皺起、嘴微張，右臂彎到頭的後方，左手抓著一條纏住他身體的蛇。兩條長蛇繞過三個人的身體和腿。左邊一個較小的男孩被蛇纏住胸口，身體往後倒；右邊一個較大的少年轉頭看著中間的男人，左手伸向纏在自己左腳踝上的蛇。",
+    "caption": "《拉奧孔群像》今天的樣子。父親的右臂彎回頭後，是 1957 年才裝回去的。梵蒂岡博物館，Pio-Clementino 館八角庭。",
+    "credit": "Hagesander、Athenodorus、Polydorus（羅德島）；攝影：Marie-Lan Nguyen（2009），經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Laocoon_Pio-Clementino_Inv1059-1064-1067.jpg",
+    "made": "約公元前 40–30 年（梵蒂岡博物館；年代有爭議）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，先看頭圖左上角，父親的右臂。它彎回頭後，手肘朝上。1532 年到 1957 年間，這裡大多時候裝的是另一條手臂，伸得直直的，舉向天空，是後人補的。真正的手臂 1903 年在羅馬一家石匠鋪被人買下，1957 年才裝回去。"
+    },
+    {
+      "type": "p",
+      "text": "這件作品叫**《拉奧孔群像》**，一組古代大理石像：一個父親、兩個兒子、兩條蛇纏在一起，整組高 208 公分。它放在梵蒂岡博物館一個八角形的露天庭院，那裡是教宗收藏古代雕像最早的地方。館方說它大約做於公元前 40–30 年，但年代一直有爭議。"
+    },
+    {
+      "type": "p",
+      "text": "這個人你聽過。特洛伊戰爭時，希臘人在城外留下一匹木馬，拉奧孔就是喊著別把木馬拉進城的那個祭司。站在希臘人那邊的雅典娜和波賽頓，派兩條海蛇把他和兩個兒子纏住咬死。"
+    },
+    {
+      "type": "p",
+      "text": "今天還要講這條手臂，是因為很多複製品上的拉奧孔，手還是伸直的。下面這張老照片約攝於 1860 年，拿它和頭圖對著看，差別都在三個人的右手。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Charles_Soulier_-_Rome-_Groupe_de_Laocoon_%28Vatican%29_-_2012.439_-_Cleveland_Museum_of_Art.jpg/1280px-Charles_Soulier_-_Rome-_Groupe_de_Laocoon_%28Vatican%29_-_2012.439_-_Cleveland_Museum_of_Art.jpg",
+      "src_large": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Charles_Soulier_-_Rome-_Groupe_de_Laocoon_%28Vatican%29_-_2012.439_-_Cleveland_Museum_of_Art.jpg",
+      "width": 1280,
+      "height": 1674,
+      "alt": "一張泛黃的老照片，裱在淺色卡紙上，黑色背景前是同一組大理石群像。中間的男人右臂往上伸直，手裡握著一段蛇身高舉過頭；左邊的男孩右臂也伸直向上，五指張開；右邊的少年右手舉起、手指張開。照片下方印著「ROME / GROUPE DU LAOCOON (VATICAN) / 346」。",
+      "caption": "對照：約 1860 年的拉奧孔。父親的右臂往天上伸直，兩個兒子也各舉起一隻手，這些都是後人補上的。Charles Soulier 攝，蛋白相片，影像 40.2 × 30.4 公分，克里夫蘭美術館藏。",
+      "credit": "Charles Soulier；克里夫蘭美術館（The Cleveland Museum of Art），Michael Mattis 與 Judith Hochberg 捐贈，2012.439；經 Wikimedia Commons",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source_url": "https://clevelandart.org/art/2012.439",
+      "made": "約 1860 年"
+    },
+    {
+      "type": "detail",
+      "of": "f1",
+      "region": [
+        0.21,
+        0.13,
+        0.16,
+        0.21
+      ],
+      "position": "老照片左上，父親的右臂",
+      "caption": "1860 年前後：父親的右臂伸直朝天，手裡抓著蛇。這條手臂是後人補的，1532 年 Montorsoli 先做了伸直的版本。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.1,
+        0.08,
+        0.22,
+        0.2
+      ],
+      "position": "今天的頭圖左上，父親的右臂",
+      "caption": "今天：父親的右臂彎回頭後。這條大理石手臂是 Ludwig Pollak 1903 年在羅馬一家石匠鋪買到的，1957 年裝回。"
+    },
+    {
+      "type": "detail",
+      "of": "f1",
+      "region": [
+        0.2,
+        0.28,
+        0.12,
+        0.15
+      ],
+      "position": "老照片左側，小兒子的右臂",
+      "caption": "1860 年前後：左邊的小兒子右臂伸直往上、五指張開，是 1725–1727 年 Cornacchini 改出來的樣子。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.04,
+        0.3,
+        0.22,
+        0.16
+      ],
+      "position": "今天的頭圖左側，小兒子的上半身",
+      "caption": "今天：小兒子的右臂只剩上臂一截，外面纏著蛇，頭往後倒。"
+    },
+    {
+      "type": "detail",
+      "of": "f1",
+      "region": [
+        0.6,
+        0.37,
+        0.1,
+        0.1
+      ],
+      "position": "老照片右側，大兒子的右手",
+      "caption": "1860 年前後：右邊的大兒子舉起右手，手指張開。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.62,
+        0.34,
+        0.16,
+        0.14
+      ],
+      "position": "今天的頭圖右側，大兒子的右臂",
+      "caption": "今天：大兒子的右臂被蛇纏著，前臂斷在蛇圈旁，沒有手。"
+    },
+    {
+      "type": "h",
+      "text": "1506 年，葡萄園裡挖出來"
+    },
+    {
+      "type": "p",
+      "text": "1506 年 1 月，羅馬一處葡萄園挖出了這組像。教宗儒略二世派 Giuliano da Sangallo、他年紀還小的兒子 Francesco，還有米開朗基羅去看。六十一年後 Francesco 寫信回憶：「我父親馬上說：『這就是普林尼提到的拉奧孔。』於是把坑挖大，好把它拉出來；看完，我們回去吃飯，一路都在談古物。」"
+    },
+    {
+      "type": "p",
+      "text": "普林尼在公元 70 年代的《博物志》裡寫過這組像，說它「比任何繪畫或雕像作品都更值得推崇」。1506 年 3 月，教宗把它買下。出土時它缺了父親的右臂、小兒子的右臂、大兒子的右手。"
+    },
+    {
+      "type": "h",
+      "text": "補了至少七條手臂"
+    },
+    {
+      "type": "p",
+      "text": "缺的右臂原本是往肩後彎，還是往外伸直？一出土就有人在吵。梵蒂岡估計，幾百年來**至少做過七條手臂**來補它。"
+    },
+    {
+      "type": "p",
+      "text": "1532 年，米開朗基羅的學生 Montorsoli 先用陶土做了一條伸直的手，往上指。這個手勢從此成了整組像的招牌，直到二次大戰後。1725 年起，Cornacchini 又把小兒子的右臂改成往上伸直，跟父親對上。"
+    },
+    {
+      "type": "p",
+      "text": "1798 年，拿破崙的法國把它運去巴黎，補上的手臂則留在羅馬。巴黎辦比賽徵求重新修復，沒有人參加，最後裝上一條十七世紀的石膏手臂。1815 年送回羅馬，路上在塞尼峰，冰讓貨車打滑，木箱摔下去，父親的軀幹斷成兩截。"
+    },
+    {
+      "type": "p",
+      "text": "1816 年它回到梵蒂岡，由卡諾瓦裝回補件。他從頭部留下的痕跡看得出，右臂原本是往頭彎的。他還是照舊裝上伸直的手，理由是換掉舊修復「會在古物學家和藝術家之間引起爭吵，給自己惹麻煩，卻沒有任何好處」。"
+    },
+    {
+      "type": "h",
+      "text": "石匠鋪裡的那條手臂"
+    },
+    {
+      "type": "p",
+      "text": "**Ludwig Pollak** 1868 年生於布拉格，是猶太裔的學者、藝術商和考古學家。1903 年，他在羅馬一家石匠鋪買下一條大理石手臂，它出自附近的工地，離拉奧孔出土的地方只有幾百公尺。"
+    },
+    {
+      "type": "p",
+      "text": "1904 年他把手臂帶到梵蒂岡，乍看太小，館方認為可能出自一件縮小的複製品。1906 年，拉奧孔出土滿 400 年，他把手臂捐給了教廷。它看起來小，後來才知道是幾百年來一次次重建，把肩膀磨掉了。"
+    },
+    {
+      "type": "p",
+      "text": "接不接得上，看的是鑽孔。手臂上一個孔、軀幹上一個孔，**兩個孔完全對齊**。1957 年，Filippo Magi 主持修復，拿掉所有不是原件的補件，裝上 Pollak 的手臂，兩個兒子舉起的手也一起拿掉。"
+    },
+    {
+      "type": "p",
+      "text": "Pollak 沒看到這一天。1943 年 10 月 15 日，梵蒂岡博物館的 Nogara 安排車子要接他去避難，他沒接受。隔天早上，75 歲的他和妻子、兩個孩子在納粹的羅馬大搜捕中被抓，送到奧斯威辛，死在那裡。"
+    },
+    {
+      "type": "p",
+      "text": "梵蒂岡博物館副總監 Giandomenico Spinola 這樣讀這條手臂：「他不是伸直手臂、以勝利姿態對抗死亡的英雄，而是一個已經沒有希望的人，彎著手臂，抵擋怪物的攻擊。就像 Pollak。」不過 2011 年 Maria Wiggen 提出有力的論證，認為這條手臂不屬於這組像。"
+    },
+    {
+      "type": "table",
+      "title": "同一組像，兩個樣子",
+      "head": [
+        "",
+        "1532–1957 年間（補上的樣子）",
+        "1957 年以後（今天）"
+      ],
+      "rows": [
+        [
+          "父親的右臂",
+          "往上伸直、離開頭部",
+          "彎回頭後"
+        ],
+        [
+          "這條手臂是誰做的",
+          "1532 年 Montorsoli 先補（陶土）；1816 年卡諾瓦照樣裝回",
+          "古代原件，Pollak 1903 年在石匠鋪買到，1906 年捐給梵蒂岡"
+        ],
+        [
+          "小兒子的右臂",
+          "1725–1727 年 Cornacchini 改成往上伸直",
+          "補件拿掉，只剩上臂"
+        ],
+        [
+          "大兒子的右手",
+          "補上、舉起張開",
+          "補件拿掉，沒有手"
+        ],
+        [
+          "無花果葉",
+          "有",
+          "1957 年 Magi 修復時第一次拿掉"
+        ],
+        [
+          "怎麼確定接得上",
+          "沒有原件可對",
+          "手臂和肩膀各有一個鑽孔，兩孔對齊"
+        ]
+      ],
+      "caption": "依 Frischer《拉奧孔年表》（2023）、Liverani 的館藏條目與 Vatican News（2024-05-14）。Pollak 手臂是否屬於這組像，2011 年仍有學者質疑。"
+    },
+    {
+      "type": "h",
+      "text": "詩裡在叫，石頭只張了一點嘴"
+    },
+    {
+      "type": "p",
+      "text": "這個故事最有名的寫法，在維吉爾的長詩《埃涅阿斯紀》裡。詩裡蛇先纏住兩個兒子，再纏住趕來救的父親，他「向星空發出可怕的叫喊」，兩個兒子都死了。大理石不是這樣：三個人同時被纏，大兒子轉頭看著父親，研究者 Liverani 說他似乎逃得掉。"
+    },
+    {
+      "type": "table",
+      "title": "維吉爾的詩，大理石的像",
+      "head": [
+        "",
+        "維吉爾《埃涅阿斯紀》卷二",
+        "梵蒂岡的群像"
+      ],
+      "rows": [
+        [
+          "拉奧孔的身分",
+          "抽籤當上的海神祭司，正在祭壇殺公牛獻祭",
+          "梵蒂岡館方說是阿波羅的祭司；他跌坐在祭壇上"
+        ],
+        [
+          "蛇先咬誰",
+          "先纏住兩個兒子，再纏住趕來救的父親",
+          "三人同時被纏住"
+        ],
+        [
+          "兩個兒子",
+          "都死了",
+          "小兒子被咬軟倒；大兒子轉頭看父親，像是要把腳從蛇尾掙脫"
+        ],
+        [
+          "聲音",
+          "「向星空發出可怕的叫喊」",
+          "嘴只微張；溫克爾曼說那是一聲壓抑的嘆息"
+        ]
+      ],
+      "caption": "詩依維吉爾拉丁原文 2.201–223（本文自譯）；群像描述依 Liverani 的館藏條目與梵蒂岡博物館館方頁。"
+    },
+    {
+      "type": "p",
+      "text": "再來是那張嘴。1755 年，**溫克爾曼**說希臘傑作的特點是「高貴的單純與靜穆的偉大」，例子就是拉奧孔：他沒有像詩裡那樣叫，嘴張開的幅度不允許，那比較像一聲壓抑的嘆息。1766 年萊辛寫了一本書，就叫《拉奧孔》。他說原因不在高不高貴，在於叫喊會把臉扭曲得令人作嘔。他要讀者「在腦子裡把拉奧孔的嘴撕開，自己判斷」。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.3,
+        0.02,
+        0.19,
+        0.16
+      ],
+      "position": "頭圖正上方，父親的臉",
+      "caption": "父親的臉：頭往後仰，眉頭往上擠，嘴只張開一點。"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.74,
+        0.64,
+        0.18,
+        0.24
+      ],
+      "position": "頭圖右下，大兒子的左腳踝",
+      "caption": "大兒子的左手伸向纏在自己左腳踝上的蛇尾。"
+    },
+    {
+      "type": "h",
+      "text": "下次看到，先看三個地方"
+    },
+    {
+      "type": "list",
+      "ordered": true,
+      "items": [
+        "父親的右臂。伸直朝天的，是 1532 年到 1957 年之間的樣子；彎回頭後的，是今天的古代原件。",
+        "父親的臉。頭往後仰，眉頭往上擠，嘴只開一點。",
+        "大兒子的左腳踝。他的左手正伸向纏在腳踝上的蛇尾。詩裡他死了，這裡他正要把腳抽出來。"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "我的判斷只講一句：四百多年來最有名的那個手勢，是 1532 年一個人的手筆；今天這條手臂裝得回去，靠的是肩膀和手臂上那兩個對齊的鑽孔。"
+    },
+    {
+      "type": "facts",
+      "title": "作品資料",
+      "items": [
+        [
+          "作品",
+          "《拉奧孔群像》（Laocoön and His Sons／Gruppo del Laocoonte）"
+        ],
+        [
+          "作者",
+          "羅德島的 Hagesander、Athenodorus、Polydorus（依老普林尼記載）"
+        ],
+        [
+          "年代",
+          "約公元前 40–30 年（梵蒂岡博物館；年代有爭議）；1506 年在羅馬出土"
+        ],
+        [
+          "媒材與尺寸",
+          "帕羅斯大理石，高 208 × 寬 163 × 深 112 公分"
+        ],
+        [
+          "現在在哪",
+          "梵蒂岡博物館，Pio-Clementino 館八角庭（館藏號 1059；父親右臂 1064）"
+        ],
+        [
+          "對照照片",
+          "Charles Soulier，約 1860 年，蛋白相片，克里夫蘭美術館藏"
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Laocoön",
+      "publisher": "Vatican Museums（梵蒂岡博物館）",
+      "date": "",
+      "url": "https://www.museivaticani.va/content/museivaticani/en/collezioni/musei/museo-pio-clementino/Cortile-Ottagono/laocoonte.html",
+      "note": "館方條目：1506 年出土於埃斯奎利諾丘、普林尼記載、題材、儒略二世買下、年代約公元前 40–30 年、Cat. 1059。頁面未標發布日期"
+    },
+    {
+      "title": "Laocoonte",
+      "publisher": "Musei Vaticani",
+      "date": "",
+      "url": "https://www.museivaticani.va/content/museivaticani/it/collezioni/musei/museo-pio-clementino/Cortile-Ottagono/laocoonte.html",
+      "note": "義大利文版：三位雕刻家名 Agesandros、Athanodoros、Polydoros。頁面未標發布日期"
+    },
+    {
+      "title": "Catalogue Entry: Laocoon Group",
+      "publisher": "Digital Sculpture Project（Paolo Liverani 撰）",
+      "date": "2023-09-12",
+      "url": "http://www.digitalsculpture.org/laocoon/index02.html",
+      "note": "館藏號、帕羅斯大理石、尺寸 208 × 163 × 112 公分、人物動作描述、大兒子似乎逃脫、Pollak 手臂與鑽孔對齊、1957 年 Magi 裝回。日期為頁面「Last updated」"
+    },
+    {
+      "title": "An Annotated Chronology of the \"Laocoon\" Statue Group",
+      "publisher": "Digital Sculpture Project（Bernard Frischer 撰）",
+      "date": "2023-09-12",
+      "url": "http://www.digitalsculpture.org/laocoon/chronology/index.html",
+      "note": "1506 年 1 月 13 或 14 日出土、Sangallo 1567 年信、3 月 23 日買下、Montorsoli 1532、Cornacchini 1725–1727、1798 運往巴黎、1815 年塞尼峰摔裂、卡諾瓦、Pollak 1903 找到 1905 發表、Magi 1957、Wiggen 2011 質疑。日期為頁面「Last updated」"
+    },
+    {
+      "title": "Vatican Museums: Laocoön and 'the Arm of Memory'",
+      "publisher": "Vatican News",
+      "date": "2024-05-14",
+      "url": "https://www.vaticannews.va/en/vatican-city/news/2024-05/segreti-musei-vaticani-braccio-laocoonte-ludwig-pollak-nogara.html",
+      "note": "Pollak 生平、1903 年石匠鋪、1904 年初看太小、1906 年捐贈、至少七條手臂、Montorsoli 陶土臂、Magi 1957–59、Pollak 1943 年被捕、Spinola 的話"
+    },
+    {
+      "title": "Musei Vaticani: il Laocoonte e il \"braccio della memoria\"",
+      "publisher": "Vatican News（義大利文）",
+      "date": "2024-05-14",
+      "url": "https://www.vaticannews.va/it/vaticano/news/2024-05/segreti-musei-vaticani-braccio-laocoonte-ludwig-pollak-nogara.html",
+      "note": "Spinola 引文與「至少七條手臂」的義大利文原句"
+    },
+    {
+      "title": "Naturalis Historia, Liber XXXVI, 37",
+      "publisher": "LacusCurtius（Pliny the Elder，Mayhoff 校本）",
+      "date": "",
+      "url": "https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Pliny_the_Elder/36*.html",
+      "note": "拉丁原文：在提圖斯皇帝家中、勝過一切繪畫與雕像、出自一塊石頭、三位羅德島雕刻家。頁面未標發布日期"
+    },
+    {
+      "title": "Aeneid, Book II",
+      "publisher": "The Latin Library（Vergil）",
+      "date": "",
+      "url": "https://www.thelatinlibrary.com/vergil/aen2.shtml",
+      "note": "2.199–227：海神祭司、殺公牛獻祭、蛇先纏兩個兒子、向星空發出可怕的叫喊。頁面未標發布日期"
+    },
+    {
+      "title": "Gedanken über die Nachahmung der griechischen Werke in der Malerei und Bildhauerkunst",
+      "publisher": "Projekt Gutenberg（Johann Joachim Winckelmann，1756 年第二版文字）",
+      "date": "",
+      "url": "https://projekt-gutenberg.org/authors/johann-joachim-winckelmann/books/gedanken-ueber-die-nachahmung-der-griechischen-werke/chapter/4",
+      "note": "「高貴的單純與靜穆的偉大」與拉奧孔的臉、嘴的張開不容許叫喊。頁面未標發布日期"
+    },
+    {
+      "title": "Laokoon: Oder, Über die Grenzen der Malerei und Poesie",
+      "publisher": "Project Gutenberg #6889（Gotthold Ephraim Lessing）",
+      "date": "2004-11-01",
+      "url": "https://www.gutenberg.org/ebooks/6889",
+      "note": "第 I 章引溫克爾曼；把叫喊緩和成嘆息，因為會讓臉變醜"
+    },
+    {
+      "title": "Laokoon, oder, Ueber die Grenzen der Mahlerey und Poesie. Erster Theil",
+      "publisher": "Internet Archive（Berlin: Christian Friedrich Voss, 1766）",
+      "date": "1766",
+      "url": "https://archive.org/details/laokoonoderueber00less",
+      "note": "萊辛《拉奧孔》1766 年柏林初版"
+    },
+    {
+      "title": "Johann Joachim Winckelmann",
+      "publisher": "EBSCO Research Starters",
+      "date": "",
+      "url": "https://www.ebsco.com/research-starters/history/johann-joachim-winckelmann",
+      "note": "《關於模仿希臘作品的思考》1755 年出版。頁面未標發布日期"
+    },
+    {
+      "title": "The Expression of the Emotions in Man and Animals",
+      "publisher": "Project Gutenberg #1227（Charles Darwin，1872）",
+      "date": "1998-03-01",
+      "url": "https://www.gutenberg.org/ebooks/1227",
+      "note": "第七章：杜興指出拉奧孔額頭橫紋的解剖錯誤，達爾文認為是為了美而故意"
+    },
+    {
+      "title": "File:Laocoon Pio-Clementino Inv1059-1064-1067.jpg",
+      "publisher": "Wikimedia Commons（攝影 Marie-Lan Nguyen，2009，PD-self）",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Laocoon_Pio-Clementino_Inv1059-1064-1067.jpg",
+      "note": "頭圖"
+    },
+    {
+      "title": "Rome: Groupe de Laocoon (Vatican), c. 1860",
+      "publisher": "The Cleveland Museum of Art（Charles Soulier，2012.439，CC0）",
+      "date": "",
+      "url": "https://clevelandart.org/art/2012.439",
+      "note": "對照照片：年代、蛋白相片、尺寸、捐贈者；影像取自 Wikimedia Commons 同名檔"
+    },
+    {
+      "title": "Cortile Ottagono",
+      "publisher": "Musei Vaticani",
+      "date": "",
+      "url": "https://www.museivaticani.va/content/museivaticani/it/collezioni/musei/museo-pio-clementino/Cortile-Ottagono/cortile-ottagono.html",
+      "note": "八角庭舊稱雕像庭院；拉奧孔從十六世紀上半就在這裡。頁面未標發布日期"
+    }
+  ]
+}
