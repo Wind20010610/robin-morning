@@ -64,6 +64,9 @@ jobs:
         run: |
           mkdir _site
           cp -R index.html sw.js manifest.webmanifest .nojekyll assets content oauth ics iphone _site/
+          # 百靈誌油畫的 .webp（約 440 MB）12-16 起從 Cloudflare 圖庫讀（assets/bailing/oils.js 的 ART_ROOT），網站不再帶，
+          # 每次部署的包因此小一半。推之前圖要先上圖庫：流程盤點/GitHub守則.md 第 10 條。
+          [ ! -d _site/assets/bailing/art/oils ] || find _site/assets/bailing/art/oils -type f -name '*.webp' -delete
           git rev-parse HEAD > _site/content/version.txt   # watch.yml compares this with main
       - name: Version the app shell
         # One hash of the shell names the service worker's cache and is appended to every module URL, so a browser
