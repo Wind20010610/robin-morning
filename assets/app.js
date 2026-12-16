@@ -12,7 +12,6 @@ import { allMarks, removeMark, applyMarks, pencil, land } from "./marks.js";
 import { pressHtml } from "./press.js";
 import { fetchWeather, keptWeather, shownDays, shownHtml, sunTimes } from "./wetter.js";
 import { skyLine, skyRow, eveningRain, ferienLine } from "./almanac.js";
-import { boerseBox, fillBoerse } from "./boerse.js";
 import { outdoorFront, closeOutdoor } from "./outdoor-card.js";
 import { rainBag, dropBag } from "./rainbag.js";
 import { stampHtml, milestoneOf, keepsakeOf, stampsAlbumHtml, wireStampsAlbum, stampsCloseHtml, wireStampsClose } from "./stamps.js";
@@ -1200,7 +1199,6 @@ function viewFront(dateParam, tick = false) {
     ${dateParam ? "" : extraBand()}
     ${dateParam ? "" : lensFrame()}
     ${dateParam ? "" : wireBox()}
-    ${dateParam ? "" : boerseBox()}
     ${revealBox(issue, arts, read)}
     ${mains.length ? `<div class="sec-head"><h2>攤開第一頁</h2><span class="de">Erste Seite</span><span class="note">${mains.length} 篇</span></div>` : ""}
     ${lead ? `<a class="lead${posMark(issue.date, lead, read).cls}"${posMark(issue.date, lead, read).st} href="#/a/${issue.date}/${lead.column}">${mpLine(mpOf(issue, lead.column))}${thumb(lead, "ph")}${kicker(lead.column, false, issue.date)}<h3>${esc(lead.title)}</h3>${summary(lead)}${metaLine(issue.date, lead, read)}</a>` : ""}
@@ -1244,7 +1242,6 @@ function viewFront(dateParam, tick = false) {
   fillWire();
   wireExtra(); // 號外: drawn above with the page; only its tap is wired here
   main.querySelector(".wrap > .rz-entry")?.addEventListener("click", () => { const day = rzDay(twNow()); openRadetzky({ day, earned: () => digestDone().has(day) }); }); // 新年拍手: drawn above with the page (radetzky.js)
-  fillBoerse(main, S.cfg?.nest?.api); // 市場行情 under the wires (assets/boerse.js): drawn already, from the kept figures or empty; filled in place
   const wx = fillWeather(); // also on every redraw of the front page (refreshFront at 07:30, a visibility replay), which redraws the box
   if (evening) letterForm(main.querySelector(".night-letter-slot"), true);
   fitEar(main);
@@ -3711,7 +3708,6 @@ async function boot() {
     await loadIndex();
     refreshFront();
     fillWire(); // the wire changes every half hour whether or not the issue did
-    fillBoerse(main, S.cfg?.nest?.api); // and the market figures with every deploy (the live ones each minute: boerse.js)
     runAutoAdd();
   };
   setInterval(refreshFront, 60 * 1000);
