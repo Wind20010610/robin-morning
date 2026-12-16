@@ -3,9 +3,9 @@
   "date": "2026-12-17",
   "title": "首演那晚，它的名字還叫《芬蘭覺醒》",
   "dek": "1899 年赫爾辛基一場名義上替記者募款的晚會，最後一首怎麼變成《芬蘭頌》，中間還用過假名。",
-  "brief": "《芬蘭頌》最早是 1899 年一場活人畫晚會的最後一首，叫〈芬蘭覺醒〉，名義上替記者養老基金募款，實際是抗議俄國審查報刊。在俄國統治下，境內演出得用「Impromptu」這類掩護名稱，1900 年 11 月出鋼琴版時才用上《芬蘭頌》。文末附卡拉揚 1964 年的錄音。",
+  "brief": "《芬蘭頌》最早是 1899 年一場活人畫晚會的最後一首〈芬蘭覺醒〉，名義上替記者養老基金募款，實為抗議俄國審查報刊。據芬蘭官方介紹網站與 BSO 曲目介紹，當時境內演出得用「Impromptu」這類掩護名稱，1900 年 11 月出鋼琴版才用上《芬蘭頌》。文末附卡拉揚 1964 年的錄音。",
   "topic_key": "music:sibelius-op26",
-  "updated_at": "2026-12-17T01:04:48+08:00",
+  "updated_at": "2026-12-17T01:10:25+08:00",
   "spoiler": null,
   "disclaimer": null,
   "form": "scene",
@@ -32,7 +32,7 @@
     },
     {
       "type": "p",
-      "text": "這一晚的最後一首，叫〈芬蘭覺醒〉（Suomi herää），就是今天要聽的《芬蘭頌》。劇院外牆現在還掛著一塊紀念牌，說《芬蘭頌》在這裡首演。可是那天晚上，它的名字還是〈芬蘭覺醒〉。"
+      "text": "這晚叫**報業慶典**，名義上是替記者募款，其實是芬蘭人對俄國的一次公開表態。最後一首叫〈芬蘭覺醒〉（Suomi herää），就是今天要聽的《芬蘭頌》。劇院外牆現在還掛著一塊紀念牌，說《芬蘭頌》在這裡首演。可是那天晚上，它的名字還是〈芬蘭覺醒〉。"
     },
     {
       "type": "quote",
@@ -46,7 +46,7 @@
     },
     {
       "type": "p",
-      "text": "那晚的活動叫報業慶典，名義上替記者養老基金募款，實際是抗議**俄國對芬蘭報刊的審查**。要懂為什麼，得退回那年二月。"
+      "text": "募款的對象是記者養老基金，真正要抗議的是**俄國對芬蘭報刊的審查**。要懂為什麼，得退回那年二月。"
     },
     {
       "type": "p",
@@ -54,7 +54,7 @@
     },
     {
       "type": "p",
-      "text": "宣言的準備者之一，是前一年 8 月上任的芬蘭總督 Nikolai Bobrikov。下面這張是 1898 年 9 月芬蘭諷刺雜誌上的漫畫。"
+      "text": "前一年 8 月上任的芬蘭總督 Nikolai Bobrikov，參與了準備宣言的委員會。下面這張是 1898 年 9 月芬蘭諷刺雜誌上的漫畫。"
     },
     {
       "type": "figure",
@@ -64,7 +64,7 @@
       "width": 1280,
       "height": 1180,
       "alt": "1898 年芬蘭諷刺雜誌的一幅政治漫畫，標題「第一次拜訪」：雜誌人物把芬蘭憲法交給新任俄國總督。",
-      "caption": "1898 年 9 月 30 日芬蘭諷刺雜誌《Matti Meikäläinen》的漫畫〈第一次拜訪〉：雜誌的角色把芬蘭憲法交給新上任的總督 Nikolai Bobrikov。Bobrikov 1898 年 8 月上任，是 1899 年二月宣言的準備者之一。",
+      "caption": "1898 年 9 月 30 日芬蘭諷刺雜誌《Matti Meikäläinen》的漫畫〈第一次拜訪〉：雜誌的角色把芬蘭憲法交給新上任的總督 Nikolai Bobrikov。Bobrikov 1898 年 8 月上任，參與了準備 1899 年二月宣言的委員會。",
       "credit": "Kaarlo Kari（1872–1941）；經 Wikimedia Commons",
       "license": "Public domain",
       "license_url": "",
@@ -77,7 +77,7 @@
     },
     {
       "type": "p",
-      "text": "這組活人畫由 Kaarlo Bergbom 設計，文字由 Eino Leino 與 Jalmari Finne 寫。配的音樂是西貝流士的《報業慶典音樂》，全套約 40 分鐘。有的資料說七幕，有的說序曲加六幕，下表照樂譜網站 IMSLP 的曲目表：序曲加六幕，共七首。"
+      "text": "這組活人畫由 Kaarlo Bergbom 設計，文字由 Eino Leino 與 Jalmari Finne 寫。配的音樂是西貝流士的《報業慶典音樂》，全套約 40 分鐘，共七首：一首序曲，加六幕各一首。下表照樂譜網站 IMSLP 的曲目表，列出每首的題名和後來改成了什麼，因為最後一首就是後來的《芬蘭頌》。"
     },
     {
       "type": "table",
@@ -128,7 +128,7 @@
     },
     {
       "type": "p",
-      "text": "第五幕的「大仇恨」（Isoviha），指 1714 到 1721 年俄軍占領芬蘭的那段時期，芬蘭人記它是最黑暗的時期之一。接在它後面的，就是〈芬蘭覺醒〉。"
+      "text": "第五幕的「大仇恨」，芬蘭文叫 Isoviha，字面大致是「大怒」，指 1714 到 1721 年俄軍占領芬蘭的那段時期。接在它後面的，就是〈芬蘭覺醒〉。"
     },
     {
       "type": "p",
@@ -140,15 +140,15 @@
     },
     {
       "type": "p",
-      "text": "隔年，西貝流士把這首修改過。修訂版由 Robert Kajanus 指揮首演，日期多數寫 1900 年 7 月 2 日，芬蘭的西貝流士協會寫「可能更早」，地點是赫爾辛基的消防隊大廳，是赫爾辛基市立樂團歐洲巡演的歡送音樂會。那趟巡演的終點是 1900 年的巴黎世界博覽會。Kajanus 全程指揮，西貝流士隨團，但沒有指揮自己的作品。"
+      "text": "隔年，西貝流士把這首修改過。修訂版由 Robert Kajanus 指揮首演，日期多數寫 1900 年 7 月 2 日，芬蘭的西貝流士協會寫「可能更早」，地點是赫爾辛基的消防隊大廳，是赫爾辛基市立樂團歐洲巡演的歡送音樂會。那趟巡演的終點是 1900 年的巴黎世界博覽會。巡演主要由 Kajanus 指揮，西貝流士隨團，但沒有指揮自己的作品。"
     },
     {
       "type": "p",
-      "text": "當時的名字很亂。叫過《芬蘭》《芬蘭的覺醒》《終曲》，巡演時叫 Vaterland、La Patrie。俄國統治下，在芬蘭境內演出得用掩護的名稱：芬蘭官方旅遊網站寫是「Impromptu」，另一份曲目介紹（BSO）寫「Impromptu」或「Happy Feelings at the Awakening of Finnish Spring」。"
+      "text": "當時的名字很亂。叫過《芬蘭》《芬蘭的覺醒》《終曲》，巡演時叫 Vaterland、La Patrie。據芬蘭官方介紹網站 finland.fi，俄國統治下，在芬蘭境內演出得用掩護的名稱「Impromptu」；波士頓交響樂團（BSO）的曲目介紹則寫「Impromptu」或「Happy Feelings at the Awakening of Finnish Spring」。"
     },
     {
       "type": "p",
-      "text": "《芬蘭頌》（Finlandia）這個名字，要到 1900 年 11 月出鋼琴改編版才用上。Kajanus 1901 年 2 月也以這個名字指揮了管弦樂版。誰取的名，兩個來源說法不同：西貝流士協會寫是 Axel Carpelan 建議的，芬蘭官方旅遊網站寫是一位匿名崇拜者來信建議的。"
+      "text": "《芬蘭頌》（Finlandia）這個名字，要到 1900 年 11 月出鋼琴改編版才用上。Kajanus 1901 年 2 月也以這個名字指揮了管弦樂版。誰取的名，兩個來源說法不同：西貝流士協會寫是 Axel Carpelan 建議的，芬蘭官方介紹網站寫是一位匿名崇拜者來信建議的。"
     },
     {
       "type": "h",
@@ -160,11 +160,11 @@
     },
     {
       "type": "p",
-      "text": "這段旋律後來被配上許多歌詞。英文聖詩《Be Still, My Soul》用的就是它，Biafra 也曾拿它當國歌。1906 年 10 月 13 日，倫敦 Queen's Hall 的逍遙音樂會（Proms）上，Henry Wood 指揮了英國首演。"
+      "text": "這段旋律後來被配上許多歌詞。英文聖詩《Be Still, My Soul》用的就是它。據 Wikipedia，1906 年 10 月 13 日，倫敦 Queen's Hall 的逍遙音樂會（Proms）上，Henry Wood 指揮了英國首演。"
     },
     {
       "type": "p",
-      "text": "劍橋大學出版的《西貝流士指南》裡，Hepokoski 談這首曲子的那章，摘要說它雖然這麼有名，卻很少有人從樂曲分析的角度研究過。他還提到，近年芬蘭的檔案研究發現，這首早期有兩種結尾。"
+      "text": "劍橋大學出版的《西貝流士指南》裡，Hepokoski 談這首曲子的那章，摘要說它雖然這麼有名，卻很少有人從樂曲分析的角度研究過。該章（2004 年出版）還提到，當時芬蘭的檔案研究發現，這首早期有兩種結尾。"
     },
     {
       "type": "p",
@@ -241,7 +241,14 @@
       "publisher": "Wikipedia",
       "date": "",
       "url": "https://en.wikipedia.org/wiki/Finlandia",
-      "note": "曲目表、修訂與首演日期、英國首演、聖詠；與 Sibelius Society 有出入處以後者為準"
+      "note": "曲目表、修訂與首演日期、英國首演（1906 年 Proms 僅此一來源）、聖詠；與 Sibelius Society 有出入處以後者為準"
+    },
+    {
+      "title": "Sibelius: Finlandia",
+      "publisher": "Boston Symphony Orchestra（BSO）",
+      "date": "",
+      "url": "https://bso.org/works/sibelius-finlandia",
+      "note": "掩護名稱（Impromptu 或 Happy Feelings at the Awakening of Finnish Spring）、報業慶典的用意、修訂版 1900-07-02；頁面未標發布日期"
     },
     {
       "title": "Send-off to the Paris World Fair tour: Finlandia, Symphony No. 1, revised version (cond. Kajanus)",
