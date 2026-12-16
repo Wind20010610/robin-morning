@@ -14,6 +14,7 @@
 // the member, the feeds (one bite per member per article) and the bird's name, and answers the whole nest {members, feeds, pet} (the owner's yard also `together`, see route). Nothing personal is
 // kept: a nest's members are the names its readers chose, their ids random strings. Anyone holding the code can read
 // and feed the nest — the code is the whole secret, which is what an invite code is for.
+import { b64u, unb64u, generateVapidKeys, sendPush } from "./push-crypto.mjs"; // bundled into the one file the dashboard takes
 const CODE = /^NEST-[A-Z2-9]{4}-[A-Z2-9]{4}$/;
 const FEED = (f) => f && typeof f.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(f.d) && typeof f.w === "string" && /^[A-Z2-9]{8}$/.test(f.w) && typeof f.k === "string" && /^\d{4}-\d{2}-\d{2}\/[\w-]{1,40}$/.test(f.k);
 const MAX_FEEDS = 20000, MAX_MEMBERS = 12;
@@ -434,7 +435,7 @@ async function credits(req, env, code) {
 // this time gives its item "ok": false and nothing more; nothing here throws. The whole reading has MARKET_MS (each
 // request at most REQ_MS of it), well inside the 8 seconds the phone waits (market.js fetchLive): a source that hangs
 // costs only its own figures.
-const MARKET_S = 20, MARKET_MS = 6000, REQ_MS = 3500, MARKET_UA = "RobinMorningBot/1.0 (https://github.com/ansel20010610-ship-it/robin-morning)";
+const MARKET_S = 20, MARKET_MS = 6000, REQ_MS = 3500, MARKET_UA = "RobinMorningBot/1.0";
 /** @type {[string, string, string][]} */
 const YAHOO = [["spx", "S&P 500", "%5EGSPC"], ["dji", "道瓊工業指數", "%5EDJI"], ["ixic", "那斯達克綜合指數", "%5EIXIC"]];
 let marketMemo = null;
@@ -556,16 +557,206 @@ async function wishes(req, env, code) {
 }
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json" } });
 
+// ---- 出刊推播 (Web Push from the Worker; scripts/push.py's rules, moved here) ----
+// KV: push:vapid {publicKey, privateJwk} and push:vapid:lock (only POST /push/init writes them, once, never over); push:sub:<hash>
+// {endpoint, keys, at}; push:sent:issue:<Taiwan date>:<hash> and push:sent:ping:<id>:<hash> ("pending <time>": written BEFORE the send,
+// a send is never attempted when it cannot be written; kept on 2xx and 404/410, deleted on 403/5xx/network/timeout so the next round retries); push:ping:last.
+// The hash is the one assets/notify.js and scripts/build_index.py use: the first 16 hex of the endpoint's SHA-256.
+// Which devices get a notice is index.json's `push` list, read from content/push-brief.json (scripts/build_index.py), a few
+// hundred bytes: the free plan gives a cron run 10 ms of CPU, too little to parse index.json every five minutes.
+const PUSH_HOSTS = ["web.push.apple.com", "fcm.googleapis.com", "updates.push.services.mozilla.com", "notify.windows.com"];
+const MAX_SUBS = 8, SUB_KEEP_MS = 24 * 3600e3, SEND_TIMEOUT_MS = 10000, KV_GAP_MS = 1100, PUSH_TTL = 4 * 3600, ISSUE_FROM = 7 * 60 + 30, ISSUE_UNTIL = 11 * 60; // minutes after Taiwan midnight
+const WAIT_DEPLOY = 10, WAIT_SITE = 45; // minutes a short issue waits for the fill (push.py: weekday / Sunday)
+const HASH = /^[0-9a-f]{16}$/;
+const hashOf = async (endpoint) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(endpoint)))].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+const pushHost = (h) => PUSH_HOSTS.some((d) => h === d || h.endsWith("." + d)); // not web.push.apple.com.attacker.com
+
+function parseSub(raw) {
+  let sub = raw;
+  if (typeof sub === "string") { // 裝置代碼: "RMP1." + base64url(PushSubscription.toJSON())
+    const c = sub.replace(/\s+/g, "");
+    if (!c.startsWith("RMP1.")) return null;
+    try { sub = JSON.parse(new TextDecoder().decode(unb64u(c.slice(5)))); } catch { return null; }
+  }
+  const ep = sub?.endpoint, k = sub?.keys;
+  if (typeof ep !== "string" || ep.length > 2048 || typeof k?.p256dh !== "string" || typeof k?.auth !== "string") return null;
+  let u;
+  try { u = new URL(ep); } catch { return null; }
+  if (u.protocol !== "https:" || u.username || u.password || u.port || !pushHost(u.hostname)) return null;
+  try { const p = unb64u(k.p256dh), a = unb64u(k.auth); if (p.length !== 65 || p[0] !== 4 || a.length < 16 || a.length > 32) return null; } catch { return null; }
+  return { endpoint: ep, keys: { p256dh: k.p256dh, auth: k.auth } };
+}
+
+async function pushRoute(req, env, what) {
+  if (what === "key") {
+    if (req.method !== "GET") return json({ error: "GET only" }, 405);
+    const v = await env.NEST.get("push:vapid", "json");
+    return v?.publicKey ? json({ key: v.publicKey }) : json({ error: "no key yet" }, 404);
+  }
+  if (req.method !== "POST") return json({ error: what === "init" || what === "sub" ? "POST only" : "no such route" }, what === "init" || what === "sub" ? 405 : 404);
+  if (what === "init") { // once: neither the key nor its lock may exist; anything else is 409 and nothing is touched
+    if ((await env.NEST.get("push:vapid")) !== null || (await env.NEST.get("push:vapid:lock")) !== null) return json({ error: "already set up" }, 409);
+    const k = await generateVapidKeys();
+    await env.NEST.put("push:vapid:lock", new Date().toISOString());
+    await env.NEST.put("push:vapid", JSON.stringify({ publicKey: k.publicKey, privateJwk: k.privateJwk }));
+    return json({ key: k.publicKey });
+  }
+  if (what !== "sub") return json({ error: "no such route" }, 404);
+  const text = await req.text();
+  let raw = text.trim();
+  if (!raw.startsWith("RMP1.")) { try { const b = JSON.parse(raw); raw = b?.subscription ?? b?.code; } catch { raw = null; } }
+  const sub = parseSub(raw);
+  if (!sub) return json({ error: "bad subscription" }, 400);
+  const hash = await hashOf(sub.endpoint), key = `push:sub:${hash}`;
+  const now = Date.now(), had = await env.NEST.get(key, "json");
+  let names = ((await env.NEST.list({ prefix: "push:sub:" })).keys || []).map((x) => x.name);
+  if (!had && names.length >= MAX_SUBS) { // full: drop the oldest entry that is not on the notice list and is over 24 h old, else 429
+    let victim = null;
+    try {
+      const pl = (await siteJson("content/push-brief.json", now)).push; // unreadable, not an array or no valid hash on it: evict nobody
+      const ok = Array.isArray(pl) ? pl.filter((h) => HASH.test(h)) : [];
+      if (ok.length) {
+        const listed = new Set(ok);
+        for (const n of names) {
+          const v = await env.NEST.get(n, "json"), at = Number(v?.at) || 0;
+          if (at > 0 && !listed.has(n.slice("push:sub:".length)) && now - at > SUB_KEEP_MS && (!victim || at < victim.at)) victim = { n, at }; // no registration time: never evicted
+        }
+      }
+    } catch (e) { console.error(`push sub eviction ${e?.message || e}`); }
+    if (!victim) return json({ error: "full" }, 429);
+    await env.NEST.delete(victim.n);
+    names = names.filter((x) => x !== victim.n);
+  }
+  // the same endpoint with new keys (the reader switched keys and turned notices on again) overwrites; the endpoint is the secret
+  if (!had || had.endpoint !== sub.endpoint || had.keys?.p256dh !== sub.keys.p256dh || had.keys?.auth !== sub.keys.auth) await env.NEST.put(key, JSON.stringify({ ...sub, at: now }));
+  return json({ hash, count: had ? names.length : names.length + 1 });
+}
+
+// ---- what the 07:30 notice says (scripts/push.py MOODS, issue_payload, late_notice, partial_notice) ----
+const MOODS = [
+  { // 俏皮, an even day number
+    titles: ["早安，報紙到了", "印刷機剛停，你的那份在這", "知更鳥比鬧鐘準時", "出爐了，趁熱", "報童在門口，開門", "演算法還在睡，知更鳥叫了", "翻開吧，昨天的已經讀完了"],
+    bodies: ["咖啡先放著，先翻這個。", "病人進來前讀得完，別裝忙。", "三分鐘的事，別拖成一天的事。", "今天也沒有廣告，只有正事和閒事。", "別存起來晚點看，晚點你不會看。", "先讀短的也行，反正不會考。", "把這期讀完，郵票才蓋得出來。"],
+  },
+  { // 文藝, an odd one
+    titles: ["早安。報紙比天亮得早一點", "油墨還沒乾，日子已經開始", "一份報紙，一個讀者，一個早晨", "知更鳥叫了，字排好了", "今天這一期，印給你一個人", "清晨五點半的字，等七點半的你", "紙還是涼的，咖啡是熱的"],
+    bodies: ["先讀一段，再去當大人。", "世界昨夜又轉了一圈，這裡替你抄了筆記。", "不急，字會等人，咖啡不會。", "讀報是一天裡最安靜的那幾分鐘。", "有人替你把夜裡發生的事折好了。", "把今天先翻開，再把今天過完。", "字很小，早晨很大。"],
+  },
+];
+const dayNum = (date) => date.split("-").reduce((n, x, i) => n + (i + 1) * Number(x), 0);
+function issuePayload(date, row) {
+  const d = dayNum(date), m = MOODS[d % 2];
+  let body = m.bodies[Math.floor(d / 3) % m.bodies.length], title = m.titles[d % m.titles.length], tag = "issue-" + date;
+  if (row.missing?.length) { // a column short: said so instead of 「出爐了」 (the paper's state, not its contents)
+    title = row.missing.length > 1 ? "早安，今天少幾欄" : "早安，今天少一欄";
+    // 「補上了會再叫你」stays off (promise is always false): the first set has no after-fill notice. Turn it on (row.promise) only
+    // when the second set, or the fill relay, sends one.
+    body = `${row.missing.join("、")}沒趕上，其餘先讀。`;
+  }
+  if (row.reserve_heavy) body = "昨晚排班沒跑完，今天多數是備稿。" + body;
+  return { kind: "issue", date, title, body, url: "./#/", tag, badge: 1 };
+}
+const lateNotice = (date) => ({ title: "早安，今天這期延到下午", body: "本週的 AI 額度凌晨用完了。週日不拿備稿充數：下午 3 點額度重置後整期重寫，出齊再叫你。", url: "./#/", tag: "issue-" + date });
+const PING = { title: "通知開好了", body: "之後每天 07:30 新的一期一出爐，我就叫你。", url: "./#/", tag: "test" };
+
+async function siteJson(path, now, soft) {
+  try {
+    const r = await fetch(`${SITE}/${path}?t=${now}`, { headers: { "Cache-Control": "no-cache" }, cf: { cacheTtl: 0 } });
+    if (!r.ok) throw new Error(`${path} ${r.status}`);
+    return await r.json();
+  } catch (e) { if (soft) return soft; throw e; }
+}
+async function vapidOf(env) {
+  const v = await env.NEST.get("push:vapid", "json"); // never made here: the key is only ever made by POST /push/init
+  if (!v?.publicKey || !v?.privateJwk) throw new Error("push:vapid missing (POST /push/init first)");
+  return { subject: SITE, publicKey: v.publicKey, privateJwk: v.privateJwk };
+}
+// One device. "ok" = the push service took it (2xx); "gone" = 404/410, the subscription is deleted; "fail" = anything else (a 403 too: kept).
+// push-crypto's sendPush takes no AbortSignal, so the wait is raced against a 10 s timer (the fetch itself is left to end alone).
+async function pushTo(env, vapid, hash, sub, payload, now) {
+  let timer;
+  try {
+    const timeout = new Promise((_, no) => { timer = setTimeout(() => no(new Error("timeout 10s")), SEND_TIMEOUT_MS); });
+    const r = await Promise.race([sendPush({ subscription: sub, payload: JSON.stringify(payload), vapid: { ...vapid, now }, ttl: PUSH_TTL, urgency: "high" }), timeout]);
+    if (r.status >= 200 && r.status < 300) return "ok";
+    if (r.gone) { await env.NEST.delete(`push:sub:${hash}`); console.log(`push ${hash} gone ${r.status}`); return "gone"; }
+    console.error(`push ${hash} status ${r.status}`);
+  } catch (e) { console.error(`push ${hash} ${e?.message || e}`); } finally { clearTimeout(timer); }
+  return "fail";
+}
+// Flag first, then send: no flag written, no send. 2xx and 404/410 keep the flag; anything else deletes it so the next round retries.
+async function sendOnce(env, vapid, flagKey, hash, sub, payload, now) {
+  let wroteAt;
+  try { await env.NEST.put(flagKey, `pending ${new Date(now).toISOString()}`, { expirationTtl: 3 * 86400 }); wroteAt = Date.now(); }
+  catch (e) { console.error(`push ${hash} flag not written, not sent: ${e?.message || e}`); return "skip"; }
+  const r = await pushTo(env, vapid, hash, sub, payload, now);
+  if (r === "fail") { // KV allows one write per key per second (a delete counts): keep 1.1 s after the put, retry the delete once after 1.1 s
+    const nap = (ms) => new Promise((go) => setTimeout(go, ms));
+    await nap(Math.max(0, KV_GAP_MS - (Date.now() - wroteAt)));
+    try { await env.NEST.delete(flagKey); }
+    catch { await nap(KV_GAP_MS); try { await env.NEST.delete(flagKey); } catch (e) { console.error(`push ${hash} flag not deleted, this one is missed: ${e?.message || e}`); } }
+  }
+  return r;
+}
+
+async function issueNotice(env, now) {
+  const tw = new Date(now + 8 * 3600e3), iso = tw.toISOString(), date = iso.slice(0, 10), min = tw.getUTCHours() * 60 + tw.getUTCMinutes();
+  if (min < ISSUE_FROM || min >= ISSUE_UNTIL) return;
+  const brief = await siteJson("content/push-brief.json", now);
+  const todo = [];
+  for (const h of Array.isArray(brief.push) ? brief.push : []) if (HASH.test(h) && (await env.NEST.get(`push:sent:issue:${date}:${h}`)) === null) todo.push(h);
+  if (!todo.length) return;
+  const late = (await siteJson("content/late.json", now, {}))[date];
+  let payload, from = ISSUE_FROM;
+  if (["waiting", "regenerating"].includes(late?.state)) payload = lateNotice(date); // a 週日補刊 is held: say why, at once
+  else {
+    const row = (brief.issues || []).find((i) => i.date === date);
+    if (!row?.titled) return; // the site does not carry today's issue yet
+    if (row.missing?.length) from += new Date(date + "T00:00:00Z").getUTCDay() === 0 ? WAIT_SITE : WAIT_DEPLOY; // give the fill time to reach the site
+    payload = issuePayload(date, row);
+  }
+  if (min < from) return;
+  const vapid = await vapidOf(env);
+  for (const h of todo) {
+    const sub = await env.NEST.get(`push:sub:${h}`, "json");
+    if (!sub) continue;
+    await sendOnce(env, vapid, `push:sent:issue:${date}:${h}`, h, sub, payload, now);
+  }
+}
+
+// 試推: content/push-ping.json {"id": "..."} — a new id sends the test notice once to every listed device; the id is kept
+// when the round is done, whoever it reached, so one device that refuses cannot make the others hear it again every five minutes.
+async function pingTest(env, now) {
+  const ping = await siteJson("content/push-ping.json", now, {});
+  const id = typeof ping.id === "string" ? ping.id.slice(0, 64) : "";
+  if (!id || (await env.NEST.get("push:ping:last")) === id) return;
+  const brief = await siteJson("content/push-brief.json", now);
+  const hashes = (Array.isArray(brief.push) ? brief.push : []).filter((h) => HASH.test(h));
+  const subs = [];
+  for (const h of hashes) { const s = await env.NEST.get(`push:sub:${h}`, "json"); if (s && (await env.NEST.get(`push:sent:ping:${id}:${h}`)) === null) subs.push([h, s]); }
+  if (subs.length) { const vapid = await vapidOf(env); for (const [h, s] of subs) await sendOnce(env, vapid, `push:sent:ping:${id}:${h}`, h, s, PING, now); }
+  await env.NEST.put("push:ping:last", id);
+}
+
 // Anything that throws (a KV hiccup, Anthropic's API unreachable, a malformed %-escape in the address) answers as JSON
 // with the CORS headers, so the phone reads an error it knows rather than a bare 500 it cannot read (audit 2026-11-11).
 export default {
   async fetch(req, env) {
     try { return await route(req, env); } catch (e) { console.error(e); return json({ error: "server error" }, 500); } // the cause stays in the Workers logs
   },
+  // The cron trigger (`*/5 * * * *`, set in the dashboard). Each part is "due, not yet sent, still in time", so a late or a
+  // missed tick costs a few minutes, never the notice; one part failing does not stop the other.
+  async scheduled(event, env) {
+    const now = event?.scheduledTime ?? Date.now();
+    for (const part of [issueNotice, pingTest]) {
+      try { await part(env, now); } catch (e) { console.error(part.name, e?.message || e); }
+    }
+  },
 };
 async function route(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     const parts = new URL(req.url).pathname.replace(/^\/+/, "").split("/");
+    if (parts[0] === "push") return pushRoute(req, env, parts[1]); // 出刊推播 (registration, key); the sending is `scheduled`
     if (parts[0] === "done") return done(req, env); // a push device, not a yard: no code (below)
     if (parts[0] === "gnh") return gnh(req, env); // a push device too: which yard member it is, for the 23:00 goodnight reminder
     if (parts[0] === "blp") return blp(req, env); // a push device too: when its 百靈誌 rare-creature notice is due (三、13)

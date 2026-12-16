@@ -540,16 +540,42 @@ def api_spend():
 
 
 def push_devices():
-    """Short hashes of the devices that get the 07:30 notice (scripts/push.py), so the app's settings page can tell
-    whether this phone is on the list. The subscriptions themselves stay in state/, which is not published."""
+    """Short hashes of the devices that get the 07:30 notice (the Worker's scheduled run, scripts/nest-worker.js), so the app's
+    settings page can tell whether this phone is on the list. state/push/devices.json holds hashes only, {"hashes": [...]};
+    the older {"devices": [{"subscription": {"endpoint": ...}}]} still reads."""
     path = os.path.join(ROOT, "state", "push", "devices.json")
     if not os.path.exists(path):
         return []
     try:
-        return [hashlib.sha256(d["subscription"]["endpoint"].encode()).hexdigest()[:16] for d in load_json(path)["devices"]]
+        data = load_json(path)
+        hs = list(data.get("hashes") or [])
+        hs += [hashlib.sha256(d["subscription"]["endpoint"].encode()).hexdigest()[:16] for d in data.get("devices") or []]
+        return [h for h in dict.fromkeys(hs) if isinstance(h, str) and re.fullmatch(r"[0-9a-f]{16}", h)]
     except Exception as e:  # noqa: BLE001
         skip(path, "%s: %s" % (type(e).__name__, e))
         return []
+
+
+def push_brief(cfg, issues, hashes):
+    """content/push-brief.json: the little file the Worker's 5-minute run reads (index.json is far too big for its 10 ms of
+    CPU). The list of device hashes, and for the newest few issues what the 07:30 notice needs and the Worker cannot work out
+    (scripts/push.py's rules, kept here in Python): whether any article has a title, the names of the columns still short, whether a
+    reserve can fill them all (the notice's promise), and whether most of the day is reserve copy."""
+    today = dt.datetime.now(TW).date().isoformat()  # days ahead (the serial is written early) are not issues yet
+    out = []
+    for i in [x for x in issues if x["date"] <= today][:3]:
+        day = dt.date.fromisoformat(i["date"])
+        arts = i["articles"]
+        have = {a["column"] for a in arts}
+        missing = [c for c in expected_columns(cfg, day) if column_meta(cfg, c, day)["group"] != "verse" and c not in have]
+        body = [a for a in arts if a.get("column") != "serial"]
+        out.append({"date": i["date"], "titled": any(a.get("title") for a in arts),
+                    "missing": ["「%s」" % (column_meta(cfg, c, day) or {}).get("name", c) for c in missing],
+                    # always False for now: the first set has no after-fill notice, so the text must not promise one.
+                    # Restore `all(... "reserve" ...)` when the second set (or the fill relay) sends it.
+                    "promise": False,
+                    "reserve_heavy": sum(1 for x in body if x.get("from_reserve")) * 2 > len(body)})
+    return {"push": hashes, "issues": out}
 
 
 def skip(path, why):
@@ -960,10 +986,18 @@ def main():
             issue["marginalia"] = lines[day]  # 名人眉批 (margin_lines): the front page's one pencilled line
         issues.append(issue)
     seen = sorted({c for a in flat for c in a.get("places", ())})  # a code the table cannot name is left off the map
+    push_list = push_devices()
     out = {"generated_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "issues": issues,
-           "push": push_devices(), "api_spend": api_spend(), "stock": stock(cfg), "places": {c: PLACE_NAMES[c] for c in seen if c in PLACE_NAMES}}
+           "push": push_list, "api_spend": api_spend(), "stock": stock(cfg), "places": {c: PLACE_NAMES[c] for c in seen if c in PLACE_NAMES}}
     with open(os.path.join(CONTENT, "index.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    try:  # a broken summary must not fail the build: the Worker then finds no issue row and simply waits
+        brief = push_brief(cfg, issues, push_list)
+    except Exception as e:
+        print("::warning::push-brief 摘要失敗，issues 寫空陣列：%s: %s" % (type(e).__name__, str(e).replace("\n", " ")))
+        brief = {"push": push_list, "issues": []}
+    with open(os.path.join(CONTENT, "push-brief.json"), "w", encoding="utf-8") as f:
+        json.dump(brief, f, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     sdir = os.path.join(CONTENT, "search")
     os.makedirs(sdir, exist_ok=True)
     for month, rows in search.items():

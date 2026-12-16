@@ -1,37 +1,3 @@
 {
-  "devices": [
-    {
-      "name": "iPhone",
-      "added": "2026-10-25",
-      "subscription": {
-        "endpoint": "https://web.push.apple.com/QLesjGLRhb9efiSqMmF9gO65o0mnxU8nvc33a8K2vNAInqUhau2jedVOMgdeyJfoU0oQ2tIEdfhLyGYJuhS1e6HXEamWOcTDjibddS2cTzRdXbCX9nHgbkiRa6Jnau8MUF_TGjvW_Dg75TF0DLmyRpjNxOIun2bhYa-jJNpx53Y",
-        "keys": {
-          "p256dh": "BHo5I-G6iQXbgTCnMJM-MeaNPiU8BzmWfQTNyQ4OH5z-sVuX-bYp63V16dOvgDlbLO4OTZBq0Lvq_zmCUhwnOd4",
-          "auth": "n09IRl9jD0kEPPn-puwx_g"
-        }
-      }
-    },
-    {
-      "name": "iPhone",
-      "added": "2026-11-03",
-      "subscription": {
-        "endpoint": "https://web.push.apple.com/QIzOWOOZjHVa5ZrSilEIMiy1caAcLWfrl3VVUH-kwr5XoG8jAtLIpsfCtr68VRb7m7wpTD8eaDoNEsVd-cpalQ91htj_kSGXbLtydaTOVLdbhB90nmi-i7N6Kmp7SHzaZlI_nDGChhUvHvEjLdKf4mdXRtOIovo8GPT27pUDGfI",
-        "keys": {
-          "p256dh": "BByzGUarzUNmpM0vDoG-TjNMKVIty6xxIT3urPfE1zaY4DGMEJS9AegsVeHWbz0Bgg3FjjdJzHG3hbENrWL_h24",
-          "auth": "WdbCjzaPiIGl__co3_XqDQ"
-        }
-      }
-    },
-    {
-      "name": "iPhone 11-06",
-      "added": "2026-11-06",
-      "subscription": {
-        "endpoint": "https://web.push.apple.com/QKGbzeVAAuE2yC3YnkHYejBNKouBdGOlTD0YmTQf9mFqp-tAAJoZolbqxhbYfwGAV0CI5KrC1JIQNMacmv_SPnXUeRCkkA2gNoUlk63fOVTBGGCnUaf2l07QW9TjvC2CbMdQNjZIYnFDArVepO9RtSV3T4Uk1UOXJcwYGgsgssE",
-        "keys": {
-          "p256dh": "BGPNvyK7MwBV7QcSejWQ30AafR5u8oj9-JM4VJcL8P6Mo2pFe-1TKfH4YMssJcMYk5rxriPMyStSLlIfyQE7sqE",
-          "auth": "DQKschBwpcaK-Q6vMAK8nw"
-        }
-      }
-    }
-  ]
+  "hashes": []
 }
