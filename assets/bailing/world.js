@@ -732,7 +732,7 @@ export function rollLegends(W, state, d, deviceId, dayOf) {
         // 隨行的「追蹤傳說」（legendRoll，2026-12-16）：沒擲中的那一天再替你擲一次（自己的種子；沒帶的人那一天照舊）
         for (const { m } of movesOf(W, state, "legendRoll")) {
           const t = makeRng(slotSeed(deviceId, di.date, `legend:${o.id}:${m.key}`));
-          if (t.random() < m.p && t.random() < o.chance) { by = m; break; }
+          if (hit(W, state, t, m, null) && t.random() < o.chance) { by = m; break; } // 火舌也幫得上（沒帶火舌的人取數跟以前一樣）
         }
         if (!by) continue;
       }
@@ -1048,12 +1048,12 @@ export function startEncounter(W, state, stir, ctx, opts = {}, fx) {
   //   萬靈燭光點過燭的種：這一場第一拋用掉（throwOnce）
   //   傳說的（2026-12-16 晚）：boost 的 timing＝這一場每一拋都算抓準時機（獵戶流星豹）、allDay＝擲中後今天整天每一場都照算（梅霖白龍、曼德拉草王，
   //   記在 state.today.allDay）；meet＝遇到傳說，這一場當成最後一次見面（平安夜獨角獸）；amp＝火舌替別隻再擲一次的那一行。都記在 enc.boosts 照重播。
-  const boost = (m, d) => {
+  const boost = (m, d, replay = false) => {
     if (d.catch > 0) enc.mc *= d.catch;
     if (d.flee > 0) enc.mf *= d.flee;
     if (d.throws >= 1) enc.bonusT += Math.floor(d.throws);
     if (d.timing) enc.autoT = true;
-    if (d.allDay && state.today) (state.today.allDay ||= {})[m.key] = true;
+    if (d.allDay && state.today && !replay) (state.today.allDay ||= {})[m.key] = true; // 重播（可能是前一天那一處）只加這一場，不替今天記
     fx?.push(moveFx(m, o.id));
   };
   const meetUp = (m) => {
@@ -1068,7 +1068,7 @@ export function startEncounter(W, state, stir, ctx, opts = {}, fx) {
     for (const m of opts.boosts) {
       const d = m && W.moves ? W.moves[m.key] : null;
       if (!d) continue;
-      if (d.kind === "boost") boost(m, d);
+      if (d.kind === "boost") boost(m, d, true);
       else if (d.kind === "meet" && legend) meetUp(m);
       else if (d.kind === "amp") fx?.push(moveFx(m, o.id, { as: "boost" }));
       else continue;
@@ -1141,7 +1141,7 @@ export function throwOnce(W, state, enc, { item = "bronze", timing = false, mr =
   enc.lastP = p;
   if (rng.random() < p) return "caught";
   // 多瑙水后（refund）：用掉的金笛沒收到，從河裡撈回來（同一拋只一次）
-  if (mr && item === "gold" && !free) for (const { m } of movesOf(W, state, "refund")) if (hit(W, state, mr, m, sink)) { state.items.gold += 1; fx?.push(moveFx(m, enc.id)); fx?.push({ t: "gold_got", src: "move" }); break; }
+  if (mr && item === "gold" && !free) for (const { m } of movesOf(W, state, "refund")) if (hit(W, state, mr, m, (a) => fx?.push(moveFx(a, enc.id, { as: "refund" })))) { state.items.gold += 1; fx?.push(moveFx(m, enc.id)); fx?.push({ t: "gold_got", src: "move" }); break; }
   if (rng.random() < fleeProbability(W, state, enc.tier, enc.mf)) {
     // hold：要逃的那一下被拉住（最後一拋不擲：拋滿了怎樣都會走，game.js 管）；金雞（d.noCount）連這一拋都不算，game.js 照 fx 退回拋數
     if (mr && !last) for (const { m } of movesOf(W, state, "hold")) if (hit(W, state, mr, m, (a) => fx?.push(moveFx(a, enc.id, { as: "hold" })))) { fx?.push(moveFx(m, enc.id)); return "stay"; }
@@ -1267,11 +1267,14 @@ function giftMoves(W, state, o, ctx, mr, fx, n, caught) {
 
 /** 三博士星駝（dawnGift）：那一天第一次打開時擲（game.js look()，自己的種子），中了送 items，那一行記在 state.today.news，當天第一場遭遇寫出來。 */
 export function dawnGift(W, state, rng, fx, n) {
+  if (Number.isFinite(state.dawnN) && n <= state.dawnN) return; // 一個日序只擲一次（手機時間來回改也不再送）
+  state.dawnN = n;
+  const news = (a) => { if (state.today) (state.today.news ||= []).push({ by: a.by, key: a.key }); };
   for (const { m, d } of movesOf(W, state, "dawnGift")) {
-    if (!hit(W, state, rng, m, null)) continue;
+    if (!hit(W, state, rng, m, news)) continue;
     giveItems(W, state, d.items || {}, fx, n);
     fx?.push(moveFx(m, null));
-    if (state.today) (state.today.news ||= []).push({ by: m.by, key: m.key });
+    news(m);
   }
 }
 

@@ -644,6 +644,20 @@ console.log("13 傳說新招（真資料 WR，2026-12-16 晚）：24 隻各一�
     ok(sN.items.gold === 0 && !sN.today.news, "星駝：沒擲中沒禮物、沒有 news");
     const cnt = countRng(0); E.dawnGift(WR, sR("goldhahn", "einhorn"), cnt, [], 10);
     ok(cnt.n === 0, "星駝：沒帶的人一個亂數都不取");
+    // argus 12-16 晚：同一個日序、往回改的日序都不再送；隔天照常
+    const sD = sR("kamel");
+    E.dawnGift(WR, sD, YES(), [], 10); E.dawnGift(WR, sD, YES(), [], 10); E.dawnGift(WR, sD, YES(), [], 9);
+    ok(sD.items.gold === 1 && sD.dawnN === 10, "星駝：同一天、手機時間往回改都不再送（state.dawnN）");
+    E.dawnGift(WR, sD, YES(), [], 11);
+    ok(sD.items.gold === 2, "星駝：隔天照常擲");
+    // argus 12-16 晚：照記下的重播（可能是前一天那一處）只加這一場，不替今天記整天
+    const sP = sR(), eP = mkEnc(sP, DAYc, com.id, { boosts: [{ by: "meiyu", key: "lg_meiyu" }] }, []);
+    ok(eP.mc === 1.5 && !(sP.today.allDay && sP.today.allDay.lg_meiyu), "梅霖白龍：重播只加這一場，不寫 state.today.allDay");
+    // argus 12-16 晚：火舌幫撈回金笛，那一行歸「撈回金笛」（牠留下或逃走後一起寫）
+    const sF = sR("pfingsttaube", "donauweibchen"); sF.items.gold = 1;
+    const eF = mkEnc(sF, DAYc, com.id, { mr: NO() }, []), fxF = [];
+    E.throwOnce(WR, sF, eF, { item: "gold", mr: seq(0.999, 0, 0, 0.999), last: false }, seq(0.999, 0.999), fxF);
+    ok(sF.items.gold === 1 && fxF.some((e) => e.t === "move" && e.key === "lg_pfingsttaube" && e.as === "refund") && mvFx(fxF, "lg_donauweibchen"), "火舌幫撈回金笛：金笛回來、火舌那一行 as＝refund");
   }
 
   // ── game 層：stir.mt 只增不減、謝幕歸零後招種子不重複 ──
