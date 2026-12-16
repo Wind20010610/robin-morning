@@ -407,34 +407,132 @@
   "skills": {
    "soothe": {
     "zh": "安撫同族",
-    "effect": "同族的生靈一開始就少一級緊張（收服 ×1.2）"
+    "effect": "同族的生靈一開始就少一級緊張（收服 ×1.2）",
+    "move": {
+     "key": "vouch",
+     "zh": "同族作保",
+     "kind": "boost",
+     "when": {
+      "family": "same"
+     },
+     "catch": 1.5,
+     "p": {
+      "common": 0.05,
+      "uncommon": 0.1,
+      "rare": 0.2
+     },
+     "desc": "遇見同族時，有時替你作保：這一場比較好收",
+     "say": "{名}替你作保，牠靠過來了"
+    }
    },
    "nectar": {
     "zh": "會採花蜜",
-    "effect": "每天帶回 1 滴雨露花蜜"
+    "effect": "每天帶回 1 滴雨露花蜜",
+    "move": {
+     "key": "sip",
+     "zh": "順手採蜜",
+     "kind": "gift",
+     "items": {
+      "nectar": 1
+     },
+     "p": {
+      "common": 0.05,
+      "uncommon": 0.1,
+      "rare": 0.2
+     },
+     "desc": "遭遇結束時，有時多採回一口花蜜",
+     "say": "{名}順手採回一口花蜜"
+    }
    },
    "shard": {
     "zh": "會找碎片",
-    "effect": "每 3 天帶回 1 片銀環碎片"
+    "effect": "每 3 天帶回 1 片銀環碎片",
+    "move": {
+     "key": "glint",
+     "zh": "撿到亮的",
+     "kind": "gift",
+     "items": {
+      "shards": 1
+     },
+     "p": {
+      "common": 0.03,
+      "uncommon": 0.06,
+      "rare": 0.12
+     },
+     "desc": "遭遇結束時，有時多撿到一片碎片",
+     "say": "{名}在草裡撿到一片碎片"
+    }
    },
    "reveal": {
     "zh": "雨夜現形",
-    "effect": "下雨的夜裡抽級時，少見與稀有各 ×1.5"
+    "effect": "下雨的夜裡抽級時，少見與稀有各 ×1.5",
+    "move": {
+     "key": "unveil",
+     "zh": "現形",
+     "kind": "tierUp",
+     "when": {
+      "nightOrWet": true
+     },
+     "to": "uncommon",
+     "p": {
+      "common": 0.02,
+      "uncommon": 0.04,
+      "rare": 0.08
+     },
+     "desc": "夜裡或下雨時，常見的有時換成少見的",
+     "say": "{名}讓一隻少見的現了形"
+    }
    },
    "linger": {
     "zh": "留住",
-    "effect": "遭遇的生靈逃走機率 ×0.8"
+    "effect": "遭遇的生靈逃走機率 ×0.8",
+    "move": {
+     "key": "tug",
+     "zh": "拉一把",
+     "kind": "hold",
+     "p": {
+      "common": 0.05,
+      "uncommon": 0.1,
+      "rare": 0.2
+     },
+     "desc": "牠要逃的那一下，有時被拉住沒逃",
+     "say": "{名}拉了一把，牠沒走"
+    }
    },
    "sense": {
     "zh": "找新剪影",
-    "effect": "沒收過的種類抽中權重 ×1.5"
+    "effect": "沒收過的種類抽中權重 ×1.5",
+    "move": {
+     "key": "lure",
+     "zh": "引新客",
+     "kind": "newDraw",
+     "p": {
+      "common": 0.02,
+      "uncommon": 0.04,
+      "rare": 0.08
+     },
+     "desc": "來的那一隻，有時換成還沒收過的",
+     "say": "{名}引來一位新客"
+    }
    },
    "trail": {
     "zh": "循跡",
-    "effect": "傳說逃走時多記一次蹤跡"
+    "effect": "傳說逃走時多記一次蹤跡",
+    "move": {
+     "key": "track",
+     "zh": "追蹤傳說",
+     "kind": "legendRoll",
+     "p": {
+      "common": 0.1,
+      "uncommon": 0.2,
+      "rare": 0.4
+     },
+     "desc": "傳說的窗口那天，有時多替你找一次",
+     "say": "{名}循著蹤跡，把牠帶來了"
+    }
    },
    "editorial": "all",
-   "_note": "專長名照 v0 第 10 節舉的例；數字是編輯部自訂。隨行三隻才算數"
+   "_note": "專長名照 v0 第 10 節舉的例；數字是編輯部自訂。隨行三隻才算數；2026-12-16 起每個專長多一招絕技（move，編輯部自訂，機率直接定、不跑模擬）：常見、少見、稀有照專長拿這一招，p 分三級（琥珀照稀有）；傳說各有自己的 move（寫在那一筆種類上）。都是擲到才發動，發動時遭遇頁寫 say 那一行；隨行三隻的招都算，同一招取機率高的、不疊"
   },
   "letters": {
    "reward": "gold",
@@ -2673,7 +2771,15 @@
    "rainHide": false,
    "wander": "musikzimmer",
    "since": "launch",
-   "chance": 0.041
+   "chance": 0.041,
+   "move": {
+    "key": "curtain",
+    "zh": "謝幕八十九次",
+    "kind": "hold",
+    "p": 0.4,
+    "desc": "牠要逃時，四成機會觀眾不肯走、牠留下來",
+    "say": "觀眾不肯走——牠回來再謝一次幕"
+   }
   },
   {
    "id": "feuervogel",
@@ -2707,7 +2813,15 @@
    "rainHide": false,
    "wander": "kupferstich",
    "since": "launch",
-   "chance": 0.3
+   "chance": 0.3,
+   "move": {
+    "key": "feather",
+    "zh": "一根羽毛",
+    "kind": "lastChance",
+    "p": 0.4,
+    "desc": "拋滿了還沒收到，四成機會多給一拋",
+    "say": "火鳥揮了一下羽毛——再一次"
+   }
   },
   {
    "id": "mondspinner1",
@@ -3734,7 +3848,21 @@
    "rainHide": true,
    "wander": "musikzimmer",
    "since": "launch",
-   "chance": 0.042
+   "chance": 0.042,
+   "move": {
+    "key": "starfire",
+    "zh": "星光燃燒",
+    "kind": "tierUp",
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "to": "rare",
+    "p": 0.1,
+    "desc": "夜裡來的，一成機會換成稀有的",
+    "say": "夜之后的星光引來一隻稀有的"
+   }
   },
   {
    "id": "sternschnuppe",
@@ -3768,7 +3896,15 @@
    "rainHide": true,
    "wander": "garten",
    "since": "launch",
-   "chance": 0.376
+   "chance": 0.376,
+   "move": {
+    "key": "wish",
+    "zh": "勞倫斯的眼淚",
+    "kind": "newDraw",
+    "p": 0.1,
+    "desc": "來的那一隻，一成機會換成還沒收過的",
+    "say": "流星螢許的願成真了"
+   }
   },
   {
    "id": "molch1",
@@ -4905,7 +5041,19 @@
    "rainHide": false,
    "wander": "galerie",
    "since": "launch",
-   "chance": 0.485
+   "chance": 0.485,
+   "move": {
+    "key": "wave",
+    "zh": "誰能用魚鉤釣牠",
+    "kind": "boost",
+    "when": {
+     "wet": true
+    },
+    "catch": 1.5,
+    "p": 0.3,
+    "desc": "下雨時遇見，三成機會巨浪困住牠、這一場比較好收",
+    "say": "巨浪把牠困住了"
+   }
   },
   {
    "id": "meiyu",
@@ -4939,7 +5087,21 @@
    "rainHide": false,
    "wander": "kartenzimmer",
    "since": "launch",
-   "chance": 0.07
+   "chance": 0.07,
+   "move": {
+    "key": "plumrain",
+    "zh": "七個禮拜的雨",
+    "kind": "gift",
+    "when": {
+     "wet": true
+    },
+    "items": {
+     "nectar": 2
+    },
+    "p": 0.3,
+    "desc": "下雨時遭遇結束，三成機會多接兩口花蜜",
+    "say": "梅霖白龍接了兩口雨露花蜜"
+   }
   },
   {
    "id": "moos1",
@@ -6044,7 +6206,19 @@
    "rainHide": true,
    "wander": "garten",
    "since": "launch",
-   "chance": 0.527
+   "chance": 0.527,
+   "move": {
+    "key": "cross",
+    "zh": "角間的十字",
+    "kind": "boost",
+    "when": {
+     "isNew": true
+    },
+    "catch": 1.5,
+    "p": 0.25,
+    "desc": "遇見沒收過的，四分之一機會牠轉過身來、這一場比較好收",
+    "say": "牠轉過身來，角間亮著十字"
+   }
   },
   {
    "id": "alraune",
@@ -6078,7 +6252,16 @@
    "rainHide": false,
    "wander": "bibliothek",
    "since": "launch",
-   "chance": 0.776
+   "chance": 0.776,
+   "move": {
+    "key": "scream",
+    "zh": "拔根的尖叫",
+    "kind": "boost",
+    "flee": 0.3,
+    "p": 0.25,
+    "desc": "遇見時，四分之一機會一聲尖叫把牠嚇呆、這一場很少逃",
+    "say": "曼德拉草一聲尖叫，牠嚇呆了"
+   }
   },
   {
    "id": "fuchs1",
@@ -7186,7 +7369,15 @@
    "rainHide": true,
    "wander": "muenzkabinett",
    "since": "launch",
-   "chance": 0.776
+   "chance": 0.776,
+   "move": {
+    "key": "horn",
+    "zh": "寶庫之角",
+    "kind": "shiny",
+    "p": 0.03,
+    "desc": "來的那一隻，有時變成異色（約五倍常見）",
+    "say": "獨角獸的角亮了一下：是異色"
+   }
   },
   {
    "id": "frostwolf",
@@ -7220,7 +7411,15 @@
    "rainHide": true,
    "wander": "garten",
    "since": "launch",
-   "chance": 0.08
+   "chance": 0.08,
+   "move": {
+    "key": "pack",
+    "zh": "一窩小狼",
+    "kind": "pack",
+    "p": 0.15,
+    "desc": "收到時，一成半機會同伴也跟來、多收一隻",
+    "say": "牠的同伴也跟來了"
+   }
   },
   {
    "id": "stimmgabel1",
@@ -8341,7 +8540,21 @@
    "rainHide": true,
    "wander": "kartenzimmer",
    "since": "launch",
-   "chance": 0.9
+   "chance": 0.9,
+   "move": {
+    "key": "crow",
+    "zh": "有敵才啼",
+    "kind": "tierUp",
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "to": "rare",
+    "p": 0.1,
+    "desc": "清晨來的，一成機會換成稀有的",
+    "say": "金雞啼了一聲：來的是稀有的"
+   }
   },
   {
    "id": "pummerin",
@@ -8375,7 +8588,19 @@
    "rainHide": false,
    "wander": "vorzimmer",
    "since": "launch",
-   "chance": 0.776
+   "chance": 0.776,
+   "move": {
+    "key": "bell",
+    "zh": "新年鐘聲",
+    "kind": "boost",
+    "when": {
+     "vienna": true
+    },
+    "catch": 2,
+    "p": 0.5,
+    "desc": "維也納整點後那幾分鐘遇見，一半機會鐘聲定住牠、收服加倍",
+    "say": "鐘聲響了，牠定住不動"
+   }
   },
   {
    "id": "amsel1",
@@ -12119,7 +12344,16 @@
    "rainHide": false,
    "wander": "vorzimmer",
    "since": "v500",
-   "chance": 0.9
+   "chance": 0.9,
+   "move": {
+    "key": "tongues",
+    "zh": "舌如火焰",
+    "kind": "timing",
+    "p": 0.3,
+    "catch": 2,
+    "desc": "抓準時機那一拋，三成機會火舌落下、收服加倍",
+    "say": "火舌落在環上"
+   }
   },
   {
    "id": "martinsgans",
@@ -12153,7 +12387,16 @@
    "rainHide": false,
    "wander": "vorzimmer",
    "since": "v500",
-   "chance": 0.776
+   "chance": 0.776,
+   "move": {
+    "key": "cloak",
+    "zh": "分你半件斗篷",
+    "kind": "dupeDrop",
+    "p": 0.5,
+    "drops": 1,
+    "desc": "收到重複的，一半機會多分你一滴靈露",
+    "say": "斗篷鵝分你半件斗篷：多一滴靈露"
+   }
   },
   {
    "id": "bernsteinvogel",
@@ -15400,7 +15643,20 @@
    "music": [
     "mussorgsky"
    ],
-   "chance": 0.776
+   "chance": 0.776,
+   "move": {
+    "key": "baldmountain",
+    "zh": "禿山之夜",
+    "kind": "size",
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "p": 0.25,
+    "desc": "夜裡來的，四分之一機會變成巨型或掌心",
+    "say": "禿山上的女巫把牠變了大小"
+   }
   },
   {
    "id": "allerseelen",
@@ -15437,7 +15693,17 @@
    "music": [
     "verdi"
    ],
-   "chance": 0.776
+   "chance": 0.776,
+   "move": {
+    "key": "candle",
+    "zh": "萬靈燭光",
+    "kind": "mark",
+    "p": 0.5,
+    "catch": 2,
+    "desc": "生靈逃走時（傳說除外）一半機會點燭；下次遇到同一種，第一拋加倍",
+    "say": "白蛾后替牠點了一盞燭",
+    "sayBack": "燭光還亮著：第一拋加倍"
+   }
   },
   {
    "id": "bernsteinbiene",
@@ -19634,7 +19900,18 @@
    "rainHide": false,
    "wander": "garten",
    "since": "v500",
-   "chance": 0.056
+   "chance": 0.056,
+   "move": {
+    "key": "rivergift",
+    "zh": "河裡的寶",
+    "kind": "gift",
+    "items": {
+     "gold": 1
+    },
+    "p": 0.005,
+    "desc": "遭遇結束時，偶爾從河裡撈起一支金笛秘印",
+    "say": "多瑙水后從河裡撈起一支金笛秘印"
+   }
   },
   {
    "id": "karpfen",
@@ -19668,7 +19945,15 @@
    "rainHide": false,
    "wander": "galerie",
    "since": "v500",
-   "chance": 0.9
+   "chance": 0.9,
+   "move": {
+    "key": "dragongate",
+    "zh": "躍龍門",
+    "kind": "evolveNow",
+    "p": 0.1,
+    "desc": "收到有下一階的，一成機會當場進化",
+    "say": "牠躍過龍門，變成了{to}"
+   }
   },
   {
    "id": "bernsteinkrabbe",
@@ -23395,7 +23680,18 @@
    "rainHide": true,
    "wander": "garten",
    "since": "v500",
-   "chance": 0.9
+   "chance": 0.9,
+   "move": {
+    "key": "sevenpalms",
+    "zh": "七種棕枝",
+    "kind": "gift",
+    "items": {
+     "egg": 1
+    },
+    "p": 0.01,
+    "desc": "遭遇結束時，偶爾在苔巢裡放一顆蛋",
+    "say": "棕枝王在苔巢裡放了一顆蛋"
+   }
   },
   {
    "id": "nebelzypresse",
@@ -23429,7 +23725,18 @@
    "rainHide": true,
    "wander": "garten",
    "since": "v500",
-   "chance": 0.816
+   "chance": 0.816,
+   "move": {
+    "key": "millennia",
+    "zh": "三千年",
+    "kind": "gift",
+    "items": {
+     "amber": 1
+    },
+    "p": 0.01,
+    "desc": "遭遇結束時，偶爾在樹根下找到一塊琥珀",
+    "say": "神木王的樹根下有一塊琥珀"
+   }
   },
   {
    "id": "bernsteinzapfen",
@@ -27112,7 +27419,20 @@
    "rainHide": false,
    "wander": "muenzkabinett",
    "since": "v500",
-   "chance": 0.776
+   "chance": 0.776,
+   "move": {
+    "key": "magi",
+    "zh": "黃金乳香沒藥",
+    "kind": "gift",
+    "items": {
+     "gold": 1,
+     "silver": 1,
+     "nectar": 1
+    },
+    "p": 0.004,
+    "desc": "遭遇結束時，偶爾卸下三份禮：金笛、銀環、花蜜",
+    "say": "三博士星駝卸下三份禮"
+   }
   },
   {
    "id": "gepard",
@@ -27146,7 +27466,16 @@
    "rainHide": false,
    "wander": "galerie",
    "since": "v500",
-   "chance": 0.776
+   "chance": 0.776,
+   "move": {
+    "key": "sprint",
+    "zh": "時速一百",
+    "kind": "boost",
+    "throws": 1,
+    "p": 0.3,
+    "desc": "遇見時，三成機會繞到前面擋住、這一場多一拋",
+    "say": "流星豹繞到前面擋住了：多一拋"
+   }
   },
   {
    "id": "bernsteinspitzmaus",
@@ -30841,7 +31170,19 @@
    "music": [
     "mozart"
    ],
-   "chance": 0.9
+   "chance": 0.9,
+   "move": {
+    "key": "prodigy",
+    "zh": "神童",
+    "kind": "boost",
+    "when": {
+     "music": true
+    },
+    "catch": 2,
+    "p": 0.5,
+    "desc": "曲子招來的那一隻，一半機會聽得入迷、收服加倍",
+    "say": "小提琴拉起那首曲子，牠聽得入迷"
+   }
   },
   {
    "id": "faschingsmaske",
@@ -30878,7 +31219,16 @@
    "music": [
     "schumann"
    ],
-   "chance": 0.9
+   "chance": 0.9,
+   "move": {
+    "key": "mask",
+    "zh": "金假面",
+    "kind": "mask",
+    "shinyKind": "goldleaf",
+    "p": 0.1,
+    "desc": "收到時，一成機會戴上金假面、變成金箔異色",
+    "say": "牠戴上了金假面"
+   }
   },
   {
    "id": "bernsteinzimmer",

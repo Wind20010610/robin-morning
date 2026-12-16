@@ -231,6 +231,9 @@ function chapters(D) {
   const sk = R.skills || {};
   const SK_SAY = G.SKILL_SAY; // 專長的話（game.js，圖鑑也用同一份）
   const skills = Object.keys(SK_SAY).filter((k) => sk[k]?.zh).map((k) => `<li><b>${esc(sk[k].zh)}</b>：${SK_SAY[k]}</li>`).join("");
+  // 隨行絕技（2026-12-16）：七種專長各一招（字在 species.json rules.skills.<專長>.move），傳說各有自己的一招
+  const skMv = (() => { try { return G.skillMoves(); } catch { return {}; } })();
+  const moves = Object.keys(SK_SAY).filter((k) => sk[k]?.zh && skMv[k]?.zh).map((k) => `<li><b>${esc(skMv[k].zh)}</b>（${esc(sk[k].zh)}）：${esc(skMv[k].desc)}</li>`).join("");
   const ev = R.evolve || {};
   const research = (R.research?.items || []).map((t) => `<li>${esc(t)}</li>`).join("");
   const firstSlot = (k) => esc(String(slots[k] || ""));
@@ -351,7 +354,9 @@ function chapters(D) {
     ] },
     { key: "keep", title: "夥伴與收藏", secs: [
       { key: "party", h: "帶牠隨行", fig: partySvg(),
-        p: [`在圖鑑收到的那一頁，按「帶牠隨行」，最多帶${zhNum(G.PARTY_MAX || 3)}隻。`, "隨行的夥伴各有專長：", `<ul class="bl-gd-ul">${skills}</ul>`] },
+        p: [`在圖鑑收到的那一頁，按「帶牠隨行」，最多帶${zhNum(G.PARTY_MAX || 3)}隻。`, "隨行的夥伴各有專長：", `<ul class="bl-gd-ul">${skills}</ul>`,
+          ...(moves ? ["每一隻還有一招絕技，有時候才發動，發動時遭遇那一行字會寫出來。越稀有的越常發動；隨行的招都算，同一招只算一次：", `<ul class="bl-gd-ul">${moves}</ul>`,
+            "傳說不用上面這幾招，各有自己的一招（照牠的出處），寫在圖鑑牠那一頁。"] : [])] },
       { key: "egg", h: "蛋", fig: eggSvg(),
         p: [`大約每${(egg.everyDays ?? (egg.perDay ? Math.round(1 / egg.perDay) : 7)) === 7 ? "週" : `${zhNum(egg.everyDays ?? Math.round(1 / egg.perDay))}天`}，苔巢裡會多一顆蛋；有隨行夥伴的話，是牠推來的。`,
           `再經過${zhNum(egg.hatchAfterEncounters ?? 5)}次遭遇，蛋就孵出來；沒收過的種比較容易孵到。`, "蛋在圖鑑「溫室」那張紙上。"] },

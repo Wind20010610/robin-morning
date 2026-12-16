@@ -33,7 +33,8 @@
 // ── 遭遇（一處動靜從開始到結束）──
 // const m = G.meet(uid, { nectar: 0..2 })   開始遭遇、撒幾口花蜜（封頂 rules.catch.nectarMax 與手上的）。
 //   回 { uid, id, tier, legend, isNew, shiny, size, form, music, fork, tune（同 Stir）, nectar: 真的撒了幾口, meetIdx, last, item: 預設拿哪一樣,
-//        items, fx: [legend_meet…] } 或 null（這處已經收到／逃走／不存在）。存檔（花蜜用掉、遇見記上；傳說另記「遇過幾次」）。
+//        items, fx: [legend_meet…], moves: [{ t:"move", key, by, kind, say }…]（隨行絕技：抽種時與遇見時發動的，遭遇頁一行一行寫 say） }
+//        或 null（這處已經收到／逃走／不存在）。存檔（花蜜用掉、遇見記上；傳說另記「遇過幾次」）。
 // const r = G.throwBell(uid, { item?: bronze|silver|gold, timing: bool })   拋一次。timing＝畫面判的「最亮那一刻放手」。
 //   item 不給就用 pickItem 的預設；手上沒有那一樣自動換銅鈴。
 //   回 { result: caught|fled|stay, caught, fled, shakes, item: 真的用了哪一樣, p, throws, done, next, fx, made, indiv }
@@ -41,6 +42,8 @@
 //     stay：牠還在，next＝下一拋的預設道具，可以再拋。caught／fled：done=true，這處標成收到／逃走、存檔、更新「一眼」，
 //     fx＝這一拋的事件（每拋各一串，畫面照它播）；all＝done 時才有：這次遭遇從第一拋到結束的整串（含前幾拋的 silver_used／gold_used，見下）；
 //     made＝這次多出來的個體（收到的、孵出的…），indiv＝收到的那一隻。
+//     隨行絕技（2026-12-16）：fx 裡的 move{key,by,id,kind,say,back?,to?}＝那一拋發動的招（say＝遭遇頁寫的那一行，{名} 換成那一隻的名字）；
+//     多一拋的招（流星豹、火鳥的羽毛）記在那一處的紀錄上（bonus、feather），走開再回來、重開 app 也照算。
 // G.leave(uid)                 不拋了、走開：牠留在原處（status 仍是 wait），下次 meet 重新開始。
 // G.suggestItem(uid)           進行中的遭遇此刻預設拿哪一樣。
 //
@@ -332,6 +335,8 @@ function loadSave() {
   if (!o.house || typeof o.house !== "object" || Array.isArray(o.house)) o.house = { party: [] }; // 三、12
   if (!Array.isArray(o.house.party)) o.house.party = [];
   o.state.party = o.house.party.map((id) => E.partyKey(W, id)).filter(Boolean); // 隨行的專長照隨行的種重算（種類表改過專長也跟著；安撫帶族）
+  o.state.moves = E.partyMoves(W, o.house.party); // 隨行絕技也照隨行的種重算（2026-12-16；種類表改了招也跟著）
+  if (!o.state.marks || typeof o.state.marks !== "object" || Array.isArray(o.state.marks)) o.state.marks = {}; // 2026-12-16 前的存檔：還沒點過燭
   return o;
 }
 
@@ -637,6 +642,7 @@ function stirRecord(date, key, i, kind, r, ctx, mu = null, s = null) {
     tune: r.music && mu ? { key: mu.key, title: mu.title, comp: mu.comp } : null,
     ctx: copy(ctx), tries: 0,
     ...(s && Number.isFinite(s.abs) ? { at: s.abs } : {}), ...(s && s.carry ? { carry: true } : {}),
+    ...(Array.isArray(r.moves) && r.moves.length ? { moves: r.moves.map(copy) } : {}), // 抽種時發動的絕技（遇見時寫那一行）
   };
 }
 
@@ -651,7 +657,7 @@ function drawOne(day, ctx0, s, kind, mu) {
   // 種、形態、遭遇、委託信都照牠來的那一刻（openNow、legacyCarry 給的 s.ctx），郵戳照收到那一刻
   const ctx = s.ctx ? moonCtx(s.ctx) : ctx0;
   const rng = E.makeRng(E.stirSeed(dev, day, s)); // 裝置＋這一場＋牠來的那一天（推播偷看同一個，跟哪個時辰打開無關）
-  let r = E.drawStir(W, S.state, ctx, rng, s);
+  let r = E.drawStir(W, S.state, ctx, rng, s, E.makeRng(E.moveSeed(dev, day, s))); // 抽種時的絕技另起一串（沒帶招的人照舊）
   const f = takeOnce("__blForce");
   if (f) r = forced(f, r, ctx, rng);
   if (!r) return { key: s.key, i: s.i, kind, status: "none", date: day.date };
@@ -659,12 +665,13 @@ function drawOne(day, ctx0, s, kind, mu) {
 }
 
 // 傳說那一處的 key 不帶時辰（2026-12-15）：一天最多擲中一次，推播偷看與真的打開不在同一個時辰也認得出是同一處。
-// w＝openNow 的 legendWhen[id]（{ at, until }）：記在紀錄上，待到 until（那個時辰結束）
+// w＝openNow 的 legendWhen[id]（{ at, until, by?, mv? }）：記在紀錄上，待到 until（那個時辰結束）；by＝隨行的「追蹤傳說」替你找來的
 function drawLegend(day, ctx, id, w = null) {
   const r = E.legendStir(W, id, E.makeRng(E.slotSeed(dev, day.date, `legend-size:${id}`)));
   const x = stirRecord(day.date, `legend:${id}`, -1, "legend", r, ctx);
   if (w && Number.isFinite(w.at)) x.at = w.at;
   if (w && Number.isFinite(w.until)) x.until = w.until;
+  if (w && w.by && w.mv) x.moves = [{ by: w.by, key: w.mv }];
   return x;
 }
 
@@ -869,7 +876,7 @@ export async function pushPlan() {
  *  不替曲子那一隻定種類（music 一律當 false；真的打開時夜裡看到的第一隻照那一刻抽，look() 不用這份），級別照樣一樣。 */
 function peekOne(day, st, s, mu) {
   const ctx = moonCtx(s.ctx);
-  const r = E.drawStir(W, st, ctx, E.makeRng(E.stirSeed(dev, day, s)), { ...s, music: false });
+  const r = E.drawStir(W, st, ctx, E.makeRng(E.stirSeed(dev, day, s)), { ...s, music: false }, E.makeRng(E.moveSeed(dev, day, s)));
   return r ? stirRecord(day.date, s.key, s.i, s.kind, r, ctx, mu, s) : null;
 }
 
@@ -951,6 +958,7 @@ function collect(before, fx, catchStir, ctx, gc) {
     else if (e.t === "hatch") src.push({ id: e.id, via: "hatch", e });
     else if (e.t === "evolve") src.push({ id: e.to, via: "evolve", e });
     else if (e.t === "gift") src.push({ id: e.id, via: "gift", e });
+    else if (e.t === "pack") src.push({ id: e.id, via: "pack", e }); // 絕技「一窩小狼」：同伴跟來的那一隻
   }
   const made = [];
   for (const id of Object.keys(st.count)) {
@@ -1026,15 +1034,53 @@ export function meet(uid, { nectar = 0 } = {}) {
   stir.tries = (stir.tries || 0) + 1;
   if (stir.legend && stir.tries === 1) S.lg[stir.id] = (S.lg[stir.id] || 0) + 1; // 傳說遇過幾次（同一處走開再回來不重算）
   const fx = [];
-  const enc = E.startEncounter(W, S.state, { id: stir.id, shiny: !!stir.shiny, size: stir.size }, stir.ctx, { nectar: Math.max(0, Math.floor(+nectar) || 0) }, fx);
+  const mr = E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:move`)); // 絕技：這一處固定一串（走開再回來、撒花蜜重開都同一個結果）
+  const enc = E.startEncounter(W, S.state, { id: stir.id, shiny: !!stir.shiny, size: stir.size, music: !!stir.music }, stir.ctx, { nectar: Math.max(0, Math.floor(+nectar) || 0), mr }, fx);
+  stir.bonus = enc.bonusT || 0; // 遇見時擲中的「多一拋」（同一個種子，每次 meet 都一樣；直接記，不累加）
   const rng = E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:enc:${stir.tries}`));
   live.set(uid, { enc, rng, stir, throws: 0 });
+  sayMoves(fx);
   save();
   return {
     uid, id: stir.id, tier: stir.tier, legend: stir.legend, isNew: enc.isNew, shiny: stir.shiny, size: stir.size, form: stir.form,
     music: !!stir.music, fork: !!stir.fork, tune: stir.tune ? copy(stir.tune) : null,
     nectar: enc.nectar, meetIdx: enc.meetIdx, last: enc.last, item: E.pickItem(W, S.state, enc), items: items(), fx,
+    moves: [...sayMoves((stir.moves || []).map((x) => ({ t: "move", key: x.key, by: x.by, id: stir.id }))), ...fx.filter((e) => e.t === "move")],
   };
+}
+
+// ───────────── 隨行絕技的那一行（2026-12-16）─────────────
+// fx 的 move 補上 kind 與 say：{名}＝帶招的那一隻（取了名用名字，沒取用種名），{to}＝躍龍門變成的那一種；萬靈燭光用掉時（back）寫 sayBack。
+// 種類表拿掉了的招沒有字（say 空的），畫面就不寫。回同一個陣列裡的 move。
+function sayMoves(fx) {
+  const out = [];
+  for (const e of fx || []) {
+    if (!e || e.t !== "move") continue;
+    const d = W.moves && W.moves[e.key];
+    e.kind = d ? d.kind : null;
+    const tpl = d ? (e.back && d.sayBack ? d.sayBack : d.say) || "" : "";
+    e.say = tpl.replace(/\{名\}/g, mateName(e.by)).replace(/\{to\}/g, e.to && SPD[e.to] ? SPD[e.to].zh : "");
+    out.push(e);
+  }
+  return out;
+}
+function mateName(id) {
+  const e = S.dex && S.dex[id];
+  const rep = e ? findInd(e, e.rep) || (e.keep || [])[0] || (e.shiny || [])[0] : null;
+  return (rep && rep.name) || (SPD[id] && SPD[id].zh) || "夥伴";
+}
+/** 這一種隨行時帶的絕技（圖鑑、說明頁用）：{ key, zh, desc, legend: 傳說自己的招 } 或 null。 */
+export function moveOf(id) {
+  need();
+  const o = W.byId[id], d = o && o.move ? W.moves[o.move.key] : null;
+  return d ? { key: d.key, zh: d.zh || "", desc: d.desc || "", legend: !!d.legend } : null;
+}
+/** 七種專長的絕技（說明頁用）：{ 專長: { zh, desc } }。 */
+export function skillMoves() {
+  need();
+  const out = {};
+  for (const d of Object.values(W.moves || {})) if (d.skill) out[d.skill] = { zh: d.zh || "", desc: d.desc || "" };
+  return out;
 }
 
 /** 進行中的遭遇此刻預設拿哪一樣。 */
@@ -1051,6 +1097,9 @@ export function leave(uid) {
   live.delete(uid);
 }
 
+/** 這一處最多拋幾次：rules.catch.maxThrows＋遇見時擲中的多一拋（bonus）＋火鳥的羽毛（feather）。 */
+function maxOf(stir) { return W.maxThrows + (stir.bonus || 0) + (stir.feather ? 1 : 0); }
+
 /** 拋一次（見檔頭）。 */
 export function throwBell(uid, { item, timing = false } = {}) {
   need();
@@ -1062,14 +1111,24 @@ export function throwBell(uid, { item, timing = false } = {}) {
   if (!["bronze", "silver", "gold"].includes(used)) used = "bronze";
   if (used !== "bronze" && !(st.items[used] > 0)) used = "bronze";
   const tm = !!timing;
-  const p = E.catchProbability(W, { tier: enc.tier, item: used, nectar: enc.nectar, timing: tm, meetIdx: enc.meetIdx });
   const roll = E.makeRng(rng.state()).random(); // throwOnce 判收服用的下一個亂數（只為了算掙脫在第幾下）
   const before = snap();
   const fx = [];
-  const res0 = E.throwOnce(W, st, enc, { item: used, timing: tm }, rng, fx);
+  const n0 = stir.thrown || 0, cap = maxOf(stir);
+  const mr = E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:move:t${n0}`)); // 絕技：第幾拋一個種子（存在紀錄上的拋數，重開也一樣）
+  const res0 = E.throwOnce(W, st, enc, { item: used, timing: tm, mr, last: n0 + 1 >= cap }, rng, fx);
+  const p = enc.lastP; // throwOnce 這一拋真的用的收服率（含絕技的倍數）
   h.throws++;
-  stir.thrown = (stir.thrown || 0) + 1; // 這一隻總共拋了幾次（存在紀錄上：走開再回來、重開 app 也接著算）
-  const res = res0 === "stay" && stir.thrown >= W.maxThrows ? "fled" : res0; // 拋完 rules.catch.maxThrows 次還沒收到：牠走了（傳說照樣留蹤跡）
+  stir.thrown = n0 + 1; // 這一隻總共拋了幾次（存在紀錄上：走開再回來、重開 app 也接著算）
+  let res = res0;
+  if (res0 !== "caught" && stir.thrown >= maxOf(stir)) { // 拋完還沒收到：牠走了（傳說照樣留蹤跡）——隨行的 lastChance 一處只擲一次，中了多留一拋
+    res = "fled";
+    if (!stir.lastTried) {
+      stir.lastTried = true;
+      if (E.lastChance(W, st, enc, E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:move:last`)), fx)) { stir.feather = true; res = "stay"; }
+    }
+  }
+  sayMoves(fx);
   (h.fxAll || (h.fxAll = [])).push(...fx);
   const out = { result: res, caught: res === "caught", fled: res === "fled", shakes: res === "caught" ? 3 : roll - p > (1 - p) / 2 ? 1 : 2,
     item: used, p, throws: h.throws, done: false, next: null, fx, made: [], indiv: null };
@@ -1087,8 +1146,11 @@ export function throwBell(uid, { item, timing = false } = {}) {
   const keepL = wk >= 0 ? W.LETTERS[wk] : null, keepP = W.R.amber.perEncounter;
   if (keepL) W.LETTERS[wk] = { ...keepL, goal: {} };
   if (af) W.R.amber.perEncounter = 1;
-  try { E.finishEncounter(W, st, enc, res === "caught", stir.ctx, rng, fx, dayN(stir.date)); }
+  const nf = fx.length;
+  try { E.finishEncounter(W, st, enc, res === "caught", stir.ctx, rng, fx, dayN(stir.date), E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:move:end`))); }
   finally { if (keepL) W.LETTERS[wk] = keepL; W.R.amber.perEncounter = keepP; }
+  sayMoves(fx.slice(nf));
+  if (enc.maskKind) stir.shiny = SHINY_ART[enc.maskKind] || enc.maskKind; // 金假面：收到那一刻變異色，個體照這個做
   for (const e of fx) if (e.t === "letter_done") letterFx(e);
   for (const e of fx) if (e.t === "amber_found") e.date = dateOfN(e.due);
   stir.status = res === "caught" ? "caught" : "fled";
@@ -1505,7 +1567,7 @@ function houseRec() {
   if (!Array.isArray(S.house.party)) S.house.party = [];
   return S.house;
 }
-function syncParty() { S.state.party = houseRec().party.map((id) => E.partyKey(W, id)).filter(Boolean); }
+function syncParty() { S.state.party = houseRec().party.map((id) => E.partyKey(W, id)).filter(Boolean); S.state.moves = E.partyMoves(W, houseRec().party); }
 const owns = (id) => S.state.got[id] !== undefined;
 
 export function party() { need(); return houseRec().party.filter(owns); }

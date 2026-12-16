@@ -965,6 +965,21 @@ export function openMeet(uid, { onClose } = {}) {
     set(sayIn, "translateY(0px)", o0);
     return play(sayIn, [{ transform: "translateY(0px)", opacity: o0 }, { transform: "translateY(-6px)", opacity: 0 }], { duration: dur, easing: "ease-in" });
   }
+  // 隨行絕技（2026-12-16，編輯部自訂）：game.js 給的 move 每招一行（say），金緞紅字；好幾招就一行接一行。
+  //   遇見時發動的（抽種時、遇見那一刻）不擋人：拋出去就收掉；拋出時、掙脫時、收到或逃走以後的照流程停一下讓人讀
+  const END_K = new Set(["evolveNow", "pack", "mask", "dupeDrop", "gift"]);
+  const isEnd = (e) => END_K.has(e.kind) || (e.kind === "mark" && !e.back);
+  const silverN = (fx) => fx.filter((e) => e.t === "silver_made").length + fx.filter((e) => e.t === "silver_got").reduce((a, e) => a + (e.n || 1), 0); // 湊成的＋絕技送的（三博士星駝）
+  const mvLines = (list, pick) => (list || []).filter((e) => e && e.t === "move" && e.say && (!pick || pick(e))).map((e) => e.say);
+  function sayChain(lines, ms = 2200) {
+    if (!lines.length) return;
+    say(lines[0], true, lines.length > 1 ? 0 : ms);
+    const tok = sayTok;
+    if (lines.length > 1) later(() => { if (tok === sayTok) sayChain(lines.slice(1), ms); }, ms);
+  }
+  async function sayEach(lines, ms = 1700) {
+    for (const t of lines) { if (dead) return; say(t, true, 0); await pause(ms); }
+  }
   // 收到：「收服！」，第一次收到這一種加「新收錄」，再照這一拋 fx 實際給的寫（靈露、花蜜、碎片、湊成的銀響環、金笛；信的金笛由學會那段送，跟 spoils 一樣不算）
   function caughtLine(fx, isNew) {
     const bits = [];
@@ -975,7 +990,7 @@ export function openMeet(uid, { onClose } = {}) {
     if (nec) bits.push(`花蜜 +${nec.n || 1}`);
     const sh = fx.find((e) => e.t === "shard_got");
     if (sh) bits.push(`碎片 +${sh.n || 1}`);
-    const made = fx.filter((e) => e.t === "silver_made").length;
+    const made = silverN(fx);
     if (made) bits.push(`銀響環 +${made}`);
     const gold = fx.filter((e) => e.t === "gold_got" && !(e.src === "letter" && soMod && typeof soMod.playLetterDone === "function")).length;
     if (gold) bits.push(`金笛 +${gold}`);
@@ -1084,7 +1099,7 @@ export function openMeet(uid, { onClose } = {}) {
     }
     await play(tray, [{ transform: "translateY(0px)" }, { transform: "translateY(-5px)", offset: 0.4 }, { transform: "translateY(0px)" }], { duration: 520, delay: 200, easing: "ease-out" });
     if (dead) return;
-    setPhase("ready");
+    setPhase("ready");    sayChain(mvLines(m && m.moves)); // 隨行絕技：抽種時、遇見時發動的
   }
   function lookBack(deg) {
     if (headPart && info.oil) deg *= .40;
@@ -1134,9 +1149,11 @@ export function openMeet(uid, { onClose } = {}) {
     const r = G.throwBell(uid, { item: slot.dataset.item, timing: timed });
     if (!r) { finish("left", true); return; }
     thrown++; lastR = r;
+    const mvT = mvLines(r.fx, (e) => !isEnd(e) && e.kind !== "hold" && e.kind !== "lastChance"); // 這一拋發動的（抓準時機的火舌、燭光）：鈴飛出去時寫
+    if (mvT.length) say(mvT.join("・"), true, 0);
     if (r.done) { outcome = r.result; fxAll = [...meetFx, ...(r.all || r.fx || [])]; }
     have = { ...have, ...G.items() };
-    if (r.caught) { const fx = r.fx || []; pend = { nectar: fx.find((e) => e.t === "nectar_got")?.n || 0, silver: fx.filter((e) => e.t === "silver_made").length, gold: fx.filter((e) => e.t === "gold_got").length }; }
+    if (r.caught) { const fx = r.fx || []; pend = { nectar: fx.find((e) => e.t === "nectar_got")?.n || 0, silver: silverN(fx), gold: fx.filter((e) => e.t === "gold_got").length }; }
     vialState(); drawItemLabels(false); // 拋出去的那樣先少一個；收到給的等飛進托盤
     const item = slot.dataset.item;
     const fly = slot.querySelector(".bl-fly"), bob = slot.querySelector(".bl-bob"), shake = slot.querySelector(".bl-shake");
@@ -1177,7 +1194,8 @@ export function openMeet(uid, { onClose } = {}) {
     if (dead) return;
     breaks++;
     if (r.fled) { await flee(slot, fly, bob, dx, dy, sc, item); return; }
-    say("掙脫了，再拋一次", false, 2200);
+    const mvK = mvLines(r.fx, (e) => e.kind === "hold" || e.kind === "lastChance"); // 絕技把牠留下了（拉一把、謝幕、火鳥的羽毛）
+    if (mvK.length) say(mvK[0], true, 2600); else say("掙脫了，再拋一次", false, 2200);
     // 還在：環更緊
     ringState(RING_ST[tension()]);
     set(ring, null, 0);
@@ -1258,6 +1276,8 @@ export function openMeet(uid, { onClose } = {}) {
     }
     else await pause(1300); // 讀得完「牠逃走了」才回觀測鏡
     if (dead) return;
+    const mvE = mvLines(lastR?.fx, isEnd); // 逃走以後發動的絕技（點燭、帶回東西）
+    if (mvE.length) { await sayEach(mvE); if (dead) return; }
     finish("fled");
   }
   async function relicFall() {
@@ -1310,6 +1330,8 @@ export function openMeet(uid, { onClose } = {}) {
     play(world, [{ transform: "translate(0,0)" }, { transform: "translate(1.5px,2.5px)" }, { transform: "translate(-1px,-1px)" }, { transform: "translate(0,0)" }], { duration: 200 });
     await (RM ? pause(1600) : wait(720)); // 減少動態時後面幾乎一下就到卡片：「收服！…」在這裡留夠讀的時間
     if (dead) return;
+    const mvE = mvLines(r.fx, isEnd); // 收到以後發動的絕技（躍龍門、同伴跟來、金假面、多一滴靈露、帶回東西）：一行一行讀完，再回「收服！…」
+    if (mvE.length) { await sayEach(mvE); if (dead) return; say(caughtLine(r.fx, isNew), true, 0); }
     // 鈴與蠟印收進雷達裡這一種的那一格
     const c = cellAt(ci);
     bob.classList.remove("is-hover");
@@ -1374,7 +1396,7 @@ export function openMeet(uid, { onClose } = {}) {
   async function spoils(fx) {
     const from = cellAt(ci);
     const nec = fx.find((e) => e.t === "nectar_got"), sh = fx.find((e) => e.t === "shard_got");
-    const made = fx.filter((e) => e.t === "silver_made").length;
+    const made = silverN(fx);
     // 委託信的金笛由學會那段（society.js playLetterDone）送；載不到學會才在這裡落
     const gold = fx.some((e) => e.t === "gold_got" && !(e.src === "letter" && soMod && typeof soMod.playLetterDone === "function"));
     const before = { ...have };
