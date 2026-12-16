@@ -1,0 +1,282 @@
+{
+  "column": "music",
+  "date": "2026-12-17",
+  "title": "首演那晚，它的名字還叫《芬蘭覺醒》",
+  "dek": "1899 年赫爾辛基一場名義上替記者募款的晚會，最後一首怎麼變成《芬蘭頌》，中間還用過假名。",
+  "brief": "《芬蘭頌》最早是 1899 年一場活人畫晚會的最後一首，叫〈芬蘭覺醒〉，名義上替記者養老基金募款，實際是抗議俄國審查報刊。在俄國統治下，境內演出得用「Impromptu」這類掩護名稱，1900 年 11 月出鋼琴版時才用上《芬蘭頌》。文末附卡拉揚 1964 年的錄音。",
+  "topic_key": "music:sibelius-op26",
+  "updated_at": "2026-12-17T01:04:48+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "scene",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Jean_Sibelius_Finlandia_1899%2C_Svenska_Teatern%2C_Helsingfors.jpg",
+    "width": 992,
+    "height": 953,
+    "alt": "赫爾辛基瑞典劇院外牆上的紀念牌，牌上刻著瑞典文，記載《芬蘭頌》1899 年 11 月 4 日在此首演。",
+    "caption": "赫爾辛基瑞典劇院（Svenska Teatern）外牆的紀念牌，瑞典文寫的是《芬蘭頌》1899 年 11 月 4 日在這間劇院首次演出，由西貝流士親自指揮。照片 2021 年拍攝。",
+    "credit": "Robertsilen，經 Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Jean_Sibelius_Finlandia_1899,_Svenska_Teatern,_Helsingfors.jpg",
+    "made": "2021（照片）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1899 年 11 月 4 日晚上，赫爾辛基的瑞典劇院（Svenska Teatern，當地講瑞典語的上層社會最主要的劇院）舞台上，演員一個個擺好姿勢，站著不動，像一幅畫。這叫**活人畫**：演員定格成一個場面，旁邊配音樂，一幕演一段歷史。指揮是**西貝流士**（Jean Sibelius，芬蘭最重要的作曲家）本人。"
+    },
+    {
+      "type": "p",
+      "text": "這一晚的最後一首，叫〈芬蘭覺醒〉（Suomi herää），就是今天要聽的《芬蘭頌》。劇院外牆現在還掛著一塊紀念牌，說《芬蘭頌》在這裡首演。可是那天晚上，它的名字還是〈芬蘭覺醒〉。"
+    },
+    {
+      "type": "quote",
+      "text": "Jean Sibelius 的《芬蘭頌》於此劇院首次演出。事在 1899 年 11 月 4 日，由大師親自指揮。",
+      "original": "Jean Sibelius Finlandia spelades första gången på denna teater. Detta skedde den 4. november 1899 under mästarens personliga ledning.",
+      "cite": "赫爾辛基瑞典劇院外牆紀念牌（瑞典文；據 Wikimedia Commons 照片頁的轉錄），本文自譯。"
+    },
+    {
+      "type": "h",
+      "text": "名義是募款，其實是抗議"
+    },
+    {
+      "type": "p",
+      "text": "那晚的活動叫報業慶典，名義上替記者養老基金募款，實際是抗議**俄國對芬蘭報刊的審查**。要懂為什麼，得退回那年二月。"
+    },
+    {
+      "type": "p",
+      "text": "當時芬蘭是俄羅斯帝國底下的自治大公國，有自己的議會、法律和報刊。1899 年 2 月 15 日，沙皇尼古拉二世發布「二月宣言」，讓俄國可以決定哪些法律算「國家立法」，芬蘭議會只剩下提供意見的份。三月初，一個星期內就收到 **52 萬多個簽名**，至少是成年人口的三分之一。約 500 人的代表團 3 月 15 日去了聖彼得堡，尼古拉二世不見。"
+    },
+    {
+      "type": "p",
+      "text": "宣言的準備者之一，是前一年 8 月上任的芬蘭總督 Nikolai Bobrikov。下面這張是 1898 年 9 月芬蘭諷刺雜誌上的漫畫。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "illustration",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Bobrikov_by_Kaarlo_Kari.jpg/1280px-Bobrikov_by_Kaarlo_Kari.jpg",
+      "width": 1280,
+      "height": 1180,
+      "alt": "1898 年芬蘭諷刺雜誌的一幅政治漫畫，標題「第一次拜訪」：雜誌人物把芬蘭憲法交給新任俄國總督。",
+      "caption": "1898 年 9 月 30 日芬蘭諷刺雜誌《Matti Meikäläinen》的漫畫〈第一次拜訪〉：雜誌的角色把芬蘭憲法交給新上任的總督 Nikolai Bobrikov。Bobrikov 1898 年 8 月上任，是 1899 年二月宣言的準備者之一。",
+      "credit": "Kaarlo Kari（1872–1941）；經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bobrikov_by_Kaarlo_Kari.jpg",
+      "made": "1898"
+    },
+    {
+      "type": "h",
+      "text": "七首音樂，一首演一段歷史"
+    },
+    {
+      "type": "p",
+      "text": "這組活人畫由 Kaarlo Bergbom 設計，文字由 Eino Leino 與 Jalmari Finne 寫。配的音樂是西貝流士的《報業慶典音樂》，全套約 40 分鐘。有的資料說七幕，有的說序曲加六幕，下表照樂譜網站 IMSLP 的曲目表：序曲加六幕，共七首。"
+    },
+    {
+      "type": "table",
+      "title": "1899 年 11 月 4 日那一晚的七首音樂",
+      "head": [
+        "順序",
+        "題名",
+        "後來去處"
+      ],
+      "rows": [
+        [
+          "序曲",
+          "Preludio",
+          "—"
+        ],
+        [
+          "第一幕",
+          "維那莫寧用歌聲使自然與人民歡喜（Väinämöinen ilahduttaa laulullaan luontoa, Kalevan ja Pohjolan kansaa）",
+          "改編入《歷史場景 I》Op. 25"
+        ],
+        [
+          "第二幕",
+          "芬蘭人受洗（Suomen kansa tulee kristityksi）",
+          "—"
+        ],
+        [
+          "第三幕",
+          "約翰公爵宮廷一景（Juhana-herttuan hovista）",
+          "改編入《歷史場景 I》Op. 25"
+        ],
+        [
+          "第四幕",
+          "芬蘭人在三十年戰爭（Suomalaiset 30-vuotisessa sodassa）",
+          "改編入《歷史場景 I》Op. 25"
+        ],
+        [
+          "第五幕",
+          "大仇恨時期（Isonvihan aikana）",
+          "—"
+        ],
+        [
+          "第六幕",
+          "芬蘭覺醒（Suomi herää）",
+          "1900 年修訂為《芬蘭頌》Op. 26"
+        ]
+      ],
+      "caption": "據 IMSLP《Press Celebrations Music, JS 137》曲目表（題名為其英文與芬蘭文）；「後來去處」據 IMSLP 備註。第二、五幕的後續未見來源，以「—」表示。"
+    },
+    {
+      "type": "p",
+      "text": "第五幕的「大仇恨」（Isoviha），指 1714 到 1721 年俄軍占領芬蘭的那段時期，芬蘭人記它是最黑暗的時期之一。接在它後面的，就是〈芬蘭覺醒〉。"
+    },
+    {
+      "type": "p",
+      "text": "赫爾辛基市立樂團的歷史頁面引了當年的評論：西貝流士的音樂配得很貼切，只是「可惜太多淹沒在現場的喧鬧裡」。"
+    },
+    {
+      "type": "h",
+      "text": "改了名字，才變成《芬蘭頌》"
+    },
+    {
+      "type": "p",
+      "text": "隔年，西貝流士把這首修改過。修訂版由 Robert Kajanus 指揮首演，日期多數寫 1900 年 7 月 2 日，芬蘭的西貝流士協會寫「可能更早」，地點是赫爾辛基的消防隊大廳，是赫爾辛基市立樂團歐洲巡演的歡送音樂會。那趟巡演的終點是 1900 年的巴黎世界博覽會。Kajanus 全程指揮，西貝流士隨團，但沒有指揮自己的作品。"
+    },
+    {
+      "type": "p",
+      "text": "當時的名字很亂。叫過《芬蘭》《芬蘭的覺醒》《終曲》，巡演時叫 Vaterland、La Patrie。俄國統治下，在芬蘭境內演出得用掩護的名稱：芬蘭官方旅遊網站寫是「Impromptu」，另一份曲目介紹（BSO）寫「Impromptu」或「Happy Feelings at the Awakening of Finnish Spring」。"
+    },
+    {
+      "type": "p",
+      "text": "《芬蘭頌》（Finlandia）這個名字，要到 1900 年 11 月出鋼琴改編版才用上。Kajanus 1901 年 2 月也以這個名字指揮了管弦樂版。誰取的名，兩個來源說法不同：西貝流士協會寫是 Axel Carpelan 建議的，芬蘭官方旅遊網站寫是一位匿名崇拜者來信建議的。"
+    },
+    {
+      "type": "h",
+      "text": "按下播放之前"
+    },
+    {
+      "type": "p",
+      "text": "曲子本身，你先認兩個地方就夠。第一個是開頭。市立樂團的歷史頁面把〈芬蘭覺醒〉形容成「with its rousing introduction」，意思是開頭氣勢激昂。第二個是一段叫**聖詠**（Finlandia Hymn）的旋律。很多人以為它是芬蘭民謠，其實是西貝流士自己寫的。"
+    },
+    {
+      "type": "p",
+      "text": "這段旋律後來被配上許多歌詞。英文聖詩《Be Still, My Soul》用的就是它，Biafra 也曾拿它當國歌。1906 年 10 月 13 日，倫敦 Queen's Hall 的逍遙音樂會（Proms）上，Henry Wood 指揮了英國首演。"
+    },
+    {
+      "type": "p",
+      "text": "劍橋大學出版的《西貝流士指南》裡，Hepokoski 談這首曲子的那章，摘要說它雖然這麼有名，卻很少有人從樂曲分析的角度研究過。他還提到，近年芬蘭的檔案研究發現，這首早期有兩種結尾。"
+    },
+    {
+      "type": "p",
+      "text": "下面這張是卡拉揚指揮柏林愛樂的錄音，Deutsche Grammophon 1964 年 10 月錄於柏林的耶穌基督教堂，長度 9 分 28 秒。卡拉揚 1984 年還在柏林愛樂廳重錄過一次，9 分 23 秒。"
+    },
+    {
+      "type": "music",
+      "composer": "西貝流士（Jean Sibelius）",
+      "work": "《芬蘭頌》，作品 26",
+      "work_original": "Finlandia, Op. 26",
+      "composed": "1899 年原版（報業慶典音樂最後一首），1900 年修訂",
+      "performers": "赫伯特・馮・卡拉揚 指揮 柏林愛樂",
+      "recording": "Deutsche Grammophon，1964 年 10 月錄音於柏林耶穌基督教堂（卡拉揚 1984 年另有重錄版）",
+      "duration": "約 9 分鐘（1964 版 9:28）",
+      "movements": [
+        "Finlandia"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Sibelius Finlandia Karajan Berliner Philharmoniker",
+        "artist_hint": "Karajan",
+        "track_filter": [
+          "Finlandia"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Finlandia",
+      "publisher": "Sibelius Society of Finland（sibelius.klubi.fi）",
+      "date": "",
+      "url": "https://www.sibelius.klubi.fi/english/musiikki/ork_finlandia.htm",
+      "note": "首演地與指揮、活人畫設計與文字作者、更名經過、曲名流變、聖詠歌詞；2026-12-16 查閱，頁面未標發布日期"
+    },
+    {
+      "title": "Helsinki or Helsingfors?: Jean Sibelius and the Stage",
+      "publisher": "Philip Ross Bullock（University of Oxford）",
+      "date": "",
+      "url": "https://ora.ox.ac.uk/objects/uuid:733137f5-537e-47a4-974f-5864cb8810b6/files/rng451j67t",
+      "note": "七幕歷史活人畫 1899-11-04 在瑞典劇院上演；文件未標年份"
+    },
+    {
+      "title": "Press Celebrations Music, JS 137 (Sibelius, Jean)",
+      "publisher": "IMSLP",
+      "date": "",
+      "url": "https://imslp.org/wiki/Press_Celebrations_Music,_JS_137_(Sibelius,_Jean)",
+      "note": "曲目表與題名、後續去處、約 40 分鐘"
+    },
+    {
+      "title": "File:Jean Sibelius Finlandia 1899, Svenska Teatern, Helsingfors.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "2021-02-17",
+      "url": "https://commons.wikimedia.org/wiki/File:Jean_Sibelius_Finlandia_1899,_Svenska_Teatern,_Helsingfors.jpg",
+      "note": "紀念牌照片與瑞典文轉錄"
+    },
+    {
+      "title": "February Manifesto",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/February_Manifesto",
+      "note": "1899-02-15 宣言、請願簽名、Bobrikov 任命；讀至前 100000 字元"
+    },
+    {
+      "title": "Great Wrath",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Great_Wrath",
+      "note": "1714–1721 俄軍占領芬蘭"
+    },
+    {
+      "title": "Finlandia",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Finlandia",
+      "note": "曲目表、修訂與首演日期、英國首演、聖詠；與 Sibelius Society 有出入處以後者為準"
+    },
+    {
+      "title": "Send-off to the Paris World Fair tour: Finlandia, Symphony No. 1, revised version (cond. Kajanus)",
+      "publisher": "Helsinki Philharmonic Orchestra",
+      "date": "",
+      "url": "https://helsinginkaupunginorkesteri.fi/en/timeline/historia/send-paris-world-fair-tour-finlandia-symphony-no-1-revised-version-cond-kajanus",
+      "note": "1900-07-01/02 消防隊大廳送行音樂會"
+    },
+    {
+      "title": "Symphony No. 1, The Song of the Athenians & Music for the Press Celebrations",
+      "publisher": "Helsinki Philharmonic Orchestra",
+      "date": "",
+      "url": "https://helsinginkaupunginorkesteri.fi/en/timeline/historia/symphony-no-1-song-athenians-music-press-celebrations",
+      "note": "1899 年評論"
+    },
+    {
+      "title": "Finlandia by Jean Sibelius",
+      "publisher": "finland.fi",
+      "date": "",
+      "url": "https://finland.fi/?p=3552",
+      "note": "「Impromptu」掩護名稱、聖詠歌詞經過"
+    },
+    {
+      "title": "Finlandia awakens",
+      "publisher": "Cambridge University Press（Hepokoski，《The Cambridge Companion to Sibelius》）",
+      "date": "2004",
+      "url": "https://cambridge.org/core/books/cambridge-companion-to-sibelius/finlandia-awakens/5E0D6FE7F13077F9B60FEA11AD839E29",
+      "note": "只讀到摘要頁（依摘要）"
+    },
+    {
+      "title": "Sibelius: Karajan complete recordings on DG（review）",
+      "publisher": "MusicWeb International",
+      "date": "2022",
+      "url": "https://www.musicweb-international.com/classrev/2022/Apr/Sibelius-karajan-4860651.htm",
+      "note": "錄音日期、地點與長度"
+    }
+  ]
+}
