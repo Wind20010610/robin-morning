@@ -107,7 +107,7 @@ async function oneRun(rn) {
   const R = {
     enc_day: new Int32Array(NDAY), catch_day: new Int32Array(NDAY), new_day: new Int32Array(NDAY),
     rare_enc_m: new Int32Array(36), rare_catch_m: new Int32Array(36), enc_tier: { common: 0, uncommon: 0, rare: 0 },
-    slot_n: [0, 0, 0, 0, 0, 0, 0, 0], ev_seen: 0, leg_app: {}, leg_meet: {}, letter_offer: {}, letter_ok: {},
+    ev_seen: 0, leg_app: {}, leg_meet: {}, letter_offer: {}, letter_ok: {},
     yr: [0, 1, 2].map(() => ({ gold_used: 0, gold_letter: 0, gold_shiny: 0 })), first_third: new Set(),
     x: { skip: 0, none: 0, slot_mismatch: 0, base_total: 0, evolve_now: 0, music_night_stirs: 0, stay_throws: 0, music_called: 0, music_fork: 0 },
   };
@@ -187,15 +187,10 @@ async function oneRun(rn) {
         encounter(s);
       }
     }
-    // 一天結束：從存檔讀今天的時辰紀錄（game.js 才有：被 wcMax 跳過的、抽不出來的）
+    // 一天結束：從存檔讀今天的時辰紀錄（game.js 才有：抽不出來的）。2026-12-15 起動靜照來的時鐘、不分時辰給，slot_n／slot_zero 拿掉（sim_player 同）
     const sv = JSON.parse(LS.get("rm.bailing.save"));
-    const [rise, set] = A.sunRiseSet(date, W.lat, W.lon);
-    const bnd = E.slotBounds(W, rise, set);
-    const mig = E.isMigrationDay(W, date);
     for (const sl of E.SLOTS) {
       const rec = sv.slots[`${date}|${sl}`];
-      // slot_n：照 sim_player（每個時辰都算，不管開沒開；種子同一個）
-      if (!mig) R.slot_n[E.stirCount(W, E.makeRng(E.slotSeed(dev, date, sl)), false)]++; // sim_player：遷徙日不算
       if (!rec) continue;
       for (const x of rec.stirs) {
         if (x.kind === "weather") { R.ev_seen++; if (x.status === "skip") R.x.skip++; }
@@ -234,9 +229,6 @@ function targets(runs) {
   for (const r of runs) for (const k in et) et[k] += r.enc_tier[k];
   const tot = et.common + et.uncommon + et.rare;
   T.tier_share = { common: et.common / tot, uncommon: et.uncommon / tot, rare: et.rare / tot };
-  const sn = [0, 0, 0, 0, 0, 0, 0, 0];
-  for (const r of runs) r.slot_n.forEach((v, i) => (sn[i] += v));
-  T.slot_zero = sn[0] / Math.max(1, sum(sn));
   T.ev_seen_day = mean(runs.map((r) => r.ev_seen / NDAY));
   T.got = Object.fromEntries(SP.map((o) => [o.id, runs.filter((r) => r.got_day[o.k] != null).length / n]));
   T.forms = Object.fromEntries(W.allForms.map(([id, key]) => [`${id}:${key}`, runs.filter((r) => r.forms[`${id}:${key}`] !== undefined).length / n]));

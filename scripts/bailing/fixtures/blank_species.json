@@ -1,0 +1,218 @@
+{
+ "_about": "百靈誌「圖留白」測試用的假新種：第一階 testneu1、傳說 testlegend、單種 testsolo（任務要的三種），加上第一階的下一階 testneu2（線要連得起來，圖鑑的下一階橢圓框與遭遇的雷達格才碰得到「鄰居也沒有圖」）。沒有圖、不在油畫目錄、不進 species.json；只由 scripts/bailing/blank.test.mjs 併進記憶體裡的種類表。",
+ "species": [
+  {
+   "id": "testneu1",
+   "zh": "試種初階",
+   "family": "avis",
+   "rarity": "common",
+   "line": "testneu",
+   "stage": 1,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "rain",
+     "fog",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "egg": 1,
+   "de": "Der Testling",
+   "latin": "Probatus vacuus",
+   "look": "測試用的假種，沒有圖。",
+   "source": "測試用的假種（scripts/bailing/fixtures/blank_species.json），不進 species.json。",
+   "ref": "—",
+   "scout": {
+    "temper": "測試",
+    "likes": "測試",
+    "potential": 1,
+    "report": "測試用。"
+   },
+   "trace": {
+    "kind": "測試",
+    "text": "測試用的痕跡。"
+   },
+   "tempers": [
+    "測試一",
+    "測試二"
+   ],
+   "length_cm": 10,
+   "skill": "soothe",
+   "perch": "地面",
+   "rainHide": false,
+   "wander": "spielzimmer",
+   "since": "test",
+   "evolve": {
+    "to": "testneu2",
+    "drops": 3
+   }
+  },
+  {
+   "id": "testlegend",
+   "zh": "試種傳說",
+   "family": "astra",
+   "rarity": "legendary",
+   "window": "fullMoon",
+   "chance": 0.5,
+   "de": "Der Testling",
+   "latin": "Probatus vacuus",
+   "look": "測試用的假種，沒有圖。",
+   "source": "測試用的假種（scripts/bailing/fixtures/blank_species.json），不進 species.json。",
+   "ref": "—",
+   "scout": {
+    "temper": "測試",
+    "likes": "測試",
+    "potential": 1,
+    "report": "測試用。"
+   },
+   "trace": {
+    "kind": "測試",
+    "text": "測試用的痕跡。"
+   },
+   "tempers": [
+    "測試一",
+    "測試二"
+   ],
+   "length_cm": 10,
+   "skill": "linger",
+   "perch": "地面",
+   "rainHide": false,
+   "wander": "spielzimmer",
+   "since": "test"
+  },
+  {
+   "id": "testsolo",
+   "zh": "試種單種",
+   "family": "flora",
+   "rarity": "common",
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "rain",
+     "fog",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Der Testling",
+   "latin": "Probatus vacuus",
+   "look": "測試用的假種，沒有圖。",
+   "source": "測試用的假種（scripts/bailing/fixtures/blank_species.json），不進 species.json。",
+   "ref": "—",
+   "scout": {
+    "temper": "測試",
+    "likes": "測試",
+    "potential": 1,
+    "report": "測試用。"
+   },
+   "trace": {
+    "kind": "測試",
+    "text": "測試用的痕跡。"
+   },
+   "tempers": [
+    "測試一",
+    "測試二"
+   ],
+   "length_cm": 10,
+   "skill": "soothe",
+   "perch": "地面",
+   "rainHide": false,
+   "wander": "spielzimmer",
+   "since": "test"
+  },
+  {
+   "id": "testneu2",
+   "zh": "試種二階",
+   "family": "avis",
+   "rarity": "uncommon",
+   "line": "testneu",
+   "stage": 2,
+   "where": {
+    "habitat": [
+     "eaves",
+     "edge",
+     "terrace"
+    ],
+    "slot": [
+     "dawn",
+     "day",
+     "dusk",
+     "night"
+    ],
+    "weather": [
+     "clear",
+     "cloudy",
+     "rain",
+     "fog",
+     "storm"
+    ],
+    "season": [
+     "spring",
+     "summer",
+     "autumn",
+     "winter"
+    ]
+   },
+   "de": "Der Testling",
+   "latin": "Probatus vacuus",
+   "look": "測試用的假種，沒有圖。",
+   "source": "測試用的假種（scripts/bailing/fixtures/blank_species.json），不進 species.json。",
+   "ref": "—",
+   "scout": {
+    "temper": "測試",
+    "likes": "測試",
+    "potential": 1,
+    "report": "測試用。"
+   },
+   "trace": {
+    "kind": "測試",
+    "text": "測試用的痕跡。"
+   },
+   "tempers": [
+    "測試一",
+    "測試二"
+   ],
+   "length_cm": 10,
+   "skill": "soothe",
+   "perch": "地面",
+   "rainHide": false,
+   "wander": "spielzimmer",
+   "since": "test"
+  }
+ ]
+}

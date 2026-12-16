@@ -2,11 +2,11 @@
 // 場景（art/<畫法>/scene）、紙（art/<畫法>/page）不算生靈，照各頁原本的讀法。
 //
 // 圖在 art/<畫法>/<種 id>/：manifest.json＋各張 SVG。畫法預設 kupfer（甲）；oel（乙）只有 try.js 的樣張在比較。
-// 這一種沒有自己的 manifest.json → 借 molch2 的圖，info.real = false（畫面知道是替身）。
+// 這一種沒有自己的圖（不在油畫目錄、也沒有自己的 kupfer manifest.json）→ 留白：info.real = false，views／shiny／forms／order 全空，
+//   不借別種的圖（2026-12-15，社長「圖先留白」）。畫面一律走 artEl 的空位（data-bl-empty），layers() 給空陣列。
 // 有圖的清單：先讀 art/<畫法>/index.json（窗 2 的產生器寫：有圖的 id 陣列；也收 { ids: [...] }），整個 app 只抓一次。
-//   有這份：不在清單上的種直接當沒圖（借 molch2），不探它的 manifest（目錄頁一次 120 種，不能探 119 次）。
+//   有這份：不在清單上的種直接當沒圖（留白），不探它的 manifest（目錄頁一次幾百種，不能探幾百次）。
 //   沒有這份（404）或讀不出來：照舊每種探一次 manifest，沒有的會在主控台記一筆 404。斷線不記，下次再抓。
-// 替身的剪影不借：real=false 的種要剪影，回一個中性的空位元素（120 種都是同一隻蠑螈剪影會誤導）；速寫、銅版、典藏、異色照借。
 // manifest 兩種形狀都認：
 //   新格式（三、7 瘦身起）：有 stack。典藏＝stack 那幾層照順序疊起來；異色、形態＝同一組分層，網址後面帶
 //     manifest.shiny[k]（如 "#moon"）、manifest.forms[key]（如 "#form-summer"）。
@@ -28,7 +28,7 @@
 //   rules.shiny.kinds 的 moonwhite｜goldleaf｜blueware）。form：形態 key。異色、形態只對 plate 有用；
 //   兩個都給時只帶異色。要的看法沒有 → 退回 plate、engraving、sketch、silhouette 第一個有的；要的異色或形態沒有 → 原色。
 //   單張回 <img>；典藏、異色、形態（新格式）回 <div>，裡面每層一張 <img>，絕對定位疊滿。
-//   替身（real=false）的剪影回空的 <div>（data-bl-empty，沒有網址；artSrcs 回 []）。
+//   沒有圖（real=false）的種，任何看法都回空的 <div>（data-bl-empty，沒有網址；artSrcs 回 []；layers 回 []）。
 //   元素自帶 inline 樣式 position:absolute; left/top 0; 寬高 100%; pointer-events:none，所以父層要是定位過的框；
 //   要自己擺就改 style.left／top／width／height 個別屬性（或 cssText 裡也寫 position:absolute），疊層 <div> 才不會掉回文件流。
 //   元素上的 data-bl-art＝artSrcs(...) 用空白接起來（比對「是不是同一張」）；data-bl-view＝實際用了哪個看法；
@@ -49,8 +49,10 @@
 //   const el = artEl(info, { view: "plate", shiny: "gold", alt: sp.zh }); el.classList.add("xx-pv");
 //   await decodeEl(el, { timeout: 2500 }); 舊的.after(el); 淡入 el、淡出舊的，淡完拿掉舊的。
 
+// 油畫沿用現有物種 id 與儲存格式。先查打包索引，首屏免等一百多份舊檔的 manifest。
+import { oilFile, oilInfo, oilLayerURL } from "./oils.js";
+export { oilFile };
 const BASE = new URL("./art/", import.meta.url);
-const STAND_IN = "molch2"; // 沒有自己圖的種借它
 export const SHINY = Object.freeze({ moon: "#EEF0F4", gold: "#D9A93C", blue: "#2F5597" }); // 月光白→金箔→青花
 const VIEWS = ["silhouette", "sketch", "engraving", "plate"];
 const FALLBACK = ["plate", "engraving", "sketch", "silhouette"];
@@ -58,7 +60,7 @@ const ALIAS = { moonwhite: "moon", goldleaf: "gold", blueware: "blue" }; // spec
 const FILL = "position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;pointer-events:none;";
 
 // ——— manifest：抓一次就記住；斷線不記（下次再抓），404 記成「沒有」 ———
-const cache = new Map(); // "kupfer/molch2" → Promise<manifest | null>
+const cache = new Map(); // "kupfer/<id>" → Promise<manifest | null>
 function getManifest(style, id) {
   const k = `${style}/${id}`;
   let p = cache.get(k);
@@ -92,11 +94,13 @@ const frag = (v) => { const s = typeof v === "string" ? v.trim() : ""; return s 
 
 export async function artInfo(id, { style = "kupfer" } = {}) {
   const sid = String(id ?? "");
+  const oil = oilInfo(sid, style);
+  if (oil) return oil;
   const idx = /^[\w-]+$/.test(style) ? await getIndex(style) : null;
   const listed0 = (x) => !idx || idx.has(x); // 沒有清單＝每種都探
   const own = /^[\w-]+$/.test(sid) && listed0(sid) ? await getManifest(style, sid) : null;
-  const m = own || (sid === STAND_IN || !listed0(STAND_IN) ? null : await getManifest(style, STAND_IN)) || {};
-  const dir = `${style}/${own ? sid : STAND_IN}`;
+  const m = own || {}; // 沒有自己的圖就留白（不借別種）
+  const dir = `${style}/${sid}`;
   const bytes = plain(m.bytes);
   const listed = (f) => !!bytes && Object.prototype.hasOwnProperty.call(bytes, f);
   const has = (f) => !bytes || listed(f); // 沒有 bytes 就當全交了（試玩頁原本的規矩）
@@ -132,7 +136,13 @@ function resolve(info, o = {}) {
   let view = VIEWS.includes(o.view) ? o.view : "plate";
   if (!info.views.includes(view)) view = FALLBACK.find((v) => info.views.includes(v)) || null;
   if (!view) return { view: "", srcs: [], stacked: false, shiny: "", form: "" };
-  if (view === "silhouette" && !info.real) return { view, srcs: [], stacked: false, shiny: "", form: "", empty: true }; // 替身不借剪影
+  if (info.oil) {
+    const k = ALIAS[o.shiny] || o.shiny;
+    const shiny = view === "plate" && info.shiny.includes(k) ? k : "";
+    const form = view === "plate" && !shiny && info.forms.includes(o.form) ? o.form : "";
+    const key = shiny || (form ? "form-" + form : view);
+    return { view, srcs: [oilFile(info.id, key)], stacked: false, shiny, form };
+  }
   if (view !== "plate") return { view, srcs: [fileUrl(info, `${view}.svg`)], stacked: false, shiny: "", form: "" };
   const k = ALIAS[o.shiny] || o.shiny;
   const shiny = info.shiny.includes(k) ? k : "";
@@ -160,9 +170,10 @@ export function artEl(info, o = {}) {
     if (o.alt) { el.setAttribute("role", "img"); el.setAttribute("aria-label", o.alt); }
     for (const s of r.srcs) el.append(img(s, ""));
   } else if (r.srcs.length) el = img(r.srcs[0], o.alt || "");
-  else { el = document.createElement("div"); el.style.cssText = FILL; el.dataset.blEmpty = ""; } // 替身的剪影，或連 molch2 都讀不到：中性的空位，不壞版面
+  else { el = document.createElement("div"); el.style.cssText = FILL; el.dataset.blEmpty = ""; } // 沒有圖：中性的空位，不壞版面
   el.dataset.blArt = r.srcs.join(" ");
   el.dataset.blView = r.view;
+  if (info.oil) el.dataset.blOil = info.id;
   if (r.shiny) el.dataset.blShiny = r.shiny;
   if (r.form) el.dataset.blForm = r.form;
   return el;
@@ -170,6 +181,7 @@ export function artEl(info, o = {}) {
 
 export function layerUrl(info, name, o = {}) {
   if (!info.order.includes(name)) return null;
+  if (info.oil) return oilLayerURL(info, name, resolve(info, { ...o, view: "plate" }));
   let h = "";
   if (info.format === "stack") {
     const k = ALIAS[o.shiny] || o.shiny;
@@ -183,7 +195,7 @@ export function layers(info, o = {}) {
   return info.order.map((name) => {
     const follow = typeof info.follow[name] === "string" ? info.follow[name] : null;
     const p = nums(info.pivots[name], 2) || (follow && nums(info.pivots[follow], 2)) || null;
-    return { name, url: layerUrl(info, name, o), pivot: p, follow };
+    return { name, url: layerUrl(info, name, o), pivot: p, follow, clip: info.clips?.[name] };
   });
 }
 

@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- 圖鑑版面與動作檢查的瀏覽器頁（只給 scripts/bailing/book_layout.py 的無頭 Chromium 用；不是 app 的一部分、不進 sw.js）。
+     只把 game.js、book.js 放到 window 上，存檔與操作都由 book_layout.py 從外面下指令。安全區照社長的 iPhone（上 62、下 34）。 -->
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cormorant+SC:wght@500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Shippori+Mincho+B1:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/bailing/try.css">
+<style>html{--bl-st:62px;--bl-sb:34px}html,body{margin:0;background:#2a1a10}</style></head>
+<body><script type="module">
+window.__errors = [];
+addEventListener("error", (e) => window.__errors.push("error: " + (e.message || e.error)));
+addEventListener("unhandledrejection", (e) => window.__errors.push("rejection: " + ((e.reason && (e.reason.stack || e.reason.message)) || e.reason)));
+const origFetch = window.fetch.bind(window);
+window.fetch = async (url, o) => {
+  const u = String(url);
+  if (u.startsWith("https://api.open-meteo.com/")) throw new TypeError("Load failed");
+  if (u.includes("/content/issues/")) return new Response("{}", { status: 404 });
+  return origFetch(url, o);
+};
+window.G = await import("/assets/bailing/game.js");
+window.B = await import("/assets/bailing/book.js");
+window.GD = await import("/assets/bailing/guide.js");
+window.__ready = true;
+</script></body></html>

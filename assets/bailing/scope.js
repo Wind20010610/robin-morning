@@ -1,3 +1,4 @@
+import { objectURL, paintedImage, painted, hasObject, fieldArt } from "./objects.js";
 // 百靈誌「完整觀測鏡」（#/bailing；首頁小黃銅觀測鏡點進來；三、10 第二波，2026-12-08，編輯部自訂；v0 第 2、3 節）。
 // 從黃銅鏡筒看出去，是此刻台中的窗外：三處棲地（窗簷 eaves／溫室林緣 edge／露台 terrace）排成一條，左右滑（或點鏡子下面
 // 方位盤上的三枚銅章）轉過去，指針跟著手轉；時辰與晴雨畫在畫面裡（場景色調、夜空、月相、雨、霧、書桌的暗），不寫字。
@@ -6,6 +7,8 @@
 // 收到或逃走的那處就空了；這個時辰什麼都沒有，就是一扇靜止的窗。不放提示小字、計數、百分比、倒數（v0 第 12 節）。
 // 例外：傳說便條（2026-12-11，社長 12-11 勾選「觀測鏡便條」）：今天起七天裡傳說還有機會出沒的時候（G.legendWeek），
 //   寫日期、時辰與短稱，不寫名字；七天裡沒有就不出現。不能點（pointer-events: none），蹤跡紙條掛出來時讓開。見 drawNote()。
+// 例外：道具托盤（2026-12-15，社長 12-15 點樣張「甲一」）：方位盤底下一個托盤放四樣道具，底下寫名字與數量（G.items()），
+//   字直接寫在木頭上、不墊底。不能點；播放列開著（html.dock-on）時淡出。見 TRAY、trayHtml()、drawTray()。
 // 左上角線刻書本到圖鑑（#/bailing/book），右上角關閉回首頁（跟試玩頁、圖鑑頁同一個位置）。右下角是問號，到說明頁（#/bailing/guide，三、15）。
 //
 // 只有這個檔與 scope.css 屬於這頁；路由在 app.js（#/bailing → mountScope()，回收拾函式）。全螢幕掛在 body 上
@@ -35,10 +38,12 @@
 //   學會委託信（society.js，學會員寫；這裡只呼叫）：開頁淡入完才動態載入（載不到就沒有這封信、不壞）；書桌左下（方位盤左邊）放 letterSeal()，
 //     點它 openLetter()。右下角是三、15 的問號。每天第一次打開、有今天復原的琥珀 → playAmberRevived(今天復原的個體)，
 //     演過的記在 localStorage rm.bailing.so.seen 的 amber 欄 { date: 遊戲日期, uids: [...] }（game 存檔外；同一隻同一天只演一次，別的欄不動）。
+//     傳說寶箱（2026-12-15）：學會載到、要演的時候才叫 G.gift()（首頁小鏡不叫，所以那天要進觀測鏡才拿得到）；這一下送到了就 playGift(那一隻)，
+//     排在琥珀、蛋前面。送過的記在存檔 state.gifts，同一天再開不再送、不再演。
 //   進遭遇：點記號／紙條那一下（使用者手勢裡）先叫 meet.js 的 prime()，讓遭遇的聲音在 iPhone 上一現身就響得出來。
 import * as G from "./game.js";
-import { defsSvg, closeSvg, WOOD, SCOPE as TRY_SCOPE } from "./try.js";
-import { decodeUrls } from "./art.js";
+import { defsSvg, closeSvg, WOOD, SCOPE as TRY_SCOPE, traySvg, vialSvg, bellSvg, silverSvg } from "./try.js";
+import { decodeUrls, decodeEl } from "./art.js";
 import { jdLocalMidnight } from "./astro.js";
 
 const HABS = ["eaves", "edge", "terrace"];
@@ -64,6 +69,23 @@ const MIG_AT = { eaves: [[250, 9, 0.95, 23, -6, false], [360, 7, 0.62, 33, -21, 
 const HELP = { x: 340, y: 582, w: 50, h: 50 }; // 三、15 問號：右下角（x ≥ 330、y 556～640；熱區 50，避開底下播放列與 home 條）
 const NOTE = { x: 56, y: 438, w: 290 }; // 傳說便條：鏡下（蹤跡紙條那一處，紙條掛出來時讓開；社長 12-11 挑「鏡下便條」）
 const LETTER = { x: 10, y: 560, w: 66, h: 60 }; // 學會的信：書桌左下、方位盤左邊（右下角 x ≥ 330、y ≥ 556 是三、15 的問號）
+// 道具托盤（社長 12-15 點的樣張「甲一」，402×874 的手機框減上安全區 62）：方位盤下緣 y 640 底下一整組高 135，不能點。
+// 托盤 51,643 300×100；字的頂在 743。方位盤下到底（扣 home 條）不夠 135：字照比例放大到實際不小於 TRAY.px（舞台整個縮了 k），
+// 剩下的高給托盤與四樣，各自以自己的中心等比縮（字的中心 x 跟著對齊）（fit()；NEED_H 不動。方位盤下最少還有 748−640＝108，一定畫得下）。
+const TRAY = { y: DIAL.y + DIAL.h, h: 135, px: 10, small: 10.5, bed: { x: 51, y: 3, w: 300, h: 100 }, ly: 103 };
+// 四樣照遭遇托盤的順序：[道具, 名字, 圖框 x, y（從整組頂算）, 寬, 高, 字的中心 x]；寬高照油畫原比例，沒有油畫用遭遇同一套 SVG
+const TRAY_IT = [["nectar", "雨露花蜜", 86, 8, 41, 76, 106], ["gold", "金笛秘印", 134, 25, 56, 56, 162], ["bronze", "黃銅鈴", 192, 4, 60, 80, 222], ["silver", "銀響環", 262, 24, 58, 58, 291]];
+const TRAY_SRCS = ["tray", ...TRAY_IT.map((t) => t[0])].filter(hasObject).map(objectURL);
+function trayHtml() {
+  const oil = (k) => `<img alt="" data-tsrc="${esc(objectURL(k))}">`; // data-tsrc：不跟景一起給圖（showImgs），解碼好才給（showTray）
+  const art = (k) => (hasObject(k) ? oil(k) : k === "nectar" ? vialSvg() : k === "bronze" ? bellSvg() : k === "silver" ? silverSvg() : ""); // 金笛的 SVG 在 meet.js，載到才補（mountScope 的 meetP）
+  const b = TRAY.bed;
+  return `<div class="bl-sc-tray" style="left:0;top:${TRAY.y}px;width:${W0}px;height:${TRAY.h}px">`
+    + `<div class="bl-sc-tray-bed" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px">${hasObject("tray") ? oil("tray") : traySvg()}</div>`
+    + TRAY_IT.map(([k, , x, y, w, h]) => `<i class="bl-sc-tray-it" data-it="${k}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${art(k)}</i>`).join("")
+    + TRAY_IT.map(([k, zh, , , , , lx]) => `<span class="bl-sc-tray-lb" style="left:${lx}px;top:${TRAY.ly}px"><span class="bl-sc-tray-nm">${zh}</span><b class="bl-sc-tray-n" data-it="${k}"></b></span>`).join("")
+    + `</div>`;
+}
 
 const RM = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TAU = Math.PI * 2;
@@ -71,7 +93,7 @@ const f1 = (v) => Math.round(v * 10) / 10;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const P = (cx, cy, r, a) => [f1(cx + r * Math.cos(a)), f1(cy + r * Math.sin(a))];
 const num = (v, d) => (typeof v === "number" && Number.isFinite(v) ? v : d);
-const ART = (p) => new URL(`./art/kupfer/${p}`, import.meta.url).href;
+const ART = (p) => fieldArt(p) || new URL(`./art/kupfer/${p}`, import.meta.url).href;
 const fileOf = (v) => (typeof v === "string" ? v : v && typeof v === "object" ? v.file || v.src || v.svg || v.url || null : null);
 const urlIn = (dir) => (v) => { const f = fileOf(v); if (!f) return null; return /^(https?:|data:|blob:|\/)/.test(f) ? f : ART(f.startsWith(`${dir}/`) ? f : `${dir}/${f}`); };
 const sceneUrl = urlIn("scene"), traceUrl = urlIn("trace");
@@ -95,6 +117,7 @@ const ZOOM_MS = 560, ZOOM_EASE = "cubic-bezier(.2,.7,.2,1)"; // 0.56 秒、先�
 // ——— 器物（行內 SVG；漸層借 try.js defsSvg 的 bl-*，自己的加 bl-sc- 前綴）———
 // 目鏡的銅框（380×380，鏡片半徑 170）：外緣滾花、刻度環、珠飾；上下兩顆藍寶、左右兩顆石榴石、四顆螺絲
 function bezelSvg() {
+  if (hasObject("bezel")) return painted("bezel","bl-sc-bezel",380,380);
   const C = 190;
   let kn = "", knHi = "", tk = "", tkL = "", beads = "";
   for (let i = 0; i < 220; i++) {
@@ -141,6 +164,7 @@ ${screws}${gems}
 // 鏡片上的玻璃：鏡筒的深（邊緣暗角、內壁一圈影）、銅框落在玻璃上的影子、左上的反光
 const glassSvg = `<svg class="bl-sc-glass" viewBox="0 0 340 340" aria-hidden="true" focusable="false">
 <circle cx="170" cy="170" r="170" fill="url(#bl-lensVig)"/>
+<g opacity=".4">${paintedImage("glint",30,10,118,82)}</g>
 <circle cx="170" cy="170" r="165.5" fill="none" stroke="#0a0602" stroke-opacity=".32" stroke-width="9"/>
 <path d="M170 0A170 170 0 0 0 0 170A170 170 0 0 1 170 9A170 170 0 0 1 340 170A170 170 0 0 0 170 0Z" fill="#0a0602" opacity=".5"/>
 <path d="M38 124C56 64 112 26 174 22C120 40 72 84 54 140C48 136 42 130 38 124Z" fill="url(#bl-lensHi)"/>
@@ -156,13 +180,14 @@ const flowSvg = (() => {
 })();
 
 // 三、15：右下角的問號（說明頁 #/bailing/guide）。黃銅圓鈕，跟右上關閉同一套（try.js closeSvg 的銅與斜面），中間刻一個問號
-const noteStar = `<svg class="bl-sc-note-star" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6L12.1 7.6L18.4 7.9L13.4 11.8L15.2 17.9L10 14.3L4.8 17.9L6.6 11.8L1.6 7.9L7.9 7.6Z" fill="#c9952f" stroke="#6f420c" stroke-width=".7" stroke-linejoin="round"/><path d="M10 4.4L11.3 8.5L7.8 9.2Z" fill="#fff3cf" opacity=".7"/></svg>`;
-const helpSvg = `<svg class="bl-sc-help-svg" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><circle cx="17.6" cy="18.6" r="15" fill="#120804" opacity=".5"/><circle cx="17" cy="17" r="15" fill="url(#bl-brassA)"/><circle cx="17" cy="17" r="15" fill="none" stroke="url(#bl-bevel)" stroke-width="1.1"/><circle cx="17" cy="17" r="11.2" fill="url(#bl-brassD)" opacity=".55"/><circle cx="17" cy="17" r="11.2" fill="none" stroke="#fff3c8" stroke-opacity=".4" stroke-width=".5"/>
+const noteStar = painted("star","bl-sc-note-star",20,20) || `<svg class="bl-sc-note-star" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 1.6L12.1 7.6L18.4 7.9L13.4 11.8L15.2 17.9L10 14.3L4.8 17.9L6.6 11.8L1.6 7.9L7.9 7.6Z" fill="#c9952f" stroke="#6f420c" stroke-width=".7" stroke-linejoin="round"/><path d="M10 4.4L11.3 8.5L7.8 9.2Z" fill="#fff3cf" opacity=".7"/></svg>`;
+const helpSvg = painted("question","bl-sc-help-svg",34,34) || `<svg class="bl-sc-help-svg" viewBox="0 0 34 34" aria-hidden="true" focusable="false"><circle cx="17.6" cy="18.6" r="15" fill="#120804" opacity=".5"/><circle cx="17" cy="17" r="15" fill="url(#bl-brassA)"/><circle cx="17" cy="17" r="15" fill="none" stroke="url(#bl-bevel)" stroke-width="1.1"/><circle cx="17" cy="17" r="11.2" fill="url(#bl-brassD)" opacity=".55"/><circle cx="17" cy="17" r="11.2" fill="none" stroke="#fff3c8" stroke-opacity=".4" stroke-width=".5"/>
 <g transform="translate(.4 .6)" stroke="#fff3c8" stroke-opacity=".55"><path d="M13.3 13.6C13.3 11.3 15 9.9 17.1 9.9C19.3 9.9 20.9 11.3 20.9 13.3C20.9 15.9 17.4 16.4 17.4 19.3V20.1" fill="none" stroke-width="1.9" stroke-linecap="round"/></g><circle cx="17.8" cy="24.6" r="1.35" fill="#fff3c8" opacity=".55"/>
 <path d="M13.3 13.6C13.3 11.3 15 9.9 17.1 9.9C19.3 9.9 20.9 11.3 20.9 13.3C20.9 15.9 17.4 16.4 17.4 19.3V20.1" fill="none" stroke="#2a1704" stroke-width="1.9" stroke-linecap="round"/><circle cx="17.4" cy="24" r="1.35" fill="#2a1704"/></svg>`;
 
 // 圖鑑的入口：一本線刻小書（深酒紅皮面、描金框、中間一隻小鳥的徽記、書口一疊紙）
 const bookSvg = (() => {
+  if (hasObject("book")) return painted("book","bl-sc-book-svg",44,40);
   let hatch = "";
   for (let x = -20; x < 40; x += 1.6) hatch += `M${f1(x)} 36L${f1(x + 26)} 2`;
   return `<svg class="bl-sc-book-svg" viewBox="0 0 44 40" aria-hidden="true" focusable="false"><defs>
@@ -205,6 +230,8 @@ function dialSvg() {
 <path d="${fan}" fill="#120804" opacity=".5" transform="translate(1 2.4)"/>
 <path d="${fan}" fill="url(#bl-sc-dialG)"/>
 <path d="${fan}" fill="url(#bl-brassB)" opacity=".35"/>
+<defs><clipPath id="bl-sc-astrolabe"><path d="${fan}"/></clipPath></defs>
+<g clip-path="url(#bl-sc-astrolabe)">${paintedImage("gauge", cx-R*.92, cy-R-1, R*1.84, R+2, "stretch")}</g>
 <path d="${arc(R - 21.5)}" fill="none" stroke="#2a1704" stroke-opacity=".6" stroke-width=".6"/><path d="${arc(R - 20.9)}" fill="none" stroke="#fff0c0" stroke-opacity=".3" stroke-width=".45"/>
 <path d="${arc(R - 4)}" fill="none" stroke="#2a1704" stroke-opacity=".5" stroke-width=".5"/>
 <path d="${tk}" stroke="#f3d690" stroke-opacity=".62" stroke-width=".55"/><path d="${tkL}" stroke="#fbe7b0" stroke-opacity=".85" stroke-width=".95"/>
@@ -214,7 +241,7 @@ ${scroll(1)}${scroll(-1)}
 <path d="${arc(R - 1.6)}" fill="none" stroke="#fff3d0" stroke-opacity=".55" stroke-width=".5"/>
 </svg>`;
 }
-const needleSvg = `<svg viewBox="0 0 14 50" aria-hidden="true" focusable="false"><path d="M7 .6L10.4 32L7 50L3.6 32Z" fill="#160b02" opacity=".45" transform="translate(.6 1)"/><path d="M7 .6L10.4 32L7 50L3.6 32Z" fill="url(#bl-giltA)" stroke="#2a1704" stroke-opacity=".7" stroke-width=".45" stroke-linejoin="round"/><path d="M7 2.4V48" stroke="#fff6dc" stroke-opacity=".55" stroke-width=".45"/><circle cx="7" cy="31" r="1.6" fill="none" stroke="#2a1704" stroke-opacity=".6" stroke-width=".5"/></svg>`;
+const needleSvg = painted("pointer","bl-oil-pointer",14,50) || `<svg viewBox="0 0 14 50" aria-hidden="true" focusable="false"><path d="M7 .6L10.4 32L7 50L3.6 32Z" fill="#160b02" opacity=".45" transform="translate(.6 1)"/><path d="M7 .6L10.4 32L7 50L3.6 32Z" fill="url(#bl-giltA)" stroke="#2a1704" stroke-opacity=".7" stroke-width=".45" stroke-linejoin="round"/><path d="M7 2.4V48" stroke="#fff6dc" stroke-opacity=".55" stroke-width=".45"/><circle cx="7" cy="31" r="1.6" fill="none" stroke="#2a1704" stroke-opacity=".6" stroke-width=".5"/></svg>`;
 const capSvg = `<svg class="bl-sc-dial-cap" viewBox="0 0 ${DIAL.w} ${DIAL.h}" aria-hidden="true" focusable="false"><circle cx="${DIAL.cx + 0.5}" cy="${DIAL.cy + 0.9}" r="8.4" fill="#120804" opacity=".5"/><circle cx="${DIAL.cx}" cy="${DIAL.cy}" r="8.2" fill="url(#bl-giltA)" stroke="#2a1704" stroke-opacity=".7" stroke-width=".5"/><circle cx="${DIAL.cx}" cy="${DIAL.cy}" r="4.1" fill="url(#bl-garnet)"/><ellipse cx="${DIAL.cx - 1}" cy="${DIAL.cy - 1.2}" rx="1" ry=".7" fill="#fff" opacity=".7"/></svg>`;
 
 // 鏡柱：目鏡底下一根描金銅柱，接到方位盤（22×150；中段兩道環、一顆石榴石）
@@ -244,6 +271,7 @@ const ICON = {
     + [11, 15, 19, 23].map((x) => `<path class="bl-sc-ink-fill" d="M${x - 1.25} 19.3H${x + 1.25}V20C${x + 0.55} 20.5 ${x + 0.5} 21.2 ${x + 0.55} 21.8C${x + 1.55} 22.8 ${x + 1.6} 24.5 ${x + 1.05} 25.6L${x + 1.3} 26.6H${x - 1.3}L${x - 1.05} 25.6C${x - 1.6} 24.5 ${x - 1.55} 22.8 ${x - 0.55} 21.8C${x - 0.5} 21.2 ${x - 0.55} 20.5 ${x - 1.25} 20Z"/>`).join(""),
 };
 function habSvg(h, lit) {
+  if (hasObject("hab-" + h)) return painted("hab-" + h, "bl-sc-hab-" + (lit ? "lit" : "base"), 34,34,"",lit ? "" : 'style="filter:grayscale(.5) brightness(.72)"');
   const ink = lit ? "#3a2408" : "#efcf86";
   return `<svg class="bl-sc-hab-${lit ? "lit" : "base"}" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
 <circle cx="17.5" cy="17.9" r="16" fill="#120804" opacity=".5"/>
@@ -262,9 +290,10 @@ const habDefs = `<svg class="bl-defs" width="0" height="0" aria-hidden="true" fo
 <linearGradient id="bl-sc-lineGilt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9c46e"/><stop offset=".5" stop-color="#fbe7b0"/><stop offset="1" stop-color="#d2a24a"/></linearGradient>
 <linearGradient id="bl-sc-threadG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf" stop-opacity=".9"/><stop offset=".7" stop-color="#f0cd78" stop-opacity=".45"/><stop offset="1" stop-color="#f0cd78" stop-opacity="0"/></linearGradient>
 </defs></svg>`;
-const sparkSvg = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="url(#bl-star)" opacity=".7"/><path d="M8 .8L9.1 6.9L15.2 8L9.1 9.1L8 15.2L6.9 9.1L.8 8L6.9 6.9Z" fill="#fff4d0"/></svg>`;
+const sparkSvg = painted("star","bl-oil-star",16,16) || `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="url(#bl-star)" opacity=".7"/><path d="M8 .8L9.1 6.9L15.2 8L9.1 9.1L8 15.2L6.9 9.1L.8 8L6.9 6.9Z" fill="#fff4d0"/></svg>`;
 // 還沒有蹤跡圖時的記號：一圈線刻（描金雙圈、八道刻、中間一顆小菱）
 const ringSvg = (() => {
+  if (hasObject("ring")) return painted("ring","bl-sc-ring",40,40);
   let tk = "";
   for (let i = 0; i < 8; i++) { const a = (i / 8) * TAU - Math.PI / 2, [x0, y0] = P(20, 20, 15.6, a), [x1, y1] = P(20, 20, i % 2 ? 17.6 : 18.8, a); tk += `M${x0} ${y0}L${x1} ${y1}`; }
   return `<svg class="bl-sc-ring" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
@@ -297,13 +326,15 @@ function moonSvg(age, idn) {
 <circle cx="50" cy="50" r="110" fill="url(#bl-sc-moonGlow)" opacity="${f1(0.15 + 0.85 * ill)}"/>${halo}
 <circle cx="50" cy="50" r="50" fill="#141a2c" opacity=".55"/>
 <path d="${hatch}" stroke="#8d99c0" stroke-opacity=".25" stroke-width="1.1" clip-path="url(#bl-sc-moonC-${idn})"/>
-${ph > 0.015 && ph < 0.985 ? `<path d="${lit}" fill="#f4ead0"/><path d="${lit}" fill="none" stroke="#c9ad6c" stroke-width="1.4"/>` : ""}
+${ph > 0.015 && ph < 0.985 ? `<defs><clipPath id="bl-sc-illum-${idn}"><path d="${lit}"/></clipPath></defs><path d="${lit}" fill="#f4ead0"/><g clip-path="url(#bl-sc-illum-${idn})">${paintedImage("moon",0,0,100,100)}</g><path d="${lit}" fill="none" stroke="#c9ad6c" stroke-width="1.4"/>` : ""}
 <g clip-path="url(#bl-sc-moonC-${idn})" fill="#d8c79a" opacity=".55"><circle cx="38" cy="36" r="7"/><circle cx="62" cy="58" r="9"/><circle cx="44" cy="70" r="5"/></g>
 <circle cx="50" cy="50" r="50" fill="none" stroke="#c9ad6c" stroke-opacity=".6" stroke-width="1.2"/>
 </svg>`;
 }
 
-// ——— 三、11 星圖：七個星座的主要星（J2000 赤經〔時〕、赤緯〔度〕、星等）與連線；p＝只畫點不連線（昴宿） ———
+// ——— 三、11 星圖：星座的主要星（J2000 赤經〔時〕、赤緯〔度〕、星等）與連線；p＝只畫點不連線（昴宿）。前七個三、11 起；
+//     Lyn 以下八個 2026-12-15（500 種）補：星的位置與星等抄自英文維基各星座的「List of stars in …」（數值源自 Hipparcos／Yale Bright Star Catalogue），
+//     連線照 IAU／Sky & Telescope 常見畫法，只連亮的那幾顆 ———
 const CAT = {
   Lyr: { s: [[18.615, 38.78, 0], [18.739, 39.67, 4.7], [18.746, 37.61, 4.3], [18.908, 36.9, 4.3], [18.982, 32.69, 3.2], [18.835, 33.36, 3.5]], l: [[0, 1], [0, 2], [2, 3], [3, 4], [4, 5], [5, 2]] },
   Ori: { s: [[5.919, 7.41, 0.5], [5.419, 6.35, 1.6], [5.679, -1.94, 1.8], [5.604, -1.2, 1.7], [5.533, -0.3, 2.2], [5.796, -9.67, 2.1], [5.242, -8.2, 0.1], [5.585, 9.93, 3.4]], l: [[0, 1], [0, 2], [1, 4], [4, 3], [3, 2], [2, 5], [4, 6], [7, 0], [7, 1]] },
@@ -313,6 +344,22 @@ const CAT = {
   Peg: { s: [[23.079, 15.21, 2.5], [23.063, 28.08, 2.4], [0.14, 29.09, 2.1], [0.221, 15.18, 2.8], [22.691, 10.83, 3.4], [22.17, 6.2, 3.5], [21.736, 9.88, 2.4]], l: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4], [4, 5], [5, 6]] },
   Tau: { s: [[4.599, 16.51, 0.9], [5.438, 28.61, 1.7], [5.627, 21.14, 3], [4.478, 15.87, 3.4], [4.33, 15.63, 3.7], [4.382, 17.54, 3.8], [4.477, 19.18, 3.5], [4.011, 12.49, 3.4],
     [3.791, 24.11, 4.4, 1], [3.819, 24.05, 4.8, 1], [3.747, 24.11, 4.8, 1], [3.763, 24.37, 4.8, 1], [3.772, 23.95, 4.9, 1], [3.754, 24.47, 4.9, 1]], l: [[7, 4], [4, 5], [5, 6], [6, 1], [4, 3], [3, 0], [0, 2]] },
+  // 天貓：α、31、21、15、2 Lyn
+  Lyn: { s: [[9.351, 34.39, 3.1], [8.381, 43.19, 4.3], [7.445, 49.21, 4.6], [6.955, 58.42, 4.4], [6.327, 59.01, 4.4]], l: [[0, 1], [1, 2], [2, 3], [3, 4]] },
+  // 小馬：α（Kitalpha）、β、γ、δ、ε Equ
+  Equ: { s: [[21.264, 5.25, 3.9], [21.381, 6.81, 5.2], [21.172, 10.13, 4.7], [21.241, 10.01, 4.5], [20.985, 4.29, 5.3]], l: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 4]] },
+  // 白羊：α（Hamal）、β（Sheratan）、γ2（Mesarthim）、41 Ari
+  Ari: { s: [[2.12, 23.46, 2], [1.911, 20.81, 2.6], [1.892, 19.3, 4.6], [2.833, 27.26, 3.6]], l: [[0, 1], [1, 2], [0, 3]] },
+  // 鹿豹：CS Cam、β、α、HD 42818、43、γ Cam
+  Cam: { s: [[3.484, 59.94, 4.2], [5.057, 60.44, 4], [4.901, 66.34, 4.3], [6.314, 69.32, 4.8], [6.895, 68.89, 5.1], [3.839, 71.33, 4.6]], l: [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5]] },
+  // 仙后：α（Schedar）、β（Caph）、γ、δ（Ruchbah）、ε（Segin）——W 字（β–α–γ–δ–ε 連線）
+  Cas: { s: [[0.675, 56.54, 2.2], [0.153, 59.15, 2.3], [0.945, 60.72, 2.5], [1.43, 60.24, 2.7], [1.907, 63.67, 3.4]], l: [[1, 0], [0, 2], [2, 3], [3, 4]] },
+  // 天兔：α（Arneb）、β（Nihal）、γ、δ、ε、μ Lep
+  Lep: { s: [[5.546, -17.82, 2.6], [5.471, -20.76, 2.8], [5.741, -22.45, 3.6], [5.855, -20.88, 3.8], [5.091, -22.37, 3.2], [5.216, -16.21, 3.3]], l: [[0, 1], [1, 2], [2, 3], [3, 0], [0, 5], [3, 4]] },
+  // 摩羯：α2、β1、ψ、ω、δ（Deneb Algedi）、γ、θ Cap
+  Cap: { s: [[20.301, -12.54, 3.6], [20.35, -14.78, 3.1], [20.768, -25.27, 4.1], [20.864, -26.92, 4.1], [21.784, -16.13, 2.9], [21.668, -16.66, 3.7], [21.099, -17.23, 4.1]], l: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 0]] },
+  // 小犬：α（Procyon）、β（Gomeisa）、γ、η、δ2 CMi
+  CMi: { s: [[7.655, 5.23, 0.3], [7.453, 8.29, 2.9], [7.469, 8.93, 4.3], [7.467, 6.94, 5.2], [7.553, 3.29, 5.6]], l: [[0, 1], [1, 2], [1, 3], [0, 4]] },
 };
 const RAD = Math.PI / 180;
 const mod = (a, b) => ((a % b) + b) % b;
@@ -344,19 +391,21 @@ function starMark(x, y, mag, kin) {
 }
 // 遷徙日的鳥影：一列 V 字（遠處的鳥只是一撇一捺的線刻，翅膀高低不一）
 function flockSvg(n, seed) {
-  let d = "", w = 0;
+  let d = "", w = 0, birds = "";
   for (let i = 0; i < n; i++) {
     const side = i % 2 ? 1 : -1, row = Math.ceil(i / 2), x = 30 + side * row * 13 + ((hash(seed + i) % 5) - 2), y = 6 + row * 7.5 + ((hash(seed + "y" + i) % 4) - 1.5);
     const up = (hash(seed + "w" + i) % 3) - 1, wy = f1(y - 3.6 - up * 1.6), s = 4.4 + (hash(seed + "s" + i) % 3) * 0.5;
     d += `M${f1(x - s)} ${f1(y + up * 0.8)}Q${f1(x - s * 0.45)} ${wy} ${f1(x)} ${f1(y)}Q${f1(x + s * 0.45)} ${wy} ${f1(x + s)} ${f1(y + up * 0.8)}`;
     w = Math.max(w, Math.abs(x - 30) + s);
+    birds += paintedImage("fly",x-s*1.18,y-4+up*.9,s*2.36,6);
   }
+  if (birds) return `<svg viewBox="0 0 60 ${f1(10 + Math.ceil(n / 2) * 7.5)}" aria-hidden="true">${birds}</svg>`;
   return `<svg viewBox="0 0 60 ${f1(10 + Math.ceil(n / 2) * 7.5)}" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="var(--bl-sc-bird)" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 }
 // 飄過鏡前的一根羽毛（線刻，羽軸描金）
-const plumeSvg = `<svg viewBox="0 0 24 40" aria-hidden="true" focusable="false"><path d="M12 2C17 8 18.4 18 14 30L12.4 37L11 30C6.4 19 7 8 12 2Z" fill="#efe4c8" fill-opacity=".85" stroke="#3b2a14" stroke-opacity=".6" stroke-width=".6"/><path d="M12 3C12.6 14 12.6 26 12 38" fill="none" stroke="#c89a3c" stroke-width=".9"/><path d="M12.2 9L15.6 6.8M12.3 13L16.6 10.6M12.4 17L17 14.8M12.4 21L16.8 19M12.3 25L15.6 23.6M12.1 9.6L8.8 7.6M12.1 13.6L7.8 11.6M12.1 17.6L7.6 16M12.1 21.6L8 20.4M12 25.6L8.8 24.8" stroke="#3b2a14" stroke-opacity=".38" stroke-width=".45"/></svg>`;
+const plumeSvg = painted("plume","bl-oil-plume",24,40) || `<svg viewBox="0 0 24 40" aria-hidden="true" focusable="false"><path d="M12 2C17 8 18.4 18 14 30L12.4 37L11 30C6.4 19 7 8 12 2Z" fill="#efe4c8" fill-opacity=".85" stroke="#3b2a14" stroke-opacity=".6" stroke-width=".6"/><path d="M12 3C12.6 14 12.6 26 12 38" fill="none" stroke="#c89a3c" stroke-width=".9"/><path d="M12.2 9L15.6 6.8M12.3 13L16.6 10.6M12.4 17L17 14.8M12.4 21L16.8 19M12.3 25L15.6 23.6M12.1 9.6L8.8 7.6M12.1 13.6L7.8 11.6M12.1 17.6L7.6 16M12.1 21.6L8 20.4M12 25.6L8.8 24.8" stroke="#3b2a14" stroke-opacity=".38" stroke-width=".45"/></svg>`;
 // 閃的小金星（星夜獸那一處、星座最亮的那顆）
-const twkSvg = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0L9 7L16 8L9 9L8 16L7 9L0 8L7 7Z" fill="#f6d78e"/><path d="M8 3.2L8.5 7.5L12.8 8L8.5 8.5L8 12.8L7.5 8.5L3.2 8L7.5 7.5Z" fill="#fff8e4"/></svg>`;
+const twkSvg = painted("star","bl-oil-twk",16,16) || `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0L9 7L16 8L9 9L8 16L7 9L0 8L7 7Z" fill="#f6d78e"/><path d="M8 3.2L8.5 7.5L12.8 8L8.5 8.5L8 12.8L7.5 8.5L3.2 8L7.5 7.5Z" fill="#fff8e4"/></svg>`;
 const SEEN_KEY = "rm.bailing.so.seen";
 const readSeen = () => { try { const v = JSON.parse(localStorage.getItem(SEEN_KEY) || "null"); return v && typeof v === "object" && !Array.isArray(v) ? v : {}; } catch { return {}; } };
 function writeSeenEgg(rec) {
@@ -401,6 +450,7 @@ export function mountScope(zoom) {
     ${capSvg}
     ${HABS.map((h, i) => `<button type="button" class="bl-sc-hab" data-h="${h}" aria-label="${HAB_ZH[h]}" style="left:${habPos[i][0]}px;top:${habPos[i][1]}px">${habSvg(h, false)}${habSvg(h, true)}<i class="bl-sc-spark">${sparkSvg}</i></button>`).join("")}
   </div>
+  ${trayHtml()}
   <button type="button" class="bl-sc-letter" style="left:${LETTER.x}px;top:${LETTER.y}px;width:${LETTER.w}px;height:${LETTER.h}px" aria-label="學會的信" hidden></button>
   <button type="button" class="bl-sc-help" style="left:${HELP.x}px;top:${HELP.y}px;width:${HELP.w}px;height:${HELP.h}px" aria-label="怎麼玩">${helpSvg}</button>
 </div>
@@ -412,7 +462,8 @@ export function mountScope(zoom) {
 
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   const stage = $(".bl-sc-stage"), lens = $(".bl-sc-lens"), strip = $(".bl-sc-strip"), needle = $(".bl-sc-needle");
-  const slip = $(".bl-sc-slip"), slipIn = $(".bl-sc-slip-in"), fogw = $(".bl-sc-fogw"), note = $(".bl-sc-note");
+  const slip = $(".bl-sc-slip"), slipIn = $(".bl-sc-slip-in"), fogw = $(".bl-sc-fogw"), note = $(".bl-sc-note"), tray = $(".bl-sc-tray");
+  const trayBed = tray.querySelector(".bl-sc-tray-bed"), trayIts = [...tray.querySelectorAll(".bl-sc-tray-it")], trayLbs = [...tray.querySelectorAll(".bl-sc-tray-lb")];
   const panes = Object.fromEntries($$(".bl-sc-pane").map((p) => [p.dataset.h, p]));
   const habBtns = Object.fromEntries($$(".bl-sc-hab").map((b) => [b.dataset.h, b]));
 
@@ -542,6 +593,7 @@ export function mountScope(zoom) {
   let meeting = null, meetOff = null, shown = false, touched = false;
   let meetMod = null;
   const meetP = import("./meet.js").then((m) => { meetMod = m; return m; }, () => null); // 先載好，點下去才快
+  if (!hasObject("gold")) meetP.then((m) => { const el = tray.querySelector('.bl-sc-tray-it[data-it="gold"]'); if (!dead && el && m && typeof m.fluteSvg === "function") el.innerHTML = m.fluteSvg(); }); // 沒有金笛油畫：托盤用遭遇同一套 SVG
 
   function setSlot(s) {
     const was = slot;
@@ -731,7 +783,7 @@ export function mountScope(zoom) {
   }
 
   // ——— 三、11 學會（society.js；學會員寫，這裡只呼叫）———
-  let soMod = null, soP = null, letterKey = "", letterBusy = false, amberBusy = false;
+  let soMod = null, soP = null, letterKey = "", letterBusy = false, amberBusy = false, giftBusy = false;
   const letterBtn = $(".bl-sc-letter");
   function loadSociety() {
     if (!soP) soP = import("./society.js").then((m) => { soMod = m; return m; }, () => null);
@@ -790,7 +842,17 @@ export function mountScope(zoom) {
     try { await soMod.playEggCame(k - had); } catch { /* 演不出來就算了 */ }
     eggBusy = false;
   }
-  async function maybeOpenings() { await maybeAmber(); await maybeEgg(); }
+  // 傳說寶箱：rules.gift.days 那天第一次（學會載到、不在遭遇裡時）送一隻傳說、演開箱；演不出來也已經收進圖鑑
+  async function maybeGift() {
+    if (giftBusy || meeting || !shown || dead || !soMod || typeof soMod.playGift !== "function") return;
+    let r = null;
+    try { r = G.gift(); } catch { return; }
+    if (!r) return;
+    giftBusy = true;
+    try { await soMod.playGift(r); } catch { /* 演不出來就算了，已經送到 */ }
+    giftBusy = false;
+  }
+  async function maybeOpenings() { await maybeGift(); await maybeAmber(); await maybeEgg(); }
 
   // ——— 資料：G.look() 的結果畫上去 ———
   function apply(r) {
@@ -806,6 +868,25 @@ export function mountScope(zoom) {
     sparks();
     drawWorld(); // 三、11：星圖、月色、星夜獸的星光、遷徙日、學會的信
     drawNote();
+    drawTray();
+  }
+
+  // ——— 道具托盤的數量（社長 12-15 點「甲一」）：開頁與遭遇結束重看（apply）時照 G.items() 重寫；黃銅鈴用不完 ———
+  function drawTray() {
+    let it = null, need = 0;
+    try { it = G.items(); } catch { return; }
+    try { need = num(G.speciesData().rules.silverRing.shards, 0); } catch { need = 0; } // 幾片碎片換一個銀環（rules.silverRing.shards）
+    const say = { nectar: `×${it.nectar}`, gold: `×${it.gold}`, bronze: "用不完", silver: `×${it.silver} <span class="bl-sc-tray-sh">碎片 ${it.shards}${need > 0 ? `/${need}` : ""}</span>` };
+    for (const el of tray.querySelectorAll(".bl-sc-tray-n")) { const h = say[el.dataset.it]; if (h != null && el.innerHTML !== h) el.innerHTML = h; }
+  }
+  // 托盤的油畫解碼好才給圖、整組淡入（開頁那一下不跟景搶解碼；排在景後面，見開頁）
+  let trayP = null;
+  async function showTray() {
+    await capped(trayP || Promise.resolve(), 4000);
+    if (dead) return;
+    tray.querySelectorAll("img[data-tsrc]").forEach((im) => { if (im.getAttribute("src") !== im.dataset.tsrc) im.src = im.dataset.tsrc; });
+    await capped(decodeEl(tray), 1500);
+    if (!dead) raf(() => tray.classList.add("is-on"));
   }
 
   // ——— 傳說便條（社長 12-11 勾選）：今天起七天裡傳說還有機會出沒的時候；沒有就不出現 ———
@@ -823,7 +904,7 @@ export function mountScope(zoom) {
   async function refresh() {
     const my = ++seq;
     let r = null;
-    try { await G.ready(); r = await G.look(); } catch { r = null; } // 沒網路、存檔壞了：game.js 自己照常開；真的出錯就維持原樣，不跳訊息
+    try { await G.ready(); if (!dead) drawTray(); r = await G.look(); } catch { r = null; } // 沒網路、存檔壞了：game.js 自己照常開；真的出錯就維持原樣，不跳訊息（托盤的數量先寫，不等天氣）
     if (dead || my !== seq) return null;
     if (r) { at = `${r.date}|${r.slot}`; nextAt = Number.isFinite(r.next) ? r.next : null; apply(r); maybeOpenings(); }
     return r;
@@ -994,6 +1075,15 @@ export function mountScope(zoom) {
     k = Math.min(1, vw / W0, (vh - st - sb) / NEED_H);
     stage.style.transform = `translateX(-50%) scale(${k})`;
     stage.style.height = `${f1((vh - st) / k)}px`;
+    // 道具托盤：方位盤下到底（扣 home 條）有多高（舞台座標）。字放大 tf 倍（最小的碎片字 10.5 乘 k 不小於 10 px）；
+    // 剩下的高不夠 103 時，托盤與四樣各自以自己的頂邊中點等比縮 s、往上收，字跟著往上（2026-12-15 審查：SE 上原本整組縮，字只剩 7～9 px）
+    const room = (vh - st - sb) / k - TRAY.y, tf = Math.max(1, TRAY.px / (TRAY.small * k));
+    const s = Math.max(0.3, Math.min(1, (room - (TRAY.h - TRAY.ly) * tf) / TRAY.ly));
+    tray.style.setProperty("--tf", (Math.ceil(tf * 1e4) / 1e4).toFixed(4)); // 往上取：字實際不小於 10 px
+    const sc = (y) => (s < 1 ? `translateY(${f1(y * (s - 1))}px) scale(${s.toFixed(4)})` : "");
+    trayBed.style.transform = sc(TRAY.bed.y);
+    trayIts.forEach((el, i) => { el.style.transform = sc(TRAY_IT[i][3]); });
+    trayLbs.forEach((el) => { el.style.top = `${f1(TRAY.ly * s)}px`; });
   }
 
   // ——— 監聽：全部綁在這頁自己的元素上（window 的幾個另外拆） ———
@@ -1080,7 +1170,9 @@ export function mountScope(zoom) {
     const start = w ? habOf(w) : lastHab || "eaves";
     if (!touched) goTo(HABS.indexOf(start), true);
     if (!touched) HABS.forEach((h, i) => { if (i !== cur) panes[h].classList.add("is-later"); });
-    await capped(decodeUrls(srcs), 4000);
+    const sceneP = decodeUrls(srcs);
+    trayP = decodeUrls(TRAY_SRCS); // 托盤的油畫排在景後面解（整個百靈誌共用一個隊）；不等它開頁
+    await capped(sceneP, 4000);
     if (dead) return;
     if (Z) {
       // 放大走完：清底下的首頁 → 換 bl-sc-on → 景解碼好就給圖，隔兩格（畫上去了）才把撐著的小鏡面淡掉，再一處一處亮另兩處。
@@ -1098,6 +1190,7 @@ export function mountScope(zoom) {
       await frame(); await frame();
       if (dead) return;
       shown = true;
+      showTray();
       if (!r) first.then((r2) => { if (dead || !r2 || touched || moving || pos !== cur) return; const w2 = (r2.stirs || []).find((s) => s.status === "wait"); if (w2) goTo(HABS.indexOf(habOf(w2))); });
       later(tick, 30000);
       const ph = $(".bl-sc-ph");
@@ -1118,6 +1211,7 @@ export function mountScope(zoom) {
     await frame(); await frame();
     if (dead) return;
     shown = true;
+    showTray();
     play(root, [{ opacity: 0 }, { opacity: 1 }], { duration: 380 }).then(() => { if (!dead) revealLater(); });
     later(() => loadSociety().then(() => { if (!dead) { updateLetter(); maybeOpenings(); } }), 800); // 學會的信：開頁淡入完才載（不拖慢開頁）
     // 第一份 look 比淡入晚到（天氣慢）：記號到了自己淡入；還沒碰過畫面的話，鏡子順順轉到有動靜的那一處
