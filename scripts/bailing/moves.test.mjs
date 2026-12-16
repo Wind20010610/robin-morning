@@ -131,6 +131,12 @@ console.log("5 遇見時的招（boost）");
   const sz = firstOf((o) => o.rarity === "common" && o.skill === "soothe");
   const same = firstOf((o) => o.family === sz.family && o.id !== sz.id), other = firstOf((o) => o.family !== sz.family);
   ok(enc([sz.id], DAY, same).e.mc === 1.5 && enc([sz.id], DAY, other).e.mc === 1, "同族作保：只對同族");
+  const rec = enc(["gepard", "alraune"], DAY, com);
+  ok(JSON.stringify(rec.e.boosts) === JSON.stringify([{ by: "gepard", key: "sprint" }, { by: "alraune", key: "scream" }]), "擲中的記在 enc.boosts");
+  const rp = (() => { const s = st0([]); const e = E.startEncounter(W, s, { id: com.id }, DAY, { mr: YES(), boosts: rec.e.boosts }, []); return e; })();
+  ok(rp.bonusT === 1 && rp.mf === W.moves.scream.flee, "照記下的重播：沒帶牠們也照算、不再擲");
+  const none = (() => { const s = st0([mv("gepard")]); return E.startEncounter(W, s, { id: com.id }, DAY, { mr: YES(), boosts: [] }, []); })();
+  ok(none.bonusT === 1 - 1 && none.boosts.length === 0, "第一次沒擲中（記成空的）：之後帶了也不會再擲");
   const s = st0([mv("kindergeige")]); const fx = [];
   ok(E.startEncounter(W, s, { id: com.id, music: true }, DAY, { mr: YES() }, fx).mc === 2 && E.startEncounter(W, st0([mv("kindergeige")]), { id: com.id }, DAY, { mr: YES() }, []).mc === 1, "神童：曲子招來的才 ×2");
 }
@@ -185,6 +191,10 @@ console.log("7 收到以後、結束時的招");
   const com = firstOf((o) => o.rarity === "common");
   r = fin([mv("frostwolf")], com.id, true);
   ok(r.s.count[com.id] === 2 && r.fx.some((x) => x.t === "pack"), "霜狼：多收一隻同種");
+  r = fin([mv("frostwolf")], "schwan", true);
+  ok(r.s.count.schwan === 1 && !r.fx.some((x) => x.t === "pack"), "霜狼：傳說不成群");
+  r = fin([mv("faschingsmaske")], "schwan", true);
+  ok(!r.e.shiny && !r.fx.some((x) => x.t === "move"), "金假面：傳說不閃");
   r = fin([mv("faschingsmaske")], com.id, true);
   ok(r.e.shiny === true && r.e.maskKind === "goldleaf" && r.fx.find((x) => x.t === "caught").shiny === true, "金假面：收到那一刻變金箔異色");
   ok(r.s.items.gold === 1, "金假面：第一次異色照常送金笛");
@@ -264,6 +274,7 @@ console.log("11 game.js：抽種時的招，推播偷看釘的那一隻＝真的
   const WX = JSON.parse(readFileSync(here + "fixtures/wx_2026-12-08.json", "utf8"));
   const SP = JSON.parse(RAW); // 測試用：把這幾招的機率調高，讓這條路一定跑到（只在這個測試裡）
   for (const s of SP.species) if (["goldhahn", "einhorn", "sternschnuppe"].includes(s.id)) s.move.p = 0.9;
+  for (const s of SP.species) if (["gepard", "alraune"].includes(s.id)) s.move.p = 0.5; // 遇見時的招：一半一半，換隨行再遇見才看得出有沒有重擲
   class FakeLS { constructor() { this.m = new Map(); } get length() { return this.m.size; } key(i) { return [...this.m.keys()][i] ?? null; } getItem(k) { return this.m.has(k) ? this.m.get(k) : null; } setItem(k, v) { this.m.set(k, String(v)); } removeItem(k) { this.m.delete(k); } }
   globalThis.window = {};
   globalThis.localStorage = new FakeLS();
@@ -280,15 +291,15 @@ console.log("11 game.js：抽種時的招，推播偷看釘的那一隻＝真的
   const at = (date, minutes) => { window.__blNow = { date, minutes }; };
   const toMin = (m) => +m.slice(0, 2) * 60 + +m.slice(2);
   const BASE = Math.round(Date.UTC(2026, 11, 8) / 864e5) * 1440; // DATE 那天 00:00 的絕對分鐘
-  let devs = 0, recsN = 0, withMv = 0, bad = 0, lines = 0, named = 0;
+  let devs = 0, recsN = 0, withMv = 0, bad = 0, lines = 0, named = 0, swaps = 0, reroll = 0;
   for (let k = 0; k < 40; k++) {
     for (const x of Object.keys(window)) delete window[x];
     globalThis.localStorage = new FakeLS();
     localStorage.setItem(K.device, `mv-${k}`);
     G.reload(); await G.ready();
     at("2026-12-07", 1200); await G.look();
-    window.__blGrant = { ids: ["goldhahn", "einhorn", "sternschnuppe"] }; G.house();
-    G.setParty(["goldhahn", "einhorn", "sternschnuppe"]);
+    window.__blGrant = { ids: ["goldhahn", "einhorn", "sternschnuppe", "gepard", "alraune"] }; G.house();
+    G.setParty(k % 2 ? ["gepard", "alraune", "einhorn"] : ["goldhahn", "einhorn", "sternschnuppe"]);
     if (k === 0) G.rename("einhorn", "小白");
     at(DATE, 450);
     const p = await G.pushPlan();
@@ -306,11 +317,16 @@ console.log("11 game.js：抽種時的招，推播偷看釘的那一隻＝真的
         if (w.moves) withMv++;
         const got = sc.stirs.find((s) => s.key === w.key);
         const T = BASE + toMin(a.m) + 1, due = w.legend ? w.at <= T && T < w.until : w.at <= T && T < w.at + 240; // 推的那一隻到時還在不在（待四小時）
-        if (due && (!got || got.id !== w.id || !!got.shiny !== !!w.shiny || got.size !== w.size)) bad++;
-        if (got && w.moves && got.status === "wait") {
+        // 到時還在的（超過一個時辰 cap 場、算走掉的不在：那是來的時鐘的事，跟招無關）就要是同一隻、同樣的異色與大小
+        if (due && got && (got.id !== w.id || !!got.shiny !== !!w.shiny || got.size !== w.size)) bad++;
+        if (got && got.status === "wait") {
           const m = G.meet(got.uid, { nectar: 0 });
-          if (m && m.moves.length) { lines++; if (m.moves.every((x) => x.say && !x.say.includes("{名}"))) named++; }
+          if (w.moves && m && m.moves.length) { lines++; if (m.moves.every((x) => x.say && !x.say.includes("{名}"))) named++; }
           G.leave(got.uid);
+          const pt = G.party(); G.setParty([...pt].reverse().slice(0, 2)); // 換隨行的順序與組成再遇見：遇見時的招照第一次記下的
+          const m2 = G.meet(got.uid, { nectar: 0 });
+          if (m && m2) { swaps++; if (JSON.stringify(m.moves.map((x) => x.key)) !== JSON.stringify(m2.moves.map((x) => x.key))) reroll++; }
+          G.leave(got.uid); G.setParty(pt);
         }
       }
     }
@@ -318,6 +334,7 @@ console.log("11 game.js：抽種時的招，推播偷看釘的那一隻＝真的
   ok(devs > 0 && recsN > 0 && withMv > 0, `這條路有跑到：${devs} 支手機、釘了 ${recsN} 隻、其中 ${withMv} 隻是招換來的`);
   ok(bad === 0, `推播釘的那一隻＝到時打開那一隻（${bad} 次不對）`);
   ok(lines > 0 && named === lines, `遇見時回那一行、{名} 都換成名字（${named}／${lines}）`);
+  ok(swaps > 0 && reroll === 0, `走開、換隨行的順序與組成再遇見：招一樣（${swaps} 次裡 ${reroll} 次變了）`);
   // 舊存檔：沒有 moves、marks → 讀進來照隨行補上
   const sv = JSON.parse(localStorage.getItem(K.save));
   delete sv.state.moves; delete sv.state.marks;
@@ -325,7 +342,7 @@ console.log("11 game.js：抽種時的招，推播偷看釘的那一隻＝真的
   G.reload(); await G.ready();
   G.setParty(G.party()); // 存一次
   const sv2 = JSON.parse(localStorage.getItem(K.save));
-  ok(Array.isArray(sv2.state.moves) && sv2.state.moves.length === 3 && sv2.state.marks && typeof sv2.state.marks === "object", "舊存檔（沒有 moves、marks）：讀進來照隨行補上");
+  ok(Array.isArray(sv2.state.moves) && sv2.state.moves.length === G.party().length && G.party().length > 0 && sv2.state.marks && typeof sv2.state.marks === "object", "舊存檔（沒有 moves、marks）：讀進來照隨行補上");
   ok(G.moveOf("feuervogel").zh === "一根羽毛" && G.skillMoves().linger.zh === "拉一把", "圖鑑、說明頁用的 moveOf、skillMoves");
 }
 

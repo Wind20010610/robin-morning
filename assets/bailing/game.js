@@ -1035,8 +1035,11 @@ export function meet(uid, { nectar = 0 } = {}) {
   if (stir.legend && stir.tries === 1) S.lg[stir.id] = (S.lg[stir.id] || 0) + 1; // 傳說遇過幾次（同一處走開再回來不重算）
   const fx = [];
   const mr = E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:move`)); // 絕技：這一處固定一串（走開再回來、撒花蜜重開都同一個結果）
-  const enc = E.startEncounter(W, S.state, { id: stir.id, shiny: !!stir.shiny, size: stir.size, music: !!stir.music }, stir.ctx, { nectar: Math.max(0, Math.floor(+nectar) || 0), mr }, fx);
-  stir.bonus = enc.bonusT || 0; // 遇見時擲中的「多一拋」（同一個種子，每次 meet 都一樣；直接記，不累加）
+  // 遇見時的絕技：這一處第一次遇見擲一次、記在紀錄上（stir.boosts），之後照記下的重播（換隨行、走開再回來都刷不了）
+  const enc = E.startEncounter(W, S.state, { id: stir.id, shiny: !!stir.shiny, size: stir.size, music: !!stir.music }, stir.ctx,
+    { nectar: Math.max(0, Math.floor(+nectar) || 0), mr, ...(Array.isArray(stir.boosts) ? { boosts: stir.boosts } : {}) }, fx);
+  if (!Array.isArray(stir.boosts)) stir.boosts = (enc.boosts || []).map(copy);
+  stir.bonus = enc.bonusT || 0; // 遇見時擲中的「多一拋」（照記下的，每次 meet 都一樣；直接記，不累加）
   const rng = E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:enc:${stir.tries}`));
   live.set(uid, { enc, rng, stir, throws: 0 });
   sayMoves(fx);

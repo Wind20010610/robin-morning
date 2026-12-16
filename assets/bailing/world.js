@@ -988,16 +988,23 @@ export function startEncounter(W, state, stir, ctx, opts = {}, fx) {
     enc.last = idx >= W.meet.length - 1;
     fx?.push({ t: "legend_meet", id: o.id, idx, last: enc.last, isNew, gold: state.items.gold > 0 });
   }
-  // 絕技（2026-12-16）：遇見那一刻擲 boost（這一場收服 ×catch、逃走 ×flee、多 throws 拋；opts.mr＝那一處固定的種子，走開再回來同一個結果）；
+  // 絕技（2026-12-16）：遇見那一刻擲 boost（這一場收服 ×catch、逃走 ×flee、多 throws 拋；opts.mr＝那一處固定的種子），擲中的記在 enc.boosts。
+  //   opts.boosts（[{ by, key }]）＝這一處第一次遇見時記下的：照它重播、不再擲（走開再回來、換了隨行的順序或組成都同一個結果，刷不了）。
   //   萬靈燭光點過燭的種：這一場第一拋用掉（throwOnce）
-  if (opts.mr) {
+  const boost = (m, d) => {
+    if (d.catch > 0) enc.mc *= d.catch;
+    if (d.flee > 0) enc.mf *= d.flee;
+    if (d.throws >= 1) enc.bonusT += Math.floor(d.throws);
+    fx?.push(moveFx(m, o.id));
+  };
+  enc.boosts = [];
+  if (Array.isArray(opts.boosts)) {
+    for (const m of opts.boosts) { const d = m && W.moves ? W.moves[m.key] : null; if (d && d.kind === "boost") { boost(m, d); enc.boosts.push({ by: m.by, key: m.key }); } }
+  } else if (opts.mr) {
     const x = { ctx, o, isNew, music: !!stir.music };
     for (const { m, d } of movesOf(W, state, "boost")) {
       if (!moveWhen(W, d, m, x) || !(opts.mr.random() < m.p)) continue;
-      if (d.catch > 0) enc.mc *= d.catch;
-      if (d.flee > 0) enc.mf *= d.flee;
-      if (d.throws >= 1) enc.bonusT += Math.floor(d.throws);
-      fx?.push(moveFx(m, o.id));
+      boost(m, d); enc.boosts.push({ by: m.by, key: m.key });
     }
   }
   const mk = !legend && state.marks ? state.marks[o.id] : null;
@@ -1068,8 +1075,8 @@ export function lastChance(W, state, enc, mr, fx) {
 export function finishEncounter(W, state, enc, caught, ctx, rng, fx, n, mr = null) {
   const o = W.byId[enc.id];
   if (caught) {
-    // 絕技 mask：收到那一刻變異色（d.shinyKind＝哪一種異色，game.js 照它改個體）
-    if (mr && !enc.shiny) for (const { m, d } of movesOf(W, state, "mask")) if (mr.random() < m.p) { enc.shiny = true; enc.maskKind = d.shinyKind || null; fx?.push(moveFx(m, o.id)); break; }
+    // 絕技 mask：收到那一刻變異色（d.shinyKind＝哪一種異色，game.js 照它改個體）；傳說不閃，不發動
+    if (mr && !enc.shiny && !enc.legend) for (const { m, d } of movesOf(W, state, "mask")) if (mr.random() < m.p) { enc.shiny = true; enc.maskKind = d.shinyKind || null; fx?.push(moveFx(m, o.id)); break; }
     const had = owned(state, o.id);
     fx?.push({ t: "caught", id: o.id, tier: o.rarity, isNew: !owned(state, o.id), shiny: enc.shiny, size: enc.size });
     if (enc.shiny) {
@@ -1090,7 +1097,7 @@ export function finishEncounter(W, state, enc, caught, ctx, rng, fx, n, mr = nul
   if (mr) giftMoves(W, state, o, ctx, mr, fx, n, !!caught);
 }
 
-/** 收到以後的絕技：evolveNow＝這一階的下一階還沒有，當場進化（不扣靈露）；pack＝同伴跟來、多收一隻同種（via "pack"）；
+/** 收到以後的絕技：evolveNow＝這一階的下一階還沒有，當場進化（不扣靈露）；pack＝同伴跟來、多收一隻同種（via "pack"；傳說不算）；
  *  dupeDrop＝收到重複的，那條線多 drops 滴靈露（滿了照常自動進化）。 */
 function caughtMoves(W, state, o, had, ctx, mr, fx, n) {
   for (const { m } of movesOf(W, state, "evolveNow")) {
@@ -1102,7 +1109,7 @@ function caughtMoves(W, state, o, had, ctx, mr, fx, n) {
     break;
   }
   for (const { m } of movesOf(W, state, "pack")) {
-    if (!(mr.random() < m.p)) continue;
+    if (o.rarity === "legendary" || !(mr.random() < m.p)) continue; // 傳說不成群
     fx?.push(moveFx(m, o.id));
     fx?.push({ t: "pack", id: o.id });
     obtain(W, state, o, "pack", ctx, mr, fx, n);

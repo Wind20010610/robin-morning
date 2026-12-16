@@ -970,6 +970,17 @@ export function openMeet(uid, { onClose } = {}) {
   const END_K = new Set(["evolveNow", "pack", "mask", "dupeDrop", "gift"]);
   const isEnd = (e) => END_K.has(e.kind) || (e.kind === "mark" && !e.back);
   const silverN = (fx) => fx.filter((e) => e.t === "silver_made").length + fx.filter((e) => e.t === "silver_got").reduce((a, e) => a + (e.n || 1), 0); // 湊成的＋絕技送的（三博士星駝）
+  // 緞帶預先載入的字：隨行絕技每一招的那一行、夥伴的名字、躍龍門可能變成的（字型分批，沒載到的字第一次出現會晚一步換字型）
+  function moveGlyphs() {
+    try {
+      const D = G.speciesData() || {}, out = [];
+      for (const v of Object.values((D.rules && D.rules.skills) || {})) if (v && v.move) out.push(v.move.say || "");
+      for (const s of D.species || []) if (s.move) out.push(s.move.say || "", s.move.sayBack || "");
+      for (const id of G.party()) { const d = G.dex(id); out.push((d && d.rep && d.rep.name) || (d && d.zh) || ""); }
+      for (const id of lineIds || []) if (id) out.push((G.species(id) || {}).zh || "");
+      return out.join("").replace(/\{名\}|\{to\}/g, "");
+    } catch { return ""; }
+  }
   const mvLines = (list, pick) => (list || []).filter((e) => e && e.t === "move" && e.say && (!pick || pick(e))).map((e) => e.say);
   function sayChain(lines, ms = 2200) {
     if (!lines.length) return;
@@ -1461,7 +1472,7 @@ export function openMeet(uid, { onClose } = {}) {
       ["600 12px 'Noto Serif TC', 'Songti TC', serif", `${Object.values(kinds).join("")}異色${forms}${tt}？`],
       [pmFont, `台中・${Object.values(WX_ZH).join("")}首次收錄${digits}`], ["400 15px 'Old Standard TT', 'Cormorant Garamond', serif", digits],
       [$(".bl-mt-np-zh"), `${sp.zh}？`], [$(".bl-mt-np-rar"), Object.values(RAR_ZH).join("")], [$(".bl-mt-np-new"), "新"], [$(".bl-mt-np-shiny"), "異色"], // 名牌
-      [sayBand, `掙脫了，再拋一次牠逃走了收服！新收錄靈露花蜜碎片銀響環金笛+0123456789・${stir.legend ? traceLine() : ""}`], // 結果緞帶
+      [sayBand, `掙脫了，再拋一次牠逃走了收服！新收錄靈露花蜜碎片銀響環金笛+0123456789・${stir.legend ? traceLine() : ""}${moveGlyphs()}`], // 結果緞帶（含隨行絕技那幾行）
       [ils.nectar.firstChild, "雨露花蜜黃銅鈴銀響環金笛秘印靈露 ×0123456789／"], [cns[0].querySelector(".bl-mt-cn-t"), `？${lineIds.map((x) => (x && G.dex(x)?.zh) || "").join("")}`], [rtl, "這條進化線"], // 道具與三格的紙籤
       ...textPairs(page), // 「收好」牌這類已經在頁上的字
     ]);
