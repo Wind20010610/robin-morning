@@ -688,7 +688,7 @@ console.log("20 水池圖鑑與夥伴（三、12）：隨行、蛋、套組族�
   const set = G.setParty(["frosch2", "eule3", "frosch2", "hund3", "fuenfton1", "nacht2"]);
   ok(set.join() === "frosch2,eule3,fuenfton1", `setParty：去重、只留收到過的、最多三隻 → ${set.join("、")}`);
   const st = JSON.parse(LS().getItem(K.save));
-  ok(st.house.party.join() === set.join() && st.state.party.join() === set.map((id) => { const x = G.species(id); return x.skill === "soothe" ? `soothe:${x.family}` : x.skill; }).join(), `存檔：house.party 與 state.party（專長，安撫帶族 ${st.state.party.join("、")}）一起存`);
+  ok(st.house.party.join() === set.join() && st.state.party.length === 0 && (st.state.moves || []).map((m) => m.by).join() === set.join(), `存檔：house.party 與 state.moves（各隻自己那一招）一起存；共用專長不再帶（state.party 空）`);
   G.reload(); await G.ready();
   ok(G.party().join() === set.join() && G.house().party.join() === set.join(), "重開讀回同樣三隻隨行");
   ok(G.setParty([]).length === 0 && JSON.parse(LS().getItem(K.save)).state.party.length === 0, "setParty([])：不帶了，專長也清掉");

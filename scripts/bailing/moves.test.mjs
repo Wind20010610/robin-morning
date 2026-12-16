@@ -5,7 +5,13 @@ import * as E from "../../assets/bailing/world.js";
 
 const here = decodeURIComponent(new URL(".", import.meta.url).pathname);
 const RAW = readFileSync(here + "../../assets/bailing/species.json", "utf8");
+const DR = JSON.parse(RAW);
+const WR = E.prepare(DR); // 真正的種類表（2026-12-16 晚起：每一種自己一招，共用專長不帶招）
+// 引擎的招照舊測：測試自己的一份資料，補回 12-16 那七種共用專長的招、拿掉常見～稀有自己的招（＝c6aa66ba 那時的樣子），招的機制跟資料分開
+const SKILL_MOVES = {"soothe": {"key": "vouch", "zh": "同族作保", "kind": "boost", "when": {"family": "same"}, "catch": 1.5, "p": {"common": 0.05, "uncommon": 0.1, "rare": 0.2}, "desc": "遇見同族時，有時替你作保：這一場比較好收", "say": "{名}替你作保，牠靠過來了"}, "nectar": {"key": "sip", "zh": "順手採蜜", "kind": "gift", "items": {"nectar": 1}, "p": {"common": 0.05, "uncommon": 0.1, "rare": 0.2}, "desc": "遭遇結束時，有時多採回一口花蜜", "say": "{名}順手採回一口花蜜"}, "shard": {"key": "glint", "zh": "撿到亮的", "kind": "gift", "items": {"shards": 1}, "p": {"common": 0.03, "uncommon": 0.06, "rare": 0.12}, "desc": "遭遇結束時，有時多撿到一片碎片", "say": "{名}在草裡撿到一片碎片"}, "reveal": {"key": "unveil", "zh": "現形", "kind": "tierUp", "when": {"nightOrWet": true}, "to": "uncommon", "p": {"common": 0.02, "uncommon": 0.04, "rare": 0.08}, "desc": "夜裡或下雨時，常見的有時換成少見的", "say": "{名}讓一隻少見的現了形"}, "linger": {"key": "tug", "zh": "拉一把", "kind": "hold", "p": {"common": 0.05, "uncommon": 0.1, "rare": 0.2}, "desc": "牠要逃的那一下，有時被拉住沒逃", "say": "{名}拉了一把，牠沒走"}, "sense": {"key": "lure", "zh": "引新客", "kind": "newDraw", "p": {"common": 0.02, "uncommon": 0.04, "rare": 0.08}, "desc": "來的那一隻，有時換成還沒收過的", "say": "{名}引來一位新客"}, "trail": {"key": "track", "zh": "追蹤傳說", "kind": "legendRoll", "p": {"common": 0.1, "uncommon": 0.2, "rare": 0.4}, "desc": "傳說的窗口那天，有時多替你找一次", "say": "{名}循著蹤跡，把牠帶來了"}};
 const D = JSON.parse(RAW);
+for (const [k, m] of Object.entries(SKILL_MOVES)) if (D.rules.skills[k]) D.rules.skills[k].move = m;
+for (const s of D.species) if (s.rarity !== "legendary") delete s.move;
 const W = E.prepare(D);
 let fail = 0, pass = 0;
 function ok(cond, msg) { if (cond) { pass++; console.log("  ✓ " + msg); } else { fail++; console.log("  ✗ " + msg); } }
@@ -21,7 +27,7 @@ const mv = (by) => ({ by, key: W.byId[by].move.key, p: W.byId[by].move.p });
 const SPID = Object.fromEntries(D.species.map((s) => [s.id, s]));
 const firstOf = (pred) => W.sp.find(pred);
 
-console.log("1 資料：24 隻傳說各一招、七種專長各一招三級，字都有");
+console.log("1 測試用的舊資料：24 隻傳說各一招、七種專長各一招三級，字都有");
 {
   const KINDS = new Set(["boost", "gift", "tierUp", "hold", "newDraw", "legendRoll", "lastChance", "timing", "dupeDrop", "shiny", "size", "mark", "evolveNow", "pack", "mask"]);
   const L = W.sp.filter((o) => o.rarity === "legendary");
@@ -343,7 +349,32 @@ console.log("11 game.js：抽種時的招，推播偷看釘的那一隻＝真的
   G.setParty(G.party()); // 存一次
   const sv2 = JSON.parse(localStorage.getItem(K.save));
   ok(Array.isArray(sv2.state.moves) && sv2.state.moves.length === G.party().length && G.party().length > 0 && sv2.state.marks && typeof sv2.state.marks === "object", "舊存檔（沒有 moves、marks）：讀進來照隨行補上");
-  ok(G.moveOf("feuervogel").zh === "一根羽毛" && G.skillMoves().linger.zh === "拉一把", "圖鑑、說明頁用的 moveOf、skillMoves");
+  ok(G.moveOf("feuervogel").zh === "一根羽毛" && G.moveOf(SP.species.find((x) => x.rarity === "common").id).zh, "圖鑑用的 moveOf：傳說、常見都拿得到自己那一招");
+}
+
+console.log("12 真的種類表（2026-12-16 晚起一種一個專長）：每一種自己一招、越稀有能用的招越大、共用專長不再帶");
+{
+  const ALLOW = { common: ["gift", "boost", "timing", "mark", "size"], uncommon: ["gift", "boost", "timing", "mark", "size", "hold", "newDraw", "dupeDrop"] };
+  ALLOW.rare = [...ALLOW.uncommon, "tierUp", "pack", "lastChance", "evolveNow", "shiny"]; ALLOW.amber = ALLOW.rare;
+  const NL = WR.sp.filter((o) => o.rarity !== "legendary"), L = WR.sp.filter((o) => o.rarity === "legendary");
+  ok(NL.length === 476 && NL.every((o) => o.move && o.move.key === "sp_" + o.id && WR.moves[o.move.key].owner === o.id && !WR.moves[o.move.key].legend), `非傳說 ${NL.length} 種都有自己那一招（key＝sp_種 id）`);
+  ok(L.every((o) => o.move && WR.moves[o.move.key].legend === o.id), "24 隻傳說照舊各有自己那一招");
+  ok(new Set(WR.sp.map((o) => o.move.key)).size === WR.sp.length, `${WR.sp.length} 招的 key 都不一樣`);
+  ok(Object.values(WR.moves).every((d) => !d.skill), "種類表不再有共用專長的招（rules.skills 只剩名字）");
+  const bad = NL.filter((o) => !ALLOW[o.rarity].includes(WR.moves[o.move.key].kind));
+  ok(bad.length === 0, `越稀有能用的招越大：常見只做小事、傳說專用的金假面與追蹤傳說只有傳說有（不合 ${bad.map((o) => o.id).join("、") || "0"}）`);
+  ok(WR.sp.every((o) => o.move.p > 0 && o.move.p < 1), "每一招都是機率（0 和 1 之間），不保底");
+  const T = Object.values(WR.moves);
+  ok(T.every((d) => d.zh && d.desc && d.say && d.say.includes("{名}") || d.legend), "非傳說每一招都有名字、說明、發動那一行（含 {名}）");
+  ok(T.every((d) => [...d.desc].length <= 40), `說明都在 40 字內（最長 ${Math.max(...T.map((d) => [...d.desc].length))} 字）`);
+  ok(T.filter((d) => d.kind === "mark").every((d) => d.sayBack) && T.filter((d) => d.kind === "evolveNow").every((d) => d.say.includes("{to}")), "記號類有回來那一行、當場進化寫得出變成誰");
+  ok(new Set(T.map((d) => d.zh)).size === T.length, "500 個專長名不重複");
+  ok(WR.sp.every((o) => E.partyKey(WR, o.id) === null), "共用專長全停：每一種 partyKey 都是空的（留住、安撫、採花蜜……不再生效）");
+  // 舊存檔：game.js 載入時照隨行的種重算 state.party，帶的是 nectar 的那隻現在什麼都不加
+  const nec = W.sp.find((o) => o.skill === "nectar" && o.rarity === "common");
+  const s = E.newState(0); s.party = [nec.id].map((id) => E.partyKey(WR, id)).filter(Boolean); const n0 = s.items.nectar;
+  E.beginDay(WR, s, E.dayWorld(WR, { date: "2026-12-20", n: 5, rise: 400, set: 1030, nextRise: 401, hours, rainDays3: [false, false, false] }), E.makeCtx(WR, day, 450), fixed(0.5), null);
+  ok(s.party.length === 0 && s.items.nectar === n0, "舊存檔隨行有「會採花蜜」那一種：重算後不再每天多一口花蜜");
 }
 
 console.log(`\n${pass} 過、${fail} 沒過`);

@@ -363,9 +363,13 @@ console.log("7 隨行專長（三、12）：安撫同族、找碎片、雨夜現
   const sp = W.sp.find((o) => o.skill === "soothe" && o.rarity !== "legendary");
   const kin = W.sp.find((o) => o.family === sp.family && o.rarity === "common" && o.id !== sp.id);
   const other = W.sp.find((o) => o.family !== sp.family && o.rarity === "common");
-  ok(E.partyKey(W, sp.id) === `soothe:${sp.family}`, `partyKey：安撫記成 soothe:${sp.family}`);
-  const s = E.newState(0); s.party = [E.partyKey(W, sp.id)];
-  ok(E.soothed(W, s, kin.id) && !E.soothed(W, s, other.id), "soothed：同族算、別族不算");
+  // 2026-12-16 晚起每一種都有自己的招，共用專長全停（partyKey 回空）；安撫的機制還在，用一份拿掉自己招的資料測
+  ok(E.partyKey(W, sp.id) === null, "真的種類表：有自己那一招的，partyKey 是空的（不再帶共用專長）");
+  const Dk = JSON.parse(JSON.stringify(D)); for (const x of Dk.species) if (x.rarity !== "legendary") delete x.move;
+  const Wk = E.prepare(Dk);
+  ok(E.partyKey(Wk, sp.id) === `soothe:${sp.family}`, `沒有自己的招時（退路）：安撫記成 soothe:${sp.family}`);
+  const s = E.newState(0); s.party = [E.partyKey(Wk, sp.id)];
+  ok(E.soothed(Wk, s, kin.id) && !E.soothed(Wk, s, other.id), "soothed：同族算、別族不算");
   const p0 = E.catchProbability(W, { tier: "common" }), p1 = E.catchProbability(W, { tier: "common", soothe: true });
   ok(near(p1, Math.min(W.catch.cap, p0 * 1.2)), `安撫：常見收服 ${p0.toFixed(3)} → ${p1.toFixed(3)}（×1.2，封頂 cap）`);
   const t = E.newState(0); t.party = ["shard"];

@@ -407,132 +407,34 @@
   "skills": {
    "soothe": {
     "zh": "安撫同族",
-    "effect": "同族的生靈一開始就少一級緊張（收服 ×1.2）",
-    "move": {
-     "key": "vouch",
-     "zh": "同族作保",
-     "kind": "boost",
-     "when": {
-      "family": "same"
-     },
-     "catch": 1.5,
-     "p": {
-      "common": 0.05,
-      "uncommon": 0.1,
-      "rare": 0.2
-     },
-     "desc": "遇見同族時，有時替你作保：這一場比較好收",
-     "say": "{名}替你作保，牠靠過來了"
-    }
+    "effect": "同族的生靈一開始就少一級緊張（收服 ×1.2）"
    },
    "nectar": {
     "zh": "會採花蜜",
-    "effect": "每天帶回 1 滴雨露花蜜",
-    "move": {
-     "key": "sip",
-     "zh": "順手採蜜",
-     "kind": "gift",
-     "items": {
-      "nectar": 1
-     },
-     "p": {
-      "common": 0.05,
-      "uncommon": 0.1,
-      "rare": 0.2
-     },
-     "desc": "遭遇結束時，有時多採回一口花蜜",
-     "say": "{名}順手採回一口花蜜"
-    }
+    "effect": "每天帶回 1 滴雨露花蜜"
    },
    "shard": {
     "zh": "會找碎片",
-    "effect": "每 3 天帶回 1 片銀環碎片",
-    "move": {
-     "key": "glint",
-     "zh": "撿到亮的",
-     "kind": "gift",
-     "items": {
-      "shards": 1
-     },
-     "p": {
-      "common": 0.03,
-      "uncommon": 0.06,
-      "rare": 0.12
-     },
-     "desc": "遭遇結束時，有時多撿到一片碎片",
-     "say": "{名}在草裡撿到一片碎片"
-    }
+    "effect": "每 3 天帶回 1 片銀環碎片"
    },
    "reveal": {
     "zh": "雨夜現形",
-    "effect": "下雨的夜裡抽級時，少見與稀有各 ×1.5",
-    "move": {
-     "key": "unveil",
-     "zh": "現形",
-     "kind": "tierUp",
-     "when": {
-      "nightOrWet": true
-     },
-     "to": "uncommon",
-     "p": {
-      "common": 0.02,
-      "uncommon": 0.04,
-      "rare": 0.08
-     },
-     "desc": "夜裡或下雨時，常見的有時換成少見的",
-     "say": "{名}讓一隻少見的現了形"
-    }
+    "effect": "下雨的夜裡抽級時，少見與稀有各 ×1.5"
    },
    "linger": {
     "zh": "留住",
-    "effect": "遭遇的生靈逃走機率 ×0.8",
-    "move": {
-     "key": "tug",
-     "zh": "拉一把",
-     "kind": "hold",
-     "p": {
-      "common": 0.05,
-      "uncommon": 0.1,
-      "rare": 0.2
-     },
-     "desc": "牠要逃的那一下，有時被拉住沒逃",
-     "say": "{名}拉了一把，牠沒走"
-    }
+    "effect": "遭遇的生靈逃走機率 ×0.8"
    },
    "sense": {
     "zh": "找新剪影",
-    "effect": "沒收過的種類抽中權重 ×1.5",
-    "move": {
-     "key": "lure",
-     "zh": "引新客",
-     "kind": "newDraw",
-     "p": {
-      "common": 0.02,
-      "uncommon": 0.04,
-      "rare": 0.08
-     },
-     "desc": "來的那一隻，有時換成還沒收過的",
-     "say": "{名}引來一位新客"
-    }
+    "effect": "沒收過的種類抽中權重 ×1.5"
    },
    "trail": {
     "zh": "循跡",
-    "effect": "傳說逃走時多記一次蹤跡",
-    "move": {
-     "key": "track",
-     "zh": "追蹤傳說",
-     "kind": "legendRoll",
-     "p": {
-      "common": 0.1,
-      "uncommon": 0.2,
-      "rare": 0.4
-     },
-     "desc": "傳說的窗口那天，有時多替你找一次",
-     "say": "{名}循著蹤跡，把牠帶來了"
-    }
+    "effect": "傳說逃走時多記一次蹤跡"
    },
    "editorial": "all",
-   "_note": "專長名照 v0 第 10 節舉的例；數字是編輯部自訂。隨行三隻才算數；2026-12-16 起每個專長多一招絕技（move，編輯部自訂，機率直接定、不跑模擬）：常見、少見、稀有照專長拿這一招，p 分三級（琥珀照稀有）；傳說各有自己的 move（寫在那一筆種類上）。都是擲到才發動，發動時遭遇頁寫 say 那一行；隨行三隻的招都算，同一招取機率高的、不疊"
+   "_note": "專長名照 v0 第 10 節舉的例；數字是編輯部自訂。2026-12-16 晚起這七個共用專長不再用（引擎 partyKey 對有自己招的種回空）：每一種在自己那一筆寫一個 move（照牠的出處，越稀有做的事越大；傳說也是），名字留著給舊存檔對照。都是擲到才發動，發動時遭遇頁寫 say 那一行；隨行三隻各自擲"
   },
   "letters": {
    "reward": "gold",
@@ -1756,7 +1658,16 @@
     "mussorgsky"
    ],
    "egg": 1,
-   "condBoost": 2.463
+   "condBoost": 2.463,
+   "move": {
+    "key": "sp_fuenfton1",
+    "zh": "第一個音",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時特別準，像排笛吹對了第一個音",
+    "say": "{名}吹出第一個音，正中靶心"
+   }
   },
   {
    "id": "fuenfton2",
@@ -1819,7 +1730,17 @@
    "music": [
     "prokofiev"
    ],
-   "condBoost": 2.183
+   "condBoost": 2.183,
+   "move": {
+    "key": "sp_fuenfton2",
+    "zh": "帳本上的一筆",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.7,
+    "desc": "牠逃走時，有時被記上一筆；下次遇到同一種，第一拋比較好收",
+    "say": "{名}在帳本記了一筆才走",
+    "sayBack": "帳本記著牠：這一拋穩了"
+   }
   },
   {
    "id": "fuenfton3",
@@ -1877,7 +1798,15 @@
    "music": [
     "mozart"
    ],
-   "condBoost": 6.023
+   "condBoost": 6.023,
+   "move": {
+    "key": "sp_fuenfton3",
+    "zh": "帕帕基諾門",
+    "kind": "lastChance",
+    "p": 0.25,
+    "desc": "拋滿了還沒收到，捕鳥人再撒一網，多一拋",
+    "say": "{名}吹起排笛：再來一網"
+   }
   },
   {
    "id": "nacht1",
@@ -1941,7 +1870,22 @@
     "handel"
    ],
    "egg": 1,
-   "condBoost": 2.119
+   "condBoost": 2.119,
+   "move": {
+    "key": "sp_nacht1",
+    "zh": "牙牙學語",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "slot": [
+      "dusk",
+      "night"
+     ]
+    },
+    "catch": 1.2,
+    "desc": "黃昏或夜裡遇到時，有時比較好收，牠正小聲練唱",
+    "say": "{名}小聲哼了一句，沒那麼怕生"
+   }
   },
   {
    "id": "nacht2",
@@ -2001,7 +1945,21 @@
    "music": [
     "beethoven"
    ],
-   "condBoost": 4.615
+   "condBoost": 4.615,
+   "move": {
+    "key": "sp_nacht2",
+    "zh": "通宵獨唱",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "flee": 0.7,
+    "desc": "夜裡遇到時，有時比較不逃，牠能唱上七八個鐘頭",
+    "say": "{名}唱到天快亮，捨不得走"
+   }
   },
   {
    "id": "nacht3",
@@ -2055,7 +2013,15 @@
    "music": [
     "stravinsky"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_nacht3",
+    "zh": "唱走死神",
+    "kind": "hold",
+    "p": 0.22,
+    "desc": "牠要逃的那一下，有時被歌聲唱了回來，沒逃成",
+    "say": "{名}唱一句，把牠唱回窗邊"
+   }
   },
   {
    "id": "lerche1",
@@ -2116,7 +2082,17 @@
     "haydn"
    ],
    "egg": 1,
-   "condBoost": 3.307
+   "condBoost": 3.307,
+   "move": {
+    "key": "sp_lerche1",
+    "zh": "草叢的窩",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時躲進草叢留下記號；下次遇到同一種，第一拋比較好收",
+    "say": "{名}散進草叢，留了個淺土窩",
+    "sayBack": "草叢裡的窩還在：這一拋穩了"
+   }
   },
   {
    "id": "lerche2",
@@ -2178,7 +2154,16 @@
     "strauss-op",
     "strauss-vier"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_lerche2",
+    "zh": "夕照裡往上飛",
+    "kind": "timing",
+    "p": 0.22,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準，像雲雀往高音飛",
+    "say": "{名}往高音一衝，正中時機"
+   }
   },
   {
    "id": "lerche3",
@@ -2232,7 +2217,22 @@
    "music": [
     "vaughan-williams"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_lerche3",
+    "zh": "高飛",
+    "kind": "tierUp",
+    "p": 0.05,
+    "when": {
+     "slot": [
+      "dawn",
+      "day"
+     ]
+    },
+    "to": "rare",
+    "desc": "清晨或白天來的那一隻，有時換成稀有的，一路往高處去",
+    "say": "{名}往高處去，帶下稀有的客人"
+   }
   },
   {
    "id": "kuckuck1",
@@ -2294,7 +2294,16 @@
     "saint-saens"
    ],
    "egg": 1,
-   "condBoost": 3.36
+   "condBoost": 3.36,
+   "move": {
+    "key": "sp_kuckuck1",
+    "zh": "背上的凹窩",
+    "kind": "boost",
+    "p": 0.18,
+    "flee": 0.8,
+    "desc": "牠一現身，有時比較不逃，背上凹窩把東西頂得穩穩的",
+    "say": "{名}背上的凹窩一頂，賴著不走"
+   }
   },
   {
    "id": "kuckuck2",
@@ -2352,7 +2361,19 @@
     "beethoven",
     "mahler"
    ],
-   "condBoost": 5.138
+   "condBoost": 5.138,
+   "move": {
+    "key": "sp_kuckuck2",
+    "zh": "整點的布穀",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "vienna": true
+    },
+    "catch": 1.5,
+    "desc": "維也納整點後不久遇到時，有時比較好收",
+    "say": "{名}報了整點：這一場好收"
+   }
   },
   {
    "id": "wiedehopf1",
@@ -2411,7 +2432,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.307
+   "condBoost": 4.307,
+   "move": {
+    "key": "sp_wiedehopf1",
+    "zh": "腐肉的味道",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時留下一股怪味；下次遇到同一種，第一拋比較好收",
+    "say": "{名}噴了一泡，留下怪味",
+    "sayBack": "怪味還在：牠跑不遠，這一拋穩了"
+   }
   },
   {
    "id": "wiedehopf2",
@@ -2464,7 +2495,15 @@
      "autumn"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_wiedehopf2",
+    "zh": "長矛一指",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時被長嘴一指攔住，沒逃成",
+    "say": "{名}長嘴一指：別走"
+   }
   },
   {
    "id": "wachtel",
@@ -2518,7 +2557,16 @@
    "music": [
     "beethoven"
    ],
-   "condBoost": 5.429
+   "condBoost": 5.429,
+   "move": {
+    "key": "sp_wachtel",
+    "zh": "三聲叫",
+    "kind": "timing",
+    "p": 0.22,
+    "catch": 1.3,
+    "desc": "抓準時機的那一拋，有時特別準，像數著牠的三聲叫",
+    "say": "{名}叫到第三聲：就是現在"
+   }
   },
   {
    "id": "waldkauz",
@@ -2574,7 +2622,20 @@
    "condBoost": 2.381,
    "drawnBy": [
     "mondspinner1"
-   ]
+   ],
+   "move": {
+    "key": "sp_waldkauz",
+    "zh": "克威克與呼",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "desc": "夜裡來的那一隻，有時換成還沒收過的，另一隻接上對唱",
+    "say": "{名}克威克一聲，另一隻呼地接上"
+   }
   },
   {
    "id": "kolibri",
@@ -2626,7 +2687,15 @@
    "condBoost": 9.791,
    "drawnBy": [
     "sonnenblume"
-   ]
+   ],
+   "move": {
+    "key": "sp_kolibri",
+    "zh": "拇指大的化石",
+    "kind": "size",
+    "p": 0.07,
+    "desc": "牠現身時，偶爾是特別大或特別小的一隻",
+    "say": "{名}拇指大的身影，這隻大小特別"
+   }
   },
   {
    "id": "elster",
@@ -2683,7 +2752,18 @@
    "music": [
     "rossini"
    ],
-   "condBoost": 2.183
+   "condBoost": 2.183,
+   "move": {
+    "key": "sp_elster",
+    "zh": "嫌棄銀匙",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，有時帶回一片碎片，牠其實不愛亮晶晶，只是順手",
+    "say": "{名}嫌棄地推開銀匙，叼回一片碎片"
+   }
   },
   {
    "id": "schwalbe",
@@ -2737,7 +2817,21 @@
     "bizet"
    ],
    "migrant": true,
-   "condBoost": 5.871
+   "condBoost": 5.871,
+   "move": {
+    "key": "sp_schwalbe",
+    "zh": "湖底的冬眠",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "wet": true
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "下雨時遭遇結束，有時從湖底帶回一片碎片",
+    "say": "{名}從湖底醒來，帶回一片碎片"
+   }
   },
   {
    "id": "schwan",
@@ -2881,7 +2975,23 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.566
+   "condBoost": 1.566,
+   "move": {
+    "key": "sp_mondspinner1",
+    "zh": "遠方帶來的卵",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "夜裡的遭遇結束時，有時從遠方帶回一片碎片",
+    "say": "{名}從東方帶回一片碎片"
+   }
   },
   {
    "id": "mondspinner2",
@@ -2942,7 +3052,16 @@
     "to": "mondspinner3",
     "drops": 6
    },
-   "condBoost": 1.847
+   "condBoost": 1.847,
+   "move": {
+    "key": "sp_mondspinner2",
+    "zh": "梅里安的圖冊",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，有時多幾滴靈露，像又添一頁圖冊",
+    "say": "{名}又添了一頁圖冊"
+   }
   },
   {
    "id": "mondspinner3",
@@ -3018,7 +3137,23 @@
      },
      "text": "綠裡泛出麥黃，翅緣和尾帶轉成鏽紅，眼紋顏色變深"
     }
-   ]
+   ],
+   "move": {
+    "key": "sp_mondspinner3",
+    "zh": "玫瑰窗的月",
+    "kind": "gift",
+    "p": 0.015,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "items": {
+     "silver": 1
+    },
+    "desc": "夜裡遭遇結束時，偶爾帶回一枚銀環，像月光落下",
+    "say": "{名}的眼紋一閃，落下銀環"
+   }
   },
   {
    "id": "gluehwurm1",
@@ -3079,7 +3214,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 3.242
+   "condBoost": 3.242,
+   "move": {
+    "key": "sp_gluehwurm1",
+    "zh": "循著黏液",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.4,
+    "desc": "牠逃走時，有時留下一道黏液痕；下次遇到同一種，第一拋比較好收",
+    "say": "{名}留下一道黏液痕",
+    "sayBack": "循著黏液找到了：這一拋穩了"
+   }
   },
   {
    "id": "gluehwurm2",
@@ -3138,7 +3283,24 @@
    "music": [
     "chopin"
    ],
-   "condBoost": 4.615
+   "condBoost": 4.615,
+   "move": {
+    "key": "sp_gluehwurm2",
+    "zh": "準時上工",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dusk",
+      "night"
+     ]
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "黃昏和夜裡遭遇結束時，有時帶回兩口花蜜",
+    "say": "{名}七點整，亮著燈回來"
+   }
   },
   {
    "id": "gluehwurm3",
@@ -3188,7 +3350,15 @@
      "spring"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_gluehwurm3",
+    "zh": "燈下等你",
+    "kind": "pack",
+    "p": 0.08,
+    "desc": "收到時，有時燈光招來同伴，多收一隻",
+    "say": "{名}的燈一亮，同伴飛來了"
+   }
   },
   {
    "id": "skarabaeus1",
@@ -3247,7 +3417,16 @@
     "to": "skarabaeus2",
     "drops": 3
    },
-   "condBoost": 3.774
+   "condBoost": 3.774,
+   "move": {
+    "key": "sp_skarabaeus1",
+    "zh": "梨形糞團",
+    "kind": "boost",
+    "p": 0.2,
+    "flee": 0.85,
+    "desc": "牠現身時，有時縮在糞團裡，這一場比較不逃",
+    "say": "{名}縮進梨形糞團裡"
+   }
   },
   {
    "id": "skarabaeus2",
@@ -3303,7 +3482,16 @@
     "to": "skarabaeus3",
     "drops": 6
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_skarabaeus2",
+    "zh": "轉一圈對方向",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準，像先轉一圈對好方向",
+    "say": "{名}原地轉了一圈，對準了"
+   }
   },
   {
    "id": "skarabaeus3",
@@ -3352,7 +3540,23 @@
      "summer"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_skarabaeus3",
+    "zh": "球裡生出的太陽",
+    "kind": "gift",
+    "p": 0.004,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "items": {
+     "egg": 1
+    },
+    "desc": "白天遭遇結束時，偶爾滾出一顆蛋",
+    "say": "{名}推著太陽，滾出一顆蛋"
+   }
   },
   {
    "id": "hirschkaefer1",
@@ -3412,7 +3616,21 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.971
+   "condBoost": 1.971,
+   "move": {
+    "key": "sp_hirschkaefer1",
+    "zh": "朽木裡的歲月",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "wet": true
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "下雨時遭遇結束，有時從朽木裡帶回一片碎片",
+    "say": "{名}從濕朽木裡刨出一片碎片"
+   }
   },
   {
    "id": "hirschkaefer2",
@@ -3467,7 +3685,15 @@
     "to": "hirschkaefer3",
     "drops": 6
    },
-   "condBoost": 9.355
+   "condBoost": 9.355,
+   "move": {
+    "key": "sp_hirschkaefer2",
+    "zh": "鹿角角力",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時被大顎夾住、沒逃成",
+    "say": "{名}用大顎夾住了牠"
+   }
   },
   {
    "id": "hirschkaefer3",
@@ -3517,7 +3743,20 @@
      "summer"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_hirschkaefer3",
+    "zh": "杜勒的影子",
+    "kind": "size",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dusk"
+     ]
+    },
+    "desc": "黃昏來的這一隻，有時是巨型或掌心大小的",
+    "say": "{名}抬起大顎，影子拖得好長"
+   }
   },
   {
    "id": "libelle1",
@@ -3575,7 +3814,16 @@
     "to": "libelle2",
     "drops": 3
    },
-   "condBoost": 3.784
+   "condBoost": 3.784,
+   "move": {
+    "key": "sp_libelle1",
+    "zh": "彈出的下唇",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.25,
+    "desc": "抓準時機的那一拋，有時特別準，像彈出的夾子",
+    "say": "{名}的下唇一彈，夾住了"
+   }
   },
   {
    "id": "libelle2",
@@ -3627,7 +3875,21 @@
      "autumn"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_libelle2",
+    "zh": "小天平",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "catch": 1.45,
+    "desc": "白天來的這一場，有時像天平放平，比較好收",
+    "say": "{名}翅膀攤平，穩穩懸著"
+   }
   },
   {
    "id": "totenkopf",
@@ -3681,7 +3943,23 @@
    "condBoost": 3.293,
    "drawnBy": [
     "zucker1"
-   ]
+   ],
+   "move": {
+    "key": "sp_totenkopf",
+    "zh": "偷蜜吱吱叫",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "夜裡遭遇結束時，有時從蜂巢偷回一些花蜜",
+    "say": "{名}吱吱叫著，偷來一口蜜"
+   }
   },
   {
    "id": "pfauenauge",
@@ -3730,7 +4008,16 @@
      "autumn"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_pfauenauge",
+    "zh": "閣樓的嘶嘶聲",
+    "kind": "boost",
+    "p": 0.2,
+    "flee": 0.8,
+    "desc": "牠現身時，有時發出嘶嘶聲，這一場比較不逃",
+    "say": "{名}翅膀一搧，嘶嘶作響"
+   }
   },
   {
    "id": "marienkaefer",
@@ -3782,7 +4069,23 @@
      "winter"
     ]
    },
-   "condBoost": 4.307
+   "condBoost": 4.307,
+   "move": {
+    "key": "sp_marienkaefer",
+    "zh": "聖母的禮物",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "白天的遭遇結束時，有時帶回一口花蜜",
+    "say": "{名}送來聖母的一份禮物"
+   }
   },
   {
    "id": "bernsteinlibelle",
@@ -3814,7 +4117,18 @@
    "perch": "博物桌",
    "rainHide": true,
    "wander": "muenzkabinett",
-   "since": "launch"
+   "since": "launch",
+   "move": {
+    "key": "sp_bernsteinlibelle",
+    "zh": "法厄同的眼淚",
+    "kind": "gift",
+    "p": 0.004,
+    "items": {
+     "amber": 1
+    },
+    "desc": "遭遇結束時，偶爾滴下一塊琥珀",
+    "say": "{名}滴下一顆琥珀"
+   }
   },
   {
    "id": "sternfalter",
@@ -3970,7 +4284,16 @@
     "chopin"
    ],
    "egg": 1,
-   "condBoost": 1.634
+   "condBoost": 1.634,
+   "move": {
+    "key": "sp_molch1",
+    "zh": "雨滴一音",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時特別準，像那個從頭響到尾的音",
+    "say": "{名}的紅鰓一搧，像那一個不停的音"
+   }
   },
   {
    "id": "molch2",
@@ -4029,7 +4352,15 @@
     "to": "molch3",
     "drops": 6
    },
-   "condBoost": 8.471
+   "condBoost": 8.471,
+   "move": {
+    "key": "sp_molch2",
+    "zh": "撲火的冷身",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時冷得把逃意撲滅，被拉住",
+    "say": "{名}冷得像要撲滅你的火"
+   }
   },
   {
    "id": "molch3",
@@ -4086,7 +4417,15 @@
      "winter"
     ]
    },
-   "condBoost": 8.471
+   "condBoost": 8.471,
+   "move": {
+    "key": "sp_molch3",
+    "zh": "火裡活著",
+    "kind": "hold",
+    "p": 0.2,
+    "desc": "牠要逃的那一下，有時在火裡活了下來，被拉住",
+    "say": "{名}在火裡活著，沒有逃"
+   }
   },
   {
    "id": "frosch1",
@@ -4147,7 +4486,18 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.939
+   "condBoost": 1.939,
+   "move": {
+    "key": "sp_frosch1",
+    "zh": "看得透的尾",
+    "kind": "size",
+    "p": 0.04,
+    "when": {
+     "wet": true
+    },
+    "desc": "下雨時，偶爾遇到特別大或特別小的一隻",
+    "say": "{名}的尾巴透明，連血都看得見"
+   }
   },
   {
    "id": "frosch2",
@@ -4232,7 +4582,24 @@
      },
      "text": "陰天轉成帶一點綠的灰，像還沒上釉的素坯，背上浮出幾塊暗斑。"
     }
-   ]
+   ],
+   "move": {
+    "key": "sp_frosch2",
+    "zh": "月下縫靴",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dusk",
+      "night"
+     ]
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "傍晚或夜裡遭遇結束時，有時帶回一片碎片，像縫靴剩下的線頭",
+    "say": "{名}在月光下縫完一雙小靴"
+   }
   },
   {
    "id": "frosch3",
@@ -4290,7 +4657,19 @@
    "music": [
     "vivaldi"
    ],
-   "condBoost": 2.625
+   "condBoost": 2.625,
+   "move": {
+    "key": "sp_frosch3",
+    "zh": "梯子上的預報",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "wet": true
+    },
+    "throws": 1,
+    "desc": "下雨時牠現身，有時從梯子爬下來報天氣，這一場多一拋",
+    "say": "{名}爬下小梯子：再來一拋"
+   }
   },
   {
    "id": "qualle1",
@@ -4350,7 +4729,21 @@
     "to": "qualle2",
     "drops": 3
    },
-   "condBoost": 2.644
+   "condBoost": 2.644,
+   "move": {
+    "key": "sp_qualle1",
+    "zh": "脫落一小節",
+    "kind": "gift",
+    "p": 0.08,
+    "when": {
+     "wet": true
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "下雨時遭遇結束，有時從身上脫落一小片碎片帶回來",
+    "say": "{名}脫落了一小節，留給你"
+   }
   },
   {
    "id": "qualle2",
@@ -4435,7 +4828,16 @@
      },
      "text": "傘外裹一層薄霧，邊緣糊成一片，只看得清傘頂那四個半月。"
     }
-   ]
+   ],
+   "move": {
+    "key": "sp_qualle2",
+    "zh": "玻璃琴一擊",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時像玻璃琴一聲，特別準",
+    "say": "{名}敲響了一聲玻璃琴"
+   }
   },
   {
    "id": "qualle3",
@@ -4493,7 +4895,15 @@
    "music": [
     "debussy"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_qualle3",
+    "zh": "曲名在最後",
+    "kind": "lastChance",
+    "p": 0.25,
+    "desc": "拋滿了還沒收到，有時像曲名在最後才揭曉，再多一拋",
+    "say": "霧裡浮出{名}：原來還有一拋"
+   }
   },
   {
    "id": "schnecke1",
@@ -4557,7 +4967,16 @@
    "music": [
     "satie"
    ],
-   "condBoost": 2.682
+   "condBoost": 2.682,
+   "move": {
+    "key": "sp_schnecke1",
+    "zh": "反覆彈奏",
+    "kind": "boost",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "牠現身時，有時把這一場拖成一遍又一遍，比較好收",
+    "say": "{名}又繞了一圈，一遍又一遍"
+   }
   },
   {
    "id": "schnecke2",
@@ -4611,7 +5030,16 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_schnecke2",
+    "zh": "照原樣復起",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，有時那條線多一滴靈露，螺線照原樣轉回來",
+    "say": "{名}轉了一圈，又回到原樣"
+   }
   },
   {
    "id": "natter1",
@@ -4673,7 +5101,16 @@
    "condBoost": 3.16,
    "drawnBy": [
     "frosch1"
-   ]
+   ],
+   "move": {
+    "key": "sp_natter1",
+    "zh": "翻肚裝死",
+    "kind": "boost",
+    "p": 0.2,
+    "flee": 0.85,
+    "desc": "牠現身時，有時翻過肚皮一動不動，比較不逃",
+    "say": "{名}翻過肚皮，一動也不動"
+   }
   },
   {
    "id": "natter2",
@@ -4730,7 +5167,23 @@
    "condBoost": 10,
    "drawnBy": [
     "frosch1"
-   ]
+   ],
+   "move": {
+    "key": "sp_natter2",
+    "zh": "一頂小金冠",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dusk"
+     ]
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "黃昏遭遇結束時，有時在藍絲巾上留下一點金色碎片",
+    "say": "{名}在藍絲巾上放了小金冠"
+   }
   },
   {
    "id": "bernsteinechse",
@@ -4762,7 +5215,15 @@
    "perch": "博物桌",
    "rainHide": true,
    "wander": "muenzkabinett",
-   "since": "launch"
+   "since": "launch",
+   "move": {
+    "key": "sp_bernsteinechse",
+    "zh": "吸盤貼住",
+    "kind": "hold",
+    "p": 0.2,
+    "desc": "牠要逃的那一下，有時用趾端的吸盤把牠貼住，沒逃成",
+    "say": "{名}的吸盤一貼，牠沒走成"
+   }
   },
   {
    "id": "olm",
@@ -4816,7 +5277,19 @@
    "condBoost": 10,
    "drawnBy": [
     "schnecke1"
-   ]
+   ],
+   "move": {
+    "key": "sp_olm",
+    "zh": "龍的幼崽",
+    "kind": "tierUp",
+    "p": 0.06,
+    "when": {
+     "wet": true
+    },
+    "to": "rare",
+    "desc": "下雨時來的那一隻，有時換成稀有的",
+    "say": "大雨過後，{名}把一隻稀有的沖了出來"
+   }
   },
   {
    "id": "wasserlaeufer",
@@ -4871,7 +5344,19 @@
    "music": [
     "smetana"
    ],
-   "condBoost": 4.397
+   "condBoost": 4.397,
+   "move": {
+    "key": "sp_wasserlaeufer",
+    "zh": "兩道泉水",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "family": "same"
+    },
+    "catch": 1.2,
+    "desc": "來的是同一族時，有時像兩道水匯成一條河，比較好收",
+    "say": "{名}那兩道水，匯在一起了"
+   }
   },
   {
    "id": "regenbogen",
@@ -4951,7 +5436,19 @@
      },
      "text": "黃昏以後虹帶轉成橘紅和紫，藍綠幾乎看不見，整條魚像一小片晚霞。"
     }
-   ]
+   ],
+   "move": {
+    "key": "sp_regenbogen",
+    "zh": "攪渾的溪水",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "wet": true
+    },
+    "flee": 0.7,
+    "desc": "下雨時，水被攪渾，牠有時躲不開，比較不逃",
+    "say": "{名}被攪渾的水擋住去路"
+   }
   },
   {
    "id": "kroete",
@@ -5007,7 +5504,21 @@
    "condBoost": 3.259,
    "drawnBy": [
     "wasserlaeufer"
-   ]
+   ],
+   "move": {
+    "key": "sp_kroete",
+    "zh": "頭裡的寶石",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "nightOrWet": true
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "夜裡或下雨時遭遇結束，有時從頭上掉下一片寶石碎片",
+    "say": "{名}頭上的寶石掉下一小片"
+   }
   },
   {
    "id": "leviathan",
@@ -5164,7 +5675,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.67
+   "condBoost": 1.67,
+   "move": {
+    "key": "sp_moos1",
+    "zh": "三個十字的樹樁",
+    "kind": "boost",
+    "p": 0.2,
+    "flee": 0.85,
+    "desc": "牠現身時，有時躲上刻了十字的樹樁，這一場比較不逃",
+    "say": "{名}躲上了刻著三個十字的樹樁"
+   }
   },
   {
    "id": "moos2",
@@ -5248,7 +5768,18 @@
      },
      "text": "花謝了，頭上換成一圈紅亮的小漿果，四肢的嫩枝轉成銅褐色"
     }
-   ]
+   ],
+   "move": {
+    "key": "sp_moos2",
+    "zh": "仙后換人",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "music": true
+    },
+    "desc": "被古典欄的曲子招來時，有時換成還沒收過的",
+    "say": "{名}朝你眨眼：換個新客人"
+   }
   },
   {
    "id": "moos3",
@@ -5302,7 +5833,21 @@
      "spring"
     ]
    },
-   "condBoost": 5.475
+   "condBoost": 5.475,
+   "move": {
+    "key": "sp_moos3",
+    "zh": "鹿角重新長",
+    "kind": "size",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dawn",
+      "dusk"
+     ]
+    },
+    "desc": "清晨或黃昏遇到時，有時是鹿角長得驚人的巨型一隻",
+    "say": "{名}的新角又長高了一截"
+   }
   },
   {
    "id": "pilz1",
@@ -5363,7 +5908,21 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 2.395
+   "condBoost": 2.395,
+   "move": {
+    "key": "sp_pilz1",
+    "zh": "地底連成一片",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "wet": true
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "下雨的日子，遭遇結束時有時帶回一口花蜜",
+    "say": "{名}從濕土底下牽回一口花蜜"
+   }
   },
   {
    "id": "pilz2",
@@ -5422,7 +5981,15 @@
     "to": "pilz3",
     "drops": 6
    },
-   "condBoost": 3.433
+   "condBoost": 3.433,
+   "move": {
+    "key": "sp_pilz2",
+    "zh": "腳下的土",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時從腳邊拉住牠",
+    "say": "{名}從土裡拽住了牠"
+   }
   },
   {
    "id": "pilz3",
@@ -5475,7 +6042,15 @@
    "music": [
     "mendelssohn"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_pilz3",
+    "zh": "女巫環",
+    "kind": "pack",
+    "p": 0.08,
+    "desc": "收到時，有時整圈小蘑菇跟來，多收一隻",
+    "say": "{名}腳邊那一圈小蘑菇跟來了"
+   }
   },
   {
    "id": "schnee1",
@@ -5534,7 +6109,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.584
+   "condBoost": 4.584,
+   "move": {
+    "key": "sp_schnee1",
+    "zh": "鑽破雪的尖",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時像葉尖頂開雪一樣準",
+    "say": "{名}的葉尖頂破了雪"
+   }
   },
   {
    "id": "schnee2",
@@ -5593,7 +6177,21 @@
    "music": [
     "vivaldi"
    ],
-   "condBoost": 8.799
+   "condBoost": 8.799,
+   "move": {
+    "key": "sp_schnee2",
+    "zh": "冷到打顫",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "flee": 0.7,
+    "desc": "清晨現身時，牠有時凍得動不了，這一場比較不逃",
+    "say": "{名}冷得又跺腳又打顫"
+   }
   },
   {
    "id": "schnee3",
@@ -5643,7 +6241,15 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_schnee3",
+    "zh": "聖燭節的鈴",
+    "kind": "lastChance",
+    "p": 0.25,
+    "desc": "拋滿了還沒收到，再點一支蠟燭，多一拋",
+    "say": "{名}再點起一支蠟燭"
+   }
   },
   {
    "id": "palme1",
@@ -5706,7 +6312,16 @@
     "to": "palme2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_palme1",
+    "zh": "軟的那隻眼",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.3,
+    "desc": "抓準時機的那一拋，有時剛好鑽中那隻軟的眼",
+    "say": "{名}從軟的那隻眼鑽了出來"
+   }
   },
   {
    "id": "palme2",
@@ -5768,7 +6383,15 @@
     "to": "palme3",
     "drops": 6
    },
-   "condBoost": 1.67
+   "condBoost": 1.67,
+   "move": {
+    "key": "sp_palme2",
+    "zh": "一片一片換樣",
+    "kind": "newDraw",
+    "p": 0.07,
+    "desc": "來的那一隻，有時換成還沒收過的",
+    "say": "{名}的葉子換了樣子"
+   }
   },
   {
    "id": "palme3",
@@ -5817,7 +6440,19 @@
      "summer"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_palme3",
+    "zh": "全館最高的那棵",
+    "kind": "tierUp",
+    "p": 0.06,
+    "when": {
+     "vienna": true
+    },
+    "to": "rare",
+    "desc": "維也納整點後，有時換成更稀有的一隻",
+    "say": "{名}挺到溫室的正中央"
+   }
   },
   {
    "id": "igel1",
@@ -5899,7 +6534,19 @@
      },
      "text": "縮成緊緊的一顆，鱗片全合上，尖端結了一層白霜，只露出鼻尖"
     }
-   ]
+   ],
+   "move": {
+    "key": "sp_igel1",
+    "zh": "鱗片一濕就合",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "wet": true
+    },
+    "flee": 0.85,
+    "desc": "下雨時，這一場牠比較不逃，鱗片合成一團",
+    "say": "{名}的鱗片一濕就合了起來"
+   }
   },
   {
    "id": "igel2",
@@ -5957,7 +6604,21 @@
    "condBoost": 3.694,
    "drawnBy": [
     "marienkaefer"
-   ]
+   ],
+   "move": {
+    "key": "sp_igel2",
+    "zh": "睡著的醉漢",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "flee": 0.7,
+    "desc": "夜裡現身時，牠有時睡得很沉，這一場比較不逃",
+    "say": "{名}睡著了，怎麼推都不走"
+   }
   },
   {
    "id": "steinschildkroete",
@@ -6016,7 +6677,16 @@
    "music": [
     "saint-saens"
    ],
-   "condBoost": 1.634
+   "condBoost": 1.634,
+   "move": {
+    "key": "sp_steinschildkroete",
+    "zh": "拉得又慢又拖",
+    "kind": "boost",
+    "p": 0.2,
+    "flee": 0.8,
+    "desc": "牠現身時，有時慢吞吞地拖著，這一場比較不逃",
+    "say": "{名}把腳步拉得又慢又拖"
+   }
   },
   {
    "id": "bernsteinbluete",
@@ -6048,7 +6718,16 @@
    "perch": "博物桌",
    "rainHide": true,
    "wander": "muenzkabinett",
-   "since": "launch"
+   "since": "launch",
+   "move": {
+    "key": "sp_bernsteinbluete",
+    "zh": "重新歸類",
+    "kind": "tierUp",
+    "p": 0.05,
+    "to": "rare",
+    "desc": "生靈出現時，偶爾發現牠其實是更稀有的一隻，重新歸了類",
+    "say": "{名}取出花粉一驗：原來歸錯了，是稀有的"
+   }
   },
   {
    "id": "sonnenblume",
@@ -6123,7 +6802,22 @@
      },
      "text": "花盤抬到幾乎朝天，花瓣全開，腳下的影子縮到最短"
     }
-   ]
+   ],
+   "move": {
+    "key": "sp_sonnenblume",
+    "zh": "朝東的花",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "slot": [
+      "dawn",
+      "day"
+     ]
+    },
+    "catch": 1.2,
+    "desc": "清晨或白天，有時牠朝著日出，這一場比較好收",
+    "say": "{名}朝著東邊，暖得特別快"
+   }
   },
   {
    "id": "koenigin_nacht",
@@ -6172,7 +6866,21 @@
      "summer"
     ]
    },
-   "condBoost": 5.235
+   "condBoost": 5.235,
+   "move": {
+    "key": "sp_koenigin_nacht",
+    "zh": "十二點鐘",
+    "kind": "tierUp",
+    "p": 0.06,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "to": "rare",
+    "desc": "夜裡來的那一隻，有時換成更稀有的",
+    "say": "{名}在十二點開到最滿"
+   }
   },
   {
    "id": "hirsch",
@@ -6321,7 +7029,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 2.126
+   "condBoost": 2.126,
+   "move": {
+    "key": "sp_fuchs1",
+    "zh": "朝東北一撲",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.25,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}朝東北一撲，正中"
+   }
   },
   {
    "id": "fuchs2",
@@ -6406,7 +7123,15 @@
      },
      "text": "全身蓬成一團，頸下多一圈白領，睡覺時用銀尾把鼻子和前腳整個蓋住"
     }
-   ]
+   ],
+   "move": {
+    "key": "sp_fuchs2",
+    "zh": "徹夜未眠",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時被拉住，沒逃成",
+    "say": "{名}唱到最後：天亮前誰都別走"
+   }
   },
   {
    "id": "fuchs3",
@@ -6459,7 +7184,15 @@
     ]
    },
    "star": "Lyr",
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_fuchs3",
+    "zh": "琴聲引路",
+    "kind": "pack",
+    "p": 0.08,
+    "desc": "收到時，有時野獸跟著琴聲來，多收一隻",
+    "say": "{名}一撥琴弦，野獸全跟來了"
+   }
   },
   {
    "id": "hund1",
@@ -6523,7 +7256,19 @@
     "elgar"
    ],
    "egg": 1,
-   "condBoost": 2.119
+   "condBoost": 2.119,
+   "move": {
+    "key": "sp_hund1",
+    "zh": "划水上岸",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "wet": true
+    },
+    "flee": 0.8,
+    "desc": "下雨天來的那一場，有時比較不逃",
+    "say": "{名}划水上了岸，得意地叫"
+   }
   },
   {
    "id": "hund2",
@@ -6581,7 +7326,21 @@
    "music": [
     "sibelius"
    ],
-   "condBoost": 4.151
+   "condBoost": 4.151,
+   "move": {
+    "key": "sp_hund2",
+    "zh": "夜空最亮",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "catch": 1.5,
+    "desc": "夜裡來的那一場，有時比較好收",
+    "say": "{名}胸口那顆大星，照得人睜不開"
+   }
   },
   {
    "id": "hund3",
@@ -6634,7 +7393,15 @@
     ]
    },
    "star": "Ori",
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_hund3",
+    "zh": "跟到天上",
+    "kind": "lastChance",
+    "p": 0.25,
+    "desc": "拋滿了還沒收到，牠跟著再追一步，多一拋",
+    "say": "{名}追到天上也不放棄"
+   }
   },
   {
    "id": "eule1",
@@ -6695,7 +7462,23 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 2.119
+   "condBoost": 2.119,
+   "move": {
+    "key": "sp_eule1",
+    "zh": "樹枝上的晚餐",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "夜裡的遭遇結束時，有時帶回一口花蜜",
+    "say": "{名}爬回來，嘴邊沾著花蜜"
+   }
   },
   {
    "id": "eule2",
@@ -6775,7 +7558,20 @@
      },
      "text": "左半張臉銀白、右半深藍，羽色整體暗一點，眼睛半閉"
     }
-   ]
+   ],
+   "move": {
+    "key": "sp_eule2",
+    "zh": "月光接見",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "desc": "夜裡來的那一隻，有時換成還沒收過的",
+    "say": "{名}在露台上，接見了新訪客"
+   }
   },
   {
    "id": "eule3",
@@ -6828,7 +7624,21 @@
     ]
    },
    "moon": "full",
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_eule3",
+    "zh": "滿月的叫聲",
+    "kind": "tierUp",
+    "p": 0.08,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "to": "uncommon",
+    "desc": "夜裡來的那一隻，有時換成更少見的",
+    "say": "{名}一叫，月下又來一隻新客"
+   }
   },
   {
    "id": "sternschlange1",
@@ -6886,7 +7696,23 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 3.293
+   "condBoost": 3.293,
+   "move": {
+    "key": "sp_sternschlange1",
+    "zh": "蛻下一整件",
+    "kind": "gift",
+    "p": 0.08,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "夜裡的遭遇結束時，有時蛻下一片亮晶晶的碎片",
+    "say": "{名}蛻下一整件，閃著亮屑"
+   }
   },
   {
    "id": "sternschlange2",
@@ -6939,7 +7765,16 @@
     ]
    },
    "star": "Per",
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_sternschlange2",
+    "zh": "一滴一蛇",
+    "kind": "dupeDrop",
+    "p": 0.25,
+    "drops": 1,
+    "desc": "收到已經有的，有時那條線多一滴靈露",
+    "say": "{名}尾巴一滴，化作一條小蛇"
+   }
   },
   {
    "id": "loewe1",
@@ -6998,7 +7833,24 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 2.126
+   "condBoost": 2.126,
+   "move": {
+    "key": "sp_loewe1",
+    "zh": "還沒褪的斑",
+    "kind": "gift",
+    "p": 0.08,
+    "when": {
+     "slot": [
+      "dusk",
+      "night"
+     ]
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "黃昏或夜裡的遭遇結束時，有時掉下一片星斑碎片",
+    "say": "{名}抖了抖，掉下一顆斑"
+   }
   },
   {
    "id": "loewe2",
@@ -7051,7 +7903,15 @@
     ]
    },
    "star": "Leo",
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_loewe2",
+    "zh": "百獸之王",
+    "kind": "hold",
+    "p": 0.14,
+    "desc": "牠要逃的那一下，有時被一聲吼拉住，沒逃成",
+    "say": "{名}一聲吼，那隻腳下一軟"
+   }
   },
   {
    "id": "baer",
@@ -7107,7 +7967,21 @@
     ]
    },
    "star": "UMa",
-   "condBoost": 4.911
+   "condBoost": 4.911,
+   "move": {
+    "key": "sp_baer",
+    "zh": "永不沉海",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "flee": 0.7,
+    "desc": "夜裡來的那一場，有時比較不逃",
+    "say": "{名}在天上繞圈，不肯沉下去"
+   }
   },
   {
    "id": "fledermaus",
@@ -7166,7 +8040,17 @@
    "music": [
     "strauss-ii"
    ],
-   "condBoost": 1.829
+   "condBoost": 1.829,
+   "move": {
+    "key": "sp_fledermaus",
+    "zh": "蝠裝留在街上",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時留下一套蝠裝；下次遇到同一種，第一拋比較好收",
+    "say": "{名}把蝠裝留在街上",
+    "sayBack": "街上那套蝠裝還在：這一拋穩了"
+   }
   },
   {
    "id": "pegasus",
@@ -7222,7 +8106,24 @@
     "holst"
    ],
    "star": "Peg",
-   "condBoost": 5.965
+   "condBoost": 5.965,
+   "move": {
+    "key": "sp_pegasus",
+    "zh": "馬泉",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dusk",
+      "night"
+     ]
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "黃昏或夜裡的遭遇結束時，有時帶回兩口花蜜",
+    "say": "{名}蹄子一踏，湧出一口泉"
+   }
   },
   {
    "id": "plejaden",
@@ -7275,7 +8176,21 @@
     ]
    },
    "star": "Tau",
-   "condBoost": 6.718
+   "condBoost": 6.718,
+   "move": {
+    "key": "sp_plejaden",
+    "zh": "擠成一團",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "flee": 0.85,
+    "desc": "夜裡來的那一場，有時比較不逃",
+    "say": "{名}六隻擠成一團，不敢逃"
+   }
   },
   {
    "id": "schwarze_katze",
@@ -7335,7 +8250,16 @@
     "prokofiev"
    ],
    "moon": "new",
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_schwarze_katze",
+    "zh": "單簧管的腳步",
+    "kind": "timing",
+    "p": 0.3,
+    "catch": 1.9,
+    "desc": "抓準時機的那一拋，有時悄悄摸近特別準",
+    "say": "{名}踮起腳尖，一撲就中"
+   }
   },
   {
    "id": "einhorn",
@@ -7483,7 +8407,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.67
+   "condBoost": 1.67,
+   "move": {
+    "key": "sp_stimmgabel1",
+    "zh": "叉齒一響",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}的叉齒嗡地一響"
+   }
   },
   {
    "id": "stimmgabel2",
@@ -7545,7 +8478,17 @@
    "music": [
     "bach"
    ],
-   "condBoost": 2.463
+   "condBoost": 2.463,
+   "move": {
+    "key": "sp_stimmgabel2",
+    "zh": "老音叉的 A",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.6,
+    "desc": "牠逃走時，有時留下一個音；下次遇到同一種，第一拋比較好收",
+    "say": "{名}敲出一個 A，留在空氣裡",
+    "sayBack": "那個 A 還在響：穩了"
+   }
   },
   {
    "id": "stimmgabel3",
@@ -7602,7 +8545,16 @@
     "paganini",
     "liszt"
    ],
-   "condBoost": 4.307
+   "condBoost": 4.307,
+   "move": {
+    "key": "sp_stimmgabel3",
+    "zh": "定音",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.8,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}定下音，一點不走樣"
+   }
   },
   {
    "id": "tinte1",
@@ -7664,7 +8616,21 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.829
+   "condBoost": 1.829,
+   "move": {
+    "key": "sp_tinte1",
+    "zh": "橡樹蟲癭墨",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "nightOrWet": true
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "夜裡或下雨時遭遇結束，有時帶回一片碎片",
+    "say": "{名}甩了甩尾，落下一滴墨"
+   }
   },
   {
    "id": "tinte2",
@@ -7725,7 +8691,15 @@
     "to": "tinte3",
     "drops": 6
    },
-   "condBoost": 1.829
+   "condBoost": 1.829,
+   "move": {
+    "key": "sp_tinte2",
+    "zh": "咖啡館當住址",
+    "kind": "hold",
+    "p": 0.1,
+    "desc": "牠要逃的那一下，有時被拉住",
+    "say": "{名}坐在咖啡館，不走了"
+   }
   },
   {
    "id": "tinte3",
@@ -7779,7 +8753,17 @@
      "winter"
     ]
    },
-   "condBoost": 2.239
+   "condBoost": 2.239,
+   "move": {
+    "key": "sp_tinte3",
+    "zh": "未寄出的信",
+    "kind": "mark",
+    "p": 0.15,
+    "catch": 2.2,
+    "desc": "牠逃走時，有時留下一封信；下次遇到同一種，第一拋特別好收",
+    "say": "{名}留下一封沒寄出的信",
+    "sayBack": "那封信寫完了：這一拋穩了"
+   }
   },
   {
    "id": "uhr1",
@@ -7847,7 +8831,16 @@
     "orff"
    ],
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_uhr1",
+    "zh": "上緊發條",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}咬緊發條，嗒地一響"
+   }
   },
   {
    "id": "uhr2",
@@ -7910,7 +8903,16 @@
    "music": [
     "ravel"
    ],
-   "condBoost": 1.216
+   "condBoost": 1.216,
+   "move": {
+    "key": "sp_uhr2",
+    "zh": "三種滴答",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}的三種滴答，剛好對上"
+   }
   },
   {
    "id": "uhr3",
@@ -7964,7 +8966,20 @@
     ]
    },
    "condBoost": 10,
-   "viennaHour": true
+   "viennaHour": true,
+   "move": {
+    "key": "sp_uhr3",
+    "zh": "正午十二響",
+    "kind": "size",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "desc": "白天來的那一隻，有時是巨型",
+    "say": "{名}在正午撐成一座鐘樓"
+   }
   },
   {
    "id": "kerze1",
@@ -8052,7 +9067,19 @@
      },
      "text": "夜裡火焰縮得又細又高，外圈淡藍、中心發白，翅膀幾乎看得穿"
     }
-   ]
+   ],
+   "move": {
+    "key": "sp_kerze1",
+    "zh": "繞燈不遠",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "nightOrWet": true
+    },
+    "flee": 0.85,
+    "desc": "夜裡或下雨時來的那一場，有時比較不逃",
+    "say": "{名}背著光，繞著你轉"
+   }
   },
   {
    "id": "kerze2",
@@ -8104,7 +9131,18 @@
      "winter"
     ]
    },
-   "condBoost": 4.151
+   "condBoost": 4.151,
+   "move": {
+    "key": "sp_kerze2",
+    "zh": "大畫廊點燈",
+    "kind": "newDraw",
+    "p": 0.07,
+    "when": {
+     "vienna": true
+    },
+    "desc": "維也納整點後來的那一隻，有時換成還沒收過的",
+    "say": "{名}一抖，七十二朵燭焰全亮了"
+   }
   },
   {
    "id": "zucker1",
@@ -8165,7 +9203,18 @@
     "to": "zucker2",
     "drops": 3
    },
-   "condBoost": 1.872
+   "condBoost": 1.872,
+   "move": {
+    "key": "sp_zucker1",
+    "zh": "方糖一塊",
+    "kind": "gift",
+    "p": 0.05,
+    "items": {
+     "nectar": 1
+    },
+    "desc": "遭遇結束時，偶爾帶回一口花蜜",
+    "say": "{名}化開一角，甜了整段路"
+   }
   },
   {
    "id": "zucker2",
@@ -8221,7 +9270,21 @@
      "winter"
     ]
    },
-   "condBoost": 3.004
+   "condBoost": 3.004,
+   "move": {
+    "key": "sp_zucker2",
+    "zh": "米朗琪兩匙",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "vienna": true
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "維也納整點後，遭遇結束有時帶回兩口花蜜",
+    "say": "{名}端著一杯熱的，滿滿的"
+   }
   },
   {
    "id": "metronom",
@@ -8281,7 +9344,16 @@
    "music": [
     "beethoven"
    ],
-   "condBoost": 1.67
+   "condBoost": 1.67,
+   "move": {
+    "key": "sp_metronom",
+    "zh": "照拍子擺",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.3,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}前肢一擺，拍子穩了"
+   }
   },
   {
    "id": "silberfisch",
@@ -8335,7 +9407,21 @@
      "winter"
     ]
    },
-   "condBoost": 2.395
+   "condBoost": 2.395,
+   "move": {
+    "key": "sp_silberfisch",
+    "zh": "紙縫裡的小東西",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "nightOrWet": true
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "陰雨或夜裡遭遇結束，有時帶回一片碎片",
+    "say": "{名}從紙縫翻出一片碎片"
+   }
   },
   {
    "id": "horn",
@@ -8391,7 +9477,23 @@
    "music": [
     "mozart"
    ],
-   "condBoost": 2.463
+   "condBoost": 2.463,
+   "move": {
+    "key": "sp_horn",
+    "zh": "沾一身花蜜",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "清晨的遭遇結束時，有時帶回一口花蜜",
+    "say": "{名}慢慢爬回來，沾了一身花蜜"
+   }
   },
   {
    "id": "spieluhr",
@@ -8450,7 +9552,17 @@
    "condBoost": 3.309,
    "drawnBy": [
     "metronom"
-   ]
+   ],
+   "move": {
+    "key": "sp_spieluhr",
+    "zh": "別讓同行知道",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.7,
+    "desc": "牠逃走時，有時藏起一個音；下次遇到同一種，第一拋比較好收",
+    "say": "{名}把一個音藏進鋼片",
+    "sayBack": "藏的那個音響了：穩了"
+   }
   },
   {
    "id": "spiegelpfau",
@@ -8506,7 +9618,18 @@
    "condBoost": 10,
    "drawnBy": [
     "stimmgabel1"
-   ]
+   ],
+   "move": {
+    "key": "sp_spiegelpfau",
+    "zh": "鏡中另一種顏色",
+    "kind": "shiny",
+    "p": 0.008,
+    "when": {
+     "vienna": true
+    },
+    "desc": "維也納整點後來的那一隻，偶爾是異色",
+    "say": "{名}開屏，鏡裡是另一種顏色"
+   }
   },
   {
    "id": "goldhahn",
@@ -8660,7 +9783,15 @@
     "to": "amsel2",
     "drops": 3
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_amsel1",
+    "zh": "新娘的褐羽",
+    "kind": "size",
+    "p": 0.04,
+    "desc": "牠現身時，偶爾是特別大或特別小的一隻",
+    "say": "{名}披著新娘褐羽，這隻大小特別"
+   }
   },
   {
    "id": "amsel2",
@@ -8723,7 +9854,17 @@
    "music": [
     "messiaen"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_amsel2",
+    "zh": "實地記譜",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.7,
+    "desc": "牠逃走時，有時被記下一段歌；下次遇到同一種，第一拋比較好收",
+    "say": "{名}唱完，被記進樂譜",
+    "sayBack": "譜記著牠的歌：這一拋穩了"
+   }
   },
   {
    "id": "amsel3",
@@ -8783,7 +9924,18 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_amsel3",
+    "zh": "掌心的蛋",
+    "kind": "gift",
+    "p": 0.004,
+    "items": {
+     "egg": 1
+    },
+    "desc": "遭遇結束時，偶爾在你掌心留下一顆蛋",
+    "say": "{名}在掌心留下一顆蛋"
+   }
   },
   {
    "id": "stieglitz1",
@@ -8847,7 +9999,24 @@
     "to": "stieglitz2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_stieglitz1",
+    "zh": "一把薊籽",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dawn",
+      "day"
+     ]
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "清晨或白天遭遇結束，有時帶回一口花蜜（薊籽的甜）",
+    "say": "{名}啄了一把薊籽，帶回一口蜜"
+   }
   },
   {
    "id": "stieglitz2",
@@ -8910,7 +10079,16 @@
    "music": [
     "vivaldi"
    ],
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_stieglitz2",
+    "zh": "長笛獨奏",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準，像長笛一個漂亮的音",
+    "say": "{名}的長笛一個高音，剛剛好"
+   }
   },
   {
    "id": "stieglitz3",
@@ -8968,7 +10146,16 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_stieglitz3",
+    "zh": "聖嬰的手",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 2,
+    "desc": "收到已經有的，那條線有時多兩滴靈露，被聖嬰撫過",
+    "say": "{名}落在聖嬰指尖，滴下兩滴靈露"
+   }
   },
   {
    "id": "star1",
@@ -9031,7 +10218,17 @@
     "to": "star2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_star1",
+    "zh": "學舌",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時把你的動靜學走；下次遇到同一種，第一拋比較好收",
+    "say": "{名}學了你的動靜才走",
+    "sayBack": "牠學會你的手勢：這一拋穩了"
+   }
   },
   {
    "id": "star2",
@@ -9096,7 +10293,15 @@
    "music": [
     "strauss-ii"
    ],
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_star2",
+    "zh": "閒聊波卡",
+    "kind": "hold",
+    "p": 0.1,
+    "desc": "牠要逃的那一下，有時聊得太開心，沒逃成",
+    "say": "{名}聊到忘了要走"
+   }
   },
   {
    "id": "star3",
@@ -9153,7 +10358,15 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_star3",
+    "zh": "群舞",
+    "kind": "pack",
+    "p": 0.08,
+    "desc": "收到時，有時整群翻飛跟來，多收一隻",
+    "say": "{名}一翻身，整群跟來了"
+   }
   },
   {
    "id": "kranich1",
@@ -9217,7 +10430,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_kranich1",
+    "zh": "僵住不動",
+    "kind": "boost",
+    "p": 0.15,
+    "flee": 0.85,
+    "desc": "牠一現身，有時比較不逃，遇事只會僵在原地",
+    "say": "{名}遇事一僵，沒跑成"
+   }
   },
   {
    "id": "kranich2",
@@ -9278,7 +10500,21 @@
     "to": "kranich3",
     "drops": 6
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_kranich2",
+    "zh": "手握石頭守夜",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "flee": 0.7,
+    "desc": "夜裡遇到時，有時比較不逃，爪子握著石頭不敢睡",
+    "say": "{名}握著石頭：不許打瞌睡"
+   }
   },
   {
    "id": "kranich3",
@@ -9339,7 +10575,20 @@
     "sibelius"
    ],
    "migrant": true,
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_kranich3",
+    "zh": "鶴群之景",
+    "kind": "newDraw",
+    "p": 0.12,
+    "when": {
+     "slot": [
+      "dusk"
+     ]
+    },
+    "desc": "黃昏來的那一隻，有時換成還沒收過的，鶴群帶來新客",
+    "say": "{名}領著鶴群，帶來一位新客"
+   }
   },
   {
    "id": "storch1",
@@ -9403,7 +10652,19 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_storch1",
+    "zh": "屋頂擠成一窩",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "family": "same"
+    },
+    "catch": 1.2,
+    "desc": "來的是同一族時，有時比較好收，牠們愛擠在一起",
+    "say": "{名}擠進同伴堆裡，好收了點"
+   }
   },
   {
    "id": "storch2",
@@ -9465,7 +10726,18 @@
     "drops": 6
    },
    "migrant": true,
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_storch2",
+    "zh": "水邊叼來的",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "wet": true
+    },
+    "desc": "下雨時來的那一隻，有時換成還沒收過的，從水邊叼來",
+    "say": "{名}從水邊叼來一個新的"
+   }
   },
   {
    "id": "storch3",
@@ -9524,7 +10796,17 @@
     ]
    },
    "migrant": true,
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_storch3",
+    "zh": "回到老巢",
+    "kind": "mark",
+    "p": 0.15,
+    "catch": 2.2,
+    "desc": "牠逃走時，有時記住老巢；下次遇到同一種，第一拋比較好收",
+    "say": "{名}記住了回來的路",
+    "sayBack": "牠回到老巢：這一拋穩了"
+   }
   },
   {
    "id": "eisvogel1",
@@ -9588,7 +10870,18 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_eisvogel1",
+    "zh": "洞底的巢室",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，有時從洞底帶回一片碎片",
+    "say": "{名}從洞底鑽出，帶回一片碎片"
+   }
   },
   {
    "id": "eisvogel2",
@@ -9649,7 +10942,16 @@
     "to": "eisvogel3",
     "drops": 6
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_eisvogel2",
+    "zh": "零水花",
+    "kind": "timing",
+    "p": 0.28,
+    "catch": 1.6,
+    "desc": "抓準時機的那一拋，有時特別準，像扎進水裡不濺水花",
+    "say": "{名}一個俯衝，幾乎沒有水花"
+   }
   },
   {
    "id": "eisvogel3",
@@ -9705,7 +11007,19 @@
      "winter"
     ]
    },
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_eisvogel3",
+    "zh": "平靜的日子",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "wet": true
+    },
+    "flee": 0.45,
+    "desc": "下雨時遇到，有時比較不逃，風浪為牠停下",
+    "say": "{名}落在水面：風浪停了"
+   }
   },
   {
    "id": "adler1",
@@ -9769,7 +11083,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_adler1",
+    "zh": "展翅接住",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時特別準，像親鳥展翅接住",
+    "say": "{名}展翅，穩穩接住"
+   }
   },
   {
    "id": "adler2",
@@ -9832,7 +11155,15 @@
    "music": [
     "haydn"
    ],
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_adler2",
+    "zh": "第五日的鳥",
+    "kind": "newDraw",
+    "p": 0.07,
+    "desc": "來的那一隻，有時換成還沒收過的，像又誕生一種鳥",
+    "say": "{名}展翅，新的一種鳥誕生了"
+   }
   },
   {
    "id": "adler3",
@@ -9889,7 +11220,16 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_adler3",
+    "zh": "雙頭齊轉",
+    "kind": "boost",
+    "p": 0.18,
+    "throws": 1,
+    "desc": "牠一現身，有時這一場多一拋，兩顆頭各看一邊",
+    "say": "{名}兩顆頭一起轉：多一拋"
+   }
   },
   {
    "id": "rotkehlchen1",
@@ -9953,7 +11293,23 @@
     "to": "rotkehlchen2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_rotkehlchen1",
+    "zh": "翻土的園丁",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "清晨遭遇結束，有時跟著翻土找到一片碎片",
+    "say": "{名}跟著翻土，找到一片碎片"
+   }
   },
   {
    "id": "rotkehlchen2",
@@ -10017,7 +11373,21 @@
    "music": [
     "strauss-ii"
    ],
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_rotkehlchen2",
+    "zh": "搶頭版",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "catch": 1.5,
+    "desc": "清晨遇到時，有時比較好收，牠搶著報第一則消息",
+    "say": "{名}搶到頭版：這一場好收"
+   }
   },
   {
    "id": "rotkehlchen3",
@@ -10074,7 +11444,20 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_rotkehlchen3",
+    "zh": "染紅的胸口",
+    "kind": "shiny",
+    "p": 0.008,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "desc": "夜裡遇到時，偶爾是異色的一隻，胸口紅得不一樣",
+    "say": "{名}胸口一紅，這隻不一樣"
+   }
   },
   {
    "id": "kanarie1",
@@ -10138,7 +11521,15 @@
     "mussorgsky"
    ],
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_kanarie1",
+    "zh": "套著蛋殼",
+    "kind": "size",
+    "p": 0.04,
+    "desc": "牠現身時，偶爾是特別大或特別小的一隻",
+    "say": "{名}套著蛋殼出場：這隻大小特別"
+   }
   },
   {
    "id": "kanarie2",
@@ -10202,7 +11593,18 @@
     "to": "kanarie3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_kanarie2",
+    "zh": "賣鳥人的木籠",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "vienna": true
+    },
+    "desc": "維也納整點後不久來的那一隻，有時換成還沒收過的",
+    "say": "{名}從木籠裡放出一隻新客"
+   }
   },
   {
    "id": "kanarie3",
@@ -10258,7 +11660,19 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_kanarie3",
+    "zh": "小鳥風琴",
+    "kind": "tierUp",
+    "p": 0.06,
+    "when": {
+     "music": true
+    },
+    "to": "rare",
+    "desc": "被當天古典欄的曲子招來時，有時換成稀有的",
+    "say": "{名}學會新曲，招來稀有的客人"
+   }
   },
   {
    "id": "specht1",
@@ -10323,7 +11737,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_specht1",
+    "zh": "舌骨安全帶",
+    "kind": "boost",
+    "p": 0.15,
+    "flee": 0.85,
+    "desc": "牠一現身，有時比較不逃，舌骨繞頭像繫了安全帶",
+    "say": "{名}繫好舌骨安全帶，不想走"
+   }
   },
   {
    "id": "specht2",
@@ -10388,7 +11811,16 @@
    "music": [
     "haydn"
    ],
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_specht2",
+    "zh": "擂鼓",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準，像鼓點敲在拍上",
+    "say": "{名}敲出一段擂鼓：就是現在"
+   }
   },
   {
    "id": "specht3",
@@ -10445,7 +11877,15 @@
      "winter"
     ]
    },
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_specht3",
+    "zh": "再擂一輪",
+    "kind": "lastChance",
+    "p": 0.22,
+    "desc": "拋滿了還沒收到，牠再擂一輪鼓，多一拋",
+    "say": "{名}再擂一輪鼓：多一拋"
+   }
   },
   {
    "id": "papagei1",
@@ -10509,7 +11949,16 @@
     "to": "papagei2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_papagei1",
+    "zh": "嘴當第三隻腳",
+    "kind": "boost",
+    "p": 0.15,
+    "catch": 1.2,
+    "desc": "牠一現身，有時比較好收，用嘴爬到你手邊",
+    "say": "{名}用嘴勾著，爬了過來"
+   }
   },
   {
    "id": "papagei2",
@@ -10572,7 +12021,16 @@
     "to": "papagei3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_papagei2",
+    "zh": "一顆簡單的心",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，那條線有時多一滴靈露，牠最愛陪人",
+    "say": "{名}陪著你，多滴下一滴靈露"
+   }
   },
   {
    "id": "papagei3",
@@ -10629,7 +12087,21 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_papagei3",
+    "zh": "皇家的賞賜",
+    "kind": "gift",
+    "p": 0.02,
+    "when": {
+     "vienna": true
+    },
+    "items": {
+     "silver": 1
+    },
+    "desc": "維也納整點後不久遭遇結束，偶爾帶回一枚銀環",
+    "say": "{名}從皇家動物園帶回一枚銀環"
+   }
   },
   {
    "id": "zaunkoenig1",
@@ -10694,7 +12166,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_zaunkoenig1",
+    "zh": "空巢任挑",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時留下一個空巢；下次遇到同一種，第一拋比較好收",
+    "say": "{名}留下一個圓頂空巢",
+    "sayBack": "空巢還在：這一拋穩了"
+   }
   },
   {
    "id": "zaunkoenig2",
@@ -10757,7 +12239,19 @@
    "music": [
     "haydn"
    ],
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_zaunkoenig2",
+    "zh": "嗓門大",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "wet": true
+    },
+    "catch": 1.5,
+    "desc": "下雨時遇到，有時比較好收，牠小小一隻卻叫得很大聲",
+    "say": "{名}扯開嗓子，雨裡都聽得見"
+   }
   },
   {
    "id": "zaunkoenig3",
@@ -10813,7 +12307,15 @@
      "winter"
     ]
    },
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_zaunkoenig3",
+    "zh": "老鷹背後跳出",
+    "kind": "lastChance",
+    "p": 0.25,
+    "desc": "拋滿了還沒收到，牠從老鷹背上跳出，多一拋",
+    "say": "{名}從老鷹背後跳出：再飛一拋"
+   }
   },
   {
    "id": "pirol1",
@@ -10880,7 +12382,18 @@
    "music": [
     "brahms"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_pirol1",
+    "zh": "毛蟲吃飽了",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "nectar": 1
+    },
+    "desc": "遭遇結束時，有時帶回一口花蜜",
+    "say": "{名}毛蟲吃飽，帶回一口甜"
+   }
   },
   {
    "id": "pirol2",
@@ -10938,7 +12451,16 @@
     ]
    },
    "migrant": true,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_pirol2",
+    "zh": "聽聲辨位",
+    "kind": "timing",
+    "p": 0.22,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準，順著清亮的歌聲找到牠",
+    "say": "{名}一聲長笛般的歌，指出位置"
+   }
   },
   {
    "id": "seidenschwanz1",
@@ -11002,7 +12524,16 @@
     "to": "seidenschwanz2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_seidenschwanz1",
+    "zh": "紅漿果",
+    "kind": "boost",
+    "p": 0.15,
+    "catch": 1.2,
+    "desc": "牠一現身，有時比較好收，被紅漿果迷住了",
+    "say": "{名}盯著花楸紅漿果，分了心"
+   }
   },
   {
    "id": "seidenschwanz2",
@@ -11064,7 +12595,19 @@
     "rachmaninoff"
    ],
    "migrant": true,
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_seidenschwanz2",
+    "zh": "銀色雪橇鈴",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "music": true
+    },
+    "catch": 1.5,
+    "desc": "被當天古典欄的曲子招來時，有時比較好收，銀鈴響成一片",
+    "say": "{名}銀鈴叮噹，一起圍上來"
+   }
   },
   {
    "id": "taube1",
@@ -11128,7 +12671,18 @@
     "dvorak"
    ],
    "egg": 1,
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_taube1",
+    "zh": "鴿乳",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "nectar": 1
+    },
+    "desc": "遭遇結束時，有時帶回一口鴿乳（花蜜）",
+    "say": "{名}吐出一口鴿乳般的蜜"
+   }
   },
   {
    "id": "taube2",
@@ -11187,7 +12741,17 @@
    "music": [
     "schubert"
    ],
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_taube2",
+    "zh": "思念的信",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.8,
+    "desc": "牠逃走時，有時帶著你的信出發；下次遇到同一種，第一拋比較好收",
+    "say": "{名}銜著信飛走了",
+    "sayBack": "信鴿帶著思念回來了：這一拋穩了"
+   }
   },
   {
    "id": "ente1",
@@ -11251,7 +12815,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_ente1",
+    "zh": "認定你了",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.4,
+    "desc": "牠逃走時，有時認定你；下次遇到同一種，第一拋比較好收",
+    "say": "{名}回頭看了你一眼才走",
+    "sayBack": "牠認得你：這一拋穩了"
+   }
   },
   {
    "id": "ente2",
@@ -11310,7 +12884,19 @@
    "music": [
     "prokofiev"
    ],
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_ente2",
+    "zh": "雙簧管悠哉",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "wet": true
+    },
+    "flee": 0.7,
+    "desc": "下雨時遇到，有時比較不逃，雨天還搖搖擺擺散步",
+    "say": "{名}搖搖擺擺，雨裡也不急"
+   }
   },
   {
    "id": "spatz1",
@@ -11374,7 +12960,16 @@
     "mozart"
    ],
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_spatz1",
+    "zh": "啾啾的小提琴",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時特別準，像小提琴一聲啾啾",
+    "say": "{名}啾的一聲，正好是時機"
+   }
   },
   {
    "id": "spatz2",
@@ -11434,7 +13029,15 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_spatz2",
+    "zh": "一個也不掉",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時被穩穩接住，沒逃成",
+    "say": "{名}說：連牠都有人顧著"
+   }
   },
   {
    "id": "dohle1",
@@ -11498,7 +13101,18 @@
     "to": "dohle2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_dohle1",
+    "zh": "淺藍的眼睛",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，有時叼回一片閃光的碎片",
+    "say": "{名}睜著淺藍眼睛，叼回碎片"
+   }
   },
   {
    "id": "dohle2",
@@ -11555,7 +13169,16 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_dohle2",
+    "zh": "終身伴侶",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，那條線有時多一滴靈露，牠們一輩子成對",
+    "say": "{名}和伴侶並肩，多滴下一滴靈露"
+   }
   },
   {
    "id": "buchfink1",
@@ -11621,7 +13244,18 @@
    "music": [
     "ravel"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_buchfink1",
+    "zh": "小拇指的麵包屑",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，有時叼回一片碎片（麵包屑）",
+    "say": "{名}啄光麵包屑，剩下一片碎片"
+   }
   },
   {
    "id": "buchfink2",
@@ -11682,7 +13316,23 @@
    "music": [
     "schumann"
    ],
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_buchfink2",
+    "zh": "美麗的五月",
+    "kind": "gift",
+    "p": 0.07,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "清晨遭遇結束，有時帶回兩口花蜜，春天的甜",
+    "say": "{名}唱著美麗的五月，帶回蜜"
+   }
   },
   {
    "id": "pelikan1",
@@ -11746,7 +13396,18 @@
     "to": "pelikan2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_pelikan1",
+    "zh": "喉囊裡的魚",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，有時從親鳥喉囊裡摸出一片碎片",
+    "say": "{名}把頭伸進喉囊，摸出碎片"
+   }
   },
   {
    "id": "pelikan2",
@@ -11803,7 +13464,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_pelikan2",
+    "zh": "胸前一滴血",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時被救回來，沒逃成",
+    "say": "{名}胸前一滴血，救回了牠"
+   }
   },
   {
    "id": "kraehe",
@@ -11861,7 +13530,17 @@
    "music": [
     "schubert"
    ],
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_kraehe",
+    "zh": "一路跟著",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.4,
+    "desc": "牠逃走時，有時一路跟著你；下次遇到同一種，第一拋比較好收",
+    "say": "{名}一路跟著你到路口",
+    "sayBack": "烏鴉又跟上來了：這一拋穩了"
+   }
   },
   {
    "id": "rebhuhn",
@@ -11916,7 +13595,18 @@
      "winter"
     ]
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_rebhuhn",
+    "zh": "第一天的禮物",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "nectar": 1
+    },
+    "desc": "遭遇結束時，有時帶回一口花蜜（梨汁）",
+    "say": "{名}帶回第一天的禮物"
+   }
   },
   {
    "id": "bachstelze",
@@ -11973,7 +13663,16 @@
    "music": [
     "strauss-ii"
    ],
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_bachstelze",
+    "zh": "無窮動",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.3,
+    "desc": "抓準時機的那一拋，有時特別準，尾巴節拍停不下來",
+    "say": "{名}尾巴一擺，節拍剛好"
+   }
   },
   {
    "id": "goldhaehnchen",
@@ -12031,7 +13730,21 @@
    "music": [
     "schubert"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_goldhaehnchen",
+    "zh": "林中靜了",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "flee": 0.8,
+    "desc": "夜裡遇到時，有時比較不逃，連小鳥都靜了",
+    "say": "{名}發了呆，林子都靜了"
+   }
   },
   {
    "id": "bartmeise",
@@ -12085,7 +13798,18 @@
      "winter"
     ]
    },
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_bartmeise",
+    "zh": "蘆葦湖岸",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，有時從蘆葦叢帶回一片碎片",
+    "say": "{名}從蘆葦叢裡叼出碎片"
+   }
   },
   {
    "id": "blauracke",
@@ -12140,7 +13864,17 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_blauracke",
+    "zh": "杜勒的翅膀",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.8,
+    "desc": "牠逃走時，有時被畫下一幅翅膀；下次遇到同一種，第一拋比較好收",
+    "say": "{名}展翅，被畫進素描",
+    "sayBack": "畫稿在手：這一拋穩了"
+   }
   },
   {
    "id": "paradiesvogel",
@@ -12195,7 +13929,20 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_paradiesvogel",
+    "zh": "沒有腳的鳥",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "desc": "夜裡來的那一隻，有時換成還沒收過的遠方稀客",
+    "say": "{名}從遠方飄來，不曾落地"
+   }
   },
   {
    "id": "bienenfresser",
@@ -12255,7 +14002,16 @@
     "bizet"
    ],
    "migrant": true,
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_bienenfresser",
+    "zh": "半空一抓",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}在半空一抓"
+   }
   },
   {
    "id": "mauerlaeufer",
@@ -12310,7 +14066,16 @@
      "winter"
     ]
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_mauerlaeufer",
+    "zh": "翅一展",
+    "kind": "timing",
+    "p": 0.28,
+    "catch": 1.8,
+    "desc": "抓準時機的那一拋，有時特別準，展翅露出緋紅的一瞬",
+    "say": "{名}翅一展，緋紅一閃"
+   }
   },
   {
    "id": "pfingsttaube",
@@ -12428,7 +14193,16 @@
    "perch": "博物桌",
    "rainHide": false,
    "wander": "muenzkabinett",
-   "since": "v500"
+   "since": "v500",
+   "move": {
+    "key": "sp_bernsteinvogel",
+    "zh": "翅爪多抓一把",
+    "kind": "boost",
+    "p": 0.15,
+    "throws": 1,
+    "desc": "生靈一現身，有時翅上的爪先抓住一把，這一場多一拋",
+    "say": "{名}翅上的爪先抓了一把"
+   }
   },
   {
    "id": "hummel1",
@@ -12488,7 +14262,23 @@
     "to": "hummel2",
     "drops": 3
    },
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_hummel1",
+    "zh": "蠟罐裡的蜜",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "清晨的遭遇結束時，有時從蠟罐舀回一口花蜜",
+    "say": "{名}從蠟罐舀了一口蜜"
+   }
   },
   {
    "id": "hummel2",
@@ -12552,7 +14342,18 @@
    "music": [
     "hummel"
    ],
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_hummel2",
+    "zh": "胡麥爾的琴課",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "music": true
+    },
+    "desc": "被古典曲子招來的那一隻，有時換成還沒收過的",
+    "say": "{名}嗡了一段，換了新客"
+   }
   },
   {
    "id": "hummel3",
@@ -12615,7 +14416,16 @@
    "music": [
     "rimsky-korsakov"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_hummel3",
+    "zh": "大黃蜂的飛行",
+    "kind": "boost",
+    "p": 0.15,
+    "throws": 1,
+    "desc": "牠現身時，有時這一場多給一拋",
+    "say": "{名}急速飛過海，多給一拋"
+   }
   },
   {
    "id": "kreuzspinne1",
@@ -12675,7 +14485,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_kreuzspinne1",
+    "zh": "乘絲遠行",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時拉出一根遊絲；下次遇到同一種，第一拋比較好收",
+    "say": "{名}乘著遊絲飄走了",
+    "sayBack": "遊絲還黏著：這一拋穩了"
+   }
   },
   {
    "id": "kreuzspinne2",
@@ -12739,7 +14559,16 @@
    "music": [
     "strauss-ii"
    ],
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_kreuzspinne2",
+    "zh": "撥弦波卡",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準，像撥對了一根絲",
+    "say": "{名}輕輕撥了一根絲"
+   }
   },
   {
    "id": "kreuzspinne3",
@@ -12796,7 +14625,16 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_kreuzspinne3",
+    "zh": "回收舊網",
+    "kind": "dupeDrop",
+    "p": 0.25,
+    "drops": 2,
+    "desc": "收到已經有的，有時多幾滴靈露，像把舊網回收",
+    "say": "{名}吃掉舊網，織出靈露"
+   }
   },
   {
    "id": "maikaefer1",
@@ -12860,7 +14698,15 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_maikaefer1",
+    "zh": "翻出一整窩",
+    "kind": "size",
+    "p": 0.04,
+    "desc": "牠現身時，偶爾是巨型或掌心大小的",
+    "say": "{名}從土裡翻出來，圓滾滾的"
+   }
   },
   {
    "id": "maikaefer2",
@@ -12921,7 +14767,17 @@
     "to": "maikaefer3",
     "drops": 6
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_maikaefer2",
+    "zh": "倒進被窩",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.7,
+    "desc": "牠逃走時，有時留下袋口的痕跡；下次遇到同一種，第一拋比較好收",
+    "say": "{名}從袋口溜走了",
+    "sayBack": "袋口還鬆著：這一拋穩了"
+   }
   },
   {
    "id": "maikaefer3",
@@ -12978,7 +14834,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_maikaefer3",
+    "zh": "改了主意",
+    "kind": "hold",
+    "p": 0.2,
+    "desc": "牠要逃的那一下，有時改了主意，留了下來",
+    "say": "{名}改了主意，飛回你身邊"
+   }
   },
   {
    "id": "apollofalter1",
@@ -13041,7 +14905,16 @@
     "to": "apollofalter2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_apollofalter1",
+    "zh": "岩坡景天",
+    "kind": "boost",
+    "p": 0.15,
+    "catch": 1.2,
+    "desc": "牠現身時，有時伏在景天上不動，這一場比較好收",
+    "say": "{名}伏在景天葉上沒動"
+   }
   },
   {
    "id": "apollofalter2",
@@ -13100,7 +14973,15 @@
     "to": "apollofalter3",
     "drops": 6
    },
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_apollofalter2",
+    "zh": "兩枚紅眼",
+    "kind": "size",
+    "p": 0.06,
+    "desc": "牠現身時，偶爾是巨型或掌心大小的",
+    "say": "{名}亮出兩枚紅眼"
+   }
   },
   {
    "id": "apollofalter3",
@@ -13158,7 +15039,18 @@
      "summer"
     ]
    },
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_apollofalter3",
+    "zh": "阿波羅的豎琴",
+    "kind": "newDraw",
+    "p": 0.12,
+    "when": {
+     "music": true
+    },
+    "desc": "被古典曲子招來的那一隻，有時換成還沒收過的",
+    "say": "{名}一展翅，換來新客"
+   }
   },
   {
    "id": "liguster1",
@@ -13222,7 +15114,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_liguster1",
+    "zh": "尾端黑角",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.25,
+    "desc": "抓準時機的那一拋，有時特別準，像彎角一勾",
+    "say": "{名}的黑角一勾"
+   }
   },
   {
    "id": "liguster2",
@@ -13286,7 +15187,15 @@
    "music": [
     "tchaikovsky"
    ],
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_liguster2",
+    "zh": "沉睡一百年",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時睡意襲來、沒逃成",
+    "say": "{名}打了個哈欠，沒走成"
+   }
   },
   {
    "id": "liguster3",
@@ -13343,7 +15252,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_liguster3",
+    "zh": "斯芬克斯的謎",
+    "kind": "lastChance",
+    "p": 0.25,
+    "desc": "拋滿了還沒收到，謎題再出一道，多一拋",
+    "say": "{名}抬起前身：再猜一次"
+   }
   },
   {
    "id": "schillerfalter1",
@@ -13404,7 +15321,16 @@
     "to": "schillerfalter2",
     "drops": 3
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_schillerfalter1",
+    "zh": "冬枝褐衣",
+    "kind": "boost",
+    "p": 0.2,
+    "flee": 0.85,
+    "desc": "牠現身時，有時換上褐衣混進枝條，這一場比較不逃",
+    "say": "{名}換上褐衣，貼著枝條"
+   }
   },
   {
    "id": "schillerfalter2",
@@ -13467,7 +15393,16 @@
     "to": "schillerfalter3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_schillerfalter2",
+    "zh": "葉芽的偽裝",
+    "kind": "boost",
+    "p": 0.18,
+    "flee": 0.7,
+    "desc": "牠現身時，有時像葉芽般不起眼，這一場比較不逃",
+    "say": "{名}縮成一片葉芽"
+   }
   },
   {
    "id": "schillerfalter3",
@@ -13525,7 +15460,21 @@
      "summer"
     ]
    },
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_schillerfalter3",
+    "zh": "樹冠的紫皇帝",
+    "kind": "shiny",
+    "p": 0.008,
+    "when": {
+     "slot": [
+      "dawn",
+      "day"
+     ]
+    },
+    "desc": "清晨和白天來的這一隻，偶爾閃著罕見的紫光",
+    "say": "{名}翅面一閃，紫光亮起"
+   }
   },
   {
    "id": "zikade1",
@@ -13585,7 +15534,21 @@
     "to": "zikade2",
     "drops": 3
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_zikade1",
+    "zh": "最後一次蛻殼",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "wet": true
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "雨天遭遇結束時，有時留下一片空殼碎片",
+    "say": "{名}留下一片空殼"
+   }
   },
   {
    "id": "zikade2",
@@ -13647,7 +15610,16 @@
     "to": "zikade3",
     "drops": 6
    },
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_zikade2",
+    "zh": "補上的音",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準，像補上缺的那個音",
+    "say": "{名}補上了缺的那個音"
+   }
   },
   {
    "id": "zikade3",
@@ -13707,7 +15679,16 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_zikade3",
+    "zh": "忘了吃喝的歌",
+    "kind": "timing",
+    "p": 0.3,
+    "catch": 1.8,
+    "desc": "抓準時機的那一拋，有時特別準，像聽歌聽到入迷",
+    "say": "{名}唱得入迷，一拋穩穩"
+   }
   },
   {
    "id": "nachtpfau1",
@@ -13772,7 +15753,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_nachtpfau1",
+    "zh": "藍疣硬毛",
+    "kind": "boost",
+    "p": 0.18,
+    "catch": 1.15,
+    "desc": "牠現身時，有時埋頭啃葉不理人，這一場比較好收",
+    "say": "{名}埋頭啃著果樹葉"
+   }
   },
   {
    "id": "nachtpfau2",
@@ -13834,7 +15824,15 @@
     "to": "nachtpfau3",
     "drops": 6
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_nachtpfau2",
+    "zh": "單向的出口",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時繭口只朝一邊、沒逃成",
+    "say": "{名}的繭口只朝裡開"
+   }
   },
   {
    "id": "nachtpfau3",
@@ -13891,7 +15889,19 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_nachtpfau3",
+    "zh": "夜孔雀眼",
+    "kind": "tierUp",
+    "p": 0.06,
+    "when": {
+     "vienna": true
+    },
+    "to": "rare",
+    "desc": "維也納整點後，有時換成稀有的一隻",
+    "say": "{名}的眼紋睜開，換來稀有的"
+   }
   },
   {
    "id": "schnellkaefer1",
@@ -13955,7 +15965,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_schnellkaefer1",
+    "zh": "鐵絲蟲",
+    "kind": "boost",
+    "p": 0.2,
+    "flee": 0.85,
+    "desc": "牠現身時，有時像鐵絲般紮進土裡，這一場比較不逃",
+    "say": "{名}在土裡紮得很牢"
+   }
   },
   {
    "id": "schnellkaefer2",
@@ -14018,7 +16037,15 @@
     "to": "schnellkaefer3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_schnellkaefer2",
+    "zh": "喀的一彈",
+    "kind": "newDraw",
+    "p": 0.06,
+    "desc": "來的是已經收過的，有時喀的一彈，換成還沒收過的",
+    "say": "{名}喀的一彈，翻出新客"
+   }
   },
   {
    "id": "schnellkaefer3",
@@ -14078,7 +16105,17 @@
    "music": [
     "liszt"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_schnellkaefer3",
+    "zh": "鬼火",
+    "kind": "mark",
+    "p": 0.15,
+    "catch": 2.3,
+    "desc": "牠逃走時，有時化成一點鬼火；下次遇到同一種，第一拋比較好收",
+    "say": "{名}化成一點鬼火，飄走了",
+    "sayBack": "鬼火在前面：這一拋穩了"
+   }
   },
   {
    "id": "nashornkaefer1",
@@ -14141,7 +16178,18 @@
    "music": [
     "beethoven"
    ],
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_nashornkaefer1",
+    "zh": "也分到一份",
+    "kind": "gift",
+    "p": 0.05,
+    "items": {
+     "nectar": 1
+    },
+    "desc": "遭遇結束時，偶爾帶回一口花蜜，連小蟲也分得一份",
+    "say": "{名}帶著一口花蜜回來了"
+   }
   },
   {
    "id": "nashornkaefer2",
@@ -14201,7 +16249,21 @@
     "to": "nashornkaefer3",
     "drops": 6
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_nashornkaefer2",
+    "zh": "夏夜的長角",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "catch": 1.5,
+    "desc": "夜裡來的這一場，有時舉著長角，比較好收",
+    "say": "{名}把長角舉得高高的"
+   }
   },
   {
    "id": "nashornkaefer3",
@@ -14261,7 +16323,15 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_nashornkaefer3",
+    "zh": "大力神的角",
+    "kind": "hold",
+    "p": 0.2,
+    "desc": "牠要逃的那一下，有時被長角頂住、沒逃成",
+    "say": "{名}用長角頂住了牠"
+   }
   },
   {
    "id": "blaeuling1",
@@ -14325,7 +16395,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_blaeuling1",
+    "zh": "混進蟻窩",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時裝成蟻幼蟲被抬走；下次遇到同一種，第一拋比較好收",
+    "say": "{名}裝成蟻幼蟲，被抬走了",
+    "sayBack": "蟻窩的氣味還在：這一拋穩了"
+   }
   },
   {
    "id": "blaeuling2",
@@ -14389,7 +16469,16 @@
     "to": "blaeuling3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_blaeuling2",
+    "zh": "放回草坡",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，有時多幾滴靈露，像又放回一批",
+    "say": "{名}又回到草坡上"
+   }
   },
   {
    "id": "blaeuling3",
@@ -14446,7 +16535,19 @@
      "winter"
     ]
    },
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_blaeuling3",
+    "zh": "藍衣公主",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "vienna": true
+    },
+    "catch": 1.9,
+    "desc": "維也納整點後，有時這一場特別好收",
+    "say": "{名}穿著藍裙，來到維也納"
+   }
   },
   {
    "id": "biene1",
@@ -14511,7 +16612,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_biene1",
+    "zh": "一截蜂蠟",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.5,
+    "desc": "牠逃走時，有時留下一截蠟燭；下次遇到同一種，第一拋比較好收",
+    "say": "{名}留了一截蜂蠟",
+    "sayBack": "蜂蠟還在：這一拋穩了"
+   }
   },
   {
    "id": "biene2",
@@ -14572,7 +16683,20 @@
     "to": "biene3",
     "drops": 6
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_biene2",
+    "zh": "搖擺舞報路",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "desc": "白天來的那一隻，有時換成還沒收過的",
+    "say": "{名}跳了一段：那邊有新客"
+   }
   },
   {
    "id": "biene3",
@@ -14632,7 +16756,15 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_biene3",
+    "zh": "蜂群的中心",
+    "kind": "pack",
+    "p": 0.08,
+    "desc": "收到時，有時整群跟來、多收一隻",
+    "say": "{名}一出門，整群跟來了"
+   }
   },
   {
    "id": "grille1",
@@ -14693,7 +16825,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_grille1",
+    "zh": "洞口小平台",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.25,
+    "desc": "抓準時機的那一拋，有時特別準，像在洞口等對的時刻",
+    "say": "{名}在洞口等到了時候"
+   }
   },
   {
    "id": "grille2",
@@ -14753,7 +16894,21 @@
    "music": [
     "brahms"
    ],
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_grille2",
+    "zh": "田野的寂寞",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "flee": 0.75,
+    "desc": "白天來的這一場，有時安靜聽著歌，比較不逃",
+    "say": "{名}靜靜聽了一首歌"
+   }
   },
   {
    "id": "ameise1",
@@ -14813,7 +16968,23 @@
     "to": "ameise2",
     "drops": 3
    },
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_ameise1",
+    "zh": "夏天預備糧",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "清晨遭遇結束時，有時扛回一片預備好的碎片",
+    "say": "{名}扛回一片，預備過冬"
+   }
   },
   {
    "id": "ameise2",
@@ -14872,7 +17043,16 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_ameise2",
+    "zh": "蟻浴",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，有時多幾滴靈露，像洗了蟻浴",
+    "say": "{名}洗了蟻浴，滴下靈露"
+   }
   },
   {
    "id": "gallwespe1",
@@ -14934,7 +17114,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_gallwespe1",
+    "zh": "橡樹蘋果",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時留下一顆橡樹蘋果；下次遇到同一種，第一拋比較好收",
+    "say": "{名}留下一顆橡樹蘋果",
+    "sayBack": "橡樹蘋果在這：這一拋穩了"
+   }
   },
   {
    "id": "gallwespe2",
@@ -14993,7 +17183,15 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_gallwespe2",
+    "zh": "兩代橡癭",
+    "kind": "newDraw",
+    "p": 0.06,
+    "desc": "來的是已經收過的，有時換成另一代新面孔",
+    "say": "{名}換了一代，來了新客"
+   }
   },
   {
    "id": "tarantel1",
@@ -15057,7 +17255,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_tarantel1",
+    "zh": "揹在背上",
+    "kind": "boost",
+    "p": 0.2,
+    "flee": 0.85,
+    "desc": "牠現身時，有時揹著小蛛，這一場比較不逃",
+    "say": "{名}揹著一背小蛛"
+   }
   },
   {
    "id": "tarantel2",
@@ -15120,7 +17327,16 @@
    "music": [
     "chopin"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_tarantel2",
+    "zh": "狂舞",
+    "kind": "timing",
+    "p": 0.28,
+    "catch": 1.55,
+    "desc": "抓準時機的那一拋，有時特別準，像踩對舞步",
+    "say": "{名}踩對了舞步"
+   }
   },
   {
    "id": "eintagsfliege1",
@@ -15184,7 +17400,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_eintagsfliege1",
+    "zh": "泥洞三年",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.25,
+    "desc": "抓準時機的那一拋，有時特別準，像等了三年才這一下",
+    "say": "{名}在泥洞裡等了三年"
+   }
   },
   {
    "id": "eintagsfliege2",
@@ -15242,7 +17467,24 @@
      "summer"
     ]
    },
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_eintagsfliege2",
+    "zh": "提薩河開花",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dawn",
+      "day"
+     ]
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "清晨或白天遭遇結束時，有時帶回幾口花蜜，像河面開了花",
+    "say": "{名}一起飛起，河面開了花"
+   }
   },
   {
    "id": "ohrwurm1",
@@ -15303,7 +17545,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_ohrwurm1",
+    "zh": "守卵搬窩",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時搬走整窩卵、留下痕跡；下次遇到同一種，第一拋比較好收",
+    "say": "{名}搬著整窩卵走了",
+    "sayBack": "搬窩的痕跡：這一拋穩了"
+   }
   },
   {
    "id": "ohrwurm2",
@@ -15359,7 +17611,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_ohrwurm2",
+    "zh": "甩不掉",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時被旋律纏住、沒逃成",
+    "say": "{名}哼起一段，牠走不開"
+   }
   },
   {
    "id": "bremse1",
@@ -15423,7 +17683,19 @@
    "music": [
     "vivaldi"
    ],
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_bremse1",
+    "zh": "夏日雷雨",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "wet": true
+    },
+    "catch": 1.25,
+    "desc": "下雨時來的這一隻，有時這一場比較好收",
+    "say": "{名}在雷雨前嗡嗡作響"
+   }
   },
   {
    "id": "bremse2",
@@ -15483,7 +17755,17 @@
    "music": [
     "shostakovich"
    ],
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_bremse2",
+    "zh": "浪漫曲",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.8,
+    "desc": "牠逃走時，有時留下一段旋律；下次遇到同一種，第一拋比較好收",
+    "say": "{名}拉了一段浪漫曲",
+    "sayBack": "旋律還在耳邊：這一拋穩了"
+   }
   },
   {
    "id": "heupferd1",
@@ -15547,7 +17829,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_heupferd1",
+    "zh": "前腳的耳朵",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.25,
+    "desc": "抓準時機的那一拋，有時特別準，像聽準了動靜",
+    "say": "{名}豎起前腳聽了一聽"
+   }
   },
   {
    "id": "heupferd2",
@@ -15606,7 +17897,23 @@
    "music": [
     "prokofiev"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_heupferd2",
+    "zh": "夏之仙子的舞",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dusk"
+     ]
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "黃昏遭遇結束時，有時帶回幾口花蜜",
+    "say": "{名}跳完一支舞，帶回蜜"
+   }
   },
   {
    "id": "johannisfeuer",
@@ -15735,7 +18042,17 @@
    "perch": "博物桌",
    "rainHide": true,
    "wander": "muenzkabinett",
-   "since": "v500"
+   "since": "v500",
+   "move": {
+    "key": "sp_bernsteinbiene",
+    "zh": "記得的舊花",
+    "kind": "mark",
+    "p": 0.15,
+    "catch": 2.2,
+    "desc": "牠逃走時，有時記下這一隻的模樣；下次遇到同一種，第一拋特別好收",
+    "say": "{名}記下了這朵舊花",
+    "sayBack": "舊花的位置牠還記得：這一拋穩了"
+   }
   },
   {
    "id": "darwinschwaermer",
@@ -15790,7 +18107,20 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_darwinschwaermer",
+    "zh": "二十一年的預言",
+    "kind": "newDraw",
+    "p": 0.12,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "desc": "夜裡來的那一隻，有時換成還沒收過的，像預言成真",
+    "say": "{名}展開長舌：預言成真了"
+   }
   },
   {
    "id": "rosenkaefer",
@@ -15844,7 +18174,23 @@
      "winter"
     ]
    },
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_rosenkaefer",
+    "zh": "鑽進玫瑰",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "白天遭遇結束時，有時從玫瑰裡帶回幾口花蜜",
+    "say": "{名}鑽出玫瑰，沾滿花粉"
+   }
   },
   {
    "id": "papierwespe",
@@ -15899,7 +18245,23 @@
      "winter"
     ]
    },
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_papierwespe",
+    "zh": "木頭造紙",
+    "kind": "gift",
+    "p": 0.08,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "清晨遭遇結束時，有時帶回一片紙屑般的碎片",
+    "say": "{名}嚼著木頭，帶回一片碎紙"
+   }
   },
   {
    "id": "faechermotte",
@@ -15953,7 +18315,17 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_faechermotte",
+    "zh": "五根手指",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.7,
+    "desc": "牠逃走時，有時留下五道羽痕；下次遇到同一種，第一拋比較好收",
+    "say": "{名}擺成一個T字，飛走了",
+    "sayBack": "五道羽痕：這一拋穩了"
+   }
   },
   {
    "id": "kohlweissling",
@@ -16011,7 +18383,23 @@
     "mozart"
    ],
    "migrant": true,
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_kohlweissling",
+    "zh": "風流的大蝴蝶",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "白天遭遇結束時，有時帶回一口花蜜",
+    "say": "{名}逛了一圈花，沾蜜回來"
+   }
   },
   {
    "id": "schwebfliege",
@@ -16066,7 +18454,16 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_schwebfliege",
+    "zh": "花前懸停",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.3,
+    "desc": "抓準時機的那一拋，有時特別準，像在半空定住",
+    "say": "{名}在花前定住了"
+   }
   },
   {
    "id": "schachbrett",
@@ -16120,7 +18517,19 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_schachbrett",
+    "zh": "方塊的秩序",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "vienna": true
+    },
+    "catch": 1.2,
+    "desc": "維也納整點後，這一場有時比較好收",
+    "say": "{名}排成整齊的方塊"
+   }
   },
   {
    "id": "prachtkaefer",
@@ -16174,7 +18583,18 @@
      "winter"
     ]
    },
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_prachtkaefer",
+    "zh": "貼上金箔",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，偶爾帶回一片金箔般的碎片",
+    "say": "{名}帶回一片金箔"
+   }
   },
   {
    "id": "blattkaefer",
@@ -16232,7 +18652,18 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_blattkaefer",
+    "zh": "香草園新客",
+    "kind": "gift",
+    "p": 0.05,
+    "items": {
+     "nectar": 1
+    },
+    "desc": "遭遇結束時，偶爾帶回一口香草花蜜",
+    "say": "{名}從香草叢帶回一口蜜"
+   }
   },
   {
    "id": "aal1",
@@ -16294,7 +18725,16 @@
     "to": "aal2",
     "drops": 3
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_aal1",
+    "zh": "順流滑進河口",
+    "kind": "timing",
+    "p": 0.22,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時順著水流特別準",
+    "say": "{名}順著流水，一滑就到"
+   }
   },
   {
    "id": "aal2",
@@ -16355,7 +18795,21 @@
     "to": "aal3",
     "drops": 6
    },
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_aal2",
+    "zh": "剖開細看",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "catch": 1.4,
+    "desc": "白天遭遇時，有時被看得仔細，比較好收",
+    "say": "{名}被翻開來細看"
+   }
   },
   {
    "id": "aal3",
@@ -16412,7 +18866,17 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_aal3",
+    "zh": "追查產卵地",
+    "kind": "mark",
+    "p": 0.15,
+    "catch": 2.2,
+    "desc": "牠逃走時，有時被追到馬尾藻海；下次遇到同一種，第一拋特別好收",
+    "say": "{名}消失在馬尾藻海深處",
+    "sayBack": "追到了產卵地：這一拋穩了"
+   }
   },
   {
    "id": "undine1",
@@ -16472,7 +18936,19 @@
     "to": "undine2",
     "drops": 3
    },
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_undine1",
+    "zh": "想要有靈魂",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "wet": true
+    },
+    "catch": 1.2,
+    "desc": "下雨時牠現身，有時主動靠近，比較好收",
+    "say": "{名}朝你靠近了一步"
+   }
   },
   {
    "id": "undine2",
@@ -16536,7 +19012,17 @@
     "dvorak"
    ],
    "moon": "full",
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_undine2",
+    "zh": "月亮頌",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.7,
+    "desc": "牠逃走時，有時託月亮傳話；下次遇到同一種，第一拋比較好收",
+    "say": "{名}對月亮說了一句話",
+    "sayBack": "月亮把話帶到了：這一拋穩了"
+   }
   },
   {
    "id": "undine3",
@@ -16593,7 +19079,16 @@
    "music": [
     "ravel"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_undine3",
+    "zh": "敲窗的水珠",
+    "kind": "dupeDrop",
+    "p": 0.25,
+    "drops": 2,
+    "desc": "收到已經有的，有時水珠敲窗，那條線多兩滴靈露",
+    "say": "{名}用水珠輕敲，落下靈露"
+   }
   },
   {
    "id": "seepferd1",
@@ -16657,7 +19152,15 @@
     "to": "seepferd2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_seepferd1",
+    "zh": "一袋小的",
+    "kind": "size",
+    "p": 0.04,
+    "desc": "遭遇時，偶爾是特別大或特別小的一隻",
+    "say": "{名}的育兒袋裡擠滿了小的"
+   }
   },
   {
    "id": "seepferd2",
@@ -16721,7 +19224,16 @@
     "to": "seepferd3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_seepferd2",
+    "zh": "海馬迴",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，有時牠記得這條路，那條線多一滴靈露",
+    "say": "{名}記得這條路，留下一滴露"
+   }
   },
   {
    "id": "seepferd3",
@@ -16778,7 +19290,16 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_seepferd3",
+    "zh": "海神的戰車",
+    "kind": "timing",
+    "p": 0.3,
+    "catch": 1.8,
+    "desc": "抓準時機的那一拋，有時戰車衝出水面，特別準",
+    "say": "{名}拉著戰車，一躍出水"
+   }
   },
   {
    "id": "krake1",
@@ -16841,7 +19362,16 @@
     "to": "krake2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_krake1",
+    "zh": "三顆心跳",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時三顆心一起跳，特別準",
+    "say": "{名}三顆心一起跳了一拍"
+   }
   },
   {
    "id": "krake2",
@@ -16901,7 +19431,20 @@
     "to": "krake3",
     "drops": 6
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_krake2",
+    "zh": "二選一的盒子",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "desc": "白天來的那一隻，有時像二選一，換成還沒收過的",
+    "say": "{名}選了一個盒子：換新的來"
+   }
   },
   {
    "id": "krake3",
@@ -16958,7 +19501,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_krake3",
+    "zh": "海底彈琴",
+    "kind": "hold",
+    "p": 0.2,
+    "desc": "牠要逃的那一下，有時琴聲響起，被留住",
+    "say": "海底琴聲一響，{名}留下了"
+   }
   },
   {
    "id": "flusskrebs1",
@@ -17022,7 +19573,18 @@
     "to": "flusskrebs2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_flusskrebs1",
+    "zh": "胃裡的鈣石",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，偶爾蛻下一片白色碎片帶回來",
+    "say": "{名}蛻了殼，留下一顆白鈣石"
+   }
   },
   {
    "id": "flusskrebs2",
@@ -17089,7 +19651,17 @@
    "music": [
     "mahler"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_flusskrebs2",
+    "zh": "倒著走",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.7,
+    "desc": "牠逃走時，有時倒退著離開；下次遇到同一種，第一拋比較好收",
+    "say": "{名}倒退著走了",
+    "sayBack": "倒退著回來了：這一拋穩了"
+   }
   },
   {
    "id": "flusskrebs3",
@@ -17146,7 +19718,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_flusskrebs3",
+    "zh": "貴族的衛隊",
+    "kind": "pack",
+    "p": 0.08,
+    "desc": "收到時，有時整隊衛兵跟來、多收一隻",
+    "say": "{名}一聲令下，衛隊也來了"
+   }
   },
   {
    "id": "perlmuschel1",
@@ -17207,7 +19787,17 @@
     "to": "perlmuschel2",
     "drops": 3
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_perlmuschel1",
+    "zh": "扣住魚鰓",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時扣在魚鰓上跟著走；下次遇到同一種，第一拋比較好收",
+    "say": "{名}扣上魚鰓，順水走了",
+    "sayBack": "鰓邊的小蚌還在：這一拋穩了"
+   }
   },
   {
    "id": "perlmuschel2",
@@ -17273,7 +19863,18 @@
    "music": [
     "bizet"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_perlmuschel2",
+    "zh": "殼裡的珠",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，偶爾從殼裡掉出一顆小珠的碎片",
+    "say": "{名}的殼裡掉出一顆小珠"
+   }
   },
   {
    "id": "perlmuschel3",
@@ -17330,7 +19931,20 @@
      "winter"
     ]
    },
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_perlmuschel3",
+    "zh": "珍珠門",
+    "kind": "newDraw",
+    "p": 0.15,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "desc": "清晨來的那一隻，有時推開珍珠門，換成沒收過的",
+    "say": "{名}推開一扇珍珠門：進來新客"
+   }
   },
   {
    "id": "baertierchen1",
@@ -17392,7 +20006,20 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_baertierchen1",
+    "zh": "小水熊",
+    "kind": "size",
+    "p": 0.05,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "desc": "清晨遭遇時，偶爾是掌心大小的一隻",
+    "say": "{名}慢慢爬過苔蘚，小得看不見"
+   }
   },
   {
    "id": "baertierchen2",
@@ -17456,7 +20083,15 @@
     "to": "baertierchen3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_baertierchen2",
+    "zh": "縮成小圓桶",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時縮成一顆小圓桶，被拉住",
+    "say": "{名}縮成一顆小圓桶，沒逃"
+   }
   },
   {
    "id": "baertierchen3",
@@ -17512,7 +20147,18 @@
      "winter"
     ]
    },
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_baertierchen3",
+    "zh": "軌道上的卵",
+    "kind": "gift",
+    "p": 0.004,
+    "items": {
+     "egg": 1
+    },
+    "desc": "遭遇結束時，偶爾在真空裡孵出一顆蛋",
+    "say": "{名}從太空回來，留下一顆蛋"
+   }
   },
   {
    "id": "goldfisch1",
@@ -17576,7 +20222,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_goldfisch1",
+    "zh": "留下金色的",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時留下一片金鱗；下次遇到同一種，第一拋比較好收",
+    "say": "{名}甩尾，留下一片金鱗",
+    "sayBack": "金鱗還在：這一拋穩了"
+   }
   },
   {
    "id": "goldfisch2",
@@ -17640,7 +20296,16 @@
    "music": [
     "debussy"
    ],
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_goldfisch2",
+    "zh": "漆光一閃",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時像金魚在漆光裡一閃，特別準",
+    "say": "{名}在漆光裡閃了一下"
+   }
   },
   {
    "id": "goldfisch3",
@@ -17696,7 +20361,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_goldfisch3",
+    "zh": "金箔一身",
+    "kind": "shiny",
+    "p": 0.008,
+    "desc": "遭遇時，偶爾是一身金箔的異色",
+    "say": "{名}一身金箔，不理批評者"
+   }
   },
   {
    "id": "hecht1",
@@ -17762,7 +20435,16 @@
     "schubert"
    ],
    "egg": 1,
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_hecht1",
+    "zh": "冰下無聲",
+    "kind": "boost",
+    "p": 0.2,
+    "flee": 0.85,
+    "desc": "牠現身時，有時像凍在冰下一動不動，比較不逃",
+    "say": "{名}在冰下停住，一聲不響"
+   }
   },
   {
    "id": "hecht2",
@@ -17826,7 +20508,17 @@
     "to": "hecht3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_hecht2",
+    "zh": "照梭魚的命令",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.8,
+    "desc": "牠逃走時，有時被當作放生的願；下次遇到同一種，第一拋比較好收",
+    "say": "{名}被放了，留下一個願",
+    "sayBack": "照梭魚的命令：這一拋穩了"
+   }
   },
   {
    "id": "hecht3",
@@ -17883,7 +20575,18 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_hecht3",
+    "zh": "皇帝的環",
+    "kind": "gift",
+    "p": 0.02,
+    "items": {
+     "silver": 1
+    },
+    "desc": "遭遇結束時，偶爾從鰓邊落下一枚銀環",
+    "say": "{名}鰓邊落下一枚皇帝的環"
+   }
   },
   {
    "id": "basilisk1",
@@ -17947,7 +20650,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_basilisk1",
+    "zh": "水上一段路",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時像跑過水面，特別準",
+    "say": "{名}踩著水面，一路跑過來"
+   }
   },
   {
    "id": "basilisk2",
@@ -18013,7 +20725,17 @@
    "music": [
     "liszt"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_basilisk2",
+    "zh": "鋪開的斗篷",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.6,
+    "desc": "牠逃走時，有時在水面鋪下一件斗篷；下次遇到同一種，第一拋比較好收",
+    "say": "{名}把斗篷鋪在浪上走了",
+    "sayBack": "斗篷還鋪著：這一拋穩了"
+   }
   },
   {
    "id": "basilisk3",
@@ -18069,7 +20791,15 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_basilisk3",
+    "zh": "井底的凝視",
+    "kind": "hold",
+    "p": 0.2,
+    "desc": "牠要逃的那一下，有時從井底望上來，被定住",
+    "say": "{名}從井底望上來，牠定住了"
+   }
   },
   {
    "id": "forelle1",
@@ -18131,7 +20861,23 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_forelle1",
+    "zh": "第一股泉水",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "清晨遭遇結束時，有時帶回一口泉水般清涼的花蜜",
+    "say": "{名}叼來一口剛通的泉水"
+   }
   },
   {
    "id": "forelle2",
@@ -18195,7 +20941,19 @@
    "music": [
     "bach"
    ],
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_forelle2",
+    "zh": "小溪也叫巴哈",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "music": true
+    },
+    "catch": 1.5,
+    "desc": "被古典欄的曲子招來時，有時聽見同名的巴哈，比較好收",
+    "say": "{名}聽見巴哈，小溪也唱起來"
+   }
   },
   {
    "id": "forelle3",
@@ -18255,7 +21013,16 @@
    "music": [
     "beethoven"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_forelle3",
+    "zh": "小溪成了大海",
+    "kind": "tierUp",
+    "p": 0.05,
+    "to": "rare",
+    "desc": "有時小溪成了大海，換成一隻稀有的",
+    "say": "小溪成了大海，{名}帶來稀有的"
+   }
   },
   {
    "id": "unke1",
@@ -18320,7 +21087,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_unke1",
+    "zh": "亮出橘肚",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時亮出橘黃肚皮留下警告；下次遇到同一種，第一拋比較好收",
+    "say": "{名}彎成小船，亮出橘肚",
+    "sayBack": "橘肚的警告還在：這一拋穩了"
+   }
   },
   {
    "id": "unke2",
@@ -18383,7 +21160,15 @@
     "to": "unke3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_unke2",
+    "zh": "不顧唱衰",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時不顧牠唱衰，還是被拉住",
+    "say": "{名}唱衰一聲，你還是留下牠"
+   }
   },
   {
    "id": "unke3",
@@ -18442,7 +21227,16 @@
    "music": [
     "brahms"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_unke3",
+    "zh": "舊歌再唱",
+    "kind": "dupeDrop",
+    "p": 0.25,
+    "drops": 2,
+    "desc": "收到已經有的，有時把舊歌再唱一遍，那條線多兩滴靈露",
+    "say": "{名}把舊歌又唱了一遍"
+   }
   },
   {
    "id": "flugfisch1",
@@ -18505,7 +21299,16 @@
    "music": [
     "mendelssohn"
    ],
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_flugfisch1",
+    "zh": "風平浪靜",
+    "kind": "boost",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "牠現身時，有時海面一片平靜，比較好收",
+    "say": "{名}貼著平靜的海面滑過"
+   }
   },
   {
    "id": "flugfisch2",
@@ -18565,7 +21368,19 @@
    "music": [
     "verdi"
    ],
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_flugfisch2",
+    "zh": "開場的風暴",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "wet": true
+    },
+    "catch": 1.5,
+    "desc": "下雨時牠現身，有時躍出浪頭，比較好收",
+    "say": "風暴一起，{名}躍出浪頭"
+   }
   },
   {
    "id": "feenkrebs1",
@@ -18632,7 +21447,17 @@
     "debussy"
    ],
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_feenkrebs1",
+    "zh": "休眠的卵",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時留下一顆休眠的卵；下次遇到同一種，第一拋比較好收",
+    "say": "{名}留下一顆卵，等下一場水",
+    "sayBack": "卵孵了：這一拋穩了"
+   }
   },
   {
    "id": "feenkrebs2",
@@ -18692,7 +21517,18 @@
    "music": [
     "rachmaninoff"
    ],
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_feenkrebs2",
+    "zh": "春水滿了",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "wet": true
+    },
+    "desc": "下雨時來的那一隻，有時換成剛醒來還沒收過的",
+    "say": "{名}隨春水醒來：換新的來"
+   }
   },
   {
    "id": "wels1",
@@ -18756,7 +21592,16 @@
     "to": "wels2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_wels1",
+    "zh": "被切開的河",
+    "kind": "boost",
+    "p": 0.2,
+    "flee": 0.85,
+    "desc": "牠現身時，有時像困在切斷的老河道裡，比較不逃",
+    "say": "{名}被圍在這片湖裡，游不遠"
+   }
   },
   {
    "id": "wels2",
@@ -18813,7 +21658,16 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_wels2",
+    "zh": "聽得見的拍子",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時牠聽見拍子，特別準",
+    "say": "{名}聽見了你的拍子"
+   }
   },
   {
    "id": "plattschwanz1",
@@ -18873,7 +21727,17 @@
     "to": "plattschwanz2",
     "drops": 3
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_plattschwanz1",
+    "zh": "岸上蛻皮",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時在岸上留下一截蛻皮；下次遇到同一種，第一拋比較好收",
+    "say": "{名}爬回岸上，蛻下一層皮",
+    "sayBack": "舊皮還在：這一拋穩了"
+   }
   },
   {
    "id": "plattschwanz2",
@@ -18930,7 +21794,18 @@
      "winter"
     ]
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_plattschwanz2",
+    "zh": "金線一條",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，偶爾留下一片閃著金色的碎片",
+    "say": "{名}游過，留下一道金線"
+   }
   },
   {
    "id": "noeck1",
@@ -18991,7 +21866,16 @@
     "to": "noeck2",
     "drops": 3
    },
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_noeck1",
+    "zh": "瀑邊一弓",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時像拉出的好節拍，特別準",
+    "say": "{名}在瀑邊拉了一弓"
+   }
   },
   {
    "id": "noeck2",
@@ -19051,7 +21935,16 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_noeck2",
+    "zh": "只教調音",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，有時多一滴靈露：給得少，牠只教這一點",
+    "say": "{名}只肯教你調音"
+   }
   },
   {
    "id": "stichling1",
@@ -19115,7 +22008,23 @@
     "schubert"
    ],
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_stichling1",
+    "zh": "跟著小溪走",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "清晨遭遇結束時，有時順著小溪帶回一口花蜜",
+    "say": "{名}沿著小溪，叼回一口花蜜"
+   }
   },
   {
    "id": "stichling2",
@@ -19172,7 +22081,16 @@
      "summer"
     ]
    },
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_stichling2",
+    "zh": "見紅就衝",
+    "kind": "boost",
+    "p": 0.18,
+    "catch": 1.5,
+    "desc": "牠現身時，有時一看見紅色就衝過來，比較好收",
+    "say": "{名}看見一抹紅，直直衝來"
+   }
   },
   {
    "id": "lungenfisch1",
@@ -19235,7 +22153,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_lungenfisch1",
+    "zh": "泥繭",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時鑽進泥裡結繭；下次遇到同一種，第一拋比較好收",
+    "say": "{名}鑽進泥裡，等下一場雨",
+    "sayBack": "泥繭裂開了：這一拋穩了"
+   }
   },
   {
    "id": "lungenfisch2",
@@ -19293,7 +22221,19 @@
      "summer"
     ]
    },
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_lungenfisch2",
+    "zh": "雨醒",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "wet": true
+    },
+    "flee": 0.7,
+    "desc": "下雨時牠醒來，有時不爭不逃，比較不逃",
+    "say": "雨一來，{名}慢慢醒了"
+   }
   },
   {
    "id": "jakobsmuschel1",
@@ -19356,7 +22296,16 @@
     "to": "jakobsmuschel2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_jakobsmuschel1",
+    "zh": "一排藍眼",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.3,
+    "desc": "抓準時機的那一拋，有時眼睛一齊盯準，特別準",
+    "say": "{名}的藍眼一齊眨，往前一蹦"
+   }
   },
   {
    "id": "jakobsmuschel2",
@@ -19413,7 +22362,17 @@
      "winter"
     ]
    },
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_jakobsmuschel2",
+    "zh": "掛在身上的殼",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.8,
+    "desc": "牠逃走時，有時留下一枚路標殼；下次遇到同一種，第一拋比較好收",
+    "say": "{名}留下一枚殼，當作路標",
+    "sayBack": "路標在這：這一拋穩了"
+   }
   },
   {
    "id": "petrusfisch",
@@ -19471,7 +22430,18 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_petrusfisch",
+    "zh": "嘴裡的小錢",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，偶爾從嘴裡吐出一片小碎片",
+    "say": "{名}嘴裡銜出一枚小錢"
+   }
   },
   {
    "id": "taumelkaefer",
@@ -19527,7 +22497,19 @@
    "music": [
     "handel"
    ],
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_taumelkaefer",
+    "zh": "水上重奏",
+    "kind": "boost",
+    "p": 0.3,
+    "when": {
+     "music": true
+    },
+    "catch": 1.2,
+    "desc": "被古典欄的曲子招來時，有時像在船邊重奏，比較好收",
+    "say": "{名}繞著船，把這段再奏一遍"
+   }
   },
   {
    "id": "seegurke",
@@ -19588,7 +22570,16 @@
    "music": [
     "satie"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_seegurke",
+    "zh": "看不見你",
+    "kind": "boost",
+    "p": 0.2,
+    "flee": 0.85,
+    "desc": "牠現身時，有時沒有眼睛看不見你，比較不逃",
+    "say": "{名}軟軟地趴著，沒發現你"
+   }
   },
   {
    "id": "seeanemone",
@@ -19648,7 +22639,16 @@
    "music": [
     "mendelssohn"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_seeanemone",
+    "zh": "浪一波一波",
+    "kind": "timing",
+    "p": 0.22,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時像等到一波浪，特別準",
+    "say": "{名}隨著浪，一收一放"
+   }
   },
   {
    "id": "wasserspinne",
@@ -19703,7 +22703,15 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_wasserspinne",
+    "zh": "潛鐘一罩",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時用鐘罩把牠罩住，被拉住",
+    "say": "{名}一口氣，把鐘罩罩了下來"
+   }
   },
   {
    "id": "seeigel",
@@ -19757,7 +22765,16 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_seeigel",
+    "zh": "提燈一照",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時像提燈一照，特別準",
+    "say": "{名}的提燈一亮，照準了"
+   }
   },
   {
    "id": "koralle",
@@ -19815,7 +22832,17 @@
    "music": [
     "elgar"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_koralle",
+    "zh": "珊瑚所在",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.6,
+    "desc": "牠逃走時，有時留下一枝紅珊瑚；下次遇到同一種，第一拋比較好收",
+    "say": "{名}沉入深處，留下一枝紅珊瑚",
+    "sayBack": "珊瑚還在原處：這一拋穩了"
+   }
   },
   {
    "id": "quastenflosser",
@@ -19866,7 +22893,15 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_quastenflosser",
+    "zh": "原來還活著",
+    "kind": "lastChance",
+    "p": 0.25,
+    "desc": "拋滿了還沒收到，有時牠浮出水面，原來還活著，再多一拋",
+    "say": "{名}浮出來：原來還有一拋"
+   }
   },
   {
    "id": "donauweibchen",
@@ -19985,7 +23020,15 @@
    "perch": "博物桌",
    "rainHide": true,
    "wander": "muenzkabinett",
-   "since": "v500"
+   "since": "v500",
+   "move": {
+    "key": "sp_bernsteinkrabbe",
+    "zh": "不朽的小蟹",
+    "kind": "lastChance",
+    "p": 0.25,
+    "desc": "拋滿了還沒收到，牠再撐一下，多給一拋",
+    "say": "{名}撐了快一億年，不差這一下"
+   }
   },
   {
    "id": "rose1",
@@ -20049,7 +23092,17 @@
    "music": [
     "schubert"
    ],
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_rose1",
+    "zh": "扎你一下",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.5,
+    "desc": "牠逃走時，有時留下一根刺；下次遇到同一種，第一拋比較好收",
+    "say": "{名}扎了你一下才跑",
+    "sayBack": "那根刺還記得你：這一拋穩了"
+   }
   },
   {
    "id": "rose2",
@@ -20113,7 +23166,16 @@
    "music": [
     "weber"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_rose2",
+    "zh": "邀舞",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時像應邀起舞一樣準",
+    "say": "{名}從窗口進來，旋了一圈"
+   }
   },
   {
    "id": "rose3",
@@ -20176,7 +23238,18 @@
    "music": [
     "strauss-r"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_rose3",
+    "zh": "銀玫瑰",
+    "kind": "gift",
+    "p": 0.02,
+    "items": {
+     "silver": 1
+    },
+    "desc": "遭遇結束時，偶爾獻上一枚銀環",
+    "say": "{名}獻上一朵銀玫瑰"
+   }
   },
   {
    "id": "gras1",
@@ -20238,7 +23311,15 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_gras1",
+    "zh": "連根都畫進去",
+    "kind": "size",
+    "p": 0.04,
+    "desc": "遇到時，偶爾是連根都長得清清楚楚的一株，特別小巧",
+    "say": "{名}連根都清清楚楚"
+   }
   },
   {
    "id": "gras2",
@@ -20302,7 +23383,21 @@
    "music": [
     "haydn"
    ],
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_gras2",
+    "zh": "田野獻出新綠",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "wet": true
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "下雨時，遭遇結束帶回兩口花蜜",
+    "say": "{名}替田野獻上新綠與花蜜"
+   }
   },
   {
    "id": "gras3",
@@ -20362,7 +23457,16 @@
    "music": [
     "brahms"
    ],
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_gras3",
+    "zh": "盡都如草",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 2,
+    "desc": "收到已經有的，有時多得兩滴靈露",
+    "say": "{名}化成一場青草的露水"
+   }
   },
   {
    "id": "flieder1",
@@ -20426,7 +23530,15 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_flieder1",
+    "zh": "難得的五瓣",
+    "kind": "size",
+    "p": 0.03,
+    "desc": "遇到時，偶爾是長出五瓣的少見的一株",
+    "say": "{名}的花冠裂了五瓣，少見"
+   }
   },
   {
    "id": "flieder2",
@@ -20489,7 +23601,16 @@
     "to": "flieder3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_flieder2",
+    "zh": "許個願",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，有時多得一滴靈露",
+    "say": "{名}被你許了個願，吞下去"
+   }
   },
   {
    "id": "flieder3",
@@ -20549,7 +23670,18 @@
    "music": [
     "rachmaninoff"
    ],
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_flieder3",
+    "zh": "那首丁香花",
+    "kind": "newDraw",
+    "p": 0.12,
+    "when": {
+     "music": true
+    },
+    "desc": "被古典欄的曲子招來時，有時換成還沒收過的",
+    "say": "{名}哼起〈丁香花〉：換新客"
+   }
   },
   {
    "id": "kamelie1",
@@ -20610,7 +23742,17 @@
     "to": "kamelie2",
     "drops": 3
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_kamelie1",
+    "zh": "落椿",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時整朵落下；下次遇到同一種，第一拋比較好收",
+    "say": "{名}整朵落了下來，花瓣不散",
+    "sayBack": "落椿還在原地：這一拋穩了"
+   }
   },
   {
    "id": "kamelie2",
@@ -20674,7 +23816,17 @@
     "to": "kamelie3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_kamelie2",
+    "zh": "出門帶花",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.8,
+    "desc": "牠逃走時，有時留下一朵白茶花；下次遇到同一種，第一拋比較好收",
+    "say": "{名}把白茶花別在你身邊",
+    "sayBack": "白茶花認得你：這一拋穩了"
+   }
   },
   {
    "id": "kamelie3",
@@ -20734,7 +23886,17 @@
    "music": [
     "verdi"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_kamelie3",
+    "zh": "等花謝了再來",
+    "kind": "mark",
+    "p": 0.15,
+    "catch": 2.3,
+    "desc": "牠逃走時，有時留下一朵花；下次遇到同一種，第一拋特別好收",
+    "say": "{名}說：等花謝了再來取",
+    "sayBack": "花謝了：這一拋你拿回去"
+   }
   },
   {
    "id": "rebe1",
@@ -20801,7 +23963,19 @@
     "strauss-ii"
    ],
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_rebe1",
+    "zh": "酒、女人與歌",
+    "kind": "boost",
+    "p": 0.3,
+    "when": {
+     "music": true
+    },
+    "catch": 1.2,
+    "desc": "被古典欄的曲子招來時，這一場比較好收",
+    "say": "{名}跟著圓舞曲哼了起來"
+   }
   },
   {
    "id": "rebe2",
@@ -20862,7 +24036,20 @@
     "to": "rebe3",
     "drops": 6
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_rebe2",
+    "zh": "新酒的松枝球",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dusk"
+     ]
+    },
+    "desc": "黃昏來的那一隻，有時換成還沒收過的",
+    "say": "{名}掛起松枝球：有新客上門"
+   }
   },
   {
    "id": "rebe3",
@@ -20922,7 +24109,15 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_rebe3",
+    "zh": "連在樹上的枝子",
+    "kind": "hold",
+    "p": 0.2,
+    "desc": "牠要逃的那一下，常常因連著樹而走不了",
+    "say": "{名}說：離了樹你什麼也作不成"
+   }
   },
   {
    "id": "buche1",
@@ -20986,7 +24181,18 @@
     "shostakovich"
    ],
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_buche1",
+    "zh": "森林之歌",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，偶爾帶回一片綠葉碎片",
+    "say": "{名}種下一小片，留下碎片"
+   }
   },
   {
    "id": "buche2",
@@ -21046,7 +24252,15 @@
     "to": "buche3",
     "drops": 6
    },
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_buche2",
+    "zh": "一百公分見方",
+    "kind": "size",
+    "p": 0.06,
+    "desc": "遇到時，偶爾是整幅森林般的巨型一株",
+    "say": "{名}大得像一幅油畫"
+   }
   },
   {
    "id": "buche3",
@@ -21107,7 +24321,19 @@
    "music": [
     "strauss-ii"
    ],
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_buche3",
+    "zh": "森林的故事",
+    "kind": "tierUp",
+    "p": 0.06,
+    "when": {
+     "music": true
+    },
+    "to": "rare",
+    "desc": "被古典欄的曲子招來時，有時換成更稀有的",
+    "say": "{名}撥起齊特琴，林子深處有動靜"
+   }
   },
   {
    "id": "linde1",
@@ -21171,7 +24397,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_linde1",
+    "zh": "風帶遠的苞葉",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時讓風帶著苞葉走；下次遇到同一種，第一拋比較好收",
+    "say": "{名}的苞葉隨風飄遠了",
+    "sayBack": "風把苞葉吹回來了：這一拋穩了"
+   }
   },
   {
    "id": "linde2",
@@ -21234,7 +24470,15 @@
    "music": [
     "mahler"
    ],
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_linde2",
+    "zh": "椴花落身上",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時花落了一身，安穩得走不了",
+    "say": "{名}躺下，花落了一身"
+   }
   },
   {
    "id": "linde3",
@@ -21294,7 +24538,15 @@
    "music": [
     "schubert"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_linde3",
+    "zh": "叫牠回來歇一歇",
+    "kind": "hold",
+    "p": 0.2,
+    "desc": "牠要逃的那一下，有時被井邊的呼喚拉住",
+    "say": "{名}在井邊叫牠回來歇一歇"
+   }
   },
   {
    "id": "pomeranze1",
@@ -21358,7 +24610,19 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_pomeranze1",
+    "zh": "玻璃屋過冬",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "wet": true
+    },
+    "flee": 0.8,
+    "desc": "下雨時，這一場牠躲進玻璃橘園，比較不逃",
+    "say": "{名}躲進了玻璃橘園過冬"
+   }
   },
   {
    "id": "pomeranze2",
@@ -21421,7 +24685,19 @@
    "music": [
     "beethoven"
    ],
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_pomeranze2",
+    "zh": "檸檬花開的地方",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "music": true
+    },
+    "catch": 1.5,
+    "desc": "被古典欄的曲子招來時，這一場比較好收",
+    "say": "{名}哼起：你可知道那地方"
+   }
   },
   {
    "id": "pomeranze3",
@@ -21480,7 +24756,21 @@
    "music": [
     "mozart"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_pomeranze3",
+    "zh": "兩齣同一晚",
+    "kind": "boost",
+    "p": 0.15,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "throws": 1,
+    "desc": "夜裡現身時，有時另一頭也開演，這一場多一拋",
+    "say": "{名}說：隔壁廳也開演了"
+   }
   },
   {
    "id": "tulpe1",
@@ -21542,7 +24832,21 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_tulpe1",
+    "zh": "冷一個冬天",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "nightOrWet": true
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "夜裡或下雨時，遭遇結束帶回一口冷過的花蜜",
+    "say": "{名}冷了一夜，抽高了一點"
+   }
   },
   {
    "id": "tulpe2",
@@ -21602,7 +24906,18 @@
     "to": "tulpe3",
     "drops": 6
    },
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_tulpe2",
+    "zh": "頭巾",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "vienna": true
+    },
+    "desc": "維也納整點後，來的那一隻有時換成還沒收過的",
+    "say": "{名}頭巾一轉：換新面孔"
+   }
   },
   {
    "id": "tulpe3",
@@ -21662,7 +24977,15 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_tulpe3",
+    "zh": "火焰紋",
+    "kind": "shiny",
+    "p": 0.008,
+    "desc": "遇到時，偶爾是帶著火焰紋的異色一株",
+    "say": "{名}身上燒出了火焰紋"
+   }
   },
   {
    "id": "mandel1",
@@ -21722,7 +25045,21 @@
     "to": "mandel2",
     "drops": 3
    },
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_mandel1",
+    "zh": "早醒的看守者",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "flee": 0.8,
+    "desc": "清晨現身時，牠守得比較緊，這一場比較不逃",
+    "say": "{名}早早醒來守著"
+   }
   },
   {
    "id": "mandel2",
@@ -21786,7 +25123,16 @@
     "to": "mandel3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_mandel2",
+    "zh": "白花襯藍天",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時像花襯著藍天一樣準",
+    "say": "{名}在藍天底下綻開"
+   }
   },
   {
    "id": "mandel3",
@@ -21845,7 +25191,18 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_mandel3",
+    "zh": "亞倫的杖",
+    "kind": "gift",
+    "p": 0.004,
+    "items": {
+     "egg": 1
+    },
+    "desc": "遭遇結束時，偶爾一夜發芽、結出一顆蛋",
+    "say": "{名}的杖一夜發芽，結出了蛋"
+   }
   },
   {
    "id": "seerose1",
@@ -21906,7 +25263,15 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_seerose1",
+    "zh": "三公尺的葉盤",
+    "kind": "size",
+    "p": 0.05,
+    "desc": "遇到時，偶爾是葉盤特別寬大的巨型一株",
+    "say": "{名}的葉盤攤得好寬"
+   }
   },
   {
    "id": "seerose2",
@@ -21966,7 +25331,23 @@
     "to": "seerose3",
     "drops": 6
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_seerose2",
+    "zh": "甲蟲的夜",
+    "kind": "gift",
+    "p": 0.12,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "夜裡的遭遇結束時，有時帶回兩口花蜜",
+    "say": "{名}發熱引來了甲蟲和花蜜"
+   }
   },
   {
    "id": "seerose3",
@@ -22025,7 +25406,16 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_seerose3",
+    "zh": "站在葉子上",
+    "kind": "boost",
+    "p": 0.18,
+    "flee": 0.5,
+    "desc": "牠現身時，有時被大葉子穩穩托住，這一場更不逃",
+    "say": "{名}穩穩托住了牠"
+   }
   },
   {
    "id": "weizen1",
@@ -22089,7 +25479,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_weizen1",
+    "zh": "記得那個冬天",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.4,
+    "desc": "牠逃走時，有時留下過冬的記憶；下次遇到同一種，第一拋比較好收",
+    "say": "{名}把冬天記在芽裡",
+    "sayBack": "冬天的記憶還在：這一拋穩了"
+   }
   },
   {
    "id": "weizen2",
@@ -22152,7 +25552,16 @@
     "to": "weizen3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_weizen2",
+    "zh": "田角留給窮人",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，有時多得一滴靈露",
+    "say": "{名}替你拾起一穗"
+   }
   },
   {
    "id": "weizen3",
@@ -22212,7 +25621,15 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_weizen3",
+    "zh": "結出許多子粒",
+    "kind": "pack",
+    "p": 0.08,
+    "desc": "收到時，有時麥子落地結出許多，多收一隻",
+    "say": "{名}落進土裡，長出一整穗"
+   }
   },
   {
    "id": "veilchen1",
@@ -22277,7 +25694,23 @@
     "mozart"
    ],
    "egg": 1,
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_veilchen1",
+    "zh": "渴望春天",
+    "kind": "gift",
+    "p": 0.08,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "清晨的遭遇結束時，有時帶回一口春天的花蜜",
+    "say": "{名}唱著渴望春天，帶回花蜜"
+   }
   },
   {
    "id": "veilchen2",
@@ -22336,7 +25769,17 @@
    "music": [
     "mendelssohn"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_veilchen2",
+    "zh": "歌聲的翅膀",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.8,
+    "desc": "牠逃走時，有時乘著歌聲飛走；下次遇到同一種，第一拋比較好收",
+    "say": "{名}乘著歌聲飛走了",
+    "sayBack": "歌聲帶牠回來：這一拋穩了"
+   }
   },
   {
    "id": "lorbeer1",
@@ -22397,7 +25840,21 @@
     "to": "lorbeer2",
     "drops": 3
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_lorbeer1",
+    "zh": "金葉頂",
+    "kind": "gift",
+    "p": 0.12,
+    "when": {
+     "vienna": true
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "維也納整點後，遭遇結束時有時掉下一片金葉碎片",
+    "say": "{名}的金葉閃了一下"
+   }
   },
   {
    "id": "lorbeer2",
@@ -22460,7 +25917,15 @@
    "music": [
     "strauss-r"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_lorbeer2",
+    "zh": "變成一棵樹",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時變成一棵樹，沒逃成",
+    "say": "{名}站定，變成了一棵樹"
+   }
   },
   {
    "id": "weide1",
@@ -22521,7 +25986,19 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_weide1",
+    "zh": "柳皮退燒",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "wet": true
+    },
+    "catch": 1.2,
+    "desc": "下雨時，這一場牠嚼了柳皮退燒，比較好收",
+    "say": "{名}嚼了口柳皮，退了燒"
+   }
   },
   {
    "id": "weide2",
@@ -22580,7 +26057,16 @@
    "music": [
     "verdi"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_weide2",
+    "zh": "掛起來的琴",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時像撥動琴弦一樣準",
+    "say": "{名}取下柳枝上的琴，撥了一聲"
+   }
   },
   {
    "id": "myrte1",
@@ -22644,7 +26130,17 @@
     "to": "myrte2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_myrte1",
+    "zh": "花束上的一枝",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時留下一小枝；下次遇到同一種，第一拋比較好收",
+    "say": "{名}留下婚禮花束上的一枝",
+    "sayBack": "那一枝長大了：這一拋穩了"
+   }
   },
   {
    "id": "myrte2",
@@ -22705,7 +26201,18 @@
    "music": [
     "schumann"
    ],
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_myrte2",
+    "zh": "獻詞",
+    "kind": "gift",
+    "p": 0.07,
+    "items": {
+     "nectar": 2
+    },
+    "desc": "遭遇結束時，偶爾帶回兩口花蜜獻給你",
+    "say": "{名}捧上一口花蜜：獻給你"
+   }
   },
   {
    "id": "birke1",
@@ -22766,7 +26273,18 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_birke1",
+    "zh": "樺木糖",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "nectar": 1
+    },
+    "desc": "遭遇結束時，偶爾帶回一口甜甜的花蜜",
+    "say": "{名}從樺木裡取了點甜"
+   }
   },
   {
    "id": "birke2",
@@ -22829,7 +26347,15 @@
    "music": [
     "tchaikovsky"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_birke2",
+    "zh": "田野裡那一棵",
+    "kind": "size",
+    "p": 0.06,
+    "desc": "遇到時，偶爾是田野裡獨自長得很高的一棵",
+    "say": "{名}獨自站在田野上，好高"
+   }
   },
   {
    "id": "jasmin1",
@@ -22894,7 +26420,16 @@
     "puccini"
    ],
    "egg": 1,
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_jasmin1",
+    "zh": "八音盒的第一首",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時像八音盒的音一樣準",
+    "say": "{名}的八音盒叮了一聲"
+   }
   },
   {
    "id": "jasmin2",
@@ -22953,7 +26488,16 @@
    "music": [
     "delibes"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_jasmin2",
+    "zh": "二重唱",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，有時兩聲合唱多得一滴靈露",
+    "say": "{名}和同伴唱起二重唱"
+   }
   },
   {
    "id": "fliegenfalle1",
@@ -23017,7 +26561,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_fliegenfalle1",
+    "zh": "二十秒內碰兩次",
+    "kind": "timing",
+    "p": 0.3,
+    "catch": 1.3,
+    "desc": "抓準時機的那一拋，有時像夾子合上一樣準",
+    "say": "{名}等到第二次才夾上"
+   }
   },
   {
    "id": "fliegenfalle2",
@@ -23073,7 +26626,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_fliegenfalle2",
+    "zh": "十分之一秒",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時啪地一聲夾住",
+    "say": "{名}啪地合上，沒讓牠走"
+   }
   },
   {
    "id": "passionsblume1",
@@ -23136,7 +26697,18 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_passionsblume1",
+    "zh": "一杯果汁",
+    "kind": "gift",
+    "p": 0.06,
+    "items": {
+     "nectar": 1
+    },
+    "desc": "遭遇結束時，偶爾帶回一口酸酸甜甜的花蜜",
+    "say": "{名}榨了一小杯果汁"
+   }
   },
   {
    "id": "passionsblume2",
@@ -23196,7 +26768,17 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_passionsblume2",
+    "zh": "五處記號",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.8,
+    "desc": "牠逃走時，有時留下一個記號；下次遇到同一種，第一拋比較好收",
+    "say": "{名}留下一枚受難的記號",
+    "sayBack": "記號對上了：這一拋穩了"
+   }
   },
   {
    "id": "gaensebluemchen",
@@ -23254,7 +26836,21 @@
     "rachmaninoff"
    ],
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_gaensebluemchen",
+    "zh": "晨眼",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "catch": 1.2,
+    "desc": "清晨現身時，這一場牠睜著眼，比較好收",
+    "say": "{名}睜開了晨間的眼睛"
+   }
   },
   {
    "id": "lebender_stein",
@@ -23311,7 +26907,16 @@
    "music": [
     "prokofiev"
    ],
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_lebender_stein",
+    "zh": "裝成卵石",
+    "kind": "boost",
+    "p": 0.2,
+    "flee": 0.75,
+    "desc": "牠現身時，有時裝成一顆石頭，這一場比較不逃",
+    "say": "{名}縮成一顆安靜的卵石"
+   }
   },
   {
    "id": "walderdbeere",
@@ -23368,7 +26973,23 @@
    "music": [
     "humperdinck"
    ],
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_walderdbeere",
+    "zh": "籃中的草莓",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "白天的遭遇結束時，有時帶回一口草莓味的花蜜",
+    "say": "{名}的小籃子裡有草莓"
+   }
   },
   {
    "id": "mimose",
@@ -23423,7 +27044,16 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_mimose",
+    "zh": "報時",
+    "kind": "timing",
+    "p": 0.3,
+    "catch": 1.3,
+    "desc": "抓準時機的那一拋，有時像按時張開的葉子一樣準",
+    "say": "{名}的葉子準時張開"
+   }
   },
   {
    "id": "christrose",
@@ -23481,7 +27111,16 @@
    "music": [
     "brahms"
    ],
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_christrose",
+    "zh": "一朵玫瑰花開",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時像前奏響起一樣準",
+    "say": "{名}在雪中開了一朵"
+   }
   },
   {
    "id": "baummieter",
@@ -23536,7 +27175,16 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_baummieter",
+    "zh": "不搬走的房客",
+    "kind": "boost",
+    "p": 0.18,
+    "flee": 0.65,
+    "desc": "牠現身時，有時像住定了的房客，這一場比較不逃",
+    "say": "{名}從窗口探出頭：不搬"
+   }
   },
   {
    "id": "flachs",
@@ -23592,7 +27240,17 @@
    "music": [
     "debussy"
    ],
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_flachs",
+    "zh": "標題在最後",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.6,
+    "desc": "牠逃走時，有時留下半截標題；下次遇到同一種，第一拋比較好收",
+    "say": "{名}把標題留在最後才說",
+    "sayBack": "標題這時才補上：這一拋穩了"
+   }
   },
   {
    "id": "kometenorchidee",
@@ -23646,7 +27304,16 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_kometenorchidee",
+    "zh": "一尺半長的距",
+    "kind": "timing",
+    "p": 0.3,
+    "catch": 1.9,
+    "desc": "抓準時機的那一拋，有時像長舌的天蛾恰好吸到一樣準",
+    "say": "{名}的長距，剛好等到那隻蛾"
+   }
   },
   {
    "id": "palmbuschen",
@@ -23768,7 +27435,15 @@
    "perch": "博物桌",
    "rainHide": true,
    "wander": "muenzkabinett",
-   "since": "v500"
+   "since": "v500",
+   "move": {
+    "key": "sp_bernsteinzapfen",
+    "zh": "十萬噸的森林",
+    "kind": "pack",
+    "p": 0.08,
+    "desc": "收到時，有時整片森林的夥伴跟來，多收一隻",
+    "say": "{名}背後，整片始新世的森林跟來了"
+   }
   },
   {
    "id": "luchs1",
@@ -23835,7 +27510,19 @@
    "music": [
     "mozart"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_luchs1",
+    "zh": "小星星變奏",
+    "kind": "boost",
+    "p": 0.26,
+    "when": {
+     "music": true
+    },
+    "catch": 1.2,
+    "desc": "被古典欄曲子招來的那一場，有時比較好收",
+    "say": "{名}聽見變奏，眼睛亮了"
+   }
   },
   {
    "id": "luchs2",
@@ -23896,7 +27583,16 @@
     "drops": 6
    },
    "star": "Lyn",
-   "condBoost": 5.623
+   "condBoost": 5.623,
+   "move": {
+    "key": "sp_luchs2",
+    "zh": "暗星也看得清",
+    "kind": "timing",
+    "p": 0.22,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}眼一瞇，連暗星都看清"
+   }
   },
   {
    "id": "luchs3",
@@ -23952,7 +27648,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_luchs3",
+    "zh": "林琴學院",
+    "kind": "newDraw",
+    "p": 0.1,
+    "desc": "換成一隻還沒收過的，把牠看個清楚",
+    "say": "{名}眼尖，認出一位新朋友"
+   }
   },
   {
    "id": "schimmel1",
@@ -24015,7 +27719,19 @@
    },
    "egg": 1,
    "star": "Equ",
-   "condBoost": 6.436
+   "condBoost": 6.436,
+   "move": {
+    "key": "sp_schimmel1",
+    "zh": "騎術學校的黑駒",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "vienna": true
+    },
+    "catch": 1.2,
+    "desc": "維也納整點過後，這一場有時比較好收",
+    "say": "{名}在騎術學校邊上站定了"
+   }
   },
   {
    "id": "schimmel2",
@@ -24079,7 +27795,16 @@
    "music": [
     "schubert"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_schimmel2",
+    "zh": "夜路馬蹄",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}蹄聲急急，不差一拍"
+   }
   },
   {
    "id": "schimmel3",
@@ -24135,7 +27860,19 @@
     ]
    },
    "moon": "full",
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_schimmel3",
+    "zh": "冬季馬術廳",
+    "kind": "tierUp",
+    "p": 0.06,
+    "when": {
+     "vienna": true
+    },
+    "to": "rare",
+    "desc": "維也納整點過後，那一隻有時換成稀有的",
+    "say": "{名}在冬季馬術廳裡，換上更稀有的"
+   }
   },
   {
    "id": "widder1",
@@ -24195,7 +27932,15 @@
     "to": "widder2",
     "drops": 3
    },
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_widder1",
+    "zh": "箱子裡的羊",
+    "kind": "size",
+    "p": 0.05,
+    "desc": "這隻有時小得剛好放進箱子，是掌心大小",
+    "say": "{名}縮成一團，剛好一箱"
+   }
   },
   {
    "id": "widder2",
@@ -24259,7 +28004,21 @@
     "bach"
    ],
    "star": "Ari",
-   "condBoost": 5.904
+   "condBoost": 5.904,
+   "move": {
+    "key": "sp_widder2",
+    "zh": "安心吃草",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "flee": 0.65,
+    "desc": "夜裡來的那一場，有時比較不逃",
+    "say": "{名}低頭吃草：有牧人在，不怕"
+   }
   },
   {
    "id": "widder3",
@@ -24315,7 +28074,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_widder3",
+    "zh": "金羊毛",
+    "kind": "shiny",
+    "p": 0.008,
+    "desc": "這隻偶爾是金光閃閃的異色",
+    "say": "{名}的毛，金得像傳說裡的那一件"
+   }
   },
   {
    "id": "giraffe1",
@@ -24377,7 +28144,16 @@
     "drops": 3
    },
    "star": "Cam",
-   "condBoost": 6.644
+   "condBoost": 6.644,
+   "move": {
+    "key": "sp_giraffe1",
+    "zh": "駝步豹斑",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}邁著駱駝步，豹子般一撲"
+   }
   },
   {
    "id": "giraffe2",
@@ -24437,7 +28213,21 @@
     "to": "giraffe3",
     "drops": 6
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_giraffe2",
+    "zh": "長頸鹿風潮",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "vienna": true
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "維也納整點過後的遭遇結束時，有時帶回兩口花蜜糖",
+    "say": "{名}一出場，滿城跟著流行"
+   }
   },
   {
    "id": "giraffe3",
@@ -24493,7 +28283,16 @@
      "winter"
     ]
    },
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_giraffe3",
+    "zh": "摘星的頸子",
+    "kind": "boost",
+    "p": 0.15,
+    "throws": 1,
+    "desc": "這一場，有時多一拋",
+    "say": "{名}把脖子伸長，多摘了一顆"
+   }
   },
   {
    "id": "elefant1",
@@ -24556,7 +28355,23 @@
    "music": [
     "poulenc"
    ],
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_elefant1",
+    "zh": "抖落星塵",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "清晨的遭遇結束時，有時抖落一片星塵碎片",
+    "say": "{名}抖了抖皮，落下星塵"
+   }
   },
   {
    "id": "elefant2",
@@ -24620,7 +28435,16 @@
    "music": [
     "saint-saens"
    ],
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_elefant2",
+    "zh": "笨重的圓舞曲",
+    "kind": "timing",
+    "p": 0.22,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}轉了半圈，剛好踩在拍上"
+   }
   },
   {
    "id": "elefant3",
@@ -24681,7 +28505,18 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_elefant3",
+    "zh": "御象進城",
+    "kind": "size",
+    "p": 0.1,
+    "when": {
+     "vienna": true
+    },
+    "desc": "維也納整點過後，這隻有時是巨型",
+    "say": "{名}一步一步走進城，大得嚇人"
+   }
   },
   {
    "id": "esel1",
@@ -24744,7 +28579,17 @@
     "to": "esel2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_esel1",
+    "zh": "一截斷繩",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.35,
+    "desc": "牠逃走時，有時留下一截斷繩；下次遇到同一種，第一拋比較好收",
+    "say": "{名}留下脖子上那截斷繩",
+    "sayBack": "斷繩還在：這一拋穩了"
+   }
   },
   {
    "id": "esel2",
@@ -24806,7 +28651,17 @@
     "to": "esel3",
     "drops": 6
    },
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_esel2",
+    "zh": "肩上十字",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.6,
+    "desc": "牠逃走時，有時留下一個十字蹄印；下次遇到同一種，第一拋比較好收",
+    "say": "{名}在地上踩出一個十字",
+    "sayBack": "十字蹄印還在：這一拋穩了"
+   }
   },
   {
    "id": "esel3",
@@ -24864,7 +28719,16 @@
      "winter"
     ]
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_esel3",
+    "zh": "馬槽邊跪著",
+    "kind": "dupeDrop",
+    "p": 0.25,
+    "drops": 2,
+    "desc": "收到已經有的，有時那條線多兩滴靈露",
+    "say": "{名}在槽邊跪下，多留兩滴"
+   }
   },
   {
    "id": "hermelin1",
@@ -24928,7 +28792,16 @@
    "music": [
     "shostakovich"
    ],
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_hermelin1",
+    "zh": "鼬鼠戰舞",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.3,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}蹦了一段戰舞"
+   }
   },
   {
    "id": "hermelin2",
@@ -24989,7 +28862,15 @@
     "drops": 6
    },
    "star": "Cas",
-   "condBoost": 5.768
+   "condBoost": 5.768,
+   "move": {
+    "key": "sp_hermelin2",
+    "zh": "抱在懷裡",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時像被抱在懷裡，沒逃成",
+    "say": "{名}被輕輕抱住，安靜了"
+   }
   },
   {
    "id": "hermelin3",
@@ -25049,7 +28930,18 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_hermelin3",
+    "zh": "加冕袍的貂尾",
+    "kind": "gift",
+    "p": 0.02,
+    "items": {
+     "silver": 1
+    },
+    "desc": "遭遇結束時，偶爾帶回一枚銀環",
+    "say": "{名}尾尖的黑，縫進了王袍"
+   }
   },
   {
    "id": "hoernchen1",
@@ -25110,7 +29002,23 @@
     "to": "hoernchen2",
     "drops": 3
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_hoernchen1",
+    "zh": "紫外燈下的粉紅",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dusk"
+     ]
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "黃昏的遭遇結束時，有時帶回一片粉光碎片",
+    "say": "{名}轉身，毛上閃過一抹粉光"
+   }
   },
   {
    "id": "hoernchen2",
@@ -25174,7 +29082,21 @@
    "music": [
     "ravel"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_hoernchen2",
+    "zh": "一圈繃帶",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "flee": 0.7,
+    "desc": "夜裡來的那一場，有時比較不逃",
+    "say": "{名}想起那圈繃帶，沒有跑"
+   }
   },
   {
    "id": "hoernchen3",
@@ -25234,7 +29156,17 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_hoernchen3",
+    "zh": "傳話的松鼠",
+    "kind": "mark",
+    "p": 0.18,
+    "catch": 2.3,
+    "desc": "牠逃走時，有時把話傳到樹根；下次遇到同一種，第一拋特別好收",
+    "say": "{名}沿著世界樹，把話傳下去",
+    "sayBack": "樹根那頭回話了：這一拋穩了"
+   }
   },
   {
    "id": "hase1",
@@ -25294,7 +29226,19 @@
     "to": "hase2",
     "drops": 3
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_hase1",
+    "zh": "開放的獵場",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "vienna": true
+    },
+    "flee": 0.8,
+    "desc": "維也納整點過後，這一場有時比較不逃",
+    "say": "{名}在普拉特的草地上不急著跑"
+   }
   },
   {
    "id": "hase2",
@@ -25355,7 +29299,20 @@
     "drops": 6
    },
    "star": "Lep",
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_hase2",
+    "zh": "列入名冊",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "desc": "夜裡來的那一隻，有時換成還沒收過的",
+    "say": "{名}翻開名冊，點了一隻新的"
+   }
   },
   {
    "id": "hase3",
@@ -25412,7 +29369,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_hase3",
+    "zh": "一根一根畫",
+    "kind": "lastChance",
+    "p": 0.25,
+    "desc": "拋滿了還沒收到，牠再畫上一筆，多一拋",
+    "say": "{名}再添一筆，一根一根畫"
+   }
   },
   {
    "id": "steinbock1",
@@ -25473,7 +29438,21 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_steinbock1",
+    "zh": "陡坡上站穩",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "flee": 0.8,
+    "desc": "清晨來的那一場，有時比較不逃",
+    "say": "{名}在陡坡上站得穩穩的"
+   }
   },
   {
    "id": "steinbock2",
@@ -25535,7 +29514,19 @@
     "drops": 6
    },
    "star": "Cap",
-   "condBoost": 9.632
+   "condBoost": 9.632,
+   "move": {
+    "key": "sp_steinbock2",
+    "zh": "海山羊",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "wet": true
+    },
+    "catch": 1.5,
+    "desc": "下雨天來的那一場，有時比較好收",
+    "say": "{名}半身下水，如魚得水"
+   }
   },
   {
    "id": "steinbock3",
@@ -25594,7 +29585,21 @@
    "music": [
     "strauss-r"
    ],
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_steinbock3",
+    "zh": "破曉登山",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "flee": 0.5,
+    "desc": "清晨來的那一場，有時特別不逃",
+    "say": "{名}迎著日出，一步沒退"
+   }
   },
   {
    "id": "eber1",
@@ -25661,7 +29666,17 @@
    "music": [
     "verdi"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_eber1",
+    "zh": "赫恩橡樹下",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時在橡樹下留一顆橡實；下次遇到同一種，第一拋比較好收",
+    "say": "{名}在橡樹下埋了顆橡實",
+    "sayBack": "橡樹下的橡實還在：這一拋穩了"
+   }
   },
   {
    "id": "eber2",
@@ -25721,7 +29736,15 @@
     "to": "eber3",
     "drops": 6
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_eber2",
+    "zh": "圍牆之內",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時被石牆擋住，沒逃成",
+    "say": "{名}撞上獵苑石牆，逃不成"
+   }
   },
   {
    "id": "eber3",
@@ -25781,7 +29804,23 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_eber3",
+    "zh": "金鬃照路",
+    "kind": "gift",
+    "p": 0.08,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "items": {
+     "shards": 2
+    },
+    "desc": "夜裡的遭遇結束時，有時帶回兩片金鬃碎片",
+    "say": "{名}背鬃一亮，照出兩片碎片"
+   }
   },
   {
    "id": "dachs1",
@@ -25843,7 +29882,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_dachs1",
+    "zh": "世代的洞",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時在洞口留下抓痕；下次遇到同一種，第一拋比較好收",
+    "say": "{名}在洞口留了道抓痕",
+    "sayBack": "洞口的抓痕還在：這一拋穩了"
+   }
   },
   {
    "id": "dachs2",
@@ -25909,7 +29958,24 @@
    "music": [
     "janacek"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_dachs2",
+    "zh": "洞外曬被褥",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dawn",
+      "day"
+     ]
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "清晨或白天的遭遇結束時，有時曬出一片碎片",
+    "say": "{名}把舊墊料曬出洞外"
+   }
   },
   {
    "id": "dachs3",
@@ -25972,7 +30038,16 @@
    "music": [
     "mahler"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_dachs3",
+    "zh": "森林告訴我的事",
+    "kind": "tierUp",
+    "p": 0.06,
+    "to": "uncommon",
+    "desc": "那一隻有時換成更少見的",
+    "say": "{名}聽林中動物說了件新鮮事"
+   }
   },
   {
    "id": "schlaefer1",
@@ -26037,7 +30112,19 @@
    "music": [
     "brahms"
    ],
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_schlaefer1",
+    "zh": "搖籃曲",
+    "kind": "boost",
+    "p": 0.26,
+    "when": {
+     "music": true
+    },
+    "flee": 0.85,
+    "desc": "被古典欄曲子招來的那一場，有時比較不逃",
+    "say": "{名}聽著搖籃曲，睡眼惺忪"
+   }
   },
   {
    "id": "schlaefer2",
@@ -26094,7 +30181,23 @@
      "winter"
     ]
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_schlaefer2",
+    "zh": "陶甕裡的橡實",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "夜裡的遭遇結束時，有時從陶甕裡掏出兩口花蜜",
+    "say": "{名}從陶甕裡掏出存糧"
+   }
   },
   {
    "id": "waschbaer1",
@@ -26156,7 +30259,16 @@
     "drops": 3
    },
    "star": "CMi",
-   "condBoost": 6.567
+   "condBoost": 6.567,
+   "move": {
+    "key": "sp_waschbaer1",
+    "zh": "搶在狗前頭",
+    "kind": "timing",
+    "p": 0.22,
+    "catch": 1.25,
+    "desc": "抓準時機的那一拋，有時搶先一步更準",
+    "say": "{名}搶在天狼星前頭出手"
+   }
   },
   {
    "id": "waschbaer2",
@@ -26213,7 +30325,19 @@
      "winter"
     ]
    },
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_waschbaer2",
+    "zh": "洗一洗",
+    "kind": "boost",
+    "p": 0.24,
+    "when": {
+     "wet": true
+    },
+    "catch": 1.5,
+    "desc": "下雨天來的那一場，有時比較好收",
+    "say": "{名}把牠搓洗一番，乾乾淨淨"
+   }
   },
   {
    "id": "maulwurf1",
@@ -26273,7 +30397,16 @@
     "to": "maulwurf2",
     "drops": 3
    },
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_maulwurf1",
+    "zh": "星鼻點點",
+    "kind": "timing",
+    "p": 0.28,
+    "catch": 1.3,
+    "desc": "抓準時機的那一拋，有時快得一眨眼就中",
+    "say": "{名}鼻尖一點，快得看不清"
+   }
   },
   {
    "id": "maulwurf2",
@@ -26329,7 +30462,16 @@
      "winter"
     ]
    },
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_maulwurf2",
+    "zh": "地下大房間",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，有時那條線多一滴靈露",
+    "say": "{名}從地下大房間搬出一滴"
+   }
   },
   {
    "id": "tapir1",
@@ -26390,7 +30532,19 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_tapir1",
+    "zh": "光斑裡的條紋",
+    "kind": "boost",
+    "p": 0.24,
+    "when": {
+     "wet": true
+    },
+    "flee": 0.85,
+    "desc": "下雨天來的那一場，有時比較不逃",
+    "say": "{名}躲在光斑裡，一動不動"
+   }
   },
   {
    "id": "tapir2",
@@ -26450,7 +30604,21 @@
    "music": [
     "verdi"
    ],
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_tapir2",
+    "zh": "黑紗褪去",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "catch": 1.5,
+    "desc": "清晨來的那一場，有時比較好收",
+    "say": "{名}脫下黑紗，天亮了"
+   }
   },
   {
    "id": "wisent1",
@@ -26511,7 +30679,17 @@
     "drops": 3
    },
    "star": "Tau",
-   "condBoost": 6.138
+   "condBoost": 6.138,
+   "move": {
+    "key": "sp_wisent1",
+    "zh": "跟隨者之星",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.35,
+    "desc": "牠逃走時，有時循著畢宿五記下牠；下次遇到同一種，第一拋比較好收",
+    "say": "{名}朝著那顆星回頭看",
+    "sayBack": "那顆跟隨的星又亮了：這一拋穩了"
+   }
   },
   {
    "id": "wisent2",
@@ -26572,7 +30750,20 @@
    "music": [
     "haydn"
    ],
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_wisent2",
+    "zh": "第六天",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "desc": "白天來的那一隻，有時換成還沒收過的",
+    "say": "{名}一聲低鳴，新的走獸出場"
+   }
   },
   {
    "id": "murmeltier1",
@@ -26633,7 +30824,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_murmeltier1",
+    "zh": "哨音一響",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.25,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}哨音一響，全家屏息"
+   }
   },
   {
    "id": "murmeltier2",
@@ -26696,7 +30896,18 @@
    "music": [
     "beethoven"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_murmeltier2",
+    "zh": "賣藝討來的",
+    "kind": "gift",
+    "p": 0.07,
+    "items": {
+     "nectar": 2
+    },
+    "desc": "遭遇結束時，偶爾帶回兩口賣藝討來的花蜜",
+    "say": "{名}帶著小布袋，討來一口"
+   }
   },
   {
    "id": "koboldmaki1",
@@ -26760,7 +30971,21 @@
     "to": "koboldmaki2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_koboldmaki1",
+    "zh": "大眼看夜",
+    "kind": "boost",
+    "p": 0.26,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "catch": 1.2,
+    "desc": "夜裡來的那一場，有時比較好收",
+    "say": "{名}瞪大眼睛，把夜看穿"
+   }
   },
   {
    "id": "koboldmaki2",
@@ -26819,7 +31044,17 @@
    "music": [
     "rachmaninoff"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_koboldmaki2",
+    "zh": "整夜守望",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.7,
+    "desc": "牠逃走時，有時整夜守著記住牠；下次遇到同一種，第一拋比較好收",
+    "say": "{名}整夜沒睡，守著那個方向",
+    "sayBack": "守夜的眼睛認出了牠：這一拋穩了"
+   }
   },
   {
    "id": "kaenguru1",
@@ -26883,7 +31118,15 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_kaenguru1",
+    "zh": "豆粒大",
+    "kind": "size",
+    "p": 0.05,
+    "desc": "這隻有時小得像一顆豆，是掌心大小",
+    "say": "{名}縮成豆粒，爬進口袋"
+   }
   },
   {
    "id": "kaenguru2",
@@ -26943,7 +31186,16 @@
    "music": [
     "saint-saens"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_kaenguru2",
+    "zh": "忽快忽慢的跳",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}忽快忽慢，一跳就中"
+   }
   },
   {
    "id": "leopardkatze",
@@ -26997,7 +31249,17 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_leopardkatze",
+    "zh": "耳背白斑",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.4,
+    "desc": "牠逃走時，有時耳背的白斑一閃；下次遇到同一種，第一拋比較好收",
+    "say": "{名}耳背的白斑一閃而過",
+    "sayBack": "耳背那點白又亮了：這一拋穩了"
+   }
   },
   {
    "id": "klippschliefer",
@@ -27051,7 +31313,21 @@
     ]
    },
    "moon": "full",
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_klippschliefer",
+    "zh": "磐石上的哨兵",
+    "kind": "boost",
+    "p": 0.24,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "flee": 0.8,
+    "desc": "白天來的那一場，有時比較不逃",
+    "say": "{名}站上磐石，守著大家"
+   }
   },
   {
    "id": "katzenbaer",
@@ -27106,7 +31382,21 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_katzenbaer",
+    "zh": "先叫熊貓的",
+    "kind": "boost",
+    "p": 0.26,
+    "when": {
+     "slot": [
+      "dusk"
+     ]
+    },
+    "catch": 1.2,
+    "desc": "黃昏來的那一場，有時比較好收",
+    "say": "{名}搶先一步，報上名號"
+   }
   },
   {
    "id": "wickelbaer",
@@ -27161,7 +31451,23 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_wickelbaer",
+    "zh": "倒掛舔蜜",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "夜裡的遭遇結束時，有時倒掛著帶回一口花蜜",
+    "say": "{名}倒掛著，舔來一口花蜜"
+   }
   },
   {
    "id": "faultier",
@@ -27218,7 +31524,15 @@
    "music": [
     "beethoven"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_faultier",
+    "zh": "又慢又綿長",
+    "kind": "hold",
+    "p": 0.1,
+    "desc": "牠要逃的那一下，有時慢到沒逃成",
+    "say": "{名}慢吞吞，連逃都嫌慢"
+   }
   },
   {
    "id": "ginsterkatze",
@@ -27276,7 +31590,19 @@
    "music": [
     "mozart"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_ginsterkatze",
+    "zh": "一首小夜曲",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "music": true
+    },
+    "catch": 1.5,
+    "desc": "被古典欄曲子招來的那一場，有時比較好收",
+    "say": "{名}哼起小夜曲，大家都靜了"
+   }
   },
   {
    "id": "erdmaennchen",
@@ -27330,7 +31656,17 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_erdmaennchen",
+    "zh": "輪流站崗",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.6,
+    "desc": "牠逃走時，有時記下這個方位；下次遇到同一種，第一拋比較好收",
+    "say": "{名}站上高處，把方位記牢",
+    "sayBack": "哨兵記著那個方位：這一拋穩了"
+   }
   },
   {
    "id": "schneeleopard",
@@ -27385,7 +31721,17 @@
      "winter"
     ]
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_schneeleopard",
+    "zh": "雪上的足跡",
+    "kind": "mark",
+    "p": 0.18,
+    "catch": 2.4,
+    "desc": "牠逃走時，有時在雪上留下足跡；下次遇到同一種，第一拋特別好收",
+    "say": "{名}在雪上留下一串足跡",
+    "sayBack": "雪上的足跡又出現了：這一拋穩了"
+   }
   },
   {
    "id": "kamel",
@@ -27507,7 +31853,18 @@
    "perch": "博物桌",
    "rainHide": false,
    "wander": "muenzkabinett",
-   "since": "v500"
+   "since": "v500",
+   "move": {
+    "key": "sp_bernsteinspitzmaus",
+    "zh": "海岸拾琥珀",
+    "kind": "newDraw",
+    "p": 0.14,
+    "when": {
+     "wet": true
+    },
+    "desc": "下雨時來的那一隻，有時換成還沒收過的",
+    "say": "{名}在浪邊撿到一個新的"
+   }
   },
   {
    "id": "glasharmonika1",
@@ -27574,7 +31931,19 @@
    "music": [
     "gluck"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_glasharmonika1",
+    "zh": "沾濕指尖",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "wet": true
+    },
+    "catch": 1.2,
+    "desc": "下雨時來的那一場，有時比較好收",
+    "say": "{名}的杯口沾了雨，輕輕響起"
+   }
   },
   {
    "id": "glasharmonika2",
@@ -27638,7 +32007,16 @@
     "to": "glasharmonika3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_glasharmonika2",
+    "zh": "轉軸輪唱",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}轉著轉著，唱到了點上"
+   }
   },
   {
    "id": "glasharmonika3",
@@ -27701,7 +32079,19 @@
    "music": [
     "mozart"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_glasharmonika3",
+    "zh": "盲眼琴師的慢板",
+    "kind": "boost",
+    "p": 0.15,
+    "when": {
+     "nightOrWet": true
+    },
+    "throws": 1,
+    "desc": "夜裡或下雨時來的那一場，有時多一拋",
+    "say": "{名}唱起慢板，時間慢了下來"
+   }
   },
   {
    "id": "fluegel1",
@@ -27766,7 +32156,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_fluegel1",
+    "zh": "輕重皆可",
+    "kind": "boost",
+    "p": 0.18,
+    "flee": 0.85,
+    "desc": "這一場有時比較不逃",
+    "say": "{名}輕輕一按，又重重一按"
+   }
   },
   {
    "id": "fluegel2",
@@ -27833,7 +32232,15 @@
    "music": [
     "liszt"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_fluegel2",
+    "zh": "李斯特也彈不壞",
+    "kind": "hold",
+    "p": 0.1,
+    "desc": "牠要逃的那一下，有時被拉住",
+    "say": "{名}撐住了，一動也沒動"
+   }
   },
   {
    "id": "fluegel3",
@@ -27892,7 +32299,16 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_fluegel3",
+    "zh": "多出的九個低音",
+    "kind": "dupeDrop",
+    "p": 0.25,
+    "drops": 2,
+    "desc": "收到已經有的，有時多兩滴靈露",
+    "say": "{名}按下最低的九個鍵"
+   }
   },
   {
    "id": "porzellan1",
@@ -27956,7 +32372,18 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_porzellan1",
+    "zh": "煉金爐的碎瓷",
+    "kind": "gift",
+    "p": 0.05,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，偶爾帶回一片碎片",
+    "say": "{名}掉了一片素坯"
+   }
   },
   {
    "id": "porzellan2",
@@ -28017,7 +32444,16 @@
     "to": "porzellan3",
     "drops": 6
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_porzellan2",
+    "zh": "輕輕一敲",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}被輕敲，清脆一響"
+   }
   },
   {
    "id": "porzellan3",
@@ -28073,7 +32509,21 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_porzellan3",
+    "zh": "描金一圈",
+    "kind": "tierUp",
+    "p": 0.05,
+    "when": {
+     "slot": [
+      "dusk"
+     ]
+    },
+    "to": "rare",
+    "desc": "黃昏來的那一隻，有時換成稀有的",
+    "say": "{名}黃昏描金，換了一位貴客"
+   }
   },
   {
    "id": "schneekugel1",
@@ -28138,7 +32588,18 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_schneekugel1",
+    "zh": "手術燈的碎屑",
+    "kind": "gift",
+    "p": 0.05,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，偶爾帶回一片碎片",
+    "say": "{名}一晃，飄下一撮碎屑"
+   }
   },
   {
    "id": "schneekugel2",
@@ -28200,7 +32661,15 @@
     "to": "schneekugel3",
     "drops": 6
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_schneekugel2",
+    "zh": "六角形的新年禮",
+    "kind": "newDraw",
+    "p": 0.06,
+    "desc": "有時換成還沒收過的",
+    "say": "{名}一晃，每片雪花都不一樣"
+   }
   },
   {
    "id": "schneekugel3",
@@ -28261,7 +32730,23 @@
    "music": [
     "gruber"
    ],
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_schneekugel3",
+    "zh": "平安夜的禮物",
+    "kind": "gift",
+    "p": 0.004,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "items": {
+     "egg": 1
+    },
+    "desc": "夜裡遭遇結束時，偶爾帶回一顆蛋",
+    "say": "{名}一晃，教堂窗裡落下一顆蛋"
+   }
   },
   {
    "id": "bugholz1",
@@ -28325,7 +32810,16 @@
     "to": "bugholz2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_bugholz1",
+    "zh": "梅特涅的邀約",
+    "kind": "boost",
+    "p": 0.18,
+    "flee": 0.85,
+    "desc": "這一場有時比較不逃",
+    "say": "{名}彎成一圈，坐定了"
+   }
   },
   {
    "id": "bugholz2",
@@ -28386,7 +32880,19 @@
     "to": "bugholz3",
     "drops": 6
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_bugholz2",
+    "zh": "咖啡館的老位子",
+    "kind": "boost",
+    "p": 0.18,
+    "when": {
+     "vienna": true
+    },
+    "flee": 0.7,
+    "desc": "維也納整點後來的那一場，有時比較不逃",
+    "say": "{名}在老位子坐定，一坐就久"
+   }
   },
   {
    "id": "bugholz3",
@@ -28445,7 +32951,15 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_bugholz3",
+    "zh": "三十六張一箱",
+    "kind": "pack",
+    "p": 0.08,
+    "desc": "收到時，有時拆開的同伴也跟來、多收一隻",
+    "say": "{名}拆開平放，整箱跟著來了"
+   }
   },
   {
    "id": "klarinette1",
@@ -28507,7 +33021,21 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_klarinette1",
+    "zh": "雨水潤簧",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "wet": true
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "下雨時遭遇結束，有時帶回一口花蜜",
+    "say": "{名}泡了泡雨水，潤得發亮"
+   }
   },
   {
    "id": "klarinette2",
@@ -28571,7 +33099,16 @@
    "music": [
     "weber"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_klarinette2",
+    "zh": "兩首協奏曲",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，有時多一滴靈露",
+    "say": "{名}吹了第二首，多一滴靈露"
+   }
   },
   {
    "id": "klarinette3",
@@ -28631,7 +33168,21 @@
    "music": [
     "brahms"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_klarinette3",
+    "zh": "重新提筆",
+    "kind": "boost",
+    "p": 0.15,
+    "when": {
+     "slot": [
+      "dusk"
+     ]
+    },
+    "throws": 1,
+    "desc": "黃昏來的那一場，有時多一拋",
+    "say": "{名}又提起筆，再來一次"
+   }
   },
   {
    "id": "schelle1",
@@ -28690,7 +33241,17 @@
     "to": "schelle2",
     "drops": 3
    },
-   "condBoost": 9.701
+   "condBoost": 9.701,
+   "move": {
+    "key": "sp_schelle1",
+    "zh": "路上的鈴聲",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時留下鈴聲；下次遇到同一種，第一拋比較好收",
+    "say": "{名}一路搖著鈴跑遠了",
+    "sayBack": "鈴聲還在：這一拋穩了"
+   }
   },
   {
    "id": "schelle2",
@@ -28752,7 +33313,19 @@
     "to": "schelle3",
     "drops": 6
    },
-   "condBoost": 1.863
+   "condBoost": 1.863,
+   "move": {
+    "key": "sp_schelle2",
+    "zh": "結伴同行",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "family": "same"
+    },
+    "flee": 0.7,
+    "desc": "來的是同一族時，有時比較不逃",
+    "say": "{名}一搖，鈴兒們全跟上了"
+   }
   },
   {
    "id": "schelle3",
@@ -28812,7 +33385,16 @@
    "music": [
     "prokofiev"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_schelle3",
+    "zh": "三駕齊衝",
+    "kind": "timing",
+    "p": 0.3,
+    "catch": 1.8,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}三駕齊衝，一鈴到底"
+   }
   },
   {
    "id": "zinnsoldat1",
@@ -28874,7 +33456,20 @@
     "to": "zinnsoldat2",
     "drops": 3
    },
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_zinnsoldat1",
+    "zh": "錫疫小兵",
+    "kind": "size",
+    "p": 0.04,
+    "when": {
+     "slot": [
+      "night"
+     ]
+    },
+    "desc": "冷夜裡來的那一隻，偶爾縮成掌心大小",
+    "say": "{名}冷得縮成小小一隻"
+   }
   },
   {
    "id": "zinnsoldat2",
@@ -28938,7 +33533,15 @@
     "to": "zinnsoldat3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_zinnsoldat2",
+    "zh": "單腿站定",
+    "kind": "hold",
+    "p": 0.1,
+    "desc": "牠要逃的那一下，有時被拉住",
+    "say": "{名}單腿站定，一步不退"
+   }
   },
   {
    "id": "zinnsoldat3",
@@ -28990,7 +33593,15 @@
      "winter"
     ]
    },
-   "condBoost": 9.833
+   "condBoost": 9.833,
+   "move": {
+    "key": "sp_zinnsoldat3",
+    "zh": "紐倫堡的軍團",
+    "kind": "pack",
+    "p": 0.07,
+    "desc": "收到時，有時整隊跟來、多收一隻",
+    "say": "{名}一聲令下，整隊跟上"
+   }
   },
   {
    "id": "marionette1",
@@ -29054,7 +33665,17 @@
     "to": "marionette2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_marionette1",
+    "zh": "鼻子變長",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時留下一截線；下次遇到同一種，第一拋比較好收",
+    "say": "{名}的鼻子一長，被記住了",
+    "sayBack": "那截線還在：這一拋穩了"
+   }
   },
   {
    "id": "marionette2",
@@ -29118,7 +33739,18 @@
    "music": [
     "haydn"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_marionette2",
+    "zh": "菲勒蒙與包西",
+    "kind": "newDraw",
+    "p": 0.1,
+    "when": {
+     "music": true
+    },
+    "desc": "被古典欄的曲子招來時，有時換成還沒收過的",
+    "say": "{名}拉起線，開演了新戲碼"
+   }
   },
   {
    "id": "marionette3",
@@ -29181,7 +33813,18 @@
    "music": [
     "mozart"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_marionette3",
+    "zh": "主角登場",
+    "kind": "shiny",
+    "p": 0.008,
+    "when": {
+     "music": true
+    },
+    "desc": "被古典欄的曲子招來時，偶爾是異色",
+    "say": "{名}站到聚光燈下，換了一身色"
+   }
   },
   {
    "id": "salzfass1",
@@ -29242,7 +33885,20 @@
     "to": "salzfass2",
     "drops": 3
    },
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_salzfass1",
+    "zh": "哈爾施塔特鹽堆",
+    "kind": "size",
+    "p": 0.04,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "desc": "清晨來的那一隻，偶爾聚成一大團",
+    "say": "{名}把一座鹽山背在身上"
+   }
   },
   {
    "id": "salzfass2",
@@ -29305,7 +33961,16 @@
     "to": "salzfass3",
     "drops": 6
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_salzfass2",
+    "zh": "世上的鹽",
+    "kind": "dupeDrop",
+    "p": 0.2,
+    "drops": 1,
+    "desc": "收到已經有的，有時多一滴靈露",
+    "say": "{名}撒了一撮，味道回來了"
+   }
   },
   {
    "id": "salzfass3",
@@ -29364,7 +34029,18 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_salzfass3",
+    "zh": "海與陸的金鹽盒",
+    "kind": "gift",
+    "p": 0.015,
+    "items": {
+     "silver": 1
+    },
+    "desc": "遭遇結束時，偶爾帶回一枚銀環",
+    "say": "{名}打開盒蓋，閃出一枚銀環"
+   }
   },
   {
    "id": "sanduhr1",
@@ -29429,7 +34105,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_sanduhr1",
+    "zh": "二十八秒",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}翻身，沙子正好漏完"
+   }
   },
   {
    "id": "sanduhr2",
@@ -29490,7 +34175,15 @@
     "to": "sanduhr3",
     "drops": 6
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_sanduhr2",
+    "zh": "講壇上的沙",
+    "kind": "hold",
+    "p": 0.12,
+    "desc": "牠要逃的那一下，有時被拉住",
+    "say": "{名}替講道多等一會兒"
+   }
   },
   {
    "id": "sanduhr3",
@@ -29550,7 +34243,15 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_sanduhr3",
+    "zh": "憂鬱的時辰",
+    "kind": "hold",
+    "p": 0.2,
+    "desc": "牠要逃的那一下，常常被拉住",
+    "say": "{名}的沙停住了，時間也是"
+   }
   },
   {
    "id": "faecher1",
@@ -29614,7 +34315,16 @@
     "to": "faecher2",
     "drops": 3
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_faecher1",
+    "zh": "半掩扇面",
+    "kind": "boost",
+    "p": 0.18,
+    "flee": 0.85,
+    "desc": "這一場有時比較不逃",
+    "say": "{名}半掩著扇面，不肯跑"
+   }
   },
   {
    "id": "faecher2",
@@ -29676,7 +34386,17 @@
     "to": "faecher3",
     "drops": 6
    },
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_faecher2",
+    "zh": "遺落的扇子",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.7,
+    "desc": "牠逃走時，有時遺落一把扇子；下次遇到同一種，第一拋比較好收",
+    "say": "{名}遺落了扇子，人不見了",
+    "sayBack": "扇子找著了：這一拋穩了"
+   }
   },
   {
    "id": "faecher3",
@@ -29735,7 +34455,17 @@
    "music": [
     "brahms"
    ],
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_faecher3",
+    "zh": "簽在扇上的小節",
+    "kind": "mark",
+    "p": 0.15,
+    "catch": 2.2,
+    "desc": "牠逃走時，有時留下一行簽名；下次遇到同一種，第一拋特別好收",
+    "say": "{名}在扇面簽了名，翩然離去",
+    "sayBack": "簽名還在：這一拋穩了"
+   }
   },
   {
    "id": "osterei1",
@@ -29795,7 +34525,20 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 8.44
+   "condBoost": 8.44,
+   "move": {
+    "key": "sp_osterei1",
+    "zh": "滾出一顆大蛋",
+    "kind": "size",
+    "p": 0.04,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "desc": "清晨來的那一隻，偶爾滾成一顆大蛋",
+    "say": "{名}一路亂滾，越滾越大"
+   }
   },
   {
    "id": "osterei2",
@@ -29853,7 +34596,15 @@
      "summer"
     ]
    },
-   "condBoost": 1.838
+   "condBoost": 1.838,
+   "move": {
+    "key": "sp_osterei2",
+    "zh": "蛋中蛋",
+    "kind": "newDraw",
+    "p": 0.06,
+    "desc": "有時換成還沒收過的",
+    "say": "{名}打開殼，裡面還有一顆"
+   }
   },
   {
    "id": "schreibmaschine1",
@@ -29920,7 +34671,16 @@
    "music": [
     "anderson"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_schreibmaschine1",
+    "zh": "行尾的叮",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}叮的一聲，換行了"
+   }
   },
   {
    "id": "schreibmaschine2",
@@ -29977,7 +34737,19 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_schreibmaschine2",
+    "zh": "走到維也納",
+    "kind": "boost",
+    "p": 0.15,
+    "when": {
+     "vienna": true
+    },
+    "flee": 0.7,
+    "desc": "維也納整點後來的那一場，有時比較不逃",
+    "say": "{名}一路敲著鍵走到了這裡"
+   }
   },
   {
    "id": "teekanne1",
@@ -30039,7 +34811,22 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_teekanne1",
+    "zh": "睡鼠在壺裡",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "dusk",
+      "night"
+     ]
+    },
+    "flee": 0.85,
+    "desc": "黃昏和夜裡來的那一場，有時比較不逃",
+    "say": "{名}打著盹，睡鼠也在壺裡"
+   }
   },
   {
    "id": "teekanne2",
@@ -30099,7 +34886,23 @@
    "music": [
     "shostakovich"
    ],
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_teekanne2",
+    "zh": "兩杯茶",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dusk"
+     ]
+    },
+    "items": {
+     "nectar": 2
+    },
+    "desc": "黃昏遭遇結束時，有時帶回兩口花蜜",
+    "say": "{名}倒了兩杯，一杯給你"
+   }
   },
   {
    "id": "sektglas1",
@@ -30156,7 +34959,21 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 8.023
+   "condBoost": 8.023,
+   "move": {
+    "key": "sp_sektglas1",
+    "zh": "杯底一串泡",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "vienna": true
+    },
+    "items": {
+     "nectar": 1
+    },
+    "desc": "維也納整點後，遭遇結束有時帶回一口花蜜",
+    "say": "{名}冒了一串泡，帶回一口甜"
+   }
   },
   {
    "id": "sektglas2",
@@ -30219,7 +35036,19 @@
    "music": [
     "verdi"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_sektglas2",
+    "zh": "舉杯同飲",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "family": "same"
+    },
+    "catch": 1.5,
+    "desc": "來的是同一族時，有時比較好收",
+    "say": "{名}舉起杯，大家都舉起杯"
+   }
   },
   {
    "id": "barometer1",
@@ -30279,7 +35108,19 @@
     "to": "barometer2",
     "drops": 3
    },
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_barometer1",
+    "zh": "氣壓一降",
+    "kind": "boost",
+    "p": 0.25,
+    "when": {
+     "wet": true
+    },
+    "catch": 1.2,
+    "desc": "下雨時來的那一場，有時比較好收",
+    "say": "{名}的水銀一沉，早就知道了"
+   }
   },
   {
    "id": "barometer2",
@@ -30336,7 +35177,16 @@
      "winter"
     ]
    },
-   "condBoost": 4.418
+   "condBoost": 4.418,
+   "move": {
+    "key": "sp_barometer2",
+    "zh": "山頂的水銀",
+    "kind": "timing",
+    "p": 0.25,
+    "catch": 1.5,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}盯著天色，一眼看準"
+   }
   },
   {
    "id": "globus1",
@@ -30398,7 +35248,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_globus1",
+    "zh": "補畫上去的陸地",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時留下一筆；下次遇到同一種，第一拋比較好收",
+    "say": "{名}轉了個圈，留下一筆新海岸",
+    "sayBack": "新海岸線畫好了：穩了"
+   }
   },
   {
    "id": "globus2",
@@ -30455,7 +35315,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_globus2",
+    "zh": "新到的藏品",
+    "kind": "newDraw",
+    "p": 0.07,
+    "desc": "有時換成還沒收過的",
+    "say": "{名}轉出一片沒見過的海"
+   }
   },
   {
    "id": "haarnadel1",
@@ -30516,7 +35384,17 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_haarnadel1",
+    "zh": "溜走的星光",
+    "kind": "mark",
+    "p": 0.1,
+    "catch": 1.3,
+    "desc": "牠逃走時，有時留下一點星光；下次遇到同一種，第一拋比較好收",
+    "say": "{名}一閃，溜得只剩星光",
+    "sayBack": "星光還亮著：這一拋穩了"
+   }
   },
   {
    "id": "haarnadel2",
@@ -30576,7 +35454,18 @@
      "winter"
     ]
    },
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_haarnadel2",
+    "zh": "掉一顆星",
+    "kind": "gift",
+    "p": 0.07,
+    "items": {
+     "shards": 1
+    },
+    "desc": "遭遇結束時，偶爾帶回一片碎片",
+    "say": "{名}的髮間掉了一顆星"
+   }
   },
   {
    "id": "kutsche1",
@@ -30638,7 +35527,16 @@
     "drops": 3
    },
    "egg": 1,
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_kutsche1",
+    "zh": "午夜之前",
+    "kind": "timing",
+    "p": 0.2,
+    "catch": 1.2,
+    "desc": "抓準時機的那一拋，有時特別準",
+    "say": "{名}在午夜前一刻轉了彎"
+   }
   },
   {
    "id": "kutsche2",
@@ -30694,7 +35592,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_kutsche2",
+    "zh": "八匹馬拉得住",
+    "kind": "hold",
+    "p": 0.1,
+    "desc": "牠要逃的那一下，有時被拉住",
+    "say": "{名}要走，八匹馬拉住了"
+   }
   },
   {
    "id": "zither",
@@ -30745,7 +35651,22 @@
      "winter"
     ]
    },
-   "condBoost": 10
+   "condBoost": 10,
+   "move": {
+    "key": "sp_zither",
+    "zh": "第三人的調子",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "slot": [
+      "dusk",
+      "night"
+     ]
+    },
+    "flee": 0.85,
+    "desc": "黃昏或夜裡來的那一場，有時比較不逃",
+    "say": "{名}在酒館角落彈起那首調子"
+   }
   },
   {
    "id": "kaleidoskop",
@@ -30798,7 +35719,21 @@
      "winter"
     ]
    },
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_kaleidoskop",
+    "zh": "晴窗花樣",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "slot": [
+      "day"
+     ]
+    },
+    "catch": 1.2,
+    "desc": "白天來的那一場，有時比較好收",
+    "say": "{名}對著窗一轉，轉出對稱花樣"
+   }
   },
   {
    "id": "prisma",
@@ -30849,7 +35784,24 @@
      "winter"
     ]
    },
-   "condBoost": 9.833
+   "condBoost": 9.833,
+   "move": {
+    "key": "sp_prisma",
+    "zh": "分開的陽光",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "slot": [
+      "dawn",
+      "dusk"
+     ]
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "清晨或黃昏遭遇結束時，有時帶回一片碎片",
+    "say": "{名}把光分開，掉下一片彩色"
+   }
   },
   {
    "id": "eisenbett",
@@ -30904,7 +35856,21 @@
      "winter"
     ]
    },
-   "condBoost": 4.588
+   "condBoost": 4.588,
+   "move": {
+    "key": "sp_eisenbett",
+    "zh": "五點起床",
+    "kind": "boost",
+    "p": 0.22,
+    "when": {
+     "slot": [
+      "dawn"
+     ]
+    },
+    "flee": 0.85,
+    "desc": "清晨來的那一場，有時比較不逃",
+    "say": "{名}一早就起床，床鋪得筆直"
+   }
   },
   {
    "id": "phonograph",
@@ -30962,7 +35928,17 @@
    "music": [
     "brahms"
    ],
-   "condBoost": 2.964
+   "condBoost": 2.964,
+   "move": {
+    "key": "sp_phonograph",
+    "zh": "錄下一聲",
+    "kind": "mark",
+    "p": 0.12,
+    "catch": 1.8,
+    "desc": "牠逃走時，有時錄下一聲；下次遇到同一種，第一拋比較好收",
+    "say": "{名}沙沙響，錄下了你",
+    "sayBack": "蠟筒轉起來了：這一拋穩了"
+   }
   },
   {
    "id": "floetenuhr",
@@ -31023,7 +35999,21 @@
    "music": [
     "mozart"
    ],
-   "condBoost": 1.0
+   "condBoost": 1.0,
+   "move": {
+    "key": "sp_floetenuhr",
+    "zh": "整點長笛",
+    "kind": "gift",
+    "p": 0.1,
+    "when": {
+     "vienna": true
+    },
+    "items": {
+     "shards": 1
+    },
+    "desc": "維也納整點後，遭遇結束有時帶回一片碎片",
+    "say": "{名}整點一響，吹落一片碎片"
+   }
   },
   {
    "id": "aidatrompete",
@@ -31079,7 +36069,19 @@
    "music": [
     "verdi"
    ],
-   "condBoost": 2.14
+   "condBoost": 2.14,
+   "move": {
+    "key": "sp_aidatrompete",
+    "zh": "凱旋進行曲",
+    "kind": "boost",
+    "p": 0.2,
+    "when": {
+     "music": true
+    },
+    "catch": 1.5,
+    "desc": "被古典欄的曲子招來時，有時比較好收",
+    "say": "{名}吹起長號，凱旋開場"
+   }
   },
   {
    "id": "schachtuerke",
@@ -31133,7 +36135,15 @@
      "winter"
     ]
    },
-   "condBoost": 2.079
+   "condBoost": 2.079,
+   "move": {
+    "key": "sp_schachtuerke",
+    "zh": "櫃子裡的人",
+    "kind": "lastChance",
+    "p": 0.25,
+    "desc": "拋滿了還沒收到，櫃子裡再伸出一隻手，多一拋",
+    "say": "櫃門打開了：{名}再下一手"
+   }
   },
   {
    "id": "kindergeige",
@@ -31260,7 +36270,16 @@
    "perch": "博物桌",
    "rainHide": false,
    "wander": "galerie",
-   "since": "v500"
+   "since": "v500",
+   "move": {
+    "key": "sp_bernsteinzimmer",
+    "zh": "拼回原位",
+    "kind": "dupeDrop",
+    "p": 0.25,
+    "drops": 2,
+    "desc": "收到已經有的，牠把拆散的一片拼回牆上，多幾滴靈露",
+    "say": "{名}貼回牆上，嚴絲合縫"
+   }
   }
  ]
 }

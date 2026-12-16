@@ -288,7 +288,7 @@ function chapters(D) {
       { key: "rarity", h: "稀有度：多常遇到、多好收", fig: `${dotsSvg(tiers)}<p class="bl-gd-key"><i class="is-c"></i>常見<i class="is-u"></i>少見<i class="is-r"></i>稀有</p>`,
         p: ["每一處動靜，先抽牠有多稀有，再抽是哪一種。越稀有的，越少來、越難收，沒收到也越容易逃：",
           rarTable,
-          `抓準環最亮的那一下放手，機會多${tenths(CR.timing ?? 1.3)}（少見的銅鈴一拋 ${pct(one("uncommon", "bronze"))} 變 ${pct(Math.min(cap, one("uncommon", "bronze") * (CR.timing ?? 1.3)))}）；第一次拋之前每撒一口雨露花蜜，再多${tenths(CR.nectar ?? 1.2)}（最多${zhNum(nectarMax)}口）；隨行有「${esc(sk.soothe?.zh || "安撫同族")}」的夥伴、遇到同一族，又多${tenths(skn.soothe ?? 1.2)}。全部疊起來，一拋最多 ${pct(cap)}。`,
+          `抓準環最亮的那一下放手，機會多${tenths(CR.timing ?? 1.3)}（少見的銅鈴一拋 ${pct(one("uncommon", "bronze"))} 變 ${pct(Math.min(cap, one("uncommon", "bronze") * (CR.timing ?? 1.3)))}）；第一次拋之前每撒一口雨露花蜜，再多${tenths(CR.nectar ?? 1.2)}（最多${zhNum(nectarMax)}口）。全部疊起來，一拋最多 ${pct(cap)}。`,
           "遇到時，鏡框上方的黃銅名牌寫著牠的稀有度；還不認得、名字寫「？？？」的，也照寫。圖鑑裡牠那一頁，名字底下也有。",
           `傳說另有一套：第一次見面銅鈴一拋 ${pct(meetC[0])}，每逃走一次就好收一點，見下面「傳說」。圖鑑寫「琥珀」的，是學會從琥珀裡復原的古生靈，窗外遇不到。`,
           "有些種多在特別的時候出來，見下面「天地與日子」。"] },
