@@ -204,6 +204,8 @@ let D = null, W = null, SPD = null, BRINGS = null; // 種類表、prepare 好的
 let loadP = null; // species.json 抓取中（只抓一次）
 let dev = null, S = null; // 裝置 id、存檔
 let blocked = false, saved = true;
+let superseded = false; // 守衛擋下過：別份引擎寫過原鍵，這份不再寫（S 留著給還在跑的呼叫用完），等整頁重載或 reload()
+let myRaw = null; // 本份引擎上次讀到或寫入成功的存檔原文（沒存檔＝null）；換版時兩份引擎同開（舊的不帶任何標記），靠原文不同發現別人寫過
 let wxMem = null, wxP = null, wxSrc = "offline", wxFailAt = -Infinity;
 let muMem = null; const muP = new Map(), muFail = new Map(); // 今日曲目：快取（記憶體）、抓取中（日期 → promise）、上次抓不到的時刻
 const live = new Map(); // 進行中的遭遇：uid → { enc, rng, stir, throws }
@@ -261,7 +263,7 @@ export async function ready() {
 
 /** 丟掉記憶體裡的存檔、天氣、進行中的遭遇；下一次 ready() 從 localStorage 重讀。種類表不重抓。 */
 export function reload() {
-  S = null; dev = null; blocked = false; saved = true;
+  S = null; dev = null; blocked = false; saved = true; myRaw = null; superseded = false; reloadQueued = false;
   wxMem = null; wxP = null; wxSrc = "offline"; wxFailAt = -Infinity;
   muMem = null; muP.clear(); muFail.clear();
   live.clear(); reLeft.clear();
@@ -295,7 +297,7 @@ function backupBad(raw) {
 }
 
 function loadSave() {
-  blocked = false;
+  blocked = false; myRaw = null;
   const raw = lsGet(KEYS.save);
   if (raw == null) return freshSave();
   let o = null;
@@ -305,6 +307,7 @@ function loadSave() {
     blocked = true; // 絕不拿新存檔蓋掉原鍵
     return freshSave();
   }
+  myRaw = raw;
   // 補欄位：world.js 之後多的欄位補上預設，原有的（含三、11／12 的蛋、琥珀、委託信、傳說追蹤）照留
   const base = E.newState(numOr(o.state.startN, 0));
   const st = o.state;
@@ -332,10 +335,38 @@ function loadSave() {
   return o;
 }
 
+let reloadQueued = false;
+/** 整頁重載一次；使用者正在打字（INPUT／TEXTAREA）就等該欄位 blur 或下一次 hashchange 再重載。 */
+function reloadPage() {
+  try {
+    if (typeof location === "undefined" || !location || typeof location.reload !== "function" || reloadQueued) return;
+    reloadQueued = true;
+    const el = typeof document !== "undefined" && document ? document.activeElement : null;
+    const typing = !!el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA");
+    if (!typing) { location.reload(); return; }
+    let done = false;
+    const go = () => { if (done) return; done = true; location.reload(); };
+    if (typeof el.addEventListener === "function") el.addEventListener("blur", go, { once: true });
+    if (typeof window !== "undefined" && window && typeof window.addEventListener === "function") window.addEventListener("hashchange", go, { once: true });
+  } catch { /* 不在瀏覽器 */ }
+}
+
 function save() {
-  if (!S) return;
+  if (!S || superseded) return;
   S.at = Date.now();
-  if (!blocked) saved = lsSet(KEYS.save, JSON.stringify(S));
+  if (!blocked) {
+    // 存檔守衛：換版時舊頁的舊引擎與新載入的新引擎可能同時在記憶體（兩份各有自己的 S）。寫之前先看原鍵的原文：
+    //   不是我上次讀到／寫入的＝別份寫過（舊引擎不帶任何標記，所以比原文），不寫（免得蓋掉）、之後都不寫、整頁重載成一致的新版。
+    const cur = lsGet(KEYS.save);
+    if (cur !== myRaw) {
+      superseded = true;
+      reloadPage();
+      return;
+    }
+    const txt = JSON.stringify(S);
+    saved = lsSet(KEYS.save, txt);
+    if (saved) myRaw = txt; // 寫失敗：myRaw 維持舊值，原鍵沒變，下一次照常比對
+  }
   writeGlance();
 }
 
@@ -1534,5 +1565,5 @@ export function speciesData() { need(); return D; }
 export function world() { need(); return W; }
 
 export function status() {
-  return { ready: !!(W && S), device: dev, saved, blocked, wx: wxSrc, engine: E.ENGINE, game: GAME };
+  return { ready: !!(W && S), device: dev, saved, blocked, superseded, wx: wxSrc, engine: E.ENGINE, game: GAME };
 }
