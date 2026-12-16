@@ -5,7 +5,7 @@
   "dek": "裁判報告寫的是：兩隻手放在眼睛的高度。Flick 被問 Jesus 該不該多踢，反問：Raphinha 進了幾球？",
   "brief": "男足昨晚沒有比賽，Cancelo 在國王盃被罰下的原因卻有了答案：ESPN 引裁判報告，他對裁判做了「眼鏡」手勢。Flick 被問 Jesus 該不該多踢，反問 Raphinha 進了幾球；Balde 的一月去向則有 Liverpool 與 Man United 的傳聞。下一場是台灣時間週日凌晨 04:00，主場對 Real Sociedad。",
   "topic_key": "football:2026-12-17",
-  "updated_at": "2026-12-17T03:07:13+08:00",
+  "updated_at": "2026-12-17T05:37:27+08:00",
   "form": "walk",
   "voice": "fan",
   "spoiler": null,
@@ -141,7 +141,7 @@
     },
     {
       "type": "p",
-      "text": "巴薩女足今天凌晨 04:00（台灣時間）在客場踢女子歐冠聯賽階段最後一輪，對手是 Bayern Munich。本稿完成時比賽尚未結束。ESPN 的整理是，巴薩和 Lyon 已經確定直接進八強，Bayern 這邊可能需要贏或平。前四名直接進八強，第 5 到 12 名要先踢 2 月的附加賽，淘汰賽抽籤在週五（12-18）。"
+      "text": "巴薩女足今天凌晨 04:00（台灣時間）在客場踢女子歐冠聯賽階段最後一輪，對手是 Bayern Munich。比賽進行中：ESPN 在台灣時間 05:37 顯示第 76 分鐘，**Bayern 4–1 領先巴薩**。Bayern 的 Momoko Tanikawa 4 分鐘、Klara Bühl 6 分鐘和 18 分鐘進球，半場 3–0；巴薩下半場換上 Kika Nazareth 等人，Patri Guijarro 60 分鐘進球追回一球，Edna Imade 63 分鐘又讓 Bayern 拉開到三球。賽前 ESPN 的整理是，巴薩和 Lyon 已經確定直接進八強，Bayern 這邊可能需要贏或平。前四名直接進八強，第 5 到 12 名要先踢 2 月的附加賽，淘汰賽抽籤在週五（12-18）。最終比分由下一期補報。"
     },
     {
       "type": "news",
@@ -224,7 +224,7 @@
     },
     {
       "type": "p",
-      "text": "Real Sociedad 是上屆國王盃冠軍（官網的說法），西甲第 6 名，17 場 8 勝 1 和 8 負，25 分。他們今天凌晨也踢國王盃 32 強，客場對 Reus FC Reddis，台灣時間 02:00 開球。我寫稿時（台灣時間約 02:55）是上半場結束，**Reus 1–0 領先，比賽進行中**：Pol Fernández 31 分鐘進球，Real Sociedad 的 Jon Pacheco 30 分鐘吃黃牌。"
+      "text": "Real Sociedad 是上屆國王盃冠軍（官網的說法），西甲第 6 名，17 場 8 勝 1 和 8 負，25 分。他們昨晚也踢國王盃 32 強，客場對第四級別聯賽的 Reus FC Reddis，台灣時間 02:00 開球，現已終場，**Real Sociedad 2–1 逆轉**晉級 16 強。Reus 的 Pol Fernández 31 分鐘先進球，Orri Óskarsson 50 分鐘追平，Jon Aramburu 65 分鐘在禁區外右腳射門，球擦柱入網，拿下勝球（ESPN 的分鐘；EFE 經 Infobae 記的是 30、49、64 分鐘，差一分鐘）。"
     },
     {
       "type": "table",
@@ -440,7 +440,7 @@
       "publisher": "ESPN",
       "date": "2026-12-16",
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261216",
-      "note": "12-17 02:55 查閱：Reus 對 Real Sociedad 上半場 1–0 進行中；其餘週三場次未踢完"
+      "note": "12-17 02:55 查閱時 Reus 對 Real Sociedad 上半場 1–0；05:37 再查已終場（90'+5'）Real Sociedad 2–1，進球 Pol Fernández 31'、Óskarsson 50'、Aramburu 65'"
     },
     {
       "title": "World Cup hero Torres leads PSG past Sundowns to win Intercontinental Cup",
@@ -503,7 +503,7 @@
       "publisher": "ESPN",
       "date": "2026-12-16",
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.wchampions/scoreboard?dates=20261216",
-      "note": "Bayern Munich 對 Barcelona 2026-12-16T20:00Z；12-17 02:45 查閱仍是 Scheduled"
+      "note": "Bayern Munich 對 Barcelona 2026-12-16T20:00Z；12-17 05:37 查閱：第 76 分鐘 Bayern 4–1（Tanikawa 4'、Bühl 6'、Bühl 18'、Patri 60'、Imade 63'），進行中"
     },
     {
       "title": "Carabao Cup semifinal draw: When is it, how to watch?",
@@ -525,6 +525,20 @@
       "date": "2026-05-12",
       "url": "https://www.fcbarcelona.com/en/news/4502214/barca-to-face-atletico-madrid-in-the-spanish-super-cup-semi-final",
       "note": "背景：聯賽冠軍對盃賽亞軍；Real Sociedad 是國王盃冠軍（官網寫法）"
+    },
+    {
+      "title": "1-2. La Real Sociedad remonta al Reus FC Reddis y se clasifica para octavos de final",
+      "publisher": "Infobae（EFE）",
+      "date": "2026-12-16",
+      "url": "https://www.infobae.com/espana/agencias/2026/12/16/1-2-la-real-sociedad-remonta-al-reus-fc-reddis-y-se-clasifica-para-octavos-de-final/",
+      "note": "第二來源：終場 Reus 1–2 Real Sociedad，Pol Fernández 30'、Óskarsson 49'、Aramburu 64'（比 ESPN 各少 1 分鐘）"
+    },
+    {
+      "title": "Bayern Munich vs. Barcelona 比賽紀錄（女子歐冠）",
+      "publisher": "ESPN",
+      "date": "2026-12-17",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.wchampions/summary?event=401916972",
+      "note": "12-17 05:37 查閱：Second Half 76'，Bayern 4–1；keyEvents 同上"
     },
     {
       "title": "File:Joao Cancelo Croatia v Portugal 2 July 2026-220.jpg",
