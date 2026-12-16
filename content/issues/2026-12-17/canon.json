@@ -1,0 +1,512 @@
+{
+  "column": "canon",
+  "date": "2026-12-17",
+  "title": "診所沒病人的醫生，替偵探小說定了規矩",
+  "dek": "偵探小說不是柯南・道爾發明的，杜賓比福爾摩斯早了 46 年。那為什麼後來的作家，都說自己學的是福爾摩斯？",
+  "brief": "福爾摩斯不是第一個偵探，愛倫・坡的杜賓早了 46 年。道爾加進去的是一套配方：怪才偵探、平凡的搭檔來講故事、把推理一步步攤給讀者看、同一個主角每期一案。克莉絲蒂、《怪醫豪斯》、《名偵探柯南》後來都照這套做，而且自己承認。",
+  "topic_key": "canon:sherlock-holmes",
+  "updated_at": "2026-12-17T03:04:00+08:00",
+  "form": "argument",
+  "voice": "critic",
+  "spoiler": "本文談到福爾摩斯短篇〈最後一案〉（1893）的結局",
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "illustration",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/The_Adventure_of_Silver_Blaze_01.jpg/1280px-The_Adventure_of_Silver_Blaze_01.jpg",
+    "src_large": "https://upload.wikimedia.org/wikipedia/commons/f/ff/The_Adventure_of_Silver_Blaze_01.jpg",
+    "width": 1280,
+    "height": 962,
+    "alt": "火車車廂裡兩個男人面對面坐著。左邊的人戴圓頂禮帽、留八字鬍，翹著腳，手裡拿著雪茄；右邊的人戴一頂前後都有帽簷、兩側有耳罩的布帽，披著長斗篷，身體往前傾，一手的手指點著另一手攤開的掌心。車窗玻璃上反寫著 SMOKING，右下角署名 SP。",
+    "caption": "西德尼・佩吉特替〈銀斑駒〉畫的原稿，1892 年 12 月刊在《河濱雜誌》，圖說是「福爾摩斯把事情的經過概略講給我聽」。右邊是福爾摩斯：道爾的原文只寫「有耳罩的旅行帽」，畫出來就是後來人人認得的獵鹿帽。",
+    "credit": "Sidney Paget（西德尼・佩吉特）；水粉、水彩原稿；影像來源：佳士得拍賣圖錄（經 Wikimedia Commons）",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Adventure_of_Silver_Blaze_01.jpg",
+    "made": "1892"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "福爾摩斯算得上經典，不是因為他是第一個偵探。偵探小說在他之前就有了，愛倫・坡筆下的**杜賓**比他早 46 年。**柯南・道爾**做的，是把一套配方定下來：一個怪才偵探，一個平凡的搭檔負責講故事，推理一步一步攤給讀者看，同一個主角每期辦一個完整的案子。"
+    },
+    {
+      "type": "p",
+      "text": "後來的人照這套寫，而且自己承認。寫白羅探案的克莉絲蒂說，她早期還是照「福爾摩斯的傳統」在寫；美國影集《怪醫豪斯》的主創說，豪斯和威爾森就是福爾摩斯和華生；《名偵探柯南》的主角，乾脆拿柯南・道爾的名字當化名。"
+    },
+    {
+      "type": "p",
+      "text": "福爾摩斯是英國醫生柯南・道爾寫的虛構私家偵探，住在倫敦，搭檔華生醫生負責把案子寫下來。挑聖誕節前一週講他，是因為他第一次出場就在一本聖誕特刊裡：1887 年的《比頓聖誕年刊》，整本的主打就是第一部福爾摩斯小說《血字的研究》。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/2c/ArthurConanDoyle_AStudyInScarlet_annual.jpg",
+      "width": 1012,
+      "height": 1600,
+      "alt": "一本雜誌的彩色封面，紅黃兩色為主。最上方小字 PRICE ONE SHILLING，下面是 BEETON'S CHRISTMAS ANNUAL，再下面用大紅字寫 A STUDY IN SCARLET。左下角畫一個穿紅衣的男人背對讀者，伸手去點天花板垂下的油燈，身旁有書桌和椅子。右邊黃色框裡寫 By A. CONAN DOYLE，另外收兩齣客廳短劇，最下方是 WARD・LOCK & CO 與倫敦、紐約、墨爾本。",
+      "caption": "福爾摩斯第一次登場：1887 年的《比頓聖誕年刊》，定價一先令。道爾的名字只占右邊框裡的一行，同一本還附了兩齣客廳短劇。",
+      "credit": "封面插畫：David Henry Friston（依 Wikimedia Commons 標示）；Ward, Lock & Co. 出版",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:ArthurConanDoyle_AStudyInScarlet_annual.jpg",
+      "made": "1887"
+    },
+    {
+      "type": "facts",
+      "title": "作品資料",
+      "items": [
+        [
+          "名稱",
+          "福爾摩斯探案（Sherlock Holmes stories）；第一部是長篇《血字的研究》（A Study in Scarlet）"
+        ],
+        [
+          "作者",
+          "亞瑟・柯南・道爾（Arthur Conan Doyle，1859–1930），愛丁堡大學醫學士"
+        ],
+        [
+          "第一次登場",
+          "1887 年《比頓聖誕年刊》（Beeton's Christmas Annual），Ward, Lock & Co. 出版；道爾以 25 英鎊賣斷版權"
+        ],
+        [
+          "走紅",
+          "1891 年 7 月起在倫敦月刊《河濱雜誌》（The Strand Magazine）登短篇，同一個主角、每期一案，第一篇是〈波希米亞醜聞〉"
+        ],
+        [
+          "全部",
+          "4 部長篇、56 篇短篇，福爾摩斯迷稱為「正典」"
+        ],
+        [
+          "插畫",
+          "西德尼・佩吉特（Sidney Paget），1891–1904 年替 38 篇福爾摩斯畫了 356 幅"
+        ],
+        [
+          "紀錄",
+          "2012 年金氏世界紀錄：影視作品裡被演出最多次的人類文學角色，254 次"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "「杜賓是個差勁得多的傢伙」"
+    },
+    {
+      "type": "p",
+      "text": "愛倫・坡是美國作家，他的〈莫爾格街凶殺案〉1841 年登在雜誌上，主角杜賓是住在巴黎的業餘偵探，一般當作偵探小說的源頭。道爾在自傳裡寫得很老實：杜賓從他小時候起就是他的英雄。"
+    },
+    {
+      "type": "p",
+      "text": "好笑的是，福爾摩斯第一次跟華生聊天，就把這位前輩損了一頓。華生說他讓人想起杜賓，他回："
+    },
+    {
+      "type": "quote",
+      "text": "依我看，杜賓是個差勁得多的傢伙。他那套把戲——朋友沉默了一刻鐘以後，突然插一句恰好接上對方心事的話——實在很愛現、很膚淺。他是有點分析的天分，這沒錯；可是他遠不是愛倫・坡以為的那種奇才。",
+      "original": "Now, in my opinion, Dupin was a very inferior fellow. That trick of his of breaking in on his friends’ thoughts with an apropos remark after a quarter of an hour’s silence is really very showy and superficial. He had some analytical genius, no doubt; but he was by no means such a phenomenon as Poe appeared to imagine.",
+      "cite": "福爾摩斯對華生說，《血字的研究》第一部第二章（1887）；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "華生心裡想：這傢伙也許很聰明，但絕對很自負。"
+    },
+    {
+      "type": "p",
+      "text": "可是六年後的短篇〈紙盒子〉，華生坐著出神，福爾摩斯突然開口，接上他心裡的念頭。用的就是杜賓那一招。"
+    },
+    {
+      "type": "table",
+      "title": "比福爾摩斯早 46 年的偵探",
+      "head": [
+        "",
+        "杜賓（愛倫・坡）",
+        "福爾摩斯（柯南・道爾）"
+      ],
+      "rows": [
+        [
+          "第一次登場",
+          "1841 年 4 月，《葛拉姆雜誌》〈莫爾格街凶殺案〉",
+          "1887 年，《比頓聖誕年刊》《血字的研究》"
+        ],
+        [
+          "作者寫了幾篇",
+          "3 篇",
+          "4 部長篇、56 篇短篇"
+        ],
+        [
+          "誰來講故事",
+          "「我」，一個沒寫出名字的同伴",
+          "華生，退伍軍醫，有名有姓"
+        ],
+        [
+          "招牌場面",
+          "兩人散步十五分鐘沒說話，杜賓突然接上「我」心裡正想的事",
+          "初見面就說「你去過阿富汗」，隔一章再把推理一步一步講出來"
+        ]
+      ],
+      "caption": "資料：〈莫爾格街凶殺案〉與《血字的研究》原文（Project Gutenberg）、愛倫・坡學會版本頁、美國國家公園管理局、英文維基百科「Canon of Sherlock Holmes」"
+    },
+    {
+      "type": "p",
+      "text": "所以「誰先」沒什麼好吵。道爾自己也這樣問：杜賓是我的英雄，那「我能不能加一點自己的東西？」他加了三樣。"
+    },
+    {
+      "type": "h",
+      "text": "第一樣：讓讀者親眼看見推理"
+    },
+    {
+      "type": "p",
+      "text": "道爾想到他在愛丁堡大學學醫時的老師，外科醫師**約瑟夫・貝爾**。道爾說貝爾的強項是診斷，不只診斷病，還診斷人的職業和性格。道爾當學生時替他排門診病人，一個一個帶進大房間，其他學生圍著貝爾看。"
+    },
+    {
+      "type": "p",
+      "text": "道爾記下一例。一位老百姓進來，貝爾一路問：當過兵？退伍不久？高地兵團？士官？駐過巴貝多？病人每一題都答「是」。貝爾說：這人有禮貌卻沒脫帽，軍人不脫帽，退伍久了就會改成老百姓的習慣；他有威嚴，明顯是蘇格蘭人；他得的象皮病是西印度群島的病，不是英國的。道爾說，在一屋子「華生」眼裡，這像奇蹟，一解釋又變得很簡單。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "portrait",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/The_Strand_Magazine_vol._4%2C_no._20%2C_pg._188_-_Mr_Joseph_Bell.png/960px-The_Strand_Magazine_vol._4%2C_no._20%2C_pg._188_-_Mr_Joseph_Bell.png",
+      "width": 960,
+      "height": 1378,
+      "alt": "黑白網點印刷的半身側面像：一個短髮男人朝畫面左方看，鼻子高挺，穿白色高領襯衫、深色領帶和深色外套。右下角有小字 SWAIN Sc.。",
+      "caption": "愛丁堡外科醫師約瑟夫・貝爾（Joseph Bell，1837–1911），道爾當醫學生時替他排門診病人。1892 年 8 月《河濱雜誌》訪問道爾，他拿出貝爾的照片說，就是在愛丁堡遇到的這個人讓他想到福爾摩斯；這張像登在同一篇訪問裡。",
+      "credit": "《河濱雜誌》第 4 卷第 20 期（1892 年 8 月）第 188 頁；依 A. Swan Watson 拍攝的照片製版",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Strand_Magazine_vol._4,_no._20,_pg._188_-_Mr_Joseph_Bell.png",
+      "made": "1892"
+    },
+    {
+      "type": "p",
+      "text": "道爾要放進小說的就是這個。他寫道：光說一個人聰明不夠，讀者要看到例子。所以《血字的研究》裡，福爾摩斯和華生一握手就說：「你去過阿富汗，我看得出來。」到下一章才攤開："
+    },
+    {
+      "type": "list",
+      "items": [
+        "有醫生的樣子，又有軍人的氣質：軍醫。",
+        "臉曬黑了，手腕卻是白的：剛從熱帶回來。",
+        "臉色憔悴：吃過苦、生過病。",
+        "左臂動作僵硬：受過傷。",
+        "英國軍醫在熱帶受傷又吃苦：阿富汗。"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "他還補一句：這整串想法「不到一秒鐘」。"
+    },
+    {
+      "type": "p",
+      "text": "貝爾本人倒很謙虛。1892 年有記者寫信問他，他回說道爾「從很少的東西做出了很多」。但接下來幾句，做臨床的人應該很熟：「學生一定要被教會觀察。」「幾乎每一種手藝都會把簽名寫在手上。」「木匠的繭不是泥水匠的繭。」"
+    },
+    {
+      "type": "h",
+      "text": "第二樣：一個平凡的搭檔"
+    },
+    {
+      "type": "p",
+      "text": "杜賓的故事也是同伴講的，可是那個「我」連名字都沒有。道爾的想法是：偵探不能自己誇自己，需要一個「平凡的同伴」當陪襯，能跟著去冒險，也能把冒險寫下來。結論只有一句：「**華生就行了**。」"
+    },
+    {
+      "type": "p",
+      "text": "後來的人學得最徹底的就是這一對。克莉絲蒂在《自傳》裡談早期的白羅故事，這段常被人轉引："
+    },
+    {
+      "type": "quote",
+      "text": "我那時還是照著福爾摩斯的傳統在寫——古怪的偵探、給他當陪襯的助手，再加一個雷斯垂德那一型的蘇格蘭場探長，也就是傑普督察。",
+      "original": "I was still writing in the Sherlock Holmes tradition – eccentric detective, stooge assistant, with a Lestrade-type Scotland Yard detective, Inspector Japp",
+      "cite": "阿嘉莎・克莉絲蒂談早期的白羅故事，《自傳》（An Autobiography，1977）；轉引自英文維基百科「Hercule Poirot」條，Books Please 部落格（2010）引同一段；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "雷斯垂德是福爾摩斯故事裡的蘇格蘭場探長，那個陪襯的助手就是白羅身邊的海斯汀。2010 年，《怪醫豪斯》主創大衛・蕭爾受訪時說得更直接：「就是豪斯和威爾森，換掉福爾摩斯和華生。」"
+    },
+    {
+      "type": "h",
+      "text": "第三樣：同一個主角，每期一案"
+    },
+    {
+      "type": "p",
+      "text": "1891 年，道爾在倫敦開業當眼科醫師，每天十點進診間，坐到三四點，「從來沒有門鈴打擾我的清靜」。他租了前廳和候診室，後來才發現「兩間都是候診室」，因為「從來沒有一個病人跨進過我的門檻」。福爾摩斯短篇，就是在這些空等的時間裡開始寫的。"
+    },
+    {
+      "type": "p",
+      "text": "他打了個算盤：一個角色貫穿整個系列，讀者喜歡他，就會被綁在這本雜誌上。可是長篇連載有個麻煩，讀者漏看一期，之後就沒興趣了。他的答案是："
+    },
+    {
+      "type": "quote",
+      "text": "顯然，最理想的折衷是：一個角色從頭貫穿，可是每一期都自成完整的一篇，這樣買雜誌的人永遠可以放心把整本讀得津津有味。我相信我是第一個想通這一點的人，而《河濱雜誌》是第一本付諸實行的雜誌。",
+      "original": "Clearly the ideal compromise was a character which carried through, and yet instalments which were each complete in themselves, so that the purchaser was always sure that he could relish the whole contents of the magazine. I believe that I was the first to realize this and “The Strand Magazine” the first to put it into practice.",
+      "cite": "柯南・道爾，自傳《回憶與冒險》（Memories and Adventures，1924）第十章；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "第一不第一，是道爾自己說的。看得到的是：第一篇短篇〈波希米亞醜聞〉登在**《河濱雜誌》** 1891 年 7 月號，這是一本有插圖的倫敦月刊，福爾摩斯從這裡開始真正紅起來。"
+    },
+    {
+      "type": "h",
+      "text": "獵鹿帽不是道爾給的"
+    },
+    {
+      "type": "p",
+      "text": "那張大家認得的臉，也不全是道爾的。雜誌本來要找畫家 Walter Paget，邀約信卻寄到他哥哥西德尼・佩吉特手上。道爾心裡的福爾摩斯是剃刀臉、大鷹勾鼻、兩隻小眼睛靠得很近；他說佩吉特拿弟弟當模特兒，「英俊的 Walter 取代了更有力、但比較醜的 Sherlock」，又說從女性讀者的角度看，或許這樣也好。"
+    },
+    {
+      "type": "p",
+      "text": "原文只寫福爾摩斯戴「有耳罩的旅行帽」「緊貼頭頂的布帽」，「獵鹿帽」這個詞道爾一次也沒寫過。是佩吉特把它畫成了獵鹿帽，後來的舞台劇也照著戴。「基本的，親愛的華生」也不在正典裡，最接近的只有一聲「基本的。」"
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.54,
+        0.16,
+        0.18,
+        0.24
+      ],
+      "position": "頭圖右半部上方，福爾摩斯的頭部",
+      "caption": "佩吉特畫的帽子：前後都有帽簷，耳罩綁在頭頂。〈銀斑駒〉原文只說他的臉「框在有耳罩的旅行帽裡」，「獵鹿帽」這個詞道爾一次也沒寫過。"
+    },
+    {
+      "type": "h",
+      "text": "反對的人會怎麼說"
+    },
+    {
+      "type": "p",
+      "text": "替反對的人講一次最好的版本：怪才偵探、同伴講故事、推理表演，杜賓都有了，福爾摩斯還照用了前輩那一招；大家最記得的帽子和台詞，又不是道爾寫的。那憑什麼經典是福爾摩斯？"
+    },
+    {
+      "type": "p",
+      "text": "我還是站在福爾摩斯這邊，因為要看後來的人說自己學誰：克莉絲蒂說「福爾摩斯的傳統」，蕭爾說「福爾摩斯和華生」。《名偵探柯南》作者青山剛昌的編輯，嫌主角化名「柯南」跟《未來少年柯南》撞名，建議改叫「道爾」，兩個選項都是同一個人的名字。"
+    },
+    {
+      "type": "p",
+      "text": "杜賓一共 3 篇，福爾摩斯有 60 篇。2012 年，金氏世界紀錄認定他是電影和電視裡被演出最多次的人類文學角色，254 次。"
+    },
+    {
+      "type": "spoiler",
+      "text": "以下談到〈最後一案〉的結局"
+    },
+    {
+      "type": "h",
+      "text": "寫死他，又寫回來"
+    },
+    {
+      "type": "p",
+      "text": "道爾自己倒沒那麼捨不得。寫完兩輯短篇，他怕自己只被當成寫這種「較低層次的文學成就」的人，決定讓主角死在瑞士的萊辛巴赫瀑布。他覺得那裡夠格當福爾摩斯的墳墓，「就算連我的銀行帳戶一起埋進去」。"
+    },
+    {
+      "type": "figure",
+      "id": "f3",
+      "kind": "illustration",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Sherlock_Holmes_and_Professor_Moriarty_at_the_Reichenbach_Falls_-_Sidney_Paget.jpg/1280px-Sherlock_Holmes_and_Professor_Moriarty_at_the_Reichenbach_Falls_-_Sidney_Paget.jpg",
+      "width": 1280,
+      "height": 1940,
+      "alt": "黑白版畫。一條窄窄的山徑盡頭是懸崖，右邊是一大片白茫茫的瀑布水霧。崖邊兩個男人扭抱在一起，其中一人高舉右手，一頂帽子在空中往下掉。左下角署名 SIDNEY PAGET 1893。",
+      "caption": "佩吉特替〈最後一案〉畫的插圖，1893 年 12 月刊在《河濱雜誌》，原圖說是「福爾摩斯之死」。道爾挑了瑞士的萊辛巴赫瀑布當他的墳墓；十年後的〈空屋〉，福爾摩斯又回來了。",
+      "credit": "Sidney Paget（西德尼・佩吉特），《河濱雜誌》1893 年 12 月號",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Sherlock_Holmes_and_Professor_Moriarty_at_the_Reichenbach_Falls_-_Sidney_Paget.jpg",
+      "made": "1893"
+    },
+    {
+      "type": "p",
+      "text": "1893 年 12 月的〈最後一案〉，福爾摩斯和莫里亞蒂教授一起掉進瀑布，華生在最後一句稱他是「我所認識最好、最有智慧的人」。道爾那個月在筆記本上寫了一行「Killed Holmes」，殺了福爾摩斯。一位女士寄來抗議信，開頭是「你這個畜生」；道爾說：「我聽說很多人哭了。」"
+    },
+    {
+      "type": "p",
+      "text": "可是故事沒停。1901 年起，《河濱雜誌》連載《巴斯克維爾的獵犬》；1903 年 10 月的〈空屋〉，福爾摩斯回來了。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "A Study in Scarlet",
+      "publisher": "Project Gutenberg（eBook #244）",
+      "date": "1995-04-01",
+      "url": "https://www.gutenberg.org/ebooks/244",
+      "note": "道爾 1887 年原文。第一部第一章「You have been in Afghanistan, I perceive.」；第二章推理過程、「did not occupy a second」、華生把坡拼成 Edgar Allen Poe、福爾摩斯評杜賓與勒考克、華生心想「very conceited」"
+    },
+    {
+      "title": "Memories and Adventures",
+      "publisher": "Project Gutenberg（eBook #66991）",
+      "date": "2021-12-22",
+      "url": "https://www.gutenberg.org/ebooks/66991",
+      "note": "道爾自傳（Little, Brown 1924）。第一章出生；第三章入學與畢業、貝爾的外貌、門診書記、巴貝多一例；第八章杜賓與加博里奧、Joe Bell、取名、華生、Ward Lock 1886-10-30 來信與 25 英鎊、Beeton's Xmas Annual；第十章 Devonshire Place 2 號、沒有病人、系列角色的構想、決定殺掉福爾摩斯、萊辛巴赫、You Brute；第十一章佩吉特與弟弟 Walter"
+    },
+    {
+      "title": "The Memoirs of Sherlock Holmes",
+      "publisher": "Project Gutenberg（eBook #834）",
+      "date": "1997-03-01",
+      "url": "https://www.gutenberg.org/ebooks/834",
+      "note": "〈銀斑駒〉ear-flapped travelling-cap 與「gave me a sketch of the events」；〈紙盒子〉福爾摩斯讀出華生心事並提到坡；〈最後一案〉末句 the best and the wisest man"
+    },
+    {
+      "title": "The Adventures of Sherlock Holmes",
+      "publisher": "Project Gutenberg（eBook #1661）",
+      "date": "1999-03-01",
+      "url": "https://www.gutenberg.org/ebooks/1661",
+      "note": "〈博斯科姆谷奇案〉close-fitting cloth cap"
+    },
+    {
+      "title": "The Works of Edgar Allan Poe — Volume 1",
+      "publisher": "Project Gutenberg（eBook #2147）",
+      "date": "2000-04-01",
+      "url": "https://www.gutenberg.org/ebooks/2147",
+      "note": "〈莫爾格街凶殺案〉：無名敘述者、皇家宮殿附近散步十五分鐘無話、杜賓接話「Théâtre des Variétés」"
+    },
+    {
+      "title": "Edgar Allan Poe — “The Murders in the Rue Morgue”",
+      "publisher": "Edgar Allan Poe Society of Baltimore",
+      "date": "2026-10-02",
+      "url": "https://www.eapoe.org/works/info/pt030.htm",
+      "note": "版本表：首刊 1841 年 4 月《Graham's Magazine》"
+    },
+    {
+      "title": "Edgar Allan Poe and Detective Fiction",
+      "publisher": "National Park Service（美國國家公園管理局）",
+      "date": "2017-10-12",
+      "url": "https://www.nps.gov/articles/poe-detectivefiction.htm",
+      "note": "杜賓出現在三篇小說、由同伴敘述"
+    },
+    {
+      "title": "A Study in Scarlet",
+      "publisher": "The Arthur Conan Doyle Encyclopedia",
+      "date": "",
+      "url": "https://www.arthur-conan-doyle.com/index.php/A_Study_in_Scarlet",
+      "note": "1886 年 3–4 月六週寫成、暫名 A Tangled Skein、手稿上的 Sherrinford Holmes 與 Ormond Sacker、年刊書名頁 1887-11-21；2026-12-16 查閱"
+    },
+    {
+      "title": "A Scandal in Bohemia",
+      "publisher": "The Arthur Conan Doyle Encyclopedia",
+      "date": "",
+      "url": "https://www.arthur-conan-doyle.com/index.php/A_Scandal_in_Bohemia",
+      "note": "《河濱雜誌》1891 年 7 月號，佩吉特 10 幅插畫；2026-12-16 查閱"
+    },
+    {
+      "title": "The Adventure of Silver Blaze",
+      "publisher": "The Arthur Conan Doyle Encyclopedia",
+      "date": "",
+      "url": "https://www.arthur-conan-doyle.com/index.php/The_Adventure_of_Silver_Blaze",
+      "note": "《河濱雜誌》1892 年 12 月號，佩吉特 9 幅，含頭圖那一幅的圖說；2026-12-16 查閱"
+    },
+    {
+      "title": "The Adventure of the Cardboard Box",
+      "publisher": "The Arthur Conan Doyle Encyclopedia",
+      "date": "",
+      "url": "https://www.arthur-conan-doyle.com/index.php/The_Adventure_of_the_Cardboard_Box",
+      "note": "《河濱雜誌》1893 年 1 月號；後收入《His Last Bow》；2026-12-16 查閱"
+    },
+    {
+      "title": "The Adventure of the Final Problem",
+      "publisher": "The Arthur Conan Doyle Encyclopedia",
+      "date": "",
+      "url": "https://www.arthur-conan-doyle.com/index.php/The_Adventure_of_the_Final_Problem",
+      "note": "1893-11-26 美國報紙、1893 年 12 月《河濱雜誌》；道爾筆記本「Killed Holmes」；2026-12-16 查閱"
+    },
+    {
+      "title": "The Adventure of the Empty House",
+      "publisher": "The Arthur Conan Doyle Encyclopedia",
+      "date": "",
+      "url": "https://www.arthur-conan-doyle.com/index.php/The_Adventure_of_the_Empty_House",
+      "note": "1903-09-26《Collier's》、1903 年 10 月《河濱雜誌》；2026-12-16 查閱"
+    },
+    {
+      "title": "Sidney Paget",
+      "publisher": "The Arthur Conan Doyle Encyclopedia",
+      "date": "",
+      "url": "https://www.arthur-conan-doyle.com/index.php/Sidney_Paget",
+      "note": "生卒、邀約本來要給 Walter、1891–1904 年 38 篇福爾摩斯 356 幅；2026-12-16 查閱"
+    },
+    {
+      "title": "A Day with Dr. Conan Doyle",
+      "publisher": "The Arthur Conan Doyle Encyclopedia（轉錄《河濱雜誌》1892 年 8 月 Harry How 訪問）",
+      "date": "",
+      "url": "https://www.arthur-conan-doyle.com/index.php/A_Day_with_Dr._Conan_Doyle",
+      "note": "道爾談貝爾與門診、鞋匠一例；貝爾 1892-06-16 回信全文（made a great deal out of very little、the student must be taught to observe、手上的繭）；配圖貝爾像依 A. Swan Watson 照片；2026-12-16 查閱"
+    },
+    {
+      "title": "Sir Arthur Conan Doyle",
+      "publisher": "The Arthur Conan Doyle Encyclopedia",
+      "date": "",
+      "url": "https://www.arthur-conan-doyle.com/index.php/Arthur_Conan_Doyle",
+      "note": "1859-05-22 愛丁堡生、1930-07-07 Crowborough 卒；2026-12-16 查閱"
+    },
+    {
+      "title": "Canon of Sherlock Holmes",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-16（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Canon_of_Sherlock_Holmes",
+      "note": "56 篇短篇加 4 部長篇；「正典」之說與諾克斯"
+    },
+    {
+      "title": "Deerstalker",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-16（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Deerstalker",
+      "note": "道爾從未以 deerstalker 一詞描述福爾摩斯；佩吉特插畫與 Gillette 舞台劇；另以 Project Gutenberg 四部長篇與五部短篇集全文比對，deerstalker 一詞未出現"
+    },
+    {
+      "title": "Quote Origin: Elementary, My Dear Watson",
+      "publisher": "Quote Investigator",
+      "date": "2016-07-14",
+      "url": "https://quoteinvestigator.com/2016/07/14/watson/",
+      "note": "正典裡沒有這句、〈駝背人〉的“Elementary,” said he.、最早完全相符例 1908-02-27《The Globe》、1929 年電影（轉引 Nigel Rees）"
+    },
+    {
+      "title": "Sherlock Holmes awarded title for most portrayed literary human character in film & TV",
+      "publisher": "Guinness World Records",
+      "date": "2012-05-14",
+      "url": "https://www.guinnessworldrecords.com/news/2012/5/sherlock-holmes-awarded-title-for-most-portrayed-literary-human-character-in-film-tv-41743",
+      "note": "254 次、超過 75 位演員、贏哈姆雷特 48 次、德古拉 272 部電影"
+    },
+    {
+      "title": "House creator David Shore on love, mystery and charity",
+      "publisher": "The Globe and Mail（John Doyle）",
+      "date": "2010-11-01",
+      "url": "https://www.theglobeandmail.com/arts/television/house-creator-david-shore-on-love-mystery-and-charity/article4330671/",
+      "note": "蕭爾：Holmes was an inspiration and we've never hidden that；It's House and Wilson, instead of Holmes and Watson"
+    },
+    {
+      "title": "Hercule Poirot",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-16（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Hercule_Poirot",
+      "note": "轉引克莉絲蒂《An Autobiography》談早期白羅「Sherlock Holmes tradition」一段（條目註明該段亦收為 2013 年白羅短篇全集的導言）"
+    },
+    {
+      "title": "Agatha Christie on Poirot",
+      "publisher": "Books Please（部落格）",
+      "date": "2010-11-10",
+      "url": "https://booksplease.org/2010/11/10/agatha-christie-on-poirot/",
+      "note": "引同一段《自傳》，註第 290 頁，未註明版本"
+    },
+    {
+      "title": "A Study in Pink",
+      "publisher": "The Arthur Conan Doyle Encyclopedia",
+      "date": "",
+      "url": "https://www.arthur-conan-doyle.com/index.php/A_Study_in_Pink",
+      "note": "BBC《Sherlock》第一季第一集，2010-07-25 BBC1 首播；康柏拜區、費里曼；華生從阿富汗回來；2026-12-16 查閱"
+    },
+    {
+      "title": "Jimmy Kudo",
+      "publisher": "維基百科（英文版）",
+      "date": "2026-12-16（讀取日）",
+      "url": "https://en.wikipedia.org/wiki/Jimmy_Kudo",
+      "note": "江戶川柯南之名取自柯南・道爾與江戶川亂步（劇情見 Viz 版第 1 冊）；青山剛昌說編輯曾建議改名「道爾」"
+    },
+    {
+      "title": "Portrait of Joseph Bell (1837-1911)",
+      "publisher": "Wellcome Collection",
+      "date": "",
+      "url": "https://wellcomecollection.org/works/cua9f2hx",
+      "note": "貝爾生卒年；2026-12-16 查閱"
+    },
+    {
+      "title": "The Hound of the Baskervilles",
+      "publisher": "The Arthur Conan Doyle Encyclopedia",
+      "date": "",
+      "url": "https://www.arthur-conan-doyle.com/index.php/The_Hound_of_the_Baskervilles",
+      "note": "《河濱雜誌》1901 年 8 月至 1902 年 4 月連載；2026-12-16 查閱"
+    }
+  ]
+}
