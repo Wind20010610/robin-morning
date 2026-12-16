@@ -1,9 +1,11 @@
 // 共用的圖像檔只存一份。所有道具和徽章在說明、圖鑑、試遇、動畫都走同一個目錄。
 import { objects } from "./objects-catalog.js";
+import { ART_ROOT } from "./oils.js";
 
-const base = new URL("./art/oils/objects/", import.meta.url);
+const base = new URL("oils/objects/", ART_ROOT); // .webp：圖庫
+const local = new URL("./art/oils/objects/", import.meta.url); // field-*.svg：留在網站上（scope.js 會 fetch 讀它的文字，見 oils.js 的 ART_ROOT 註解）
 export const hasObject = key => Object.hasOwn(objects, key);
-export const objectURL = key => hasObject(key) ? new URL(key + "." + objects[key] + (key.startsWith("field-") ? ".svg" : ".webp"), base).href : "";
+export const objectURL = key => hasObject(key) ? (key.startsWith("field-") ? new URL(key + "." + objects[key] + ".svg", local) : new URL(key + "." + objects[key] + ".webp", base)).href : "";
 export function paintedImage(key, x, y, width, height, more = "") {
   const src = objectURL(key);
   if (!src) return "";

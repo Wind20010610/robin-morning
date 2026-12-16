@@ -10,7 +10,7 @@ const base = resolve(root, "assets/bailing");
 const load = name => import(pathToFileURL(resolve(base, name)).href);
 const json = file => JSON.parse(read(file, "utf8"));
 const { catalog } = await load("oil-catalog.js");
-const { oilFile, oilInfo, portraitPose } = await load("oils.js");
+const { oilFile, oilInfo, portraitPose, ART_ROOT } = await load("oils.js");
 const { objects } = await load("objects-catalog.js");
 const { objectURL, fieldArt } = await load("objects.js");
 const { artInfo, artSrcs } = await load("art.js");
@@ -26,7 +26,9 @@ const used = new Set(), seen = new Set();
 let total = 0, max = 0, forms = 0, legends = 0;
 function verifyImage(url, path, expected) {
   const file = resolve(base, "art/oils", path);
-  assert.equal(fileURLToPath(url), file);
+  // .webp 在圖庫（https）：比對 ART_ROOT 之後的相對路徑；.svg 留在網站上（file:）：比對本機路徑
+  if (url.startsWith(ART_ROOT)) assert.equal(url.slice(ART_ROOT.length), "oils/" + path, path);
+  else assert.equal(fileURLToPath(url), file);
   const b = read(file);
   assert.equal(hash(b), expected, path);
   assert(!seen.has(expected), "圖片重複 " + path);

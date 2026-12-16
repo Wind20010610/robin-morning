@@ -1,8 +1,13 @@
 // 百靈誌油畫版的下載索引。作品檔與共用的圖鑑紙、棲地分開，地圖和存檔仍用原來的物種 id。
 // 快取以檔案內容命名，一張畫重交只須換那一種的網址。
 import { catalog } from "./oil-catalog.js";
+// 百靈誌的油畫圖片（art/oils/ 底下的 .webp，約 460 MB）放在 Cloudflare Pages 圖庫（12-16 防封鎖第 4 項：圖片搬出 GitHub Pages）。網址只寫在這一處。
+// 只有用 <img> 或 CSS 顯示的 .webp 走這裡：index.html 的 Content-Security-Policy connect-src 只准同源，
+// 所以會被 fetch 讀成資料的 json 與 svg（manifest、index.json、paper.svg、field-*.svg）照舊留在網站上，用相對路徑讀。
+// 放在 oils.js（有進 sw.js 離線預存）而不另開檔，免得離線第一次開載不起來。scripts/bailing/art_upload.sh 也從這裡解析專案名。
+export const ART_ROOT = "https://bailing-art-w26aw.pages.dev/bailing/art/";
 
-const BASE = new URL("./art/oils/", import.meta.url);
+const BASE = new URL("oils/", ART_ROOT);
 const still = ["silhouette", "sketch", "engraving", "plate"];
 const colors = ["moon", "gold", "blue"];
 
