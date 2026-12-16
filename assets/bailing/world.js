@@ -48,7 +48,7 @@
 
 import * as A from "./astro.js";
 
-export const ENGINE = "world.js 2026-12-16 v4（隨行絕技）";
+export const ENGINE = "world.js 2026-12-16 v5（一種一個專長）";
 export const SLOTS = ["dawn", "day", "dusk", "night"];
 const CATS = ["clear", "cloudy", "fog", "rain", "storm"];
 const TIERS = ["common", "uncommon", "rare"];
@@ -168,12 +168,12 @@ export function prepare(data, opts = {}) {
     };
   });
   W.byId = Object.fromEntries(W.sp.map((o) => [o.id, o]));
-  // 隨行絕技（2026-12-16，編輯部自訂）：rules.skills.<專長>.move（常見、少見、稀有照專長拿這一招，p 照稀有度三級、琥珀照稀有）與傳說那一筆自己的 move。
-  //   W.moves＝key → 招（kind、條件 when、參數、字）；o.move＝這一種隨行時帶的招 { key, p }（0＜p＜1 才算；種類表沒寫招的舊檔就沒有招）
+  // 專長（2026-12-16 晚起一種一個，編輯部自訂）：每一種在 species.json 有自己的 move（照牠的出處，越稀有做的事越大），傳說也是；
+  //   rules.skills.<專長>.move 的讀法留著當退路（種類表 12-16 晚起不再寫）。W.moves＝key → 招（kind、條件 when、參數、字）；o.move＝這一種隨行時帶的招 { key, p }（0＜p＜1 才算）
   W.moves = {};
   const SKM = R.skills || {};
   for (const [k, v] of Object.entries(SKM)) { const mv = v && typeof v === "object" ? v.move : null; if (mv && mv.key && mv.kind) W.moves[mv.key] = { ...mv, skill: k }; }
-  for (const s of SP) if (s.move && s.move.key && s.move.kind) W.moves[s.move.key] = { ...s.move, legend: s.id };
+  for (const s of SP) if (s.move && s.move.key && s.move.kind) W.moves[s.move.key] = { ...s.move, owner: s.id, ...(s.rarity === "legendary" ? { legend: s.id } : {}) };
   for (const o of W.sp) {
     const own = SP[o.k].move, mv = own && own.key ? own : o.skill && SKM[o.skill] && typeof SKM[o.skill] === "object" ? SKM[o.skill].move : null;
     const p = !mv ? NaN : typeof mv.p === "number" ? mv.p : Number((mv.p || {})[o.rarity === "amber" ? "rare" : o.rarity]);
@@ -446,7 +446,7 @@ const inParty = (s, sk) => s.party.includes(sk);
 /** 隨行的那一種在 state.party 裡記成什麼：專長；安撫只對同族，記成 "soothe:<族>"（三、12）。 */
 export function partyKey(W, id) {
   const o = W.byId[id];
-  if (!o || !o.skill) return null;
+  if (!o || !o.skill || o.move) return null; // 2026-12-16 晚起一種一個專長：有自己那一招的，不再帶共用專長（留住、安撫……全停）
   return o.skill === "soothe" ? `soothe:${o.family}` : o.skill;
 }
 /** 這一種現身時，隨行裡有沒有同族的安撫（meet.js 拿來讓緊張少一級）。 */

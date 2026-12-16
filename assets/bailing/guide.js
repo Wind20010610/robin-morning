@@ -204,7 +204,6 @@ function chapters(D) {
   const cb = R.catch?.base || {}, fl = R.flee || {};
   // 稀有度那張表（12-14）：公式照 world.js catchProbability／throwOnce（一拋＝底×道具，封頂 cap；沒中再判逃走），這裡只排版
   const CR = R.catch || {}, cap = CR.cap ?? 0.95, itm = CR.item || {};
-  const skn = (() => { try { return G.world().skillNum || {}; } catch { return {}; } })(); // 安撫、留住的倍數（rules.skills 只有說明文字）
   const TIERS = ["common", "uncommon", "rare"];
   const one = (t, k) => Math.min(cap, (cb[t] ?? 0) * (itm[k] ?? 1)); // 一拋：不抓時機、不撒花蜜
   const maxT = CR.maxThrows ?? Infinity; // 一隻最多拋幾次（2026-12-15）
@@ -228,12 +227,6 @@ function chapters(D) {
   const sets = D.sets || [];
   const fams = Object.values(D.families || {});
   const sealN = (() => { const m = String(R.seal?.members || "").match(/(\d+)/); if (m) return Number(m[1]); const c = {}; for (const s of D.species || []) if (s.rarity !== "legendary") c[s.family] = (c[s.family] || 0) + 1; const v = new Set(Object.values(c)); return v.size === 1 ? [...v][0] : null; })(); // 各族一樣大才寫幾種
-  const sk = R.skills || {};
-  const SK_SAY = G.SKILL_SAY; // 專長的話（game.js，圖鑑也用同一份）
-  const skills = Object.keys(SK_SAY).filter((k) => sk[k]?.zh).map((k) => `<li><b>${esc(sk[k].zh)}</b>：${SK_SAY[k]}</li>`).join("");
-  // 隨行絕技（2026-12-16）：七種專長各一招（字在 species.json rules.skills.<專長>.move），傳說各有自己的一招
-  const skMv = (() => { try { return G.skillMoves(); } catch { return {}; } })();
-  const moves = Object.keys(SK_SAY).filter((k) => sk[k]?.zh && skMv[k]?.zh).map((k) => `<li><b>${esc(skMv[k].zh)}</b>（${esc(sk[k].zh)}）：${esc(skMv[k].desc)}</li>`).join("");
   const ev = R.evolve || {};
   const research = (R.research?.items || []).map((t) => `<li>${esc(t)}</li>`).join("");
   const firstSlot = (k) => esc(String(slots[k] || ""));
@@ -281,8 +274,7 @@ function chapters(D) {
       { key: "calm", h: "讓牠安心",
         fig: `<div class="bl-gd-row">${item(vialSvg(), "雨露花蜜")}</div>`,
         p: ["共鳴環晃得越急，是牠越緊張：越稀有的越緊張，掙脫過一次也會晃得更急。晃得急只是牠的樣子，不會因此更難收。",
-          `讓牠安心、也比較好收的，是這兩樣。第一次拋之前，點托盤上的雨露花蜜，撒一口讓牠放鬆，也比較好收；最多撒${zhNum(nectarMax)}口。`,
-          `隨行夥伴裡有「${esc(sk.soothe?.zh || "安撫")}」本事的，遇到跟牠同一族的生靈，那一隻一現身就比較安心，也比較好收。`] },
+          `讓牠安心、也比較好收的，是雨露花蜜。第一次拋之前，點托盤上的雨露花蜜，撒一口讓牠放鬆，也比較好收；最多撒${zhNum(nectarMax)}口。`] },
       { key: "flee", h: "逃走與走開",
         fig: `<div class="bl-gd-row">${item(`<span class="bl-gd-xbox">${closeSvg}</span>`, "先走開")}</div>`,
         p: ["沒收到，牠可能逃走；越稀有的越容易逃（見下面「稀有度」）。逃走了，這一處就空了。",
@@ -297,7 +289,6 @@ function chapters(D) {
         p: ["每一處動靜，先抽牠有多稀有，再抽是哪一種。越稀有的，越少來、越難收，沒收到也越容易逃：",
           rarTable,
           `抓準環最亮的那一下放手，機會多${tenths(CR.timing ?? 1.3)}（少見的銅鈴一拋 ${pct(one("uncommon", "bronze"))} 變 ${pct(Math.min(cap, one("uncommon", "bronze") * (CR.timing ?? 1.3)))}）；第一次拋之前每撒一口雨露花蜜，再多${tenths(CR.nectar ?? 1.2)}（最多${zhNum(nectarMax)}口）；隨行有「${esc(sk.soothe?.zh || "安撫同族")}」的夥伴、遇到同一族，又多${tenths(skn.soothe ?? 1.2)}。全部疊起來，一拋最多 ${pct(cap)}。`,
-          `隨行有「${esc(sk.linger?.zh || "留住")}」的夥伴，逃走的機會少${tenths(skn.linger ?? 0.8)}。`,
           "遇到時，鏡框上方的黃銅名牌寫著牠的稀有度；還不認得、名字寫「？？？」的，也照寫。圖鑑裡牠那一頁，名字底下也有。",
           `傳說另有一套：第一次見面銅鈴一拋 ${pct(meetC[0])}，每逃走一次就好收一點，見下面「傳說」。圖鑑寫「琥珀」的，是學會從琥珀裡復原的古生靈，窗外遇不到。`,
           "有些種多在特別的時候出來，見下面「天地與日子」。"] },
@@ -354,9 +345,10 @@ function chapters(D) {
     ] },
     { key: "keep", title: "夥伴與收藏", secs: [
       { key: "party", h: "帶牠隨行", fig: partySvg(),
-        p: [`在圖鑑收到的那一頁，按「帶牠隨行」，最多帶${zhNum(G.PARTY_MAX || 3)}隻。`, "隨行的夥伴各有專長：", `<ul class="bl-gd-ul">${skills}</ul>`,
-          ...(moves ? ["每一隻還有一招絕技，有時候才發動，發動時遭遇那一行字會寫出來。越稀有的越常發動；隨行的招都算，同一招只算一次：", `<ul class="bl-gd-ul">${moves}</ul>`,
-            "傳說不用上面這幾招，各有自己的一招（照牠的出處），寫在圖鑑牠那一頁。"] : [])] },
+        p: [`在圖鑑收到的那一頁，按「帶牠隨行」，最多帶${zhNum(G.PARTY_MAX || 3)}隻。`,
+          "每一隻都有一個自己的專長，照牠的出處來，寫在圖鑑牠那一頁。專長有時候才發動，發動時，遭遇那一行字會寫出來。",
+          "越稀有的做的事越大：常見的做小事，像帶回一口花蜜、這一場好收一點；少見的做中事，像換成還沒收過的、把要逃的拉住；稀有和古生靈做大事，像換成稀有的、同伴跟來、多一拋；傳說最大。",
+          "隨行的幾隻各自擲，互不相干。"] },
       { key: "egg", h: "蛋", fig: eggSvg(),
         p: [`大約每${(egg.everyDays ?? (egg.perDay ? Math.round(1 / egg.perDay) : 7)) === 7 ? "週" : `${zhNum(egg.everyDays ?? Math.round(1 / egg.perDay))}天`}，苔巢裡會多一顆蛋；有隨行夥伴的話，是牠推來的。`,
           `再經過${zhNum(egg.hatchAfterEncounters ?? 5)}次遭遇，蛋就孵出來；沒收過的種比較容易孵到。`, "蛋在圖鑑「溫室」那張紙上。"] },

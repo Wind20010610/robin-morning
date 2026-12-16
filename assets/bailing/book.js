@@ -1,7 +1,7 @@
 import { objectURL, paintedImage, painted, hasObject, relicArt } from "./objects.js";
 // 百靈誌圖鑑（#/bailing/book 開目錄，#/bailing/book/<id> 直接開那一種；三、4 的三隻示範頁 → 三、10 照存檔走；編輯部自訂，2026-12-08）。
 // 資料只經 game.js（await G.ready() 後 G.dex／G.canEvolve／G.evolveNow／G.setRep／G.rename），字從 species.json 讀，這裡不抄字
-//   （專長的白話 G.SKILL_SAY、傳說出現那一句 G.LEGEND_LINE 也在 game.js，跟說明頁、觀測鏡便條同一份）；
+//   （傳說出現那一句 G.LEGEND_LINE 也在 game.js，跟說明頁、觀測鏡便條同一份）；
 // 生靈的圖一律經 art.js 讀（沒有自己圖的種留白：artEl 回 data-bl-empty 的空位）。
 // 一種一頁，照圖鑑三階（v0 晚加選）：
 //   沒遇過＝也有頁（社長 12-15「我想要沒遇過就可以看速寫和圖鑑內容」：頁面照樣看速寫，遇見寫「還沒有」；目錄小格是剪影，社長 12-15「沒遇過還是剪影好了」）；
@@ -34,7 +34,6 @@ import { objectURL, paintedImage, painted, hasObject, relicArt } from "./objects
 import { defsSvg, sealSvg, laurelSvg, postmarkSvg, closeSvg, plaqueSvg, WOOD, VIEWS, UNDER } from "./try.js";
 import { artInfo, artEl, artSrcs, decodeUrls, decodeEl, SHINY, oilFile } from "./art.js";
 import * as G from "./game.js";
-import { partyKey } from "./world.js"; // 隨行專長的鍵（安撫記成 soothe:<族>）；G.world() 就是給 world.js 純函式用的
 import * as BI from "./book_index.js"; // 純函式：小格四態、研究清單（之後的分頁、搜尋、上一步疊也在這裡）
 const { WX1, CATS } = BI;
 
@@ -559,25 +558,24 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
   }
   // 研究小卡：夾在正面與背面之間的一張短卡（背面已經滿了）——研究打勾清單、這一種的隨行專長（社長 12-11 勾選「隨行寫清楚」：
   // 隨行鈕在正面最下面，往下捲緊接著就是這裡）。高度照列數先算好、寫死，不等字
-  // 隨行絕技（2026-12-16）：專長下面再一段，招名一行＋說明最多兩行（說明的字數在 species.json 控在兩行內）
-  const SLIP_PAD = 18, SLIP_ROW = 24, SLIP_HEAD = 30, SLIP_SK = 12 + SLIP_HEAD + 2 * 20, SLIP_MV = 12 + SLIP_HEAD + 3 * 20;
-  const slipH = (p) => SLIP_PAD * 2 + SLIP_HEAD + researchItems(p).length * SLIP_ROW + 4 + (skillOf(p.id) ? SLIP_SK : 0) + (moveOf(p.id) ? SLIP_MV : 0);
+  // 2026-12-16 晚起一隻一個專長（牠自己那一招）：名字一行＋說明最多三行（說明在 species.json 控在 40 字內）
+  const SLIP_PAD = 18, SLIP_ROW = 24, SLIP_HEAD = 30, SLIP_SK = 12 + SLIP_HEAD + 3 * 20;
+  const slipH = (p) => SLIP_PAD * 2 + SLIP_HEAD + researchItems(p).length * SLIP_ROW + 4 + (skillOf(p.id) ? SLIP_SK : 0);
   function slipHtml(p) {
-    const it = researchItems(p), h = slipH(p), s = skillOf(p.id), mv = moveOf(p.id);
+    const it = researchItems(p), h = slipH(p), s = skillOf(p.id);
     const rows = it.map((x) => `<li class="bl-bk-chk${x.ok ? " is-ok" : ""}">${x.ok ? BOX_ON : BOX_OFF}<span class="bl-bk-chkt">${esc(x.t)}</span><span class="bl-bk-chkn">${esc(x.now)}</span></li>`).join("");
     return `<div class="bl-bk-leaf bl-bk-slipleaf" data-h="${h}" style="width:${f1(SW * k)}px;height:${f1(h * k)}px;margin-top:${GAP}px">`
       + `<div class="bl-bk-slip" style="width:${SW}px;height:${h}px${k < 1 ? `;transform:scale(${k})` : ""}"><div class="bl-bk-slipin">`
       + `<section class="bl-bk-ssec"><h3>${p.d.research?.full ? "研究滿" : "研究"}</h3><ul class="bl-bk-chks">${rows}</ul></section>`
       + (s ? `<section class="bl-bk-ssec"><h3>隨行專長</h3><p class="bl-bk-skn">${esc(s.name)}</p><p class="bl-bk-sks">${esc(s.say)}</p></section>` : "")
-      + (mv ? `<section class="bl-bk-ssec"><h3>隨行絕技</h3><p class="bl-bk-skn">${esc(mv.zh)}</p><p class="bl-bk-sks">${esc(mv.desc)}</p></section>` : "")
       + `</div></div></div>`;
   }
   // 收到的那一頁：背面
   function backHtml(p) {
     const sp = p.sp, b = bodyBox(), sc = sp.scout || {}, tr = sp.trace || {}, pre = p.stage !== "got", eco = pre ? "" : ecoText(p.d);
     // 沒遇過、只遇過（社長 12-16「沒遇過就可以看速寫和圖鑑內容」）：背面照收到那一頁的順序，只少收到才有的（戳記、研究小卡、帶牠隨行、生態）；身長、脾氣、專長改列在這裡
-    const sk = pre ? skillOf(sp.id) : null, mv = pre ? moveOf(sp.id) : null, tp = (sp.tempers || []).join("、");
-    const info = pre ? `<section class="bl-bk-sec"><p class="bl-bk-row"><b>身長</b><span>${esc(sp.length_cm)} cm</span></p>${tp ? `<p class="bl-bk-row"><b>脾氣</b><span>${esc(tp)}</span></p>` : ""}${sk ? `<p class="bl-bk-row"><b>隨行專長</b><span>${esc(sk.name)}：${esc(sk.say)}</span></p>` : ""}${mv ? `<p class="bl-bk-row"><b>隨行絕技</b><span>${esc(mv.zh)}：${esc(mv.desc)}</span></p>` : ""}</section>` : "";
+    const sk = pre ? skillOf(sp.id) : null, tp = (sp.tempers || []).join("、");
+    const info = pre ? `<section class="bl-bk-sec"><p class="bl-bk-row"><b>身長</b><span>${esc(sp.length_cm)} cm</span></p>${tp ? `<p class="bl-bk-row"><b>脾氣</b><span>${esc(tp)}</span></p>` : ""}${sk ? `<p class="bl-bk-row"><b>隨行專長</b><span>${esc(sk.name)}：${esc(sk.say)}</span></p>` : ""}</section>` : "";
     return `<div class="bl-bk-body" style="${box(b)}"><div class="bl-bk-flow">
   ${info}
   <section class="bl-bk-sec"><h3>出處</h3><p class="bl-bk-p">${tail(sp.source)}</p></section>
@@ -767,22 +765,15 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
     const pt = G.party(), on = pt.includes(id), full = !on && pt.length >= G.PARTY_MAX, n = `${pt.length}／${G.PARTY_MAX}`;
     return `<button type="button" class="bl-bk-mate${on ? " is-on" : ""}"${full ? " disabled" : ""} aria-pressed="${on}">${on ? `不帶牠了（已帶 ${n}）` : full ? `隨行已滿（${n}）` : `帶牠隨行（已帶 ${n}）`}</button>`;
   }
-  // 專長：鍵照 world.js partyKey（安撫只對同族，記成 soothe:<族>）；名字照 species.json rules.skills；白話照 G.SKILL_SAY
-  function skillOf(id) {
-    const key = partyKey(G.world(), id); if (!key) return null;
-    const [base, fam] = key.split(":"), sk = D.rules?.skills?.[base];
-    if (!sk?.zh) return null;
-    return { name: `${sk.zh}${fam && D.families?.[fam] ? `（${D.families[fam].zh}）` : ""}`, say: G.SKILL_SAY[base] || "" };
-  }
-  // 隨行絕技（2026-12-16）：{ zh, desc }，照 game.js moveOf（種類表 rules.skills.<專長>.move 與傳說自己的 move）
-  function moveOf(id) { try { return G.moveOf(id); } catch { return null; } }
+  // 專長（2026-12-16 晚起一隻一個）：{ name, say }，照 game.js moveOf（species.json 這一種自己的 move：名字、做什麼）
+  function skillOf(id) { try { const m = G.moveOf(id); return m && m.zh ? { name: m.zh, say: m.desc } : null; } catch { return null; } }
   function partyHtml() {
     const b = bodyBox(), pt = G.party();
     const one = (id) => {
       if (!id) return `<div class="bl-bk-ptone is-empty"><div class="bl-bk-ptmed" aria-hidden="true">${medalSvg()}</div><div class="bl-bk-pttx"><p class="bl-bk-ptnone">空位</p></div></div>`;
-      const d = DX[id] || {}, sp = SPD[id] || {}, s = skillOf(id), mv = moveOf(id), nm = d.rep?.name || d.zh || sp.zh;
+      const d = DX[id] || {}, sp = SPD[id] || {}, s = skillOf(id), nm = d.rep?.name || d.zh || sp.zh;
       return `<div class="bl-bk-ptone"><button type="button" class="bl-bk-ptmed bl-bk-golink" data-go="${esc(id)}" aria-label="${esc(nm)}">${medalSvg()}<span class="bl-bk-lgart" data-art="${esc(id)}"></span></button>`
-        + `<div class="bl-bk-pttx"><p class="bl-bk-ptnm">${esc(nm)}</p>${s ? `<p class="bl-bk-ptsk">${esc(s.name)}</p><p class="bl-bk-ptsay">${esc(s.say)}</p>` : ""}${mv ? `<p class="bl-bk-ptmv">絕技・${esc(mv.zh)}</p>` : ""}</div></div>`;
+        + `<div class="bl-bk-pttx"><p class="bl-bk-ptnm">${esc(nm)}</p>${s ? `<p class="bl-bk-ptsk">${esc(s.name)}</p><p class="bl-bk-ptsay">${esc(s.say)}</p>` : ""}</div></div>`;
     };
     return leaf(1, "plain", `<div class="bl-bk-pt" style="${box(b)}"><div class="bl-bk-tochead"><h3>隨行</h3><p>Begleiter</p></div>`
       + `<div class="bl-bk-ptlist">${Array.from({ length: G.PARTY_MAX }, (_, i) => one(pt[i])).join("")}</div></div>`, " bl-bk-ptleaf", ' data-key="pt"');

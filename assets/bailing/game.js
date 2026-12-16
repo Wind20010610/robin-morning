@@ -1072,18 +1072,11 @@ function mateName(id) {
   const rep = e ? findInd(e, e.rep) || (e.keep || [])[0] || (e.shiny || [])[0] : null;
   return (rep && rep.name) || (SPD[id] && SPD[id].zh) || "夥伴";
 }
-/** 這一種隨行時帶的絕技（圖鑑、說明頁用）：{ key, zh, desc, legend: 傳說自己的招 } 或 null。 */
+/** 這一種隨行時帶的專長（圖鑑用；2026-12-16 晚起一種一個，species.json 牠自己的 move）：{ key, zh, desc, legend: 傳說 } 或 null。 */
 export function moveOf(id) {
   need();
   const o = W.byId[id], d = o && o.move ? W.moves[o.move.key] : null;
   return d ? { key: d.key, zh: d.zh || "", desc: d.desc || "", legend: !!d.legend } : null;
-}
-/** 七種專長的絕技（說明頁用）：{ 專長: { zh, desc } }。 */
-export function skillMoves() {
-  need();
-  const out = {};
-  for (const d of Object.values(W.moves || {})) if (d.skill) out[d.skill] = { zh: d.zh || "", desc: d.desc || "" };
-  return out;
 }
 
 /** 進行中的遭遇此刻預設拿哪一樣。 */
@@ -1559,11 +1552,6 @@ function legendRun(o, cx, kind, near) {
 //   window.__blGrant = { ids: [...], eggs: [經歷次數…] }   下一次 house() 先把這幾種當作收到（照收到的路走：圖鑑多一隻、靈露、進化不自動），
 //                                     eggs 有給就多放這幾顆蛋；同一個物件只用一次。
 export const PARTY_MAX = 3;
-// 專長的白話（說明頁 guide.js 與圖鑑 book.js 共用；數字在 world.js，這裡只講會怎樣）
-export const SKILL_SAY = {
-  soothe: "同一族的生靈一現身就比較不緊張，也比較好收", nectar: "每天帶回一滴雨露花蜜", shard: "每三天帶回一片碎片",
-  reveal: "下雨的夜裡，比較容易遇到少見和稀有的", linger: "沒收到時，牠比較不會逃走", sense: "比較容易遇到還沒收過的種", trail: "傳說逃走時，多留一根蹤跡",
-};
 function houseRec() {
   const h = S.house;
   if (!h || typeof h !== "object" || Array.isArray(h)) S.house = { party: [] };

@@ -264,7 +264,6 @@ html.bl-bk-on .dock { z-index: 32; bottom: env(safe-area-inset-bottom); } /* 播
 .bl-bk-ptnm { margin: 0; font-family: "Shippori Mincho B1", "Noto Serif TC", serif; font-weight: 700; font-size: 15px; line-height: 1.3; letter-spacing: .1em; color: var(--bl-bk-ink-t); }
 .bl-bk-ptsk { margin: 3px 0 0; font-weight: 600; font-size: 12px; line-height: 1.4; letter-spacing: .12em; color: var(--bl-bk-lab); }
 .bl-bk-ptsay { margin: 2px 0 0; font-size: 12px; line-height: 1.5; letter-spacing: .02em; color: var(--bl-bk-ink-b); }
-.bl-bk-ptmv { margin: 3px 0 0; font-weight: 600; font-size: 12px; line-height: 1.4; letter-spacing: .08em; color: #8a1e26; } /* 隨行絕技（2026-12-16） */
 .bl-bk-ptnone { margin: 0; font-size: 12px; letter-spacing: .2em; color: #8a7558; }
 
 /* 三、12 溫室紙（蛋、燈、銅章搬進圖鑑，社長 12-09 23:2x）：穹頂下八盞燈、苔巢裡的蛋、兩排銅章；族印蓋在那一族目錄紙抬頭的右端 */
