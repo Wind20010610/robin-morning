@@ -1,0 +1,270 @@
+{
+  "column": "news",
+  "date": "2026-12-17",
+  "title": "以軍砲彈打中聯合國哨所，4 名維和人員死亡",
+  "dek": "以色列說是誤擊；同一天，俄烏換了第二批戰俘，北京與台北對川習晚宴各有說法。",
+  "brief": "以軍一發砲彈打中敘利亞南部的聯合國哨所，4 名維和人員死亡，以方說是誤擊並已下令調查。俄烏在白俄羅斯第二天換俘，各 502 人，全案還剩 1,400 人。川普與習近平在佛州晚宴後，美方說貿易休戰有望短期延長但未敲定，北京與台北對台灣議題各說各話。",
+  "topic_key": "news:2026-12-17",
+  "form": "list",
+  "voice": "wire",
+  "updated_at": "2026-12-17T05:31:03+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "**昨天清晨，以軍一發砲彈打中敘利亞南部的聯合國哨所，4 名維和人員死亡。**以方說是誤擊，已下令調查。"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "以軍砲彈打中聯合國哨所",
+          "summary": "敘利亞當地 12 月 16 日清晨，駐在敘以緩衝區的 **4 名聯合國維和人員死亡**，其中 2 名經秘書長古特雷斯確認是尼泊爾籍，另有十多人受傷。以軍說是誤擊；敘利亞外交部稱這是「明目張膽的攻擊」。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/16/israeli-military-inadvertently-fires-on-un-facility-in-southern-syria",
+          "when": "12 月 16 日，敘利亞南部",
+          "place": [
+            "SY",
+            "IL"
+          ]
+        },
+        {
+          "headline": "俄烏換俘第二天，各 502 人",
+          "summary": "俄烏 12 月 16 日在白俄羅斯再換戰俘，**各 502 人**。全案 3,404 人，是開戰以來最大規模，**還剩 1,400 人**，預定年底前換完。前一晚俄軍飛彈打基輔，至少 7 人死亡。",
+          "source": "中央社、法國 24 電視台",
+          "url": "https://france24.com/fr/info-en-continu/20261216-sept-morts-%C3%A0-kiev-les-%C3%A9missaires-de-trump-au-b%C3%A9larus-pour-un-%C3%A9change-de-prisonniers",
+          "when": "12 月 16 日，白俄羅斯戈麥一帶",
+          "place": [
+            "RU",
+            "UA",
+            "BY"
+          ]
+        },
+        {
+          "headline": "川習晚宴，貿易休戰未定",
+          "summary": "12 月 15 日（美東）晚間，川普在佛州宴請中國國家主席習近平。美國貿易代表葛里爾說，美中貿易休戰 **1 月 10 日到期，「有望短期延長」但期限未敲定**；白宮沒發聲明。新華社報導，川普表示美方對台政策不變；台灣外交部說這是北京的認知操作。",
+          "source": "公視新聞網、中央社",
+          "url": "https://news.pts.org.tw/article/840363",
+          "when": "12 月 15 日晚（美東），美國佛羅里達州；台灣 16 日回應",
+          "place": [
+            "US",
+            "CN",
+            "TW"
+          ]
+        },
+        {
+          "headline": "印度煤礦爆炸，18 人死亡",
+          "summary": "印度西孟加拉邦煤礦 12 月 13 日晚間爆炸，16 日營運方說累計 **18 人死亡，仍有 40 人下落不明**。初步調查是甲烷累積引爆；井下一氧化碳濃度是容許值的 40 倍，救援隊每次只能待 2 小時。",
+          "source": "法國 24 電視台、半島電視台",
+          "url": "https://www.france24.com/en/live-news/20261216-india-coal-mine-blast-toll-rises-to-18-authorities",
+          "when": "12 月 13 日起，印度西孟加拉邦；死亡數是 12 月 16 日",
+          "place": [
+            "IN"
+          ]
+        },
+        {
+          "headline": "愛潑斯坦文件法案期限到了",
+          "summary": "愛潑斯坦是已定罪的性犯罪者，2019 年候審期間死亡。國會通過新法案，讓受害者能起訴司法部、要求公開更多文件。川普可簽、可否決，10 天內不處理則自動成法，**預定期限是台灣時間 17 日下午 1 點**。",
+          "source": "半島電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/16/veto-sign-or-stay-silent-trump-faces-deadline-on-new-epstein-legislation",
+          "when": "12 月 16 日（美東），美國；期限在台灣時間 12 月 17 日下午 1 點",
+          "place": [
+            "US"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "台積電德州設 2 奈米廠",
+          "summary": "德州州長宣布，全球最大晶圓代工廠**台積電投資 226 億美元**，在德州設新廠區，初步規劃 1 座 2 奈米廠。經濟部長龔明鑫說，最先進製程會留台灣，2030 年前 1.6 或 1.4 奈米都只在台灣生產。",
+          "source": "中央社、公視新聞網",
+          "url": "https://www.cna.com.tw/news/afe/202612160031.aspx",
+          "when": "12 月 15 日（美國德州）宣布，台灣時間 12 月 16 日",
+          "place": [
+            "TW",
+            "US"
+          ]
+        },
+        {
+          "headline": "電價不調整，凍到何時有分歧",
+          "summary": "經濟部 12 月 16 日決議**電價不調整**，平均每度維持 3.7823 元（未稅），立法院 11 月已追加預算撥補台電 711 億元。凍漲到何時有分歧：立法院要求凍到 2028 年 1 月底，經濟部說支持這個方向，但次長賴建信說會中並未保證。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/afe/202612160338.aspx",
+          "when": "12 月 16 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "台日簽經濟架構協議",
+          "summary": "台日經貿會議 12 月 16 日在東京閉幕，雙方簽下**經濟架構協議**，訂出 5 大合作領域。台灣官方說，它不像傳統自由貿易協定談關稅減讓，核心是建立合作機制，有助爭取加入 CPTPP（亞太的高標準貿易協定）；日方回應報導沒提。",
+          "source": "中央社、公視新聞網",
+          "url": "https://www.cna.com.tw/news/afe/202612160273.aspx",
+          "when": "12 月 16 日，日本東京",
+          "place": [
+            "TW",
+            "JP"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "接下來的日子",
+      "items": [
+        {
+          "when": "12.17",
+          "label": "聯合國安理會預定表決續任 UNDOF 任務",
+          "note": "美東 12 月 17 日；依半島電視台，確切時刻未寫"
+        },
+        {
+          "when": "12.17",
+          "label": "愛潑斯坦文件法案 10 天期限",
+          "note": "台灣時間 12 月 17 日下午 1 點（依 05:00 GMT 換算）"
+        },
+        {
+          "when": "12.24",
+          "label": "俄烏同意的第一段停火（12.24–26）",
+          "note": "之後還有 12.31–1.2、1.6–8；另有 1,400 名戰俘預定年底前交換"
+        },
+        {
+          "when": "2027.1.10",
+          "label": "美中貿易休戰到期",
+          "note": "美方說有望短期延長，尚未敲定期限"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Israeli fire kills at least four UN peacekeepers in southern Syria",
+      "publisher": "半島電視台",
+      "date": "2026-12-16",
+      "url": "https://www.aljazeera.com/news/2026/12/16/israeli-military-inadvertently-fires-on-un-facility-in-southern-syria",
+      "note": "W1：死亡 4 人、以軍與聯合國說法"
+    },
+    {
+      "title": "Israeli strike kills four UN peacekeepers in Syria: What we know",
+      "publisher": "半島電視台",
+      "date": "2026-12-16",
+      "url": "https://www.aljazeera.com/news/2026/12/16/israeli-strike-kills-four-un-peacekeepers-in-syria-what-we-know",
+      "note": "W1：UNDOF 背景、安理會預定投票、Alpha 12 哨所"
+    },
+    {
+      "title": "Israeli military 'inadvertently' hit UN post in Syria, killing four peacekeepers",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-16",
+      "url": "https://www.france24.com/en/middle-east/20261216-israeli-says-military-inadvertently-hit-un-post-in-syria-killing-two-peacekeepers",
+      "note": "W1：古特雷斯、敘利亞與美方反應"
+    },
+    {
+      "title": "美特使抵白俄羅斯　監督俄烏開戰來最大規模換俘",
+      "publisher": "中央社",
+      "date": "2026-12-16",
+      "url": "https://www.cna.com.tw/news/aopl/202612160327.aspx",
+      "note": "W2：魏科夫與庫許納抵達、3,404 人"
+    },
+    {
+      "title": "Kiev et Moscou échangent 502 prisonniers de guerre en présence des émissaires américains",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-16",
+      "url": "https://france24.com/fr/info-en-continu/20261216-sept-morts-%C3%A0-kiev-les-%C3%A9missaires-de-trump-au-b%C3%A9larus-pour-un-%C3%A9change-de-prisonniers",
+      "note": "W2：第二天各 502 人、剩 1,400 人、三次短暫停火、基輔 7 死"
+    },
+    {
+      "title": "G20峰會落幕 川習四會晚宴會談2.5小時",
+      "publisher": "公視新聞網",
+      "date": "2026-12-16",
+      "url": "https://news.pts.org.tw/article/840363",
+      "note": "W3：晚宴、休戰 1 月 10 日、葛里爾說法"
+    },
+    {
+      "title": "中方公布川習四會談及台灣與晶片 白宮尚未發布會談聲明",
+      "publisher": "公視新聞網",
+      "date": "2026-12-16",
+      "url": "https://news.pts.org.tw/article/840362",
+      "note": "W3：新華社說法、白宮尚無聲明"
+    },
+    {
+      "title": "川習4會　外交部：北京誤導國際有關美國對台政策認知",
+      "publisher": "中央社",
+      "date": "2026-12-16",
+      "url": "https://www.cna.com.tw/news/aipl/202612160278.aspx",
+      "note": "W3：外交部回應"
+    },
+    {
+      "title": "川習4會　陸委會：台海現狀不因中共錯假敘事改變",
+      "publisher": "中央社",
+      "date": "2026-12-16",
+      "url": "https://www.cna.com.tw/news/acn/202612160325.aspx",
+      "note": "W3：陸委會回應、新華社所述議題"
+    },
+    {
+      "title": "India coal mine blast toll rises to 18: authorities",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-16",
+      "url": "https://www.france24.com/en/live-news/20261216-india-coal-mine-blast-toll-rises-to-18-authorities",
+      "note": "W4：18 人死亡、58 人在井下、40 人失聯（法新社）"
+    },
+    {
+      "title": "India coal mine blast death toll rises to 18",
+      "publisher": "半島電視台",
+      "date": "2026-12-16",
+      "url": "https://www.aljazeera.com/news/2026/12/16/india-coal-mine-blast-death-toll-rises-to-18",
+      "note": "W4：原因、救援狀況"
+    },
+    {
+      "title": "Veto, sign or stay silent? Trump faces deadline on new Epstein legislation",
+      "publisher": "半島電視台",
+      "date": "2026-12-16",
+      "url": "https://www.aljazeera.com/news/2026/12/16/veto-sign-or-stay-silent-trump-faces-deadline-on-new-epstein-legislation",
+      "note": "W5：法案內容、10 天期限、票數"
+    },
+    {
+      "title": "台積電拍板226億美元德州建廠　魏哲家：先進晶片需求旺",
+      "publisher": "中央社",
+      "date": "2026-12-16",
+      "url": "https://www.cna.com.tw/news/afe/202612160031.aspx",
+      "note": "T1：投資額、2 奈米、補助"
+    },
+    {
+      "title": "魏哲家宣布台積電落腳德州　經長：最先進製程一定留台灣",
+      "publisher": "中央社",
+      "date": "2026-12-16",
+      "url": "https://www.cna.com.tw/news/afe/202612160051.aspx",
+      "note": "T1：龔明鑫說法"
+    },
+    {
+      "title": "台積電美國布局再添德州廠 擬導入2奈米或更先進製程",
+      "publisher": "公視新聞網",
+      "date": "2026-12-16",
+      "url": "https://news.pts.org.tw/article/840360",
+      "note": "T1：預計 2031 年啟用"
+    },
+    {
+      "title": "115年下半年電價不調整　經部支持民生電價凍漲至117年1月",
+      "publisher": "中央社",
+      "date": "2026-12-16",
+      "url": "https://www.cna.com.tw/news/afe/202612160338.aspx",
+      "note": "T2：電價審議會決議、凍漲期限分歧"
+    },
+    {
+      "title": "台日簽署經濟架構協議　經貿辦：有助台灣爭取加入CPTPP",
+      "publisher": "中央社",
+      "date": "2026-12-16",
+      "url": "https://www.cna.com.tw/news/afe/202612160273.aspx",
+      "note": "T3：5 大領域、補充性協議、CPTPP"
+    },
+    {
+      "title": "台日簽署經濟架構協議 列五大優先合作領域",
+      "publisher": "公視新聞網",
+      "date": "2026-12-16",
+      "url": "https://news.pts.org.tw/article/840353",
+      "note": "T3：簽署人、談判時間"
+    }
+  ]
+}
