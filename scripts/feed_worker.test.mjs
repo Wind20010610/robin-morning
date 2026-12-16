@@ -348,7 +348,7 @@ let out1;
     ok(g.res.wrote === false && g.used === 0 && g.reqs.length === 0 && s.puts.length === 0, "金鑰未設：不發請求、不讀不寫");
     ok(g.logs.length === 1 && g.logs[0] === "barca: 金鑰未設（FOOTBALL_DATA_KEY）", "金鑰未設：紀錄一行");
   }
-  for (const [code, message] of [[401, "The resource you are looking for is restricted. Token invalid"], [403, "Your subscription does not allow this"], [429, "You reached your request limit. Wait 33 seconds."]]) { // 401/403/429：1 個請求、不寫、保留上一版
+  for (const [code, message] of [[401, "The resource you are looking for is restricted. Token invalid"], [403, "Your subscription does not allow this"], [429, "You reached your request limit. Wait 33 seconds."], [302, "Moved"]]) { // 401/403/429，與 redirect:"manual" 原樣回來的 3xx：1 個請求、不寫、保留上一版
     const prev = { updated: "2026-12-16T00:00+08:00", items: [], trikot: { fetched: "x", matches: [] } }, s = kv({ [KV]: prev });
     const g = await go(s, { status: code, body: { message, errorCode: code } });
     ok(g.reqs.length === 1 && g.used === 1 && s.puts.length === 0 && g.res.wrote === false, `${code}：只發一個請求（不重試）、不寫 KV`);
@@ -360,7 +360,7 @@ let out1;
     ok(g.reqs.length === 1 && q.origin + q.pathname === "https://api.football-data.org/v4/teams/81/matches", "請求：teams/81/matches 一個");
     ok(q.searchParams.get("dateFrom") === d(NOW - 20 * 864e5) && q.searchParams.get("dateTo") === d(NOW + 10 * 864e5), "請求：dateFrom＝今天−20 天、dateTo＝今天+10 天（UTC）");
     ok(g.reqs[0].headers["X-Auth-Token"] === KEY, "請求：標頭 X-Auth-Token");
-    ok(g.reqs[0].redirect === "error", "請求：不跟轉址（金鑰標頭不帶去別的網域）");
+    ok(g.reqs[0].redirect === "manual", "請求：不跟轉址（金鑰標頭不帶去別的網域）");
     ok(g.used === 3, `子請求 3（1 抓＋KV 讀寫），實際 ${g.used}`);
   }
   for (const [what, resp] of [["網路錯誤", "throw"], ["500", { status: 500, body: "boom " + KEY }], ["不是 JSON", { body: "<html>" }], ["沒有 matches", { body: { error: 1 } }]]) {
