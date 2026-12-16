@@ -36,6 +36,15 @@ def main(site):
     # hashed: they carry their own hash in their names)
     shell += sorted(p for p in glob.glob(os.path.join(site, "assets", "**", "*"), recursive=True)
                     if os.path.isfile(p) and p.endswith((".js", ".css")) and os.path.dirname(p) != os.path.join(site, "assets"))
+    # every file sw.js precaches is part of the shell, whatever its type: bailing/species.json and the garden's sky
+    # pictures are precached but are neither .js/.css nor hash-named, so a deploy that changed only them kept the old
+    # cache name and installed apps kept the old copies (GitHub搬家_1216 總單 5)
+    sw_text = open(os.path.join(site, "sw.js"), encoding="utf-8").read()
+    listed = re.search(r"const SHELL = \[(.*?)\];", sw_text, re.S)
+    if listed:
+        have = set(shell)
+        shell += sorted(q for q in (os.path.join(site, x) for x in re.findall(r'"([^"]+)"', listed.group(1)))
+                        if q not in have and os.path.isfile(q))
     h = hashlib.sha256()
     for p in shell:
         with open(p, "rb") as f:
