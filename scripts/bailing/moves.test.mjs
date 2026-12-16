@@ -384,5 +384,321 @@ console.log("12 真的種類表（2026-12-16 晚起一種一個專長）：每�
   ok(s.party.length === 0 && s.items.nectar === n0, "舊存檔隨行有「會採花蜜」那一種：重算後不再每天多一口花蜜");
 }
 
+console.log("13 傳說新招（真資料 WR，2026-12-16 晚）：24 隻各一個別隻做不到的專長，每一招都要在引擎做錯時失敗");
+{
+  const LG = WR.sp.filter((o) => o.rarity === "legendary"), NLg = WR.sp.filter((o) => o.rarity !== "legendary");
+  const NEWK = ["encore", "amp", "sky", "recall", "stay", "meet", "share", "refund", "bell", "hatch", "amberNow", "dawnGift"];
+  // ── 資料 ──
+  ok(LG.length === 24 && LG.every((o) => o.move && o.move.key === "lg_" + o.id && WR.moves[o.move.key].legend === o.id), "24 隻傳說的招 key 都是 lg_<id>");
+  const kindsLg = new Set(LG.map((o) => WR.moves[o.move.key].kind));
+  ok(NEWK.every((k) => kindsLg.has(k)), "新種類（" + NEWK.join("、") + "）傳說都有用到");
+  ok(NLg.every((o) => !NEWK.includes(WR.moves[o.move.key].kind)), "新種類只出現在傳說，其餘 476 種沒有");
+  ok(LG.every((o) => !/[0-9]/.test(WR.moves[o.move.key].desc)) && LG.every((o) => /有時|偶爾|常常/.test(WR.moves[o.move.key].desc)), "傳說說明沒有阿拉伯數字、都寫明有時／偶爾／常常");
+  ok(LG.every((o) => WR.moves[o.move.key].say.includes("{名}")), "傳說發動那一行都含 {名}");
+  ok(LG.every((o) => o.move.p > 0 && o.move.p < 1), "傳說每一招都是機率（不保底）");
+
+  // ── 共用的小工具 ──
+  const hoursRain = Array.from({ length: 72 }, () => ({ code: 61, temp: 12, precip: 2, visibility: 8000, cape: 0 }));
+  const mkDay = (hh) => E.dayWorld(WR, { date: "2026-02-10", n: 10, rise: 370, set: 1050, nextRise: 371, hours: hh, rainDays3: [false, false, false] });
+  const dayC = mkDay(hours), dayRn = mkDay(hoursRain);
+  const cxR = (d, t, extra = {}) => ({ ...E.makeCtx(WR, d, t), ...extra });
+  const DAYc = cxR(dayC, 700), NIGHTc = cxR(dayC, 1300), RAINc = cxR(dayRn, 700);
+  ok(DAYc.slot === "day" && DAYc.cat === "clear" && NIGHTc.slot === "night" && RAINc.cat === "rain", "（前提）測試的此刻：白天晴、夜、白天雨");
+  const mR = (by) => ({ by, key: WR.byId[by].move.key, p: WR.byId[by].move.p });
+  const sR = (...ids) => { const s = E.newState(0); s.moves = ids.map(mR); s.today = { date: "2026-02-10", n: 10, done: {}, music: false }; return s; };
+  const hasLine = (res, key) => !!(res && (res.moves || []).some((x) => x.key === key));
+  const mvFx = (fx, key, pred) => fx.some((e) => e.t === "move" && e.key === key && (!pred || pred(e)));
+  const com = WR.sp.find((o) => o.rarity === "common" && !o.line);
+  const mkEnc = (st, ctx = DAYc, id = com.id, opts = {}, fx = []) => E.startEncounter(WR, st, { id }, ctx, opts, fx);
+  const countRng = (v) => { const r = { n: 0, random: () => { r.n++; return v; }, int: () => 0, state: () => 0 }; return r; };
+
+  // ── encore 謝幕 ──
+  {
+    const enc = mkEnc(sR("schwan")), fx = [];
+    ok(E.encore(WR, sR("schwan"), enc, YES(), fx) === true && mvFx(fx, "lg_schwan"), "謝幕：擲中回 true、寫那一行");
+    ok(E.encore(WR, sR("schwan"), enc, NO(), []) === false, "謝幕：沒擲中不發動");
+    ok(E.encore(WR, sR(), enc, YES(), []) === false && E.encore(WR, sR("schwan"), enc, null, []) === false, "謝幕：沒帶、沒給 mr 不發動");
+    const lg = mkEnc(sR("schwan"), DAYc, "feuervogel");
+    ok(lg.legend === true && E.encore(WR, sR("schwan"), lg, YES(), []) === false, "謝幕：傳說逃走不重來（傳說不發動）");
+  }
+
+  // ── amp 火舌 ──
+  {
+    const lcFx = [];
+    const r1 = E.lastChance(WR, sR("feuervogel", "pfingsttaube"), mkEnc(sR()), seq(0.999, 0, 0), lcFx);
+    ok(r1 && r1.key === "lg_feuervogel" && mvFx(lcFx, "lg_pfingsttaube", (e) => e.as === "lastChance") && mvFx(lcFx, "lg_feuervogel"), "火舌：別隻沒中，火舌中、再擲中了 → 中了＋多一行（as＝被幫的那一招）");
+    ok(E.lastChance(WR, sR("feuervogel", "pfingsttaube"), mkEnc(sR()), seq(0.999, 0, 0.999), []) === false, "火舌：再擲那一招還是沒中 → 沒中");
+    ok(E.lastChance(WR, sR("feuervogel", "pfingsttaube"), mkEnc(sR()), seq(0.999, 0.999, 0), []) === false, "火舌：火舌自己沒擲中 → 不再擲、沒中");
+    ok(E.lastChance(WR, sR("feuervogel"), mkEnc(sR()), seq(0.999, 0, 0), []) === false, "沒帶火舌：沒中就是沒中");
+    // 自己那一招不幫：別人的招 by 是火舌自己（編出來的存檔）→ 不替自己再擲
+    const own = sR("pfingsttaube"); own.moves.unshift({ by: "pfingsttaube", key: "lg_feuervogel", p: 0.45 });
+    ok(E.lastChance(WR, own, mkEnc(sR()), seq(0.999, 0, 0), []) === false, "火舌：by 是火舌自己的那一招不幫");
+    // 亂數取用數：沒帶火舌跟以前一樣（只取擲的那一個），帶了火舌才多取
+    const a = countRng(0.999); E.drawStir(WR, sR("leviathan"), DAYc, fixed(0.99), {}, a);
+    const b = countRng(0.999); E.drawStir(WR, sR("leviathan", "pfingsttaube"), DAYc, fixed(0.99), {}, b);
+    ok(a.n === 1 && b.n === 2, `沒帶火舌：這一處的招亂數取 ${a.n} 個（＝只擲利維坦）；帶了才多取火舌那 1 個（${b.n}）`);
+    let same = 0;
+    for (let k = 0; k < 100; k++) {
+      const seed = E.slotSeed("dev-13", "2026-02-10", "k" + k);
+      const x = E.drawStir(WR, sR(), NIGHTc, E.makeRng(seed), {}), y = E.drawStir(WR, sR("goldhahn", "pummerin", "einhorn"), NIGHTc, E.makeRng(seed), {}, NO());
+      if (JSON.stringify(x) === JSON.stringify(y)) same++;
+    }
+    ok(same === 100, `沒帶火舌：同一串亂數下 drawStir 的結果跟沒帶招一樣（${same}／100）`);
+    // drawStir：利維坦沒中、火舌中、再擲中 → 這一處改成雨，多一行火舌
+    const ds = E.drawStir(WR, sR("leviathan", "pfingsttaube"), DAYc, fixed(0.99), {}, seq(0.999, 0, 0));
+    ok(ds.ctx && ds.ctx.cat === "rain" && hasLine(ds, "lg_leviathan") && hasLine(ds, "lg_pfingsttaube"), "火舌：抽種時利維坦沒中、火舌幫中了 → 改成雨、多一行火舌");
+    const dn = E.drawStir(WR, sR("leviathan", "pfingsttaube"), DAYc, fixed(0.99), {}, seq(0.999, 0.999, 0.999));
+    ok(!dn.ctx && !hasLine(dn, "lg_pfingsttaube"), "火舌：火舌也沒擲中 → 不改、不寫那一行");
+  }
+
+  // ── sky 改此刻 ──
+  {
+    const rain = E.drawStir(WR, sR("leviathan"), DAYc, fixed(0.99), {}, YES());
+    ok(rain.ctx && rain.ctx.cat === "rain" && hasLine(rain, "lg_leviathan"), "暴雨利維坦：晴天擲中 → res.ctx.cat 是 rain、寫那一行");
+    ok(!E.drawStir(WR, sR("leviathan"), DAYc, fixed(0.99), {}, NO()).ctx, "利維坦：沒擲中不改");
+    const wet = E.drawStir(WR, sR("leviathan"), RAINc, fixed(0.99), {}, YES()), wet2 = E.drawStir(WR, sR("leviathan"), cxR(dayRn, 700, { cat: "storm" }), fixed(0.99), {}, YES());
+    ok(!wet.ctx && !hasLine(wet, "lg_leviathan") && !wet2.ctx, "利維坦：已經下雨（含雷雨）不擲、不寫");
+    const cnt = countRng(0); E.drawStir(WR, sR("leviathan"), RAINc, fixed(0.99), {}, cnt);
+    ok(cnt.n === 0, "利維坦：已經下雨連亂數都不取");
+    const spr = E.drawStir(WR, sR("hirsch"), DAYc, fixed(0.99), {}, YES());
+    ok(spr.ctx && spr.ctx.season === "spring" && DAYc.season !== "spring" && hasLine(spr, "lg_hirsch"), "春分白鹿：此刻改成春天、寫那一行");
+    ok(!E.drawStir(WR, sR("hirsch"), cxR(dayC, 700, { season: "spring" }), fixed(0.99), {}, YES()).ctx, "白鹿：已經是春天不擲");
+    const nt = E.drawStir(WR, sR("johannisfeuer"), DAYc, fixed(0.99), {}, YES());
+    ok(nt.ctx && nt.ctx.slot === "night" && hasLine(nt, "lg_johannisfeuer"), "聖約翰火蛾后：白天改成夜、寫那一行");
+    ok(!E.drawStir(WR, sR("johannisfeuer"), NIGHTc, fixed(0.99), {}, YES()).ctx, "火蛾后：已經是夜不擲");
+    const orig = JSON.stringify(DAYc); ok(JSON.stringify(DAYc) === orig && !Object.is(rain.ctx, DAYc), "改此刻是複製一份，不動原本的 ctx");
+    const mu = E.drawStir(WR, sR("kindergeige"), { ...DAYc, musicKey: null }, fixed(0.99), {}, YES());
+    ok(mu.music === true && hasLine(mu, "lg_kindergeige"), "神童小提琴王：曲子招來的那一隻（res.music 為真）、寫那一行");
+    const mu0 = E.drawStir(WR, sR("kindergeige"), { ...DAYc, musicKey: "zz_no_such_composer" }, fixed(0.99), {}, YES());
+    ok(mu0 && mu0.music === false && !hasLine(mu0, "lg_kindergeige"), "小提琴王：抽不到曲子那一隻 → 不寫那一行");
+    const mu1 = E.drawStir(WR, sR("kindergeige"), { ...DAYc, musicKey: null }, fixed(0.99), { music: true }, YES());
+    const cm = countRng(0); const mu2 = E.drawStir(WR, sR("kindergeige"), { ...DAYc, musicKey: null }, fixed(0.99), { music: true }, cm);
+    ok(!hasLine(mu1, "lg_kindergeige") && !hasLine(mu2, "lg_kindergeige") && cm.n === 0, "小提琴王：本來就是曲子招來的不擲（連亂數都不取）");
+    ok(!E.drawStir(WR, sR("kindergeige"), { ...DAYc, musicKey: null }, fixed(0.99), {}, NO()).music, "小提琴王：沒擲中不招");
+  }
+
+  // ── recall 逃走過的回來 ──
+  {
+    const base = E.drawStir(WR, sR(), DAYc, fixed(0.99), {});
+    const X = WR.sp.find((o) => o.rarity === "common" && o.id !== base.id), LGd = WR.sp.find((o) => o.rarity === "legendary"), AM = WR.sp.find((o) => o.rarity === "amber");
+    const withSeen = (...ids) => { const s = sR("allerseelen"); for (const i of ids) s.seen[i] = ["clear"]; return s; };
+    const rc = E.drawStir(WR, withSeen(X.id), DAYc, fixed(0.99), {}, YES());
+    ok(rc.id === X.id && hasLine(rc, "lg_allerseelen"), `萬靈白蛾后：換成遇過沒收過的（${X.id}）、寫那一行`);
+    ok(E.drawStir(WR, withSeen(X.id), DAYc, fixed(0.99), {}, NO()).id === base.id, "萬靈：沒擲中不換");
+    const s2 = withSeen(X.id); s2.got[X.id] = { n: 0, via: "catch" };
+    ok(E.drawStir(WR, s2, DAYc, fixed(0.99), {}, YES()).id === base.id, "萬靈：收過的不換");
+    ok(E.drawStir(WR, withSeen(LGd.id), DAYc, fixed(0.99), {}, YES()).id === base.id && E.drawStir(WR, withSeen(AM.id), DAYc, fixed(0.99), {}, YES()).id === base.id, "萬靈：遇過的傳說、古生靈不算");
+    const e0 = E.drawStir(WR, sR("allerseelen"), DAYc, fixed(0.99), {}, YES());
+    ok(e0.id === base.id && !hasLine(e0, "lg_allerseelen"), "萬靈：沒有遇過沒收過的 → 不發動、不寫那一行");
+  }
+
+  // ── stay 多待 ──
+  {
+    const n1 = E.drawStir(WR, sR("sternfalter"), NIGHTc, fixed(0.99), {}, YES());
+    ok(n1.stay === WR.moves.lg_sternfalter.minutes && hasLine(n1, "lg_sternfalter"), `夜之后星蛾：夜裡 r.stay＝${n1.stay} 分鐘、寫那一行`);
+    ok(E.drawStir(WR, sR("sternfalter"), DAYc, fixed(0.99), {}, YES()).stay === undefined, "星蛾：白天不發動");
+    ok(E.drawStir(WR, sR("sternfalter"), NIGHTc, fixed(0.99), {}, NO()).stay === undefined, "星蛾：沒擲中不發動");
+  }
+
+  // ── meet 當最後一次見面 ──
+  {
+    const L = WR.meet.length - 1, fx = [];
+    const enc = mkEnc(sR("einhorn"), DAYc, "feuervogel", { mr: YES() }, fx);
+    const lm = fx.find((e) => e.t === "legend_meet");
+    ok(enc.meetIdx === L && enc.last === true && lm.idx === L && lm.last === true && mvFx(fx, "lg_einhorn"), "平安夜獨角獸：遇到傳說 enc.meetIdx 變最後一格、legend_meet fx 也跟著改、寫那一行");
+    const fx0 = [], e0 = mkEnc(sR("einhorn"), DAYc, "feuervogel", { mr: NO() }, fx0);
+    ok(e0.meetIdx === 0 && !e0.last && fx0.find((e) => e.t === "legend_meet").idx === 0, "獨角獸：沒擲中照蹤跡數");
+    const e1 = mkEnc(sR("einhorn"), DAYc, com.id, { mr: YES() }, []);
+    ok(e1.meetIdx === null && !e1.boosts.length, "獨角獸：不是傳說不發動");
+    const sT = sR("einhorn"); sT.traces.feuervogel = 9; const fxT = [];
+    mkEnc(sT, DAYc, "feuervogel", { mr: YES() }, fxT);
+    ok(!mvFx(fxT, "lg_einhorn"), "獨角獸：本來就是最後一次不擲、不寫");
+    const rp = mkEnc(sR(), DAYc, "feuervogel", { boosts: enc.boosts }, []);
+    ok(rp.meetIdx === L && rp.last, "獨角獸：照遇見時記下的重播（enc.boosts），換了隨行也一樣");
+    const pe = E.catchProbability(WR, { tier: "legendary", meetIdx: enc.meetIdx });
+    ok(pe === WR.meet[L], "最後一次見面的收服底＝meetingCatch 最後一格");
+  }
+
+  // ── boost：allDay、timing ──
+  {
+    const st = sR("meiyu"), fx = [];
+    const e1 = mkEnc(st, RAINc, com.id, { mr: YES() }, fx);
+    ok(e1.mc === 1.5 && st.today.allDay && st.today.allDay.lg_meiyu === true && mvFx(fx, "lg_meiyu"), "梅霖白龍：下雨擲中 → 這一場 ×1.5、state.today.allDay 記著");
+    const fxB = [], e2 = mkEnc(st, DAYc, com.id, { mr: NO() }, fxB);
+    ok(e2.mc === 1.5 && e2.boosts.some((b) => b.key === "lg_meiyu"), "梅霖白龍：同一天下一場（不下雨、擲不中）也照算、不再擲");
+    const cnt = countRng(0.999); mkEnc(st, DAYc, com.id, { mr: cnt }, []);
+    ok(cnt.n === 0, "梅霖白龍：已經發動的那一天，下一場連亂數都不取");
+    const st2 = sR("meiyu"); st2.today = { date: "2026-02-11", n: 11, done: {}, music: false };
+    ok(mkEnc(st2, DAYc, com.id, { mr: NO() }, []).mc === 1, "梅霖白龍：換一天沒了");
+    ok(mkEnc(sR("meiyu"), DAYc, com.id, { mr: YES() }, []).mc === 1, "梅霖白龍：不下雨第一次不發動");
+    const sa = sR("alraune");
+    const ea = mkEnc(sa, DAYc, com.id, { mr: YES() }, []), eb = mkEnc(sa, DAYc, com.id, { mr: NO() }, []);
+    ok(ea.mf === 0.5 && eb.mf === 0.5 && sa.today.allDay.lg_alraune === true, "曼德拉草王：擲中今天整天都比較不逃（第二場不擲也照算）");
+    const eg = mkEnc(sR("gepard"), DAYc, com.id, { mr: YES() }, []), eh = mkEnc(sR("gepard"), DAYc, com.id, { mr: NO() }, []);
+    ok(eg.autoT === true && !eh.autoT, "獵戶流星豹：擲中 enc.autoT；沒中沒有");
+    const er = mkEnc(sR(), DAYc, com.id, { boosts: eg.boosts }, []);
+    ok(er.autoT === true, "獵戶流星豹：照記下的重播");
+    // 火舌幫 boost 中了：寫成 as boost、記進 boosts
+    const fa = [], ea2 = mkEnc(sR("gepard", "pfingsttaube"), DAYc, com.id, { mr: seq(0.999, 0, 0) }, fa);
+    ok(ea2.autoT === true && mvFx(fa, "lg_pfingsttaube", (e) => e.as === "boost") && ea2.boosts.some((b) => b.key === "lg_pfingsttaube"), "火舌幫遇見時的招中了：寫成 as boost、記進 enc.boosts");
+  }
+
+  // ── bell、refund、free、bonus、hold.noCount ──
+  {
+    const stB = sR("pummerin"), eB = mkEnc(stB), fxB = [];
+    E.throwOnce(WR, stB, eB, { item: "bronze", mr: YES() }, fixed(0.999), fxB);
+    const pg = E.catchProbability(WR, { tier: eB.tier, item: "gold", nectar: eB.nectar, meetIdx: eB.meetIdx, mult: 1 }), pb = E.catchProbability(WR, { tier: eB.tier, item: "bronze", nectar: eB.nectar, meetIdx: eB.meetIdx, mult: 1 });
+    ok(pg > pb && eB.lastP === pg && mvFx(fxB, "lg_pummerin"), `新年鐘聲：銅鈴那一拋 lastP＝金笛的收服率（${eB.lastP.toFixed(3)}，銅鈴本來 ${pb.toFixed(3)}）`);
+    const stN = sR("pummerin"), eN = mkEnc(stN); E.throwOnce(WR, stN, eN, { item: "bronze", mr: NO() }, fixed(0.999), []);
+    ok(eN.lastP === pb, "新年鐘聲：沒擲中照銅鈴");
+    const stS = sR("pummerin"); stS.items.silver = 1; const eS = mkEnc(stS); E.throwOnce(WR, stS, eS, { item: "silver", mr: YES() }, fixed(0.999), []);
+    ok(eS.lastP === E.catchProbability(WR, { tier: eS.tier, item: "silver", nectar: eS.nectar, meetIdx: eS.meetIdx, mult: 1 }), "新年鐘聲：拋銀環不發動");
+    // refund
+    const stR = sR("donauweibchen"); stR.items.gold = 1; const eR = mkEnc(stR), fxR = [];
+    const rr = E.throwOnce(WR, stR, eR, { item: "gold", mr: YES() }, fixed(0.999), fxR);
+    ok(rr === "stay" && stR.items.gold === 1 && mvFx(fxR, "lg_donauweibchen") && fxR.some((e) => e.t === "gold_got"), "多瑙水后：金笛沒收到 → 補回 1 個、寫那一行");
+    const stR0 = sR("donauweibchen"); stR0.items.gold = 1; E.throwOnce(WR, stR0, mkEnc(stR0), { item: "gold", mr: NO() }, fixed(0.999), []);
+    ok(stR0.items.gold === 0, "水后：沒擲中金笛就是用掉了");
+    const stRb = sR("donauweibchen"); stRb.items.gold = 1; const fxb = [];
+    E.throwOnce(WR, stRb, mkEnc(stRb), { item: "bronze", mr: YES() }, fixed(0.999), fxb);
+    ok(stRb.items.gold === 1 && !mvFx(fxb, "lg_donauweibchen"), "水后：拋的是銅鈴不發動（不憑空多金笛）");
+    const stRc = sR("donauweibchen"); stRc.items.gold = 1; E.throwOnce(WR, stRc, mkEnc(stRc), { item: "gold", mr: YES() }, fixed(0), []);
+    ok(stRc.items.gold === 0, "水后：金笛收到了不補");
+    // free、bonus
+    const stF = sR(); stF.items.gold = 2; const fxF = [];
+    E.throwOnce(WR, stF, mkEnc(stF), { item: "gold", free: true }, fixed(0.999), fxF);
+    ok(stF.items.gold === 2 && !fxF.some((e) => e.t === "gold_used"), "free：那一拋不扣道具、沒有 gold_used");
+    const stF0 = sR(); stF0.items.gold = 2; E.throwOnce(WR, stF0, mkEnc(stF0), { item: "gold" }, fixed(0.999), []);
+    ok(stF0.items.gold === 1, "沒給 free：照扣");
+    const e1 = mkEnc(sR()), e2 = mkEnc(sR());
+    E.throwOnce(WR, sR(), e1, { item: "bronze" }, fixed(0.999), []); E.throwOnce(WR, sR(), e2, { item: "bronze", bonus: 2 }, fixed(0.999), []);
+    ok(e2.lastP === Math.min(WR.catch.cap, e1.lastP * 2) && e2.lastP > e1.lastP, `bonus：另乘 ${(e2.lastP / e1.lastP).toFixed(2)} 倍（${e1.lastP.toFixed(3)} → ${e2.lastP.toFixed(3)}）`);
+    // hold.noCount：game 層退回拋數看 fx 有這一招、參數在
+    const stH = sR("goldhahn"), fxH = [];
+    const rh = E.throwOnce(WR, stH, mkEnc(stH), { item: "bronze", mr: YES() }, seq(0.999, 0), fxH);
+    ok(rh === "stay" && mvFx(fxH, "lg_goldhahn", (e) => !e.as) && WR.moves.lg_goldhahn.noCount === true && WR.moves[fxH.find((e) => e.t === "move").key].kind === "hold", "金雞：要逃那一下被拉住，fx 有 hold 那一招（game.js 照 noCount 退回拋數）");
+    const rhL = E.throwOnce(WR, sR("goldhahn"), mkEnc(sR()), { item: "bronze", mr: YES(), last: true }, seq(0.999, 0), []);
+    ok(rhL === "fled", "金雞：最後一拋不擲（拋滿了怎樣都會走）");
+    ok(E.throwOnce(WR, sR("goldhahn"), mkEnc(sR()), { item: "bronze", mr: NO() }, seq(0.999, 0), []) === "fled", "金雞：沒擲中照逃");
+  }
+
+  // ── leap、kin、share ──
+  {
+    const line3 = Object.values(WR.lines).find((l) => l.length >= 3), s1 = line3[0];
+    const run = (mr) => { const st = sR("karpfen"), fx = [], enc = mkEnc(st, DAYc, s1.id, {}, fx); E.finishEncounter(WR, st, enc, true, DAYc, fixed(0.999), fx, 10, mr); return { st, fx }; };
+    const a = run(seq(0, 0));
+    ok(a.st.got[line3[1].id]?.via === "evolve" && a.st.got[line3[2].id]?.via === "evolve" && a.fx.filter((e) => e.t === "evolve").length === 2, `龍門鯉王：中了跳兩階（${s1.id} → ${line3[1].id} → ${line3[2].id}）、兩條 evolve fx`);
+    const b = run(seq(0, 0.999));
+    ok(b.st.got[line3[1].id] && !b.st.got[line3[2].id] && b.fx.filter((e) => e.t === "evolve").length === 1, "鯉王：leap 沒擲中只跳一階");
+    const c = run(seq(0.999, 0));
+    ok(!c.st.got[line3[1].id] && c.fx.filter((e) => e.t === "evolve").length === 0, "鯉王：evolveNow 沒擲中不進化、也不跳");
+    // kin
+    const fam = {};
+    for (const y of WR.sp) if (y.rarity !== "legendary" && y.rarity !== "amber" && (!y.line || y.stage === 1)) (fam[y.family] ||= []).push(y);
+    const grp = Object.values(fam).find((g) => g.length >= 2), o = grp[0];
+    const kinRun = (own) => { const st = sR("frostwolf"), fx = []; for (const y of own) st.got[y.id] = { n: 0, via: "catch" }; const enc = mkEnc(st, DAYc, o.id, {}, fx); E.finishEncounter(WR, st, enc, true, DAYc, fixed(0.999), fx, 10, YES()); return { st, fx }; };
+    const k1 = kinRun([]);
+    const via = Object.entries(k1.st.got).filter(([, v]) => v.via === "pack").map(([id]) => WR.byId[id]);
+    ok(via.length === 1 && via[0].id !== o.id && via[0].family === o.family && (!via[0].line || via[0].stage === 1) && via[0].rarity !== "legendary" && k1.fx.some((e) => e.t === "pack" && e.id === via[0].id) && !k1.st.got[o.id].via.includes("pack"), `北風霜狼：跟來同族沒收過的第一階（${via[0] && via[0].id}，同族 ${o.family}）`);
+    const k2 = kinRun(grp.slice(1));
+    ok(Object.values(k2.st.got).every((v) => v.via !== "pack") && k2.st.count[o.id] === 2 && k2.fx.some((e) => e.t === "pack" && e.id === o.id), "霜狼：同族都收過了 → 照舊再來一隻同一種");
+    const k3 = (() => { const st = sR("frostwolf"), fx = []; const enc = mkEnc(st, DAYc, o.id, {}, fx); E.finishEncounter(WR, st, enc, true, DAYc, fixed(0.999), fx, 10, NO()); return st; })();
+    ok(Object.keys(k3.got).length === 1, "霜狼：沒擲中不跟來");
+    // share
+    const ln = (id) => WR.byId[id].line, A1 = WR.sp.find((x) => x.rarity === "common" && x.line), A2 = WR.sp.find((x) => x.rarity === "common" && x.line && x.line !== A1.line);
+    const shareRun = (mr, dupe = true) => { const st = sR("martinsgans", A1.id, A2.id); if (dupe) st.got[com.id] = { n: 0, via: "catch" }; const fx = [], enc = mkEnc(st, DAYc, com.id, {}, fx); E.finishEncounter(WR, st, enc, true, DAYc, fixed(0.999), fx, 10, mr); return { st, fx }; };
+    const sh = shareRun(YES());
+    ok(sh.st.drops[ln(A1.id)] === 1 && sh.st.drops[ln(A2.id)] === 1 && Object.keys(sh.st.drops).length === 2 && mvFx(sh.fx, "lg_martinsgans"), "聖馬丁斗篷鵝：收到重複，隊上別隻的線各加 1 滴、別的線都沒加");
+    ok(Object.keys(shareRun(NO()).st.drops).length === 0, "斗篷鵝：沒擲中不分");
+    ok(Object.keys(shareRun(YES(), false).st.drops).length === 0, "斗篷鵝：第一次收到（不是重複）不分");
+    const solo = sR("martinsgans"); solo.got[com.id] = { n: 0, via: "catch" }; const fxS = [];
+    E.finishEncounter(WR, solo, mkEnc(solo, DAYc, com.id, {}, fxS), true, DAYc, fixed(0.999), fxS, 10, YES());
+    ok(Object.keys(solo.drops).length === 0 && !mvFx(fxS, "lg_martinsgans"), "斗篷鵝：隊上沒有別隻有進化線的 → 不發動、不寫");
+  }
+
+  // ── hatch、amberNow、dawnGift ──
+  {
+    const endRun = (ids, setup, mr = YES()) => { const st = sR(...ids); setup(st); const fx = [], enc = mkEnc(st, DAYc, com.id, {}, fx); E.finishEncounter(WR, st, enc, false, DAYc, fixed(0.999), fx, 10, mr); return { st, fx }; };
+    const via = (st, v) => Object.values(st.got).filter((x) => x.via === v).length;
+    const base = endRun([], (s) => { s.eggs = [0]; });
+    ok(base.st.eggs.length === 1 && via(base.st, "hatch") === 0, "（前提）沒帶棕枝：一顆蛋只多經歷一次，沒孵");
+    const h = endRun(["palmbuschen"], (s) => { s.eggs = [0]; });
+    ok(h.st.eggs.length === 0 && via(h.st, "hatch") === 1 && mvFx(h.fx, "lg_palmbuschen") && h.fx.some((e) => e.t === "hatch"), "凱旋棕枝王：有蛋時當場孵出 → eggs 少一顆、收進一隻 via hatch");
+    const h2 = endRun(["palmbuschen"], (s) => { s.eggs = [0, 0]; });
+    ok(h2.st.eggs.length === 1 && via(h2.st, "hatch") === 1, "棕枝王：一次只孵一顆");
+    const h0 = endRun(["palmbuschen"], () => {});
+    ok(via(h0.st, "hatch") === 0 && !mvFx(h0.fx, "lg_palmbuschen"), "棕枝王：沒有蛋不發動、不寫");
+    ok(endRun(["palmbuschen"], (s) => { s.eggs = [0]; }, NO()).st.eggs.length === 1, "棕枝王：沒擲中不孵");
+    const ab = endRun([], (s) => { s.amber = [500]; });
+    ok(ab.st.amber.length === 1 && via(ab.st, "amber") === 0, "（前提）沒帶神木王：琥珀還在等");
+    const am = endRun(["nebelzypresse"], (s) => { s.amber = [500, 700]; });
+    ok(am.st.amber.length === 1 && am.st.amber[0] === 700 && via(am.st, "amber") === 1 && mvFx(am.fx, "lg_nebelzypresse"), "霧林神木王：state.amber 少一塊（最早那塊）、收進一隻 via amber");
+    const a0 = endRun(["nebelzypresse"], () => {});
+    ok(via(a0.st, "amber") === 0 && !mvFx(a0.fx, "lg_nebelzypresse"), "神木王：沒有琥珀不發動");
+    ok(endRun(["nebelzypresse"], (s) => { s.amber = [500]; }, NO()).st.amber.length === 1, "神木王：沒擲中不醒");
+    // dawnGift
+    const st = sR("kamel"), fx = [];
+    E.dawnGift(WR, st, YES(), fx, 10);
+    ok(st.items.gold === 1 && st.items.silver === 1 && st.items.nectar === 1 && st.today.news.length === 1 && st.today.news[0].key === "lg_kamel" && st.today.news[0].by === "kamel" && mvFx(fx, "lg_kamel"), "三博士星駝：金笛、銀環、花蜜各加 1、state.today.news 有一筆");
+    const sN = sR("kamel"); E.dawnGift(WR, sN, NO(), [], 10);
+    ok(sN.items.gold === 0 && !sN.today.news, "星駝：沒擲中沒禮物、沒有 news");
+    const cnt = countRng(0); E.dawnGift(WR, sR("goldhahn", "einhorn"), cnt, [], 10);
+    ok(cnt.n === 0, "星駝：沒帶的人一個亂數都不取");
+  }
+
+  // ── game 層：stir.mt 只增不減、謝幕歸零後招種子不重複 ──
+  {
+    const WXg = JSON.parse(readFileSync(here + "fixtures/wx_2026-12-08.json", "utf8"));
+    const SPg = JSON.parse(RAW);
+    for (const s of SPg.species) if (s.id === "schwan") s.move.p = 0.9; // 謝幕調高，讓這條路一定跑到（只在這個測試裡）
+    class FakeLS2 { constructor() { this.m = new Map(); } get length() { return this.m.size; } key(i) { return [...this.m.keys()][i] ?? null; } getItem(k) { return this.m.has(k) ? this.m.get(k) : null; } setItem(k, v) { this.m.set(k, String(v)); } removeItem(k) { this.m.delete(k); } }
+    globalThis.window = {};
+    globalThis.localStorage = new FakeLS2();
+    globalThis.fetch = async (url) => {
+      const u = String(url);
+      if (u.endsWith("/species.json")) return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(SPg)) };
+      if (/music\.json$/.test(u)) return { ok: false, status: 404, json: async () => ({}) };
+      if (u.startsWith("https://api.open-meteo.com/")) return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(WXg)) };
+      throw new Error("沒想到的 fetch " + u);
+    };
+    const G = await import("../../assets/bailing/game.js");
+    const K = G.KEYS, at = (date, minutes) => { window.__blNow = { date, minutes }; };
+    const recOf = (key) => { const sv = JSON.parse(localStorage.getItem(K.save)); for (const r of Object.values(sv.slots)) for (const x of r.stirs) if (x.key === key) return x; return null; };
+    let stirsN = 0, monotone = true, encores = 0, goodAfter = 0, badAfter = 0, twice = 0;
+    for (let k = 0; k < 60 && encores < 4; k++) {
+      for (const x of Object.keys(window)) delete window[x];
+      globalThis.localStorage = new FakeLS2();
+      localStorage.setItem(K.device, `mt-${k}`);
+      G.reload(); await G.ready();
+      at("2026-12-07", 1200); await G.look();
+      window.__blGrant = { ids: ["schwan"] }; G.house(); G.setParty(["schwan"]);
+      at("2026-12-08", 450);
+      const sc = await G.look();
+      for (const s of sc.stirs.filter((x) => x.status === "wait" && !x.legend)) {
+        const mm = G.meet(s.uid, { nectar: 0 });
+        if (!mm) continue;
+        stirsN++;
+        let calls = 0, enc = 0, pend = false;
+        for (let i = 0; i < 30; i++) {
+          const before = recOf(s.key), thrown0 = before ? before.thrown || 0 : 0;
+          const out = G.throwBell(s.uid, { item: "bronze" });
+          if (!out) break;
+          calls++;
+          const rec = recOf(s.key);
+          if (!rec || rec.mt !== calls) monotone = false; // 每拋 +1（不是拋數：謝幕把拋數歸零後還是接著走）
+          if (out.fx.some((e) => e.t === "move" && e.key === "lg_schwan")) { enc++; if (out.result === "stay" && rec.thrown === 0 && rec.mt === calls && thrown0 >= 1) { encores++; pend = true; continue; } }
+          if (pend && rec) { if (rec.thrown === 1 && rec.mt === calls && rec.mt > rec.thrown) goodAfter++; else badAfter++; pend = false; }
+          if (out.done) break;
+        }
+        if (enc > 1) twice++;
+      }
+    }
+    ok(stirsN > 0 && monotone, `game.js throwBell：stir.mt 每拋剛好加一、只增不減（${stirsN} 處）`);
+    ok(encores > 0, `謝幕在 game 層有跑到：中了 stir.thrown 歸零、整場重來（${encores} 次）`);
+    ok(goodAfter > 0 && badAfter === 0, `謝幕歸零後下一拋：拋數從 1 重算、招種子的 mt 繼續往上，不跟前面重複（${goodAfter} 次、錯 ${badAfter}）`);
+    ok(twice === 0, "謝幕一處只擲一次（同一處沒有兩次謝幕）");
+  }
+}
+
 console.log(`\n${pass} 過、${fail} 沒過`);
 process.exit(fail ? 1 : 0);
