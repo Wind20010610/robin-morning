@@ -523,7 +523,8 @@ def guide_checks(br, base, run):
     run.check("寶箱" in t and "那天沒進就沒有" in t, "寶箱句：直接給還沒收過的傳說、那天沒進就沒有")
     for w in ("找名字", "上一步", "只看沒收的", "可以進化了", "總進度", "近況", "此刻多半會來"):
         run.check(w in t, f"圖鑑用法有「{w}」")
-    run.check(f"第一階滴滿{ {6: '六'}.get(rules['evolve']['1to2'], '?') }滴" in t, f"進化門檻讀 rules.evolve（{rules['evolve']['1to2']}／{rules['evolve']['2to3']}）：{t[t.find('第一階滴滿'):t.find('第一階滴滿') + 26]}")
+    zh_n = dict(enumerate("零一二三四五六七八九十", 0)) | {n: "十" + "一二三四五六七八九"[n - 11] for n in range(11, 20)}
+    run.check(f"第一階滴滿{zh_n.get(rules['evolve']['1to2'], '?')}滴、第二階滴滿{zh_n.get(rules['evolve']['2to3'], '?')}滴" in t, f"進化門檻讀 rules.evolve（{rules['evolve']['1to2']}／{rules['evolve']['2to3']}）：{t[t.find('第一階滴滿'):t.find('第一階滴滿') + 26]}")
     run.check(not R["errs"], f"說明頁沒有丟例外 {R['errs'][:2]}")
     page.screenshot(path="/private/tmp/claude-501/s/035775571194/scratchpad/shots/c4/guide_top.png")
     ctx.close()
