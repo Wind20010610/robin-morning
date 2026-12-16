@@ -1,0 +1,597 @@
+{
+ "filters": {},
+ "resultSet": {
+  "count": 17
+ },
+ "matches": [
+  {
+   "_name": "pd_win",
+   "_hours": -5,
+   "id": 1001,
+   "status": "FINISHED",
+   "stage": "REGULAR_SEASON",
+   "competition": {
+    "id": 2014,
+    "code": "PD"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 86,
+    "name": "Real Madrid CF",
+    "shortName": "Real Madrid"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "pd_draw",
+   "_hours": -5,
+   "id": 1002,
+   "status": "FINISHED",
+   "stage": "REGULAR_SEASON",
+   "competition": {
+    "id": 2014,
+    "code": "PD"
+   },
+   "homeTeam": {
+    "id": 86,
+    "name": "Real Madrid CF",
+    "shortName": "Real Madrid"
+   },
+   "awayTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "pd_lost_away",
+   "_hours": -5,
+   "id": 1003,
+   "status": "FINISHED",
+   "stage": "REGULAR_SEASON",
+   "competition": {
+    "id": 2014,
+    "code": "PD"
+   },
+   "homeTeam": {
+    "id": 86,
+    "name": "Real Madrid CF",
+    "shortName": "Real Madrid"
+   },
+   "awayTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 0,
+     "away": 3
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "cl_last16",
+   "_hours": -5,
+   "id": 1004,
+   "status": "FINISHED",
+   "stage": "LAST_16",
+   "competition": {
+    "id": 2014,
+    "code": "CL"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 86,
+    "name": "Real Madrid CF",
+    "shortName": "Real Madrid"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 3,
+     "away": 1
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "cl_league_phase",
+   "_hours": -5,
+   "id": 1005,
+   "status": "FINISHED",
+   "stage": "LEAGUE_STAGE",
+   "competition": {
+    "id": 2014,
+    "code": "CL"
+   },
+   "homeTeam": {
+    "id": 86,
+    "name": "Real Madrid CF",
+    "shortName": "Real Madrid"
+   },
+   "awayTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 1,
+     "away": 2
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "pd_old_win",
+   "_hours": -50,
+   "id": 1006,
+   "status": "FINISHED",
+   "stage": "REGULAR_SEASON",
+   "competition": {
+    "id": 2014,
+    "code": "PD"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 86,
+    "name": "Real Madrid CF",
+    "shortName": "Real Madrid"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 3,
+     "away": 0
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "pen_full_only",
+   "_hours": -30,
+   "id": 1010,
+   "status": "FINISHED",
+   "stage": "LAST_16",
+   "competition": {
+    "id": 2014,
+    "code": "CDR"
+   },
+   "homeTeam": {
+    "id": 559,
+    "name": "Sevilla FC",
+    "shortName": "Sevilla"
+   },
+   "awayTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "score": {
+    "winner": null,
+    "duration": "PENALTY_SHOOTOUT",
+    "fullTime": {
+     "home": 4,
+     "away": 5
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    },
+    "penalties": {
+     "home": 3,
+     "away": 4
+    }
+   }
+  },
+  {
+   "_name": "pen_with_regular",
+   "_hours": -30,
+   "id": 1011,
+   "status": "FINISHED",
+   "stage": "LAST_16",
+   "competition": {
+    "id": 2014,
+    "code": "CDR"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 79,
+    "name": "CA Osasuna",
+    "shortName": "Osasuna"
+   },
+   "score": {
+    "winner": null,
+    "duration": "PENALTY_SHOOTOUT",
+    "fullTime": {
+     "home": 5,
+     "away": 4
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    },
+    "regularTime": {
+     "home": 1,
+     "away": 1
+    },
+    "extraTime": {
+     "home": 0,
+     "away": 0
+    },
+    "penalties": {
+     "home": 4,
+     "away": 3
+    }
+   }
+  },
+  {
+   "_name": "pen_not_level",
+   "_hours": -30,
+   "id": 1012,
+   "status": "FINISHED",
+   "stage": "LAST_16",
+   "competition": {
+    "id": 2014,
+    "code": "CDR"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 78,
+    "name": "Club Atlético de Madrid",
+    "shortName": "Atleti"
+   },
+   "score": {
+    "winner": null,
+    "duration": "PENALTY_SHOOTOUT",
+    "fullTime": {
+     "home": 5,
+     "away": 3
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    },
+    "penalties": {
+     "home": 4,
+     "away": 3
+    }
+   }
+  },
+  {
+   "_name": "extra_time",
+   "_hours": -30,
+   "id": 1013,
+   "status": "FINISHED",
+   "stage": "LEAGUE_STAGE",
+   "competition": {
+    "id": 2014,
+    "code": "CL"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 5,
+    "name": "FC Bayern München",
+    "shortName": "Bayern"
+   },
+   "score": {
+    "winner": null,
+    "duration": "EXTRA_TIME",
+    "fullTime": {
+     "home": 3,
+     "away": 2
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    },
+    "regularTime": {
+     "home": 2,
+     "away": 2
+    },
+    "extraTime": {
+     "home": 1,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "scheduled",
+   "_hours": 30,
+   "id": 1020,
+   "status": "SCHEDULED",
+   "stage": "REGULAR_SEASON",
+   "competition": {
+    "id": 2014,
+    "code": "PD"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 9999,
+    "name": "FK Zzyzx United",
+    "shortName": "Zzyzx"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": null,
+     "away": null
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "timed",
+   "_hours": 60,
+   "id": 1021,
+   "status": "TIMED",
+   "stage": "REGULAR_SEASON",
+   "competition": {
+    "id": 2014,
+    "code": "PD"
+   },
+   "homeTeam": {
+    "id": 78,
+    "name": "Club Atlético de Madrid",
+    "shortName": "Atleti"
+   },
+   "awayTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": null,
+     "away": null
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "postponed",
+   "_hours": 90,
+   "id": 1022,
+   "status": "POSTPONED",
+   "stage": "REGULAR_SEASON",
+   "competition": {
+    "id": 2014,
+    "code": "PD"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 559,
+    "name": "Sevilla FC",
+    "shortName": "Sevilla"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": null,
+     "away": null
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "live",
+   "_hours": -1,
+   "id": 1023,
+   "status": "IN_PLAY",
+   "stage": "REGULAR_SEASON",
+   "competition": {
+    "id": 2014,
+    "code": "PD"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 79,
+    "name": "CA Osasuna",
+    "shortName": "Osasuna"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 1,
+     "away": 0
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "finished_no_score",
+   "_hours": -6,
+   "id": 1024,
+   "status": "FINISHED",
+   "stage": "REGULAR_SEASON",
+   "competition": {
+    "id": 2014,
+    "code": "PD"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 79,
+    "name": "CA Osasuna",
+    "shortName": "Osasuna"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": null,
+     "away": null
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "too_far",
+   "_hours": 300,
+   "id": 1030,
+   "status": "TIMED",
+   "stage": "REGULAR_SEASON",
+   "competition": {
+    "id": 2014,
+    "code": "PD"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 79,
+    "name": "CA Osasuna",
+    "shortName": "Osasuna"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": null,
+     "away": null
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "too_old",
+   "_hours": -100,
+   "id": 1031,
+   "status": "FINISHED",
+   "stage": "REGULAR_SEASON",
+   "competition": {
+    "id": 2014,
+    "code": "PD"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 79,
+    "name": "CA Osasuna",
+    "shortName": "Osasuna"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 1,
+     "away": 0
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  }
+ ]
+}

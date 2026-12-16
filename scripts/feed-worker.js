@@ -11,13 +11,15 @@ import { parseAirlist, station } from "./feed/outdoor-air.js";
 import { parseCwa } from "./feed/outdoor-cwa.js";
 import { parseNcdr } from "./feed/outdoor-ncdr.js";
 import { parseNds } from "./feed/outdoor-nds.js";
+import { readMatches, derbyTitle } from "./feed/barca.js";
+import { untilOf } from "./nest-ai.js";
 
 export const UA = "RobinMorningBot/1.0";
-export const KEYS = { wire: "feed:wire", outdoor: "feed:outdoor", fb_raw: "feed:fb_raw" };
+export const KEYS = { wire: "feed:wire", outdoor: "feed:outdoor", fb_raw: "feed:fb_raw", barca: "feed:extra_barca" };
 
-// 每 5 分鐘一格，每半小時一輪：第 0 格（:00／:30）外電、第 1 格（:05／:35）足球原稿、第 3 格（:15／:45）出門前。其餘格不做事。
-// KV 寫入估算（每天）：外電 48 + 出門前 48 + 足球原稿至多 48（內容有變才寫）= 至多 144 次，加上讀取各 48 次；免費額度寫 1,000／天，robin-nest 自己另算。
-export const SLOTS = { 0: "wire", 1: "fb_raw", 3: "outdoor" };
+// 每 5 分鐘一格，每半小時一輪：第 0 格（:00／:30）外電、第 1 格（:05／:35）足球原稿、第 3 格（:15／:45）出門前。第 4 格（:20／:50）巴薩（球衣與贏皇馬號外）。其餘格不做事。
+// KV 寫入估算（每天）：外電 48 + 出門前 48 + 足球原稿至多 48（內容有變才寫）= 至多 144 次，巴薩每小時至多 1 次寫（內容有變才多寫）＝再 24～48，加上讀取各 48 次；免費額度寫 1,000／天，robin-nest 自己另算。
+export const SLOTS = { 0: "wire", 1: "fb_raw", 3: "outdoor", 4: "barca" };
 export function slotOf(ms) {
   const minute = new Date(ms + TW_MS).getUTCMinutes();
   return SLOTS[Math.floor(minute / 5) % 6] ?? null;
@@ -55,6 +57,12 @@ export function makeRun(env, now, fetchFn = (...a) => globalThis.fetch(...a)) {
         if (attempt === 1) await sleep(1000);
       }
       return r;
+    },
+    // 帶自訂標頭的 GET（football-data 用）：不重試——它的 403 是方案沒權限，重試只多燒一個子請求；一樣計入子請求。網路錯誤與逾時會丟出。
+    async getKeyed(url, headers) {
+      spend();
+      const res = await fetchFn(url, { headers: { "User-Agent": UA, Accept: "application/json", ...headers }, redirect: "follow", signal: AbortSignal.timeout(PER_REQUEST_MS) });
+      return { status: res.status, body: await res.text() };
     },
     async kvGet(key) { spend(); return (await env.NEST.get(key, "json")) ?? null; }, // 讀不到（丟錯）就讓整次中止，不覆蓋
     async kvPut(key, value) { spend(); await env.NEST.put(key, JSON.stringify(value)); },
@@ -203,7 +211,46 @@ export async function runOutdoor(run) {
   return { wrote: true, sections: Object.fromEntries(names.map((k) => [k, data[k].ok ? "ok" : data[k].stale ? "kept" : "none"])) };
 }
 
-export const JOBS = { wire: runWire, fb_raw: runFbRaw, outdoor: runOutdoor };
+// ---- 巴薩（football-data.org v4：球衣資料與「贏皇馬」號外）----------------------------------------------------------
+// 寫進 feed:extra_barca：{updated, items:[號外…], trikot:{fetched, matches:[…]}}。金鑰在 env.FOOTBALL_DATA_KEY（Worker 秘密），絕不寫進紀錄或 KV。
+// 每輪只發 1 個請求（teams/81/matches，UTC 今天−20 天到＋10 天）；讀不到就只記一行、不寫、保留上一版。子請求：1 抓＋KV 讀寫 2＝3。
+const BARCA_KEEP_MS = 8 * 864e5, DAY_MS = 864e5;
+const day = (ms) => new Date(ms).toISOString().slice(0, 10);
+export async function runBarca(run) {
+  const key = run.env.FOOTBALL_DATA_KEY;
+  if (!key) { console.log("barca: 金鑰未設（FOOTBALL_DATA_KEY）"); return { wrote: false, skipped: "no key" }; }
+  const now = run.now, safe = (x) => String(x ?? "").split(String(key)).join("***").slice(0, 120);
+  const url = `https://api.football-data.org/v4/teams/81/matches?dateFrom=${day(now - 20 * DAY_MS)}&dateTo=${day(now + 10 * DAY_MS)}`;
+  let json;
+  try {
+    const { status, body } = await run.getKeyed(url, { "X-Auth-Token": String(key) });
+    if (status !== 200) {
+      let msg = ""; try { msg = JSON.parse(body)?.message ?? ""; } catch { msg = body; }
+      throw new Error(`HTTP ${status} ${safe(msg)}`);
+    }
+    json = JSON.parse(body);
+  } catch (e) { console.error(`barca: ${safe(e && e.message || e)}`); return { wrote: false, failed: true }; }
+  let read;
+  try { read = readMatches(json, now); } catch (e) { console.error(`barca: 形狀不對（${safe(e.message)}）`); return { wrote: false, failed: true }; }
+  console.log("barca 對手：" + (read.rows.map((r) => `${r.opp}→${r.name}`).join("、") || "（沒有）"));
+  const before = await run.kvGet(KEYS.barca);
+  const kept = (Array.isArray(before?.items) ? before.items : []).filter((x) => x && typeof x.id === "string" && now - Date.parse(x.at) <= BARCA_KEEP_MS);
+  const have = new Set(kept.map((x) => x.id)), items = kept.slice();
+  for (const d of read.derbies) {
+    const id = "barca:" + d.id;
+    if (have.has(id)) continue; // 做過的不重做，at、until 照舊
+    // at ＝第一次做出來的時刻（之後不動）；until 只由 at 決定
+    items.push({ id, kind: "barca", how: "derby", title: derbyTitle(d), url: "", at: isoTW(now), until: isoTW(untilOf(now)) });
+    have.add(id);
+  }
+  items.sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0));
+  const data = { updated: isoTW(now), items, trikot: { fetched: isoTW(now), matches: read.rows } };
+  if (sameAsKept(before, data, now)) return { wrote: false, matches: read.rows.length, items: items.length };
+  await run.kvPut(KEYS.barca, data);
+  return { wrote: true, matches: read.rows.length, items: items.length };
+}
+
+export const JOBS = { wire: runWire, fb_raw: runFbRaw, outdoor: runOutdoor, barca: runBarca };
 
 export async function runSlot(env, scheduledMs = Date.now(), fetchFn) {
   const job = slotOf(scheduledMs);

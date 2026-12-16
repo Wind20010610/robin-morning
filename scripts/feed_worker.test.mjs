@@ -5,6 +5,7 @@
 // 每天的 KV 寫入估算（免費額度：寫 1,000／天、讀 100,000／天；robin-nest 自己另算）：
 //   外電每半小時 1 次寫（:00、:30）＝48；足球原稿（:05、:35）內容有變才寫，至多 48；出門前每半小時 1 次寫（:15、:45）＝48；合計至多 144 寫／天。
 //   足球原稿每次子請求：2 抓＋KV 讀寫 2＝4（遇防火牆各再重試 1 次，至多 6）。
+//   巴薩（:20、:50）每次子請求：1 抓＋KV 讀寫 2＝3（football-data 不重試）；每小時至多寫 1 次（內容有變才多寫）。
 //   讀：每次執行各 1 次＝96／天。子請求每次：外電 4 來源 + KV 讀寫 2 ＝ 6；出門前 空氣 1–4 + CWA 3–4 + DGPA 1 + KV 2 ＝ 7–11
 //   （CWA 失敗改走 NCDR 再 +1；遇防火牆各再重試 1 次），都遠低於 50。
 import { readFileSync } from "node:fs";
@@ -50,12 +51,13 @@ const keys = (o) => Object.keys(o).join(",");
 // ---- 輪流排程 ----
 {
   const t0 = Date.UTC(2026, 11, 16, 0, 0) - 8 * 3600e3; // 台灣 00:00
-  const count = { wire: 0, fb_raw: 0, outdoor: 0, none: 0 };
+  const count = { wire: 0, fb_raw: 0, outdoor: 0, barca: 0, none: 0 };
   for (let i = 0; i < 288; i++) { const j = F.slotOf(t0 + i * 300e3); count[j ?? "none"]++; }
-  ok(count.wire === 48 && count.fb_raw === 48 && count.outdoor === 48 && count.none === 144, "一天 288 格：外電 48、足球原稿 48、出門前 48");
+  ok(count.wire === 48 && count.fb_raw === 48 && count.outdoor === 48 && count.barca === 48 && count.none === 96, "一天 288 格：外電 48、足球原稿 48、出門前 48、巴薩 48");
   ok(F.slotOf(t0) === "wire" && F.slotOf(t0 + 30 * 60e3) === "wire" && F.slotOf(t0 + 15 * 60e3) === "outdoor" && F.slotOf(t0 + 45 * 60e3) === "outdoor", ":00/:30 外電、:15/:45 出門前");
   ok(F.slotOf(t0 + 5 * 60e3) === "fb_raw" && F.slotOf(t0 + 35 * 60e3) === "fb_raw", ":05/:35 足球原稿（早於 robin-nest 的 :12/:42 AI 那一輪）");
-  ok(F.slotOf(t0 + 10 * 60e3) === null && F.slotOf(t0 + 20 * 60e3) === null, "其他格不做事");
+  ok(F.slotOf(t0 + 20 * 60e3) === "barca" && F.slotOf(t0 + 50 * 60e3) === "barca", ":20/:50 巴薩");
+  ok(F.slotOf(t0 + 10 * 60e3) === null && F.slotOf(t0 + 25 * 60e3) === null, "其他格不做事");
   // runSlot 一次只做一件，且不做的格零子請求
   const s = kv(); const log = [];
   ok((await F.runSlot(s.NEST ? s : { NEST: s }, t0 + 10 * 60e3, fakeFetch({}, log))) === null && log.length === 0, "空格不抓不寫");
@@ -316,6 +318,125 @@ let out1;
   // runSlot 在 :05 做這件事
   const t5 = Date.UTC(2026, 11, 16, 0, 5) - 8 * 3600e3, s8 = kv();
   const o8 = await F.runSlot(s8, t5, async (url) => new Response(rss([]), { status: 200 })); ok(o8 && o8.job === "fb_raw", "runSlot 在 :05 做足球原稿");
+}
+// ---- 巴薩（football-data.org v4 → feed:extra_barca）----
+{
+  const KEY = "SECRET-KEY-123", H = 3600e3;
+  const FX = JSON.parse(readFileSync(fileURLToPath(new URL("./feed/fixtures/barca-matches.json", import.meta.url)), "utf8"));
+  // 照名字挑出 fixture 的比賽，開賽時間＝現在＋_hours 小時（utcDate 是 ISO Z）；mod 可改個別欄位
+  const fx = (names, mod = {}) => ({ matches: names.map((n) => { const { _name, _hours, ...m } = structuredClone(FX.matches.find((x) => x._name === n)); return { ...m, utcDate: new Date(NOW + _hours * H).toISOString(), ...(mod[n] || {}) }; }) });
+  const logs = [];
+  const capture = () => { console.log = (...a) => logs.push(a.join(" ")); console.error = (...a) => logs.push(a.join(" ")); };
+  const quiet = () => { console.log = saved; console.error = saved; };
+  const reqs = [];
+  const api = (resp) => async (url, init) => {
+    reqs.push({ url, headers: init.headers });
+    if (resp === "throw") throw new Error("network down " + KEY);
+    return new Response(typeof resp.body === "string" ? resp.body : JSON.stringify(resp.body), { status: resp.status ?? 200 });
+  };
+  const go = async (store, resp, now = NOW, env = { FOOTBALL_DATA_KEY: KEY }) => {
+    reqs.length = 0; logs.length = 0; capture();
+    const r = F.makeRun({ NEST: store.NEST, ...env }, now, api(resp));
+    let res; try { res = await F.runBarca(r); } finally { quiet(); }
+    return { res, used: r.used, reqs: [...reqs], logs: [...logs] };
+  };
+  const names = (names, mod) => ({ body: fx(names, mod) });
+  const KV = "feed:extra_barca";
+
+  { // 金鑰未設：記一行、不讀不寫、不發請求
+    const s = kv(), g = await go(s, names(["pd_win"]), NOW, {});
+    ok(g.res.wrote === false && g.used === 0 && g.reqs.length === 0 && s.puts.length === 0, "金鑰未設：不發請求、不讀不寫");
+    ok(g.logs.length === 1 && g.logs[0] === "barca: 金鑰未設（FOOTBALL_DATA_KEY）", "金鑰未設：紀錄一行");
+  }
+  for (const [code, message] of [[401, "The resource you are looking for is restricted. Token invalid"], [403, "Your subscription does not allow this"], [429, "You reached your request limit. Wait 33 seconds."]]) { // 401/403/429：1 個請求、不寫、保留上一版
+    const prev = { updated: "2026-12-16T00:00+08:00", items: [], trikot: { fetched: "x", matches: [] } }, s = kv({ [KV]: prev });
+    const g = await go(s, { status: code, body: { message, errorCode: code } });
+    ok(g.reqs.length === 1 && g.used === 1 && s.puts.length === 0 && g.res.wrote === false, `${code}：只發一個請求（不重試）、不寫 KV`);
+    ok(g.logs.length === 1 && g.logs[0].includes(String(code)) && g.logs[0].includes(message.slice(0, 40)) && JSON.parse(s.m.get(KV)).updated === prev.updated, `${code}：紀錄一行（狀態碼與訊息）、保留上一版`);
+  }
+  { // 請求本身：網址、標頭、日期範圍
+    const s = kv(), g = await go(s, names(["pd_win"]));
+    const d = (ms) => new Date(ms).toISOString().slice(0, 10), q = new URL(g.reqs[0].url);
+    ok(g.reqs.length === 1 && q.origin + q.pathname === "https://api.football-data.org/v4/teams/81/matches", "請求：teams/81/matches 一個");
+    ok(q.searchParams.get("dateFrom") === d(NOW - 20 * 864e5) && q.searchParams.get("dateTo") === d(NOW + 10 * 864e5), "請求：dateFrom＝今天−20 天、dateTo＝今天+10 天（UTC）");
+    ok(g.reqs[0].headers["X-Auth-Token"] === KEY, "請求：標頭 X-Auth-Token");
+    ok(g.used === 3, `子請求 3（1 抓＋KV 讀寫），實際 ${g.used}`);
+  }
+  for (const [what, resp] of [["網路錯誤", "throw"], ["500", { status: 500, body: "boom " + KEY }], ["不是 JSON", { body: "<html>" }], ["沒有 matches", { body: { error: 1 } }]]) {
+    const s = kv(), g = await go(s, resp);
+    ok(s.puts.length === 0 && g.reqs.length === 1 && g.logs.length === 1 && !g.logs[0].includes(KEY), `${what}：紀錄一行、不寫 KV、紀錄沒有金鑰`);
+  }
+  { // 西甲德比 2:1 贏有號外；1:1 沒有；客場贏；歐冠十六強不發；歐冠聯賽階段發
+    const s = kv(); await go(s, names(["pd_win"]));
+    const d = JSON.parse(s.m.get(KV)), it = d.items[0];
+    ok(d.items.length === 1 && keys(it) === "id,kind,how,title,url,at,until" && it.id === "barca:1001" && it.kind === "barca" && it.how === "derby" && it.url === "", "德比 2:1：一則號外，形狀同新聞號外");
+    ok(it.title === "巴薩 2：1 皇馬，國家德比贏了", "標題照舊檔：「巴薩 2：1 皇馬，國家德比贏了」");
+    ok(it.at === "2026-12-16T" + new Date(NOW + 8 * H).toISOString().slice(11, 16) + "+08:00" && it.until === "2026-12-17T07:30+08:00", `號外 at＝現在、until＝untilOf（隔天 07:30）：${it.at} ${it.until}`);
+    ok(keys(d) === "updated,items,trikot" && keys(d.trikot) === "fetched,matches", "KV 形狀 {updated,items,trikot:{fetched,matches}}");
+    const s2 = kv(); await go(s2, names(["pd_draw"])); ok(JSON.parse(s2.m.get(KV)).items.length === 0, "西甲 1:1：沒有號外");
+    const s3 = kv(); await go(s3, names(["pd_lost_away"])); const d3 = JSON.parse(s3.m.get(KV)); ok(d3.items.length === 1 && d3.items[0].title === "巴薩 3：0 皇馬，國家德比贏了", "客場 3:0 贏：標題巴薩的分數在前");
+    const s4 = kv(); await go(s4, names(["cl_last16"])); ok(JSON.parse(s4.m.get(KV)).items.length === 0, "歐冠十六強德比：不發（第二段）");
+    const s5 = kv(); await go(s5, names(["cl_league_phase"])); ok(JSON.parse(s5.m.get(KV)).items.length === 1, "歐冠聯賽階段德比：發");
+    for (const st of ["PLAYOFFS", "QUARTER_FINALS", "SEMI_FINALS", "FINAL"]) { const sx = kv(); await go(sx, names(["pd_win"], { pd_win: { competition: { code: "CL" }, stage: st } })); ok(JSON.parse(sx.m.get(KV)).items.length === 0, `歐冠 ${st}：不發`); }
+    const s6 = kv(); await go(s6, names(["pd_win"], { pd_win: { status: "IN_PLAY" } })); ok(JSON.parse(s6.m.get(KV)).items.length === 0, "還沒完賽：不發");
+    const s7 = kv(); await go(s7, names(["pd_win"], { pd_win: { competition: { code: "CDR" } } })); ok(JSON.parse(s7.m.get(KV)).items.length === 0, "盃賽（非 PD／CL）：第一段不發");
+  }
+  { // 36 小時前的德比不補發
+    const s = kv(); await go(s, names(["pd_old_win"]));
+    const d = JSON.parse(s.m.get(KV)); ok(d.items.length === 0, "50 小時前的德比：不補發");
+    const s2 = kv(); await go(s2, names(["pd_win"], { pd_win: { utcDate: new Date(NOW - 40 * H).toISOString() } }));
+    const d2 = JSON.parse(s2.m.get(KV)); ok(d2.items.length === 0 && d2.trikot.matches.length === 1, "40 小時前的德比：超過 36 小時不補發（球衣照列）");
+    const s3 = kv(); await go(s3, names(["pd_win"], { pd_win: { utcDate: new Date(NOW - 35 * H).toISOString() } })); ok(JSON.parse(s3.m.get(KV)).items.length === 1, "35 小時前的德比：還發");
+  }
+  { // 同一場第二輪不重複、at／until 不動；上一版的號外 8 天前的濾掉
+    const s = kv(); await go(s, names(["pd_win"]));
+    const first = JSON.parse(s.m.get(KV)).items[0];
+    await go(s, names(["pd_win"], { pd_win: { score: { duration: "REGULAR", fullTime: { home: 2, away: 1 } } } }), NOW + 70 * 60e3); // 一小時後再來一輪：內容沒變，過 60 分鐘
+    const d = JSON.parse(s.m.get(KV));
+    ok(d.items.length === 1 && d.items[0].at === first.at && d.items[0].until === first.until, "第二輪：不重複、at／until 不動");
+    const old = kv({ [KV]: { updated: "x", items: [{ ...first, id: "barca:old", at: "2026-12-01T10:00+08:00" }, first], trikot: { fetched: "x", matches: [] } } });
+    await go(old, names([]), NOW); ok(JSON.parse(old.m.get(KV)).items.map((i) => i.id).join() === "barca:1001", "items 只留 at 8 天內的");
+  }
+  { // 內容沒變 60 分鐘內不寫；滿 60 分鐘補寫
+    const s = kv(); await go(s, names(["scheduled", "pd_win"]));
+    await go(s, names(["scheduled", "pd_win"]), NOW + 30 * 60e3); ok(s.puts.length === 1, "內容沒變、30 分鐘：不寫");
+    await go(s, names(["scheduled", "pd_win"]), NOW + 60 * 60e3); ok(s.puts.length === 2, "滿 60 分鐘：補寫一次");
+    await go(s, names(["scheduled"]), NOW + 61 * 60e3); ok(s.puts.length === 3, "內容有變（球衣少一場）：不到 60 分鐘也寫");
+  }
+  { // 球衣：比賽窗、st、tbd、PK、延期
+    const s = kv(); await go(s, names(FX.matches.map((x) => x._name)));
+    const d = JSON.parse(s.m.get(KV)), by = Object.fromEntries(d.trikot.matches.map((r) => [r.id, r]));
+    ok(!by["1030"] && !by["1031"], "球衣：現在−2 天之前、+10 天之後的不列");
+    ok(d.trikot.matches.every((r, k, a) => k === 0 || a[k - 1].at <= r.at), "球衣：依開賽時間排");
+    ok(by["1020"].st === "pre" && by["1020"].tbd === true && by["1021"].st === "pre" && by["1021"].tbd === false, "SCHEDULED：pre、tbd；TIMED：pre、非 tbd");
+    ok(by["1022"].st === "off" && by["1023"].st === "in" && by["1001"].st === "post", "POSTPONED：off；IN_PLAY：in；FINISHED：post");
+    ok(keys(by["1020"]) === "id,at,opp,name,tbd,st", "未開賽的列：id,at,opp,name,tbd,st（沒有比分）");
+    ok(keys(by["1001"]) === "id,at,opp,name,tbd,st,a,b,pens,won" && by["1001"].a === 2 && by["1001"].b === 1 && by["1001"].pens === null && by["1001"].won === true, "完賽：a,b,pens,won");
+    ok(by["1003"].a === 3 && by["1003"].b === 0 && by["1003"].won === true && by["1002"].a === 1 && by["1002"].won === false, "客場：a 是巴薩的；平手沒有 PK 不算贏");
+    ok(by["1010"].a === 1 && by["1010"].b === 1 && by["1010"].pens.join() === "4,3" && by["1010"].won === true, "PK（沒有 regularTime、fullTime 含 PK、客場）：減回 1:1、pens 以巴薩為先 [4,3]、贏");
+    ok(by["1011"].a === 1 && by["1011"].b === 1 && by["1011"].pens.join() === "4,3" && by["1011"].won === true, "PK（有 regularTime）：用 regularTime 1:1");
+    ok(by["1012"].st === "in" && !("a" in by["1012"]), "PK：fullTime 減 PK 後不平手：當讀不出（in、不蓋章）");
+    ok(by["1013"].a === 3 && by["1013"].b === 2 && by["1013"].pens === null && by["1013"].won === true, "延長賽：regularTime＋extraTime＝3:2");
+    ok(by["1024"].st === "in", "完賽但沒有比分：當 in");
+    ok(by["1010"].id === "1010" && typeof by["1010"].id === "string", "id 是字串");
+    ok(by["1020"].opp === "FK Zzyzx United" && by["1020"].name === "Zzyzx", "對不上當地名：用 shortName；opp 是原始名");
+    ok(by["1001"].opp === "Real Madrid CF" && by["1001"].name === "Real Madrid", "Real Madrid CF → Real Madrid");
+    ok(by["1012"].name === "Atlético de Madrid" && by["1011"].name === "Osasuna" && by["1013"].name === "Bayern München", "當地名：Club Atlético de Madrid／FC Bayern München 對上 NATIVE 的值");
+    // 與 App 的球衣讀法接得上
+    const M = await import("../assets/masthead.js");
+    ok(typeof M.trikotOf === "function" && M.trikotOf({ trikot: d.trikot }, NOW + 20 * H) !== undefined, "App trikotOf 讀得動（不丟錯）");
+  }
+  { // 紀錄一行對表；金鑰不在紀錄與 KV
+    const s = kv(), g = await go(s, names(["pd_win", "scheduled"]));
+    ok(g.logs.length === 1 && g.logs[0] === "barca 對手：Real Madrid CF→Real Madrid、FK Zzyzx United→Zzyzx", `紀錄一行「原始名→當地名」：${g.logs[0]}`);
+    ok(![...s.m.values()].some((v) => v.includes(KEY)), "KV 裡沒有金鑰");
+    const g2 = await go(kv(), { status: 403, body: { message: "bad " + KEY } }); ok(g2.logs.every((l) => !l.includes(KEY)), "回應訊息帶金鑰也不進紀錄");
+    // runSlot 在 :20 走 barca
+    const t20 = Date.UTC(2026, 11, 16, 0, 20) - 8 * H; logs.length = 0; capture();
+    const o = await F.runSlot({ NEST: kv().NEST, FOOTBALL_DATA_KEY: KEY }, t20, api(names(["pd_win"]))); quiet();
+    ok(o && o.job === "barca" && logs.every((l) => !l.includes(KEY)), "runSlot 在 :20 做巴薩，紀錄沒有金鑰");
+  }
+  console.log = saved; console.error = saved;
 }
 say(`feed_worker.test: ${pass} 過、${fail} 沒過`);
 process.exit(fail ? 1 : 0);
