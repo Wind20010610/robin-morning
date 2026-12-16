@@ -169,7 +169,7 @@ export function researchItems(sp, d, rules) {
   const r = d.research || {}, out = [], tbl = rules?.research?.count;
   if (sp.rarity === "legendary") return [{ ok: !!r.full, t: "收到就研究滿", now: "收到了" }];
   const n = tbl ? tbl[sp.rarity] : 3;
-  out.push({ ok: !!r.count, t: `收到 ${n} 隻（含重複）`, now: `現在 ${d.count} 隻` });
+  out.push({ ok: !!r.count, t: n === 1 ? "收到 1 隻" : `收到 ${n} 隻（含重複）`, now: `現在 ${d.count} 隻` }); // 只要 1 隻時「含重複」說不通
   if (sp.rarity !== "amber") {
     const wx = CATS.filter((c) => (d.weathers || []).includes(c)).map((c) => WX1[c]);
     out.push({ ok: !!r.weathers, t: "在兩種不同的天氣遇過", now: wx.length ? `遇過：${wx.join("、")}` : "還沒遇過" });

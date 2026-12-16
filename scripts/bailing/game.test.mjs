@@ -282,20 +282,20 @@ console.log("8 重複收到給靈露、滴數到了能進化、進化後新的�
 {
   const id = "fuenfton1", to = "fuenfton2";
   const drops = [];
-  for (let k = 0; k < 6; k++) {
+  for (let k = 0; k < 3; k++) {
     const r = await catchOne(id);
     const e = r.fx.find((x) => x.t === "drop");
     drops.push(e ? e.n : null);
   }
   const d = G.dex(id);
-  ok(JSON.stringify(drops) === "[1,2,3,4,5,6]" && d.drops === 6 && d.need === 6, `六次重複收到（第一階一次 1 滴）：靈露 ${drops.join("→")} 滴（要 ${d.need}）`);
+  ok(JSON.stringify(drops) === "[1,2,3]" && d.drops === 3 && d.need === 3, `三次重複收到（第一階一次 1 滴）：靈露 ${drops.join("→")} 滴（要 ${d.need}）`);
   ok(G.canEvolve(id) === to && d.evolveTo === to, `能進化成 ${to}`);
   ok(G.dex(to).view === "silhouette" && G.canEvolve(to) === null, `${to} 還沒有、自己不能進化`);
   const ev = G.evolveNow(id);
   ok(ev && ev.to === to && ev.fx.some((e) => e.t === "evolve" && e.from === id && e.to === to) && ev.fx.some((e) => e.t === "new" && e.id === to), "長按進化：fx 有 evolve 與 new");
   const d2 = G.dex(to);
   ok(d2.view === "engraving" && d2.rep && d2.rep.via === "evolve" && G.dex(id).drops === 0 && G.canEvolve(id) === null, `新的一頁 ${d2.zh}：銅版，代表是進化來的；靈露歸零`);
-  ok(G.dex(id).count === 7 && G.dex(id).keep.length <= 1, `原本那一種收到 ${G.dex(id).count} 次，只留代表＋最新一隻（keep ${G.dex(id).keep.length}）`);
+  ok(G.dex(id).count === 4 && G.dex(id).keep.length <= 1, `原本那一種收到 ${G.dex(id).count} 次，只留代表＋最新一隻（keep ${G.dex(id).keep.length}）`);
 }
 
 console.log("9 代表、取名");

@@ -155,6 +155,8 @@ console.log("7 研究清單");
   ok(t("common", d())[0].t === "收到 3 隻（含重複）", "常見「收到 3 隻」");
   ok(t("uncommon", d())[0].t === "收到 2 隻（含重複）" && t("rare", d())[0].t === "收到 2 隻（含重複）", "少見、稀有「收到 2 隻」");
   const R2 = { research: { count: { common: 4, uncommon: 3, rare: 5, legendary: 1, amber: 6 } } };
+  const R1 = { research: { count: { common: 3, uncommon: 1, rare: 1, legendary: 1, amber: 3 } } }; // 12-16 晚起的真表
+  ok(t("uncommon", d(), R1)[0].t === "收到 1 隻" && t("rare", d(), R1)[0].t === "收到 1 隻" && t("common", d(), R1)[0].t === "收到 3 隻（含重複）", "只要 1 隻時寫「收到 1 隻」，不加「含重複」");
   ok(t("common", d(), R2)[0].t === "收到 4 隻（含重複）" && t("uncommon", d(), R2)[0].t === "收到 3 隻（含重複）" && t("rare", d(), R2)[0].t === "收到 5 隻（含重複）" && t("amber", d(), R2)[0].t === "收到 6 隻（含重複）", "N 從 rules.research.count 來，改表就跟著變（不寫死）");
   ok(t("common", d()).length === 2 && t("common", d({ forms: { all: ["a", "b"], got: ["a"] }, research: { forms: false } })).length === 3, "有形態的才有形態那一行");
   ok(t("common", d({ forms: { all: ["a", "b"], got: ["a"] }, research: { forms: false } }))[2].now === "收了 1／2 種", "形態現況");

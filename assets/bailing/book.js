@@ -546,7 +546,7 @@ export function mountBook(startId, opts = {}) { // opts.back：從宮殿來（�
       + `<button type="button" class="bl-bk-q is-name is-link bl-bk-golink" data-go="${esc(to)}" tabindex="-1" style="left:${f1(q.x)}px;top:${f1(q.y)}px">${esc(nm)}${CHEV}</button>`;
   }
   // 研究（社長 12-11 勾選「研究打勾清單」；12-15 深夜研究滿放寬，引擎規格_研究滿.md）：條件照 world.js researchFull——
-  // 常見收到 3 次、少見與稀有 2 次（含重複，次數讀 rules.research.count）＋兩種天氣遇過＋有形態的收齊形態；傳說收到就滿（只有一行）；
+  // 收到夠多次（含重複，次數看稀有度，只讀 rules.research.count）＋兩種天氣遇過＋有形態的收齊形態；傳說收到就滿（只有一行）；
   // 古生靈不看天氣。列哪幾行、字怎麼寫在 book_index.js researchItems（純函式，有測試）；勾不勾照 dex().research 的旗子，這裡不自己判對錯
   const researchItems = (p) => BI.researchItems(p.sp, p.d, { research: { count: G.world().researchCount } }); // 次數跟 world.js 同一份（含退路）
   const BOX_ON = `<svg class="bl-bk-box" viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1.6" width="11.4" height="11.4" rx="1" fill="rgba(255,250,236,.6)" stroke="#5a4022" stroke-width=".9"/><path d="M3.4 7.4l2.6 2.8L13 1.8" fill="none" stroke="#8a1e26" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

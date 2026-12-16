@@ -55,7 +55,7 @@ const TIERS = ["common", "uncommon", "rare"];
 
 // 資料裡沒有數字、sim.py 用假設值的（三、5 回報列為資料缺口；之後寫進 species.json 就自動改讀資料）。
 export const DEFAULTS = {
-  researchCount: { common: 3, uncommon: 2, rare: 2, legendary: 1, amber: 3 }, // 研究滿要收到幾次（species.json rules.research.count 是正本，這裡只是退路）
+  researchCount: { common: 3, uncommon: 1, rare: 1, legendary: 1, amber: 3 }, // 研究滿要收到幾次（species.json rules.research.count 是正本，這裡只是退路）
   dupe: { shard: 0.10, nectar: 0.20 },             // 重複抓到給碎片／花蜜的機率（sim.py P.dupe_shard／dupe_nectar，假設）
   skills: { sense: 1.5, linger: 0.8, trail: 1, nectar: 1, soothe: 1.2, shardDays: 3, reveal: 1.5 }, // rules.skills 只有說明文字：沒收過 ×1.5、逃走 ×0.8、多記 1 次蹤跡、每天 1 滴、
   //   同族收服 ×1.2（三、12）、每 3 天 1 片碎片（三、12）、雨夜抽級少見與稀有 ×1.5（三、12）

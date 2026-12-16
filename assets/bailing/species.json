@@ -234,14 +234,14 @@
    "legendary": 0.5
   },
   "evolve": {
-   "1to2": 6,
-   "2to3": 18,
+   "1to2": 3,
+   "2to3": 6,
    "dropsByStage": [
     1,
     2,
     3
    ],
-   "_note": "收到已經有的種類，那條線多靈露：第一階一滴、第二階兩滴、第三階三滴（dropsByStage）；1→2 要 6 滴、2→3 要 18 滴（2026-12-15 起，編輯部自訂）；在圖鑑那頁長按進化"
+   "_note": "收到已經有的種類，那條線多靈露：第一階一滴、第二階兩滴、第三階三滴（dropsByStage）；1→2 要 3 滴、2→3 要 6 滴（2026-12-16 晚起，編輯部自訂；原本 6／18）；在圖鑑那頁長按進化"
   },
   "silverRing": {
    "shards": 3
@@ -386,7 +386,7 @@
   },
   "research": {
    "items": [
-    "收到夠多隻（含重複）：常見 3 隻、少見和稀有 2 隻、古生靈 3 隻",
+    "收到夠多隻（含重複）：常見 3 隻、少見和稀有 1 隻、古生靈 3 隻",
     "在兩種不同的天氣遇過（古生靈不用）",
     "有形態的收齊形態",
     "傳說不用做上面這些，收到就研究滿"
@@ -398,8 +398,8 @@
    "_note": "圖鑑三階：只遇見＝鉛筆速寫頁；抓到＝銅版畫；研究滿＝手工上色典藏頁",
    "count": {
     "common": 3,
-    "uncommon": 2,
-    "rare": 2,
+    "uncommon": 1,
+    "rare": 1,
     "legendary": 1,
     "amber": 3
    }
@@ -1750,7 +1750,7 @@
    },
    "evolve": {
     "to": "fuenfton2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "mussorgsky"
@@ -1814,7 +1814,7 @@
    },
    "evolve": {
     "to": "fuenfton3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "prokofiev"
@@ -1935,7 +1935,7 @@
    },
    "evolve": {
     "to": "nacht2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "handel"
@@ -1996,7 +1996,7 @@
    },
    "evolve": {
     "to": "nacht3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "beethoven"
@@ -2110,7 +2110,7 @@
    },
    "evolve": {
     "to": "lerche2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "haydn"
@@ -2170,7 +2170,7 @@
    },
    "evolve": {
     "to": "lerche3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "vivaldi",
@@ -2288,7 +2288,7 @@
    },
    "evolve": {
     "to": "kuckuck2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "saint-saens"
@@ -2408,7 +2408,7 @@
    },
    "evolve": {
     "to": "wiedehopf2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.307
@@ -2878,7 +2878,7 @@
    },
    "evolve": {
     "to": "mondspinner2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.566
@@ -2940,7 +2940,7 @@
    },
    "evolve": {
     "to": "mondspinner3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.847
   },
@@ -3076,7 +3076,7 @@
    },
    "evolve": {
     "to": "gluehwurm2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 3.242
@@ -3133,7 +3133,7 @@
    },
    "evolve": {
     "to": "gluehwurm3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "chopin"
@@ -3245,7 +3245,7 @@
    },
    "evolve": {
     "to": "skarabaeus2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 3.774
   },
@@ -3301,7 +3301,7 @@
    },
    "evolve": {
     "to": "skarabaeus3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 10
   },
@@ -3409,7 +3409,7 @@
    },
    "evolve": {
     "to": "hirschkaefer2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.971
@@ -3465,7 +3465,7 @@
    },
    "evolve": {
     "to": "hirschkaefer3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 9.355
   },
@@ -3573,7 +3573,7 @@
    },
    "evolve": {
     "to": "libelle2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 3.784
   },
@@ -3964,7 +3964,7 @@
    },
    "evolve": {
     "to": "molch2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "chopin"
@@ -4027,7 +4027,7 @@
    },
    "evolve": {
     "to": "molch3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 8.471
   },
@@ -4144,7 +4144,7 @@
    },
    "evolve": {
     "to": "frosch2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.939
@@ -4204,7 +4204,7 @@
    },
    "evolve": {
     "to": "frosch3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "dvorak"
@@ -4348,7 +4348,7 @@
    },
    "evolve": {
     "to": "qualle2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 2.644
   },
@@ -4407,7 +4407,7 @@
    },
    "evolve": {
     "to": "qualle3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "saint-saens"
@@ -4552,7 +4552,7 @@
    },
    "evolve": {
     "to": "schnecke2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "satie"
@@ -4668,7 +4668,7 @@
    },
    "evolve": {
     "to": "natter2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 3.16,
    "drawnBy": [
@@ -5161,7 +5161,7 @@
    },
    "evolve": {
     "to": "moos2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.67
@@ -5220,7 +5220,7 @@
    },
    "evolve": {
     "to": "moos3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "mendelssohn"
@@ -5360,7 +5360,7 @@
    },
    "evolve": {
     "to": "pilz2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 2.395
@@ -5420,7 +5420,7 @@
    },
    "evolve": {
     "to": "pilz3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 3.433
   },
@@ -5531,7 +5531,7 @@
    },
    "evolve": {
     "to": "schnee2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.584
@@ -5588,7 +5588,7 @@
    },
    "evolve": {
     "to": "schnee3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "vivaldi"
@@ -5704,7 +5704,7 @@
    },
    "evolve": {
     "to": "palme2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -5766,7 +5766,7 @@
    },
    "evolve": {
     "to": "palme3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.67
   },
@@ -5874,7 +5874,7 @@
    },
    "evolve": {
     "to": "igel2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 2.797,
@@ -6318,7 +6318,7 @@
    },
    "evolve": {
     "to": "fuchs2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 2.126
@@ -6377,7 +6377,7 @@
    },
    "evolve": {
     "to": "fuchs3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "puccini"
@@ -6517,7 +6517,7 @@
    },
    "evolve": {
     "to": "hund2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "elgar"
@@ -6576,7 +6576,7 @@
    },
    "evolve": {
     "to": "hund3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "sibelius"
@@ -6692,7 +6692,7 @@
    },
    "evolve": {
     "to": "eule2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 2.119
@@ -6751,7 +6751,7 @@
    },
    "evolve": {
     "to": "eule3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "debussy"
@@ -6883,7 +6883,7 @@
    },
    "evolve": {
     "to": "sternschlange2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 3.293
@@ -6995,7 +6995,7 @@
    },
    "evolve": {
     "to": "loewe2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 2.126
@@ -7480,7 +7480,7 @@
    },
    "evolve": {
     "to": "stimmgabel2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.67
@@ -7540,7 +7540,7 @@
    },
    "evolve": {
     "to": "stimmgabel3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "bach"
@@ -7661,7 +7661,7 @@
    },
    "evolve": {
     "to": "tinte2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.829
@@ -7723,7 +7723,7 @@
    },
    "evolve": {
     "to": "tinte3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.829
   },
@@ -7841,7 +7841,7 @@
    },
    "evolve": {
     "to": "uhr2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "orff"
@@ -7905,7 +7905,7 @@
    },
    "evolve": {
     "to": "uhr3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "ravel"
@@ -8024,7 +8024,7 @@
    },
    "evolve": {
     "to": "kerze2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "chopin"
@@ -8163,7 +8163,7 @@
    },
    "evolve": {
     "to": "zucker2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.872
   },
@@ -8658,7 +8658,7 @@
    },
    "evolve": {
     "to": "amsel2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 2.079
   },
@@ -8718,7 +8718,7 @@
    },
    "evolve": {
     "to": "amsel3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "messiaen"
@@ -8845,7 +8845,7 @@
    },
    "evolve": {
     "to": "stieglitz2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -8905,7 +8905,7 @@
    },
    "evolve": {
     "to": "stieglitz3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "vivaldi"
@@ -9029,7 +9029,7 @@
    },
    "evolve": {
     "to": "star2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -9091,7 +9091,7 @@
    },
    "evolve": {
     "to": "star3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "strauss-ii"
@@ -9214,7 +9214,7 @@
    },
    "evolve": {
     "to": "kranich2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -9276,7 +9276,7 @@
    },
    "evolve": {
     "to": "kranich3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.079
   },
@@ -9400,7 +9400,7 @@
    },
    "evolve": {
     "to": "storch2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -9462,7 +9462,7 @@
    },
    "evolve": {
     "to": "storch3",
-    "drops": 18
+    "drops": 6
    },
    "migrant": true,
    "condBoost": 2.964
@@ -9585,7 +9585,7 @@
    },
    "evolve": {
     "to": "eisvogel2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -9647,7 +9647,7 @@
    },
    "evolve": {
     "to": "eisvogel3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.964
   },
@@ -9766,7 +9766,7 @@
    },
    "evolve": {
     "to": "adler2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -9827,7 +9827,7 @@
    },
    "evolve": {
     "to": "adler3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "haydn"
@@ -9951,7 +9951,7 @@
    },
    "evolve": {
     "to": "rotkehlchen2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -10012,7 +10012,7 @@
    },
    "evolve": {
     "to": "rotkehlchen3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "strauss-ii"
@@ -10132,7 +10132,7 @@
    },
    "evolve": {
     "to": "kanarie2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "mussorgsky"
@@ -10200,7 +10200,7 @@
    },
    "evolve": {
     "to": "kanarie3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -10320,7 +10320,7 @@
    },
    "evolve": {
     "to": "specht2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -10383,7 +10383,7 @@
    },
    "evolve": {
     "to": "specht3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "haydn"
@@ -10507,7 +10507,7 @@
    },
    "evolve": {
     "to": "papagei2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -10570,7 +10570,7 @@
    },
    "evolve": {
     "to": "papagei3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -10691,7 +10691,7 @@
    },
    "evolve": {
     "to": "zaunkoenig2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -10752,7 +10752,7 @@
    },
    "evolve": {
     "to": "zaunkoenig3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "haydn"
@@ -10875,7 +10875,7 @@
    },
    "evolve": {
     "to": "pirol2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "brahms"
@@ -11000,7 +11000,7 @@
    },
    "evolve": {
     "to": "seidenschwanz2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -11122,7 +11122,7 @@
    },
    "evolve": {
     "to": "taube2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "dvorak"
@@ -11248,7 +11248,7 @@
    },
    "evolve": {
     "to": "ente2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -11368,7 +11368,7 @@
    },
    "evolve": {
     "to": "spatz2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "mozart"
@@ -11496,7 +11496,7 @@
    },
    "evolve": {
     "to": "dohle2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -11616,7 +11616,7 @@
    },
    "evolve": {
     "to": "buchfink2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "ravel"
@@ -11744,7 +11744,7 @@
    },
    "evolve": {
     "to": "pelikan2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -12486,7 +12486,7 @@
    },
    "evolve": {
     "to": "hummel2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 4.588
   },
@@ -12547,7 +12547,7 @@
    },
    "evolve": {
     "to": "hummel3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "hummel"
@@ -12672,7 +12672,7 @@
    },
    "evolve": {
     "to": "kreuzspinne2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 2.14
@@ -12734,7 +12734,7 @@
    },
    "evolve": {
     "to": "kreuzspinne3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "strauss-ii"
@@ -12857,7 +12857,7 @@
    },
    "evolve": {
     "to": "maikaefer2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -12919,7 +12919,7 @@
    },
    "evolve": {
     "to": "maikaefer3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 10
   },
@@ -13039,7 +13039,7 @@
    },
    "evolve": {
     "to": "apollofalter2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -13098,7 +13098,7 @@
    },
    "evolve": {
     "to": "apollofalter3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.14
   },
@@ -13219,7 +13219,7 @@
    },
    "evolve": {
     "to": "liguster2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -13281,7 +13281,7 @@
    },
    "evolve": {
     "to": "liguster3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "tchaikovsky"
@@ -13402,7 +13402,7 @@
    },
    "evolve": {
     "to": "schillerfalter2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.863
   },
@@ -13465,7 +13465,7 @@
    },
    "evolve": {
     "to": "schillerfalter3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -13583,7 +13583,7 @@
    },
    "evolve": {
     "to": "zikade2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 10
   },
@@ -13645,7 +13645,7 @@
    },
    "evolve": {
     "to": "zikade3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.838
   },
@@ -13769,7 +13769,7 @@
    },
    "evolve": {
     "to": "nachtpfau2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -13832,7 +13832,7 @@
    },
    "evolve": {
     "to": "nachtpfau3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.863
   },
@@ -13952,7 +13952,7 @@
    },
    "evolve": {
     "to": "schnellkaefer2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -14016,7 +14016,7 @@
    },
    "evolve": {
     "to": "schnellkaefer3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -14136,7 +14136,7 @@
    },
    "evolve": {
     "to": "nashornkaefer2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "beethoven"
@@ -14199,7 +14199,7 @@
    },
    "evolve": {
     "to": "nashornkaefer3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.079
   },
@@ -14322,7 +14322,7 @@
    },
    "evolve": {
     "to": "blaeuling2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -14387,7 +14387,7 @@
    },
    "evolve": {
     "to": "blaeuling3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -14508,7 +14508,7 @@
    },
    "evolve": {
     "to": "biene2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -14570,7 +14570,7 @@
    },
    "evolve": {
     "to": "biene3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.964
   },
@@ -14690,7 +14690,7 @@
    },
    "evolve": {
     "to": "grille2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.588
@@ -14811,7 +14811,7 @@
    },
    "evolve": {
     "to": "ameise2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 4.588
   },
@@ -14931,7 +14931,7 @@
    },
    "evolve": {
     "to": "gallwespe2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.863
@@ -15054,7 +15054,7 @@
    },
    "evolve": {
     "to": "tarantel2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -15181,7 +15181,7 @@
    },
    "evolve": {
     "to": "eintagsfliege2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -15300,7 +15300,7 @@
    },
    "evolve": {
     "to": "ohrwurm2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.418
@@ -15418,7 +15418,7 @@
    },
    "evolve": {
     "to": "bremse2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "vivaldi"
@@ -15544,7 +15544,7 @@
    },
    "evolve": {
     "to": "heupferd2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -16292,7 +16292,7 @@
    },
    "evolve": {
     "to": "aal2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.863
   },
@@ -16353,7 +16353,7 @@
    },
    "evolve": {
     "to": "aal3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 4.418
   },
@@ -16470,7 +16470,7 @@
    },
    "evolve": {
     "to": "undine2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 4.418
   },
@@ -16530,7 +16530,7 @@
    },
    "evolve": {
     "to": "undine3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "dvorak"
@@ -16655,7 +16655,7 @@
    },
    "evolve": {
     "to": "seepferd2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -16719,7 +16719,7 @@
    },
    "evolve": {
     "to": "seepferd3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -16839,7 +16839,7 @@
    },
    "evolve": {
     "to": "krake2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -16899,7 +16899,7 @@
    },
    "evolve": {
     "to": "krake3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.964
   },
@@ -17020,7 +17020,7 @@
    },
    "evolve": {
     "to": "flusskrebs2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -17084,7 +17084,7 @@
    },
    "evolve": {
     "to": "flusskrebs3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "mahler"
@@ -17205,7 +17205,7 @@
    },
    "evolve": {
     "to": "perlmuschel2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.863
   },
@@ -17268,7 +17268,7 @@
    },
    "evolve": {
     "to": "perlmuschel3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "bizet"
@@ -17389,7 +17389,7 @@
    },
    "evolve": {
     "to": "baertierchen2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.588
@@ -17454,7 +17454,7 @@
    },
    "evolve": {
     "to": "baertierchen3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -17573,7 +17573,7 @@
    },
    "evolve": {
     "to": "goldfisch2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -17635,7 +17635,7 @@
    },
    "evolve": {
     "to": "goldfisch3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "debussy"
@@ -17756,7 +17756,7 @@
    },
    "evolve": {
     "to": "hecht2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "schubert"
@@ -17824,7 +17824,7 @@
    },
    "evolve": {
     "to": "hecht3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -17944,7 +17944,7 @@
    },
    "evolve": {
     "to": "basilisk2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -18008,7 +18008,7 @@
    },
    "evolve": {
     "to": "basilisk3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "liszt"
@@ -18128,7 +18128,7 @@
    },
    "evolve": {
     "to": "forelle2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.588
@@ -18190,7 +18190,7 @@
    },
    "evolve": {
     "to": "forelle3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "bach"
@@ -18317,7 +18317,7 @@
    },
    "evolve": {
     "to": "unke2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -18381,7 +18381,7 @@
    },
    "evolve": {
     "to": "unke3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -18500,7 +18500,7 @@
    },
    "evolve": {
     "to": "flugfisch2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "mendelssohn"
@@ -18626,7 +18626,7 @@
    },
    "evolve": {
     "to": "feenkrebs2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "debussy"
@@ -18754,7 +18754,7 @@
    },
    "evolve": {
     "to": "wels2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -18871,7 +18871,7 @@
    },
    "evolve": {
     "to": "plattschwanz2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 2.964
   },
@@ -18989,7 +18989,7 @@
    },
    "evolve": {
     "to": "noeck2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 4.418
   },
@@ -19109,7 +19109,7 @@
    },
    "evolve": {
     "to": "stichling2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "schubert"
@@ -19232,7 +19232,7 @@
    },
    "evolve": {
     "to": "lungenfisch2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.838
@@ -19354,7 +19354,7 @@
    },
    "evolve": {
     "to": "jakobsmuschel2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -20044,7 +20044,7 @@
    },
    "evolve": {
     "to": "rose2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "schubert"
@@ -20108,7 +20108,7 @@
    },
    "evolve": {
     "to": "rose3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "weber"
@@ -20235,7 +20235,7 @@
    },
    "evolve": {
     "to": "gras2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.588
@@ -20297,7 +20297,7 @@
    },
    "evolve": {
     "to": "gras3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "haydn"
@@ -20423,7 +20423,7 @@
    },
    "evolve": {
     "to": "flieder2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -20487,7 +20487,7 @@
    },
    "evolve": {
     "to": "flieder3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -20608,7 +20608,7 @@
    },
    "evolve": {
     "to": "kamelie2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.863
   },
@@ -20672,7 +20672,7 @@
    },
    "evolve": {
     "to": "kamelie3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -20795,7 +20795,7 @@
    },
    "evolve": {
     "to": "rebe2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "strauss-ii"
@@ -20860,7 +20860,7 @@
    },
    "evolve": {
     "to": "rebe3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 10
   },
@@ -20980,7 +20980,7 @@
    },
    "evolve": {
     "to": "buche2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "shostakovich"
@@ -21044,7 +21044,7 @@
    },
    "evolve": {
     "to": "buche3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 4.418
   },
@@ -21168,7 +21168,7 @@
    },
    "evolve": {
     "to": "linde2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -21229,7 +21229,7 @@
    },
    "evolve": {
     "to": "linde3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "mahler"
@@ -21355,7 +21355,7 @@
    },
    "evolve": {
     "to": "pomeranze2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -21416,7 +21416,7 @@
    },
    "evolve": {
     "to": "pomeranze3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "beethoven"
@@ -21539,7 +21539,7 @@
    },
    "evolve": {
     "to": "tulpe2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.863
@@ -21600,7 +21600,7 @@
    },
    "evolve": {
     "to": "tulpe3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.14
   },
@@ -21720,7 +21720,7 @@
    },
    "evolve": {
     "to": "mandel2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 4.588
   },
@@ -21784,7 +21784,7 @@
    },
    "evolve": {
     "to": "mandel3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -21903,7 +21903,7 @@
    },
    "evolve": {
     "to": "seerose2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.418
@@ -21964,7 +21964,7 @@
    },
    "evolve": {
     "to": "seerose3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.079
   },
@@ -22086,7 +22086,7 @@
    },
    "evolve": {
     "to": "weizen2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -22150,7 +22150,7 @@
    },
    "evolve": {
     "to": "weizen3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -22271,7 +22271,7 @@
    },
    "evolve": {
     "to": "veilchen2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "mozart"
@@ -22395,7 +22395,7 @@
    },
    "evolve": {
     "to": "lorbeer2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 2.964
   },
@@ -22518,7 +22518,7 @@
    },
    "evolve": {
     "to": "weide2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.418
@@ -22642,7 +22642,7 @@
    },
    "evolve": {
     "to": "myrte2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -22763,7 +22763,7 @@
    },
    "evolve": {
     "to": "birke2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.588
@@ -22888,7 +22888,7 @@
    },
    "evolve": {
     "to": "jasmin2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "puccini"
@@ -23014,7 +23014,7 @@
    },
    "evolve": {
     "to": "fliegenfalle2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -23133,7 +23133,7 @@
    },
    "evolve": {
     "to": "passionsblume2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.838
@@ -23830,7 +23830,7 @@
    },
    "evolve": {
     "to": "luchs2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "mozart"
@@ -23893,7 +23893,7 @@
    },
    "evolve": {
     "to": "luchs3",
-    "drops": 18
+    "drops": 6
    },
    "star": "Lyn",
    "condBoost": 5.623
@@ -24011,7 +24011,7 @@
    },
    "evolve": {
     "to": "schimmel2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "star": "Equ",
@@ -24074,7 +24074,7 @@
    },
    "evolve": {
     "to": "schimmel3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "schubert"
@@ -24193,7 +24193,7 @@
    },
    "evolve": {
     "to": "widder2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 4.588
   },
@@ -24253,7 +24253,7 @@
    },
    "evolve": {
     "to": "widder3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "bach"
@@ -24374,7 +24374,7 @@
    },
    "evolve": {
     "to": "giraffe2",
-    "drops": 6
+    "drops": 3
    },
    "star": "Cam",
    "condBoost": 6.644
@@ -24435,7 +24435,7 @@
    },
    "evolve": {
     "to": "giraffe3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.964
   },
@@ -24551,7 +24551,7 @@
    },
    "evolve": {
     "to": "elefant2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "poulenc"
@@ -24615,7 +24615,7 @@
    },
    "evolve": {
     "to": "elefant3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "saint-saens"
@@ -24742,7 +24742,7 @@
    },
    "evolve": {
     "to": "esel2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -24804,7 +24804,7 @@
    },
    "evolve": {
     "to": "esel3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.838
   },
@@ -24923,7 +24923,7 @@
    },
    "evolve": {
     "to": "hermelin2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "shostakovich"
@@ -24986,7 +24986,7 @@
    },
    "evolve": {
     "to": "hermelin3",
-    "drops": 18
+    "drops": 6
    },
    "star": "Cas",
    "condBoost": 5.768
@@ -25108,7 +25108,7 @@
    },
    "evolve": {
     "to": "hoernchen2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 10
   },
@@ -25169,7 +25169,7 @@
    },
    "evolve": {
     "to": "hoernchen3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "ravel"
@@ -25292,7 +25292,7 @@
    },
    "evolve": {
     "to": "hase2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 2.079
   },
@@ -25352,7 +25352,7 @@
    },
    "evolve": {
     "to": "hase3",
-    "drops": 18
+    "drops": 6
    },
    "star": "Lep",
    "condBoost": 10
@@ -25470,7 +25470,7 @@
    },
    "evolve": {
     "to": "steinbock2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.588
@@ -25532,7 +25532,7 @@
    },
    "evolve": {
     "to": "steinbock3",
-    "drops": 18
+    "drops": 6
    },
    "star": "Cap",
    "condBoost": 9.632
@@ -25656,7 +25656,7 @@
    },
    "evolve": {
     "to": "eber2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "verdi"
@@ -25719,7 +25719,7 @@
    },
    "evolve": {
     "to": "eber3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.079
   },
@@ -25840,7 +25840,7 @@
    },
    "evolve": {
     "to": "dachs2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.838
@@ -25904,7 +25904,7 @@
    },
    "evolve": {
     "to": "dachs3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "janacek"
@@ -26032,7 +26032,7 @@
    },
    "evolve": {
     "to": "schlaefer2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "brahms"
@@ -26153,7 +26153,7 @@
    },
    "evolve": {
     "to": "waschbaer2",
-    "drops": 6
+    "drops": 3
    },
    "star": "CMi",
    "condBoost": 6.567
@@ -26271,7 +26271,7 @@
    },
    "evolve": {
     "to": "maulwurf2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 4.418
   },
@@ -26387,7 +26387,7 @@
    },
    "evolve": {
     "to": "tapir2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.418
@@ -26508,7 +26508,7 @@
    },
    "evolve": {
     "to": "wisent2",
-    "drops": 6
+    "drops": 3
    },
    "star": "Tau",
    "condBoost": 6.138
@@ -26630,7 +26630,7 @@
    },
    "evolve": {
     "to": "murmeltier2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 2.964
@@ -26758,7 +26758,7 @@
    },
    "evolve": {
     "to": "koboldmaki2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -26880,7 +26880,7 @@
    },
    "evolve": {
     "to": "kaenguru2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -27569,7 +27569,7 @@
    },
    "evolve": {
     "to": "glasharmonika2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "gluck"
@@ -27636,7 +27636,7 @@
    },
    "evolve": {
     "to": "glasharmonika3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -27763,7 +27763,7 @@
    },
    "evolve": {
     "to": "fluegel2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -27828,7 +27828,7 @@
    },
    "evolve": {
     "to": "fluegel3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "liszt"
@@ -27953,7 +27953,7 @@
    },
    "evolve": {
     "to": "porzellan2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -28015,7 +28015,7 @@
    },
    "evolve": {
     "to": "porzellan3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.964
   },
@@ -28135,7 +28135,7 @@
    },
    "evolve": {
     "to": "schneekugel2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -28198,7 +28198,7 @@
    },
    "evolve": {
     "to": "schneekugel3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.863
   },
@@ -28323,7 +28323,7 @@
    },
    "evolve": {
     "to": "bugholz2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -28384,7 +28384,7 @@
    },
    "evolve": {
     "to": "bugholz3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.964
   },
@@ -28504,7 +28504,7 @@
    },
    "evolve": {
     "to": "klarinette2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.418
@@ -28566,7 +28566,7 @@
    },
    "evolve": {
     "to": "klarinette3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "weber"
@@ -28688,7 +28688,7 @@
    },
    "evolve": {
     "to": "schelle2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 9.701
   },
@@ -28750,7 +28750,7 @@
    },
    "evolve": {
     "to": "schelle3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.863
   },
@@ -28872,7 +28872,7 @@
    },
    "evolve": {
     "to": "zinnsoldat2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.838
   },
@@ -28936,7 +28936,7 @@
    },
    "evolve": {
     "to": "zinnsoldat3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -29052,7 +29052,7 @@
    },
    "evolve": {
     "to": "marionette2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -29113,7 +29113,7 @@
    },
    "evolve": {
     "to": "marionette3",
-    "drops": 18
+    "drops": 6
    },
    "music": [
     "haydn"
@@ -29240,7 +29240,7 @@
    },
    "evolve": {
     "to": "salzfass2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 4.418
   },
@@ -29303,7 +29303,7 @@
    },
    "evolve": {
     "to": "salzfass3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.0
   },
@@ -29426,7 +29426,7 @@
    },
    "evolve": {
     "to": "sanduhr2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 1.0
@@ -29488,7 +29488,7 @@
    },
    "evolve": {
     "to": "sanduhr3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 2.964
   },
@@ -29612,7 +29612,7 @@
    },
    "evolve": {
     "to": "faecher2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 1.0
   },
@@ -29674,7 +29674,7 @@
    },
    "evolve": {
     "to": "faecher3",
-    "drops": 18
+    "drops": 6
    },
    "condBoost": 1.838
   },
@@ -29792,7 +29792,7 @@
    },
    "evolve": {
     "to": "osterei2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 8.44
@@ -29915,7 +29915,7 @@
    },
    "evolve": {
     "to": "schreibmaschine2",
-    "drops": 6
+    "drops": 3
    },
    "music": [
     "anderson"
@@ -30036,7 +30036,7 @@
    },
    "evolve": {
     "to": "teekanne2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 2.079
@@ -30153,7 +30153,7 @@
    },
    "evolve": {
     "to": "sektglas2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 8.023
@@ -30277,7 +30277,7 @@
    },
    "evolve": {
     "to": "barometer2",
-    "drops": 6
+    "drops": 3
    },
    "condBoost": 4.418
   },
@@ -30395,7 +30395,7 @@
    },
    "evolve": {
     "to": "globus2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.588
@@ -30513,7 +30513,7 @@
    },
    "evolve": {
     "to": "haarnadel2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 4.588
@@ -30635,7 +30635,7 @@
    },
    "evolve": {
     "to": "kutsche2",
-    "drops": 6
+    "drops": 3
    },
    "egg": 1,
    "condBoost": 2.079

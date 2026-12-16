@@ -256,23 +256,28 @@ console.log("3 進化 6／18 滴；重複收到照階給 1／2／3 滴");
   E.beginDay(W, s, d, E.makeCtx(W, d, 450), fixed(0.5), null);
   const ctx = E.makeCtx(W, d, 700), fx = [], r = fixed(0.99);
   const f1 = W.byId.fuenfton1, f2 = W.byId.fuenfton2;
-  ok(f1.evolve.drops === 6 && f2.evolve.drops === 18, "fuenfton 線：1→2 要 6 滴、2→3 要 18 滴（species.json）");
+  ok(f1.evolve.drops === 3 && f2.evolve.drops === 6, "fuenfton 線：1→2 要 3 滴、2→3 要 6 滴（species.json，2026-12-16 晚起）");
   ok(JSON.stringify(W.dropsByStage) === "[1,2,3]", "重複收到：第一／二／三階給 1／2／3 滴（rules.evolve.dropsByStage）");
   E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
-  for (let i = 0; i < 5; i++) E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
-  ok(!s.got.fuenfton2 && s.drops.fuenfton === 5, "第一階重複五次：5 滴，還沒進化");
+  for (let i = 0; i < 2; i++) E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
+  ok(!s.got.fuenfton2 && s.drops.fuenfton === 2, "第一階重複兩次：2 滴，還沒進化");
   E.obtain(W, s, f1, "catch", ctx, r, fx, 1);
-  ok(!!s.got.fuenfton2 && s.got.fuenfton2.via === "evolve" && s.drops.fuenfton === 0, "第 6 滴：進化成 fuenfton2，靈露歸零");
-  for (let i = 0; i < 8; i++) E.obtain(W, s, f2, "catch", ctx, r, fx, 1);
-  ok(!s.got.fuenfton3 && s.drops.fuenfton === 16, "第二階重複八次：一次 2 滴，16 滴，還沒到第三階");
+  ok(!!s.got.fuenfton2 && s.got.fuenfton2.via === "evolve" && s.drops.fuenfton === 0, "第 3 滴：進化成 fuenfton2，靈露歸零");
+  for (let i = 0; i < 2; i++) E.obtain(W, s, f2, "catch", ctx, r, fx, 1);
+  ok(!s.got.fuenfton3 && s.drops.fuenfton === 4, "第二階重複兩次：一次 2 滴，4 滴，還沒到第三階");
   E.obtain(W, s, f2, "catch", ctx, r, fx, 1);
-  ok(!!s.got.fuenfton3 && s.drops.fuenfton === 0, "第 18 滴：進化成 fuenfton3");
+  ok(!!s.got.fuenfton3 && s.drops.fuenfton === 0, "第 6 滴：進化成 fuenfton3");
   E.obtain(W, s, W.byId.fuenfton3, "catch", ctx, r, fx, 1);
   ok(s.drops.fuenfton === 3, "第三階重複收到：3 滴");
-  const s2 = E.newState(0); s2.got.fuenfton1 = { n: 0, via: "catch" }; s2.drops.fuenfton = 6;
+  const s2 = E.newState(0); s2.got.fuenfton1 = { n: 0, via: "catch" }; s2.drops.fuenfton = 3;
   const W2 = E.prepare(D, { autoEvolve: false });
   ok(E.evolveReady(W2, s2, "fuenfton") === "fuenfton2", "app（長按進化）：evolveReady 回 fuenfton2");
-  ok(E.evolve(W2, s2, "fuenfton", ctx, r, [], 2) === "fuenfton2" && s2.drops.fuenfton === 0, "evolve() 進化一次、扣 6 滴");
+  ok(E.evolve(W2, s2, "fuenfton", ctx, r, [], 2) === "fuenfton2" && s2.drops.fuenfton === 0, "evolve() 進化一次、扣 3 滴");
+  // 舊存檔照 6／18 攢的靈露比新門檻多：一次扣一階，剩的留著，不會變負數
+  const s3 = E.newState(0); s3.got.fuenfton1 = { n: 0, via: "catch" }; s3.drops.fuenfton = 10;
+  ok(E.evolve(W2, s3, "fuenfton", ctx, r, [], 2) === "fuenfton2" && s3.drops.fuenfton === 7, "舊存檔 10 滴：進化一次剩 7 滴");
+  ok(E.evolveReady(W2, s3, "fuenfton") === "fuenfton3" && E.evolve(W2, s3, "fuenfton", ctx, r, [], 2) === "fuenfton3" && s3.drops.fuenfton === 1, "剩 7 滴夠第二階：再進化一次剩 1 滴");
+  ok(E.evolveReady(W2, s3, "fuenfton") == null, "三階都有了：不再進化");
 }
 
 console.log("4 傳說：第三次起帶金笛最有把握但不是必中；之前金笛留著");
@@ -457,7 +462,7 @@ console.log("研究滿放寬（2026-12-15 深夜，rules.research.count；引擎
   for (const r of ["common", "uncommon", "rare"]) {
     const o = W.sp.find((x) => x.rarity === r && !x.forms.length), n = C[r];
     ok(isFull(o, mk(o, n, ["clear", "rain"])), `${r}（${o.id}）收到 ${n} 次、兩種天氣：研究滿（剛好在門檻上）`);
-    ok(n > 1 && !isFull(o, mk(o, n - 1, ["clear", "rain"])), `${r}：差一次（${n - 1}）不滿`);
+    ok(!isFull(o, mk(o, n - 1, ["clear", "rain"])), `${r}：差一次（${n - 1}）不滿`); // 少見、稀有只要 1 隻（12-16 晚）：差一次＝沒收到
     ok(!isFull(o, mk(o, n, ["clear"])), `${r}：次數夠、只遇過一種天氣不滿`);
     const f = W.sp.find((x) => x.rarity === r && x.forms.length);
     if (f) ok(!isFull(f, mk(f, n, ["clear", "rain"])) && isFull(f, finish(f, mk(f, n, ["clear", "rain"]))), `${r}（${f.id}）有形態：沒收齊不滿、收齊才滿`);
