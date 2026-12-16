@@ -300,7 +300,7 @@
 - 不使用 AI 生成圖片。
 - 不呼叫任何需要付費的 API。API 班本身是用社長 Console 的額度跑的（花不花、花多少由 `scripts/api_shift.py` 決定），班裡一樣不另外呼叫付費 API。
 - **不把社長的任何個人資料送出去**：email、姓名、帳號、git 設定裡的資料，都不可以放進請求的標頭、網址或內容。
-  有些館藏 API 要求在標頭附聯絡方式（例如芝加哥藝術博物館的 `AIC-User-Agent`），一律只寫 `robin-morning (https://github.com/ansel20010610-ship-it/robin-morning)`，也就是 `scripts/common.py` 的 `UA`。
+  有些館藏 API 要求在標頭附聯絡方式（例如芝加哥藝術博物館的 `AIC-User-Agent`），一律只寫 `robin-morning (https://github.com/Wind20010610/robin-morning)`，也就是 `scripts/common.py` 的 `UA`。
   派子代理時把這一條寫進指示。
 
 ## 發生問題時

@@ -14,7 +14,6 @@ permissions:
   contents: read
   pages: write
   id-token: write
-  actions: write   # to restart wire.yml's relay
 
 concurrency:
   group: pages
@@ -28,22 +27,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url }}
     steps:
-      - name: Mend the wire relay if it has dropped (wire.yml)
-        # The relay hands itself on with one API call at :50; if that call fails, only its cron (hours late on
-        # 2026-11-07) would restart it. Every deploy — the hourly one included — checks for a live run and starts one
-        # when there is none, so the hours (and whatever rides on them) are never more than a deploy away.
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-        run: |
-          alive=0
-          for st in in_progress queued waiting requested pending; do
-            n=$(gh run list --workflow wire.yml --status "$st" --json databaseId --jq length 2>/dev/null) || n=1
-            case "$n" in ''|*[!0-9]*) n=1 ;; esac
-            alive=$(( alive + n ))
-          done
-          if [ "$alive" = 0 ]; then gh workflow run wire.yml --ref main && echo "wire relay restarted"; else echo "wire relay alive ($alive run(s))"; fi
       # always build the newest main, so an older run finishing late cannot replace a newer deploy
       - uses: actions/checkout@v7
         with:
@@ -77,146 +60,6 @@ jobs:
           python3 scripts/validate.py --config || echo "::error::config.json 設定不一致（scripts/validate.py --config）"
           # the writers' one-line copy of the lessons must carry every lesson the audit added to the full file
           python3 scripts/lessons.py check || echo "::warning::editorial/LESSONS-short.md 和 LESSONS.md 的條目不一致（scripts/lessons.py check）"
-      - name: Wire (外電)
-        # wire.yml starts this workflow every half hour for the wires. content/wire.json is not in the repository: each
-        # build fetches the four wires afresh (no AI), starting from the live file so a wire that cannot be read this
-        # time keeps the items it gave last time. Nothing here can stop a deploy.
-        run: |
-          curl -sf -A "robin-morning/1.0" --max-time 20 https://wiener-morgen-private.duckdns.org/content/wire.json -o content/wire.json || rm -f content/wire.json
-          python3 -m venv /tmp/wire && /tmp/wire/bin/pip install -q opencc-python-reimplemented==0.1.7 || echo "::warning::opencc not installed; DW stays in simplified wording"
-          PY=/tmp/wire/bin/python; [ -x "$PY" ] || PY=python3   # the system python only when the venv itself failed, not on wire.py's own exit 1
-          WIRE_ON_THE_HOUR="${{ github.event.inputs.hourly }}" "$PY" scripts/wire.py || echo "::warning::wire.py produced nothing this time"
-      - name: Football's last file, from the cache (足球)
-        # content/football.json carries football.py's translations, what they have cost this credit cycle and the failed
-        # tries; a deploy commits nothing, so it goes from one deploy to the next through the Actions cache (every run
-        # saves its own copy below; this takes the newest). The live file is fetched only when there is no copy that reads.
-        continue-on-error: true
-        timeout-minutes: 1   # a stuck download (actions/cache waits 10 min by default) must not hold the 07:12/07:22 deploys
-        uses: actions/cache/restore@v6
-        with:
-          path: content/football.json
-          key: football-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: football-
-      - name: Extra's last file, from the cache (號外)
-        # content/extra.json (scripts/extra.py) carries the extras made, the matches watched, the wires already judged and
-        # what the judging has cost this credit cycle: it goes from deploy to deploy through the Actions cache, as the
-        # football's. Restored before the football runs, so football.py's cap counts the 號外's spend too.
-        continue-on-error: true
-        timeout-minutes: 1
-        uses: actions/cache/restore@v6
-        with:
-          path: content/extra.json
-          key: extra-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: extra-
-      - name: Extra's last file, else from the site (號外)
-        # As the football's: the cache's copy if it reads, else the live file with retries — 200 and readable ok, 404
-        # missing (the first run), anything else error, and then extra.py makes nothing (it could not tell what it
-        # already made) and no unreadable file is left to be deployed or cached.
-        continue-on-error: true
-        timeout-minutes: 2
-        run: |
-          reads() { [ -s content/extra.json ] && python3 -c 'import json, sys; d = json.load(open(sys.argv[1], encoding="utf-8")); sys.exit(not (isinstance(d, dict) and isinstance(d.get("items", []), list)))' content/extra.json 2>/dev/null; }
-          if reads; then
-            echo "EXTRA_PREV=ok" >> "$GITHUB_ENV"; echo "extra.json: the cache's copy"
-          else
-            if [ -e content/extra.json ]; then echo "extra.json: the cache's copy does not read"; fi
-            rm -f content/extra.json
-            code=$(curl -s --retry 3 --retry-all-errors -A "robin-morning/1.0" --max-time 20 -o content/extra.json -w '%{http_code}' "https://wiener-morgen-private.duckdns.org/content/extra.json?t=$(date +%s)") || code=000
-            case "$code" in
-              200) if reads; then prev=ok; else prev=error; rm -f content/extra.json; fi ;;
-              404) prev=missing; rm -f content/extra.json ;;
-              *) prev=error; rm -f content/extra.json ;;
-            esac
-            echo "EXTRA_PREV=$prev" >> "$GITHUB_ENV"; echo "extra.json on the site: HTTP $code ($prev)"
-          fi
-      - name: Football (足球)
-        # content/football.json (scripts/football.py; the owner, 2026-11-26: 足球 beside 外電 in the opened strip) is not in
-        # the repository either. The cache's copy is the one to start from; without one that reads, the live file, fetched
-        # with retries: 200 ok, 404 missing, anything else error (nothing is translated then: the script could not tell
-        # what was already done or spent). Claude translates only on the half-hourly deploys (FOOTBALL_TRANSLATE), so
-        # only those install the SDK; any other deploy with a good copy sends it out as it is, without reading the feeds.
-        # Nothing here can stop a deploy.
-        continue-on-error: true
-        timeout-minutes: 5
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          FOOTBALL_TRANSLATE: ${{ github.event.inputs.hourly == 'true' && '1' || '' }}
-        run: |
-          PY=/tmp/wire/bin/python; [ -x "$PY" ] || PY=python3
-          if [ -s content/football.json ] && "$PY" -c 'import json, sys; d = json.load(open(sys.argv[1], encoding="utf-8")); sys.exit(not (isinstance(d, dict) and isinstance(d.get("items", []), list)))' content/football.json 2>/dev/null; then
-            export FOOTBALL_PREV=ok
-            echo "football.json: the cache's copy"
-          else
-            if [ -e content/football.json ]; then echo "football.json: the cache's copy does not read"; fi
-            rm -f content/football.json
-            code=$(curl -s --retry 3 --retry-all-errors -A "robin-morning/1.0" --max-time 20 -o content/football.json -w '%{http_code}' "https://wiener-morgen-private.duckdns.org/content/football.json?t=$(date +%s)") || code=000
-            case "$code" in
-              200) export FOOTBALL_PREV=ok ;;
-              404) export FOOTBALL_PREV=missing; rm -f content/football.json ;;
-              *) export FOOTBALL_PREV=error; rm -f content/football.json ;;
-            esac
-            echo "football.json on the site: HTTP $code ($FOOTBALL_PREV)"
-          fi
-          if [ "$FOOTBALL_TRANSLATE" != 1 ] && [ "$FOOTBALL_PREV" = ok ]; then
-            echo "not a half-hourly deploy: football.json goes out as it is"
-          else
-            if [ "$FOOTBALL_TRANSLATE" = 1 ]; then timeout 45 "$PY" -m pip install -q anthropic==2.14.0 || echo "::warning::anthropic 沒裝成，這次不翻"; fi
-            timeout 150 "$PY" scripts/football.py || echo "::warning::football.py 失敗或逾時（部署照常）"
-          fi
-          rm -f content/football.json.tmp
-      - name: Football's file, into the cache
-        if: hashFiles('content/football.json') != ''
-        continue-on-error: true
-        timeout-minutes: 1
-        uses: actions/cache/save@v6
-        with:
-          path: content/football.json
-          key: football-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Extra (號外)
-        # content/extra.json (scripts/extra.py; app.js extraBand): Barça's big nights (a trophy, the league title from
-        # the standings among them) out of ESPN's public API at every deploy, round the clock and without AI; the wires
-        # judged by Claude only on the half-hourly
-        # deploys (EXTRA_JUDGE) between 07:30 and 23:00, which alone install the SDK. Nothing here can stop a deploy; with
-        # no previous file to be had (EXTRA_PREV=error) it writes nothing and the site keeps no extra.json this time.
-        continue-on-error: true
-        timeout-minutes: 4
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          EXTRA_JUDGE: ${{ github.event.inputs.hourly == 'true' && '1' || '' }}
-        run: |
-          PY=/tmp/wire/bin/python; [ -x "$PY" ] || PY=python3
-          if [ "$EXTRA_JUDGE" = 1 ]; then "$PY" -c 'import anthropic' 2>/dev/null || timeout 45 "$PY" -m pip install -q anthropic==2.14.0 || echo "::warning::anthropic 沒裝成，這次不判新聞"; fi
-          # 170 s: the model's request may take two minutes with its one retry, ESPN's lookups the rest
-          timeout 170 "$PY" scripts/extra.py || echo "::warning::extra.py 失敗或逾時（部署照常）"
-          rm -f content/extra.json.tmp
-      - name: Extra's file, into the cache
-        if: hashFiles('content/extra.json') != ''
-        continue-on-error: true
-        timeout-minutes: 1
-        uses: actions/cache/save@v6
-        with:
-          path: content/extra.json
-          key: extra-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Outdoor (出門前)
-        # content/outdoor.json — Taichung's air, weather warnings and closures (scripts/outdoor.py, no AI, no key) — is
-        # not in the repository either: each build reads the agencies' files afresh, starting from the live file so a
-        # source that cannot be read this time keeps what it gave last time, and the script says so in a ::warning:: of
-        # its own. It stops itself after about 90 s, and timeout makes sure of it (a file half written when it is cut
-        # off is left behind as .tmp: removed so it is not deployed). Nothing here can stop a deploy.
-        continue-on-error: true
-        run: |
-          curl -sf -A "robin-morning/1.0" --max-time 20 https://wiener-morgen-private.duckdns.org/content/outdoor.json -o content/outdoor.json || rm -f content/outdoor.json
-          timeout 120 python3 scripts/outdoor.py || echo "::warning::outdoor.py 失敗或逾時"
-          rm -f content/outdoor.json.tmp
-      - name: Market (市場)
-        # content/market.json is not in the repository either: each build reads the figures afresh (no AI, under a
-        # minute), starting from the live file so a source that cannot be read this time keeps its last figure
-        # (marked stale) and the rate is asked only once its next update is due. Nothing here can stop a deploy.
-        continue-on-error: true
-        timeout-minutes: 3
-        run: |
-          curl -sf -A "robin-morning/1.0" --max-time 20 https://wiener-morgen-private.duckdns.org/content/market.json -o content/market.json || rm -f content/market.json
-          python3 scripts/market.py || echo "::warning::market.py stopped with an error or read nothing (see above); the deploy goes on"
       - name: Assemble site
         run: |
           mkdir _site

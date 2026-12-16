@@ -42,7 +42,7 @@ def reserve_pause(cfg, day=None):
         elif day < until:
             paused[col] = until
     return paused, notes
-UA = "RobinMorningBot/1.0 (https://github.com/ansel20010610-ship-it/robin-morning) python-urllib"
+UA = "RobinMorningBot/1.0 (https://github.com/Wind20010610/robin-morning) python-urllib"
 TW = dt.timezone(dt.timedelta(hours=8))
 WEEKDAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 WEEKDAY_ZH = ["一", "二", "三", "四", "五", "六", "日"]
