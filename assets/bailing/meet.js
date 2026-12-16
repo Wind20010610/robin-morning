@@ -970,13 +970,19 @@ export function openMeet(uid, { onClose } = {}) {
   const END_K = new Set(["evolveNow", "pack", "mask", "dupeDrop", "gift"]);
   const isEnd = (e) => END_K.has(e.kind) || (e.kind === "mark" && !e.back);
   const silverN = (fx) => fx.filter((e) => e.t === "silver_made").length + fx.filter((e) => e.t === "silver_got").reduce((a, e) => a + (e.n || 1), 0); // 湊成的＋絕技送的（三博士星駝）
-  // 緞帶預先載入的字：隨行絕技每一招的那一行、夥伴的名字、躍龍門可能變成的（字型分批，沒載到的字第一次出現會晚一步換字型）
+  // 緞帶預先載入的字：現在隨行那幾隻的絕技那一行（和萬靈燭光回來那一行）、夥伴的名字、躍龍門可能變成的
+  //   （只放這幾招，不放全部：字越多、手機第一次開遭遇頁等字型越久；隨行換過、抽種時另一隻發動的那一行晚一步換字型）
   function moveGlyphs() {
     try {
-      const D = G.speciesData() || {}, out = [];
-      for (const v of Object.values((D.rules && D.rules.skills) || {})) if (v && v.move) out.push(v.move.say || "");
-      for (const s of D.species || []) if (s.move) out.push(s.move.say || "", s.move.sayBack || "");
-      for (const id of G.party()) { const d = G.dex(id); out.push((d && d.rep && d.rep.name) || (d && d.zh) || ""); }
+      const D = G.speciesData() || {}, SK = (D.rules && D.rules.skills) || {}, out = [];
+      const byId = new Map((D.species || []).map((s) => [s.id, s]));
+      for (const id of G.party()) {
+        const s = byId.get(id) || {}, d = G.dex(id);
+        const mv = s.move && s.move.key ? s.move : s.skill && SK[s.skill] && SK[s.skill].move;
+        if (mv) out.push(mv.say || "", mv.sayBack || "");
+        out.push((d && d.rep && d.rep.name) || (d && d.zh) || "");
+      }
+      const candle = byId.get("allerseelen"); if (candle && candle.move) out.push(candle.move.sayBack || "");
       for (const id of lineIds || []) if (id) out.push((G.species(id) || {}).zh || "");
       return out.join("").replace(/\{名\}|\{to\}/g, "");
     } catch { return ""; }
