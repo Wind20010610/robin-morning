@@ -59,15 +59,17 @@ const CHRONIK_OPEN = false;
 
 // ——— Data ———
 async function loadData() {
+  const cfgP = getJSON("content/config.json", { fresh: true });
   const [cfg, index] = await Promise.all([
-    getJSON("content/config.json", { fresh: true }),
+    cfgP,
     getJSON("content/index.json", { fresh: true }).catch(() => ({ issues: [], failed: true })), // failed: viewFront says the index could not be read, not 創刊號即將出刊
     loadLate(),
     loadDays(),
     loadBook(), // content/serial.json (2.5 KB): the front page must know which installment is due today (serialDueOn)
-    loadExtra(), // content/extra.json: the 號外 band is drawn with the front page's first layout, never put in later
+    loadExtra(cfgP), // the 號外 band is drawn with the front page's first layout, never put in later
   ]);
   S.cfg = cfg;
+  if (typeof cfg.nest?.api === "string" && cfg.nest.api) store.set("nest.api", cfg.nest.api); // 下次開機 loadExtra 不必等 config
   setOutdoorFeed(cfg.nest?.api); // 出門前 reads robin-feed's copy first (outdoor.js)
   S.index = index;
   loadLetters(); // needs the config (the yard's store); draws its slot when it arrives
@@ -785,10 +787,21 @@ function fillWeather() {
 // band, the newest on top (the owner's pick, 2026-12-07: all of them listed, the band in rows). Waited for at most EXTRA_WAIT, a little longer
 // than the service worker takes to answer from its kept copy (sw.js TIMEOUT); past that, the copy in memory stands.
 const EXTRA_WAIT = 5000;
-const loadExtra = () => Promise.race([
-  getJSON("content/extra.json", { fresh: true }).then((x) => { if (x && typeof x === "object" && Array.isArray(x.items)) S.extra = x; }),
+// 改讀 robin-nest 的 /feed/extra_news（新聞）與 /feed/extra_barca（巴薩，以及球衣 trikot），兩邊的 items 接起來，球衣取 extra_barca 的。
+// 兩邊都讀不到，才用網站自己的 content/extra.json（一開始就同時發出）。整段仍在同一個 EXTRA_WAIT 的 race 裡；地址要從 config.json 來
+// （冷啟動時 cfgP 還在路上），所以等 config 也算在這 5 秒內。
+const loadExtra = (cfgP) => Promise.race([
+  extraFeeds(cfgP).then((x) => { if (x && typeof x === "object" && Array.isArray(x.items)) S.extra = x; }),
   new Promise((res) => setTimeout(res, EXTRA_WAIT)),
 ]).catch(() => {});
+function extraFeeds(cfgP) {
+  const file = getJSON("content/extra.json", { fresh: true }).catch(() => null);
+  const known = S.cfg?.nest?.api || store.get("nest.api"); // 上次開機記下的 Worker 位址：有就與 config 同時發出，不等 config
+  const read = (api, name) => fetch(`${api}/feed/${name}`, { cache: "no-cache", ...within(4000) }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((x) => { if (!Array.isArray(x?.items) && !x?.trikot) throw new Error("shape"); return x; }).catch(() => null);
+  return (typeof known === "string" && known ? Promise.resolve(known) : Promise.resolve(cfgP).then((c) => c?.nest?.api || S.cfg?.nest?.api, () => S.cfg?.nest?.api))
+    .then((api) => (api ? Promise.all([read(api, "extra_news"), read(api, "extra_barca")]) : [null, null]))
+    .then(([news, barca]) => (news || barca ? { ...(news || barca), items: [...(news?.items || []), ...(barca?.items || [])], trikot: barca?.trikot } : file));
+}
 function extraOf() {
   const now = Date.now();
   return (Array.isArray(S.extra?.items) ? S.extra.items : [])
@@ -875,7 +888,10 @@ function fillWire() {
   lastWire ||= store.get("wire.last");
   lastFb ||= store.get("fb.last");
   if (lastWire) drawWire(box, lastWire);
-  getJSON("content/football.json", { fresh: true }).then((f) => {
+  // 先讀 robin-nest 的 /feed/football（最多 4 秒，同下面的外電）：回了 items 陣列就是答覆，空的也算（空的會拿掉足球分頁）；
+  // 沒有答覆才讀網站自己的 content/football.json，且要比手上的新才用（fresherWire）。
+  const fbFeed = S.cfg?.nest?.api ? fetch(`${S.cfg.nest.api}/feed/football`, { cache: "no-cache", ...within(4000) }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((f) => { if (!Array.isArray(f?.items)) throw new Error("shape"); return f; }) : Promise.reject(new Error("no feed"));
+  fbFeed.catch(() => getJSON("content/football.json", { fresh: true }).then((f) => { if (!fresherWire(f, lastFb)) throw new Error("older"); return f; })).then((f) => {
     const items = wireRows(f);
     lastFb = items.length ? f : null; // a file with nothing in it takes the title away; one that cannot be read leaves it
     if (items.length) store.set("fb.last", { updated: f.updated, items: items.slice(0, 14) });
@@ -1487,7 +1503,9 @@ async function creditBox(el) {
   };
   const kept = store.get("credits"), drawn = Boolean(kept?.month && typeof kept.used === "number" && typeof kept.left === "number");
   if (drawn) draw(kept);
-  getJSON("content/football.json", { fresh: true }).then((f) => {
+  // 先讀 robin-nest 的 /feed/football（spend 是它帶的顯示副本），讀不到才用舊檔
+  fetch(`${api}/feed/football`, { cache: "no-cache", ...within(4000) }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+    .catch(() => getJSON("content/football.json", { fresh: true })).then((f) => {
     const s = f?.spend;
     if (typeof s?.usd !== "number" || !s.cycle) return;
     const was = JSON.stringify(fb);

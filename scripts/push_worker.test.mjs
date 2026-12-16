@@ -40,8 +40,10 @@ async function decrypt(d, body) { // RFC 8291 接收端
 
 // 假網路
 let pushMode = {}, site = {}, pushes = [], pushStatus = {}, siteCalls = [], logs = [];
+let aiApi = async () => { throw new Error("這個測試不該呼叫 Anthropic"); }, aiCalls = 0;
 globalThis.fetch = async (url, init = {}) => {
   const u = new URL(String(url));
+  if (u.origin === "https://api.anthropic.com") { aiCalls++; return aiApi(url, init); }
   if (u.origin === SITE) {
     siteCalls.push(u.pathname + u.search);
     const f = site[u.pathname.slice(1)];
@@ -90,6 +92,7 @@ const PY = {
 };
 const D = "2026-12-17", flag = (d, h) => `push:sent:issue:${d}:${h}`;
 const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const keys = (o) => Object.keys(o).join(",");
 
 { // 時間：07:25 不送；07:30 送；07:35 不重送
   reset(); const env = await freshEnv(); const [a] = await enroll(env, 1);
@@ -562,6 +565,12 @@ function metered(env) {
     await tick(e, tw(D, "07:45")); await tick(e, tw(D, "07:50")); await tick(e, tw(D, "08:00"));
     ok(e.NEST.m.get("push:brief:list") === JSON.stringify([a.hash]) && w === 1, "名單快取：讀到簡表就存，沒變不再寫（寫了 " + w + " 次）");
     const [b] = await enroll(e, 1); site = briefOf([a.hash, b.hash], [issueRow(D)]); e.NEST.m.set(flag(D, b.hash), "sent x #1"); await tick(e, tw(D, "08:05")); ok(w === 2 && e.NEST.m.get("push:brief:list") === JSON.stringify([a.hash, b.hash]), "名單快取：名單有變才再寫"); }
+  // 名單快取每一輪都跟：不在檢查時段（15:00、09:00）讀到簡表也更新；沒讀到簡表就不動
+  { reset(); const e = await freshEnv(); const [a] = await enroll(e, 1); site = briefOf([a.hash], []); await tick(e, tw(D, "15:00"));
+    ok(e.NEST.m.get("push:brief:list") === JSON.stringify([a.hash]), "名單快取：檢查時段以外的一輪讀到簡表也存（15:00）");
+    const [b] = await enroll(e, 1); site = briefOf([a.hash, b.hash], []); await tick(e, tw(D, "09:00"));
+    ok(e.NEST.m.get("push:brief:list") === JSON.stringify([a.hash, b.hash]), "名單快取：名單變了，下一輪（09:00）就更新");
+    site = {}; await tick(e, tw(D, "09:05")); ok(e.NEST.m.get("push:brief:list") === JSON.stringify([a.hash, b.hash]), "名單快取：讀不到簡表那輪不動它"); }
   // 同一輪先重抓：一次讀不到不算；兩次都讀不到才算
   for (const [fails, want, name] of [[2, 0, "簡表只有一次讀不到（同一輪重抓就好了）：不叫"], [3, 1, "同一輪連兩次都讀不到：叫「網站讀不到」"]]) {
     reset(); const e = await freshEnv(); const [a] = await enroll(e, 1); e.NEST.m.set("push:brief:list", JSON.stringify([a.hash])); e.NEST.m.set(flag(D, a.hash), want ? "failed #4 x" : "sent x #1");
@@ -599,17 +608,28 @@ function metered(env) {
   await go(S2, "waiting", "20:00"); ok(pushes.length === 0, "週日 20:00 已過，不叫");
   await go("2026-12-17", "waiting"); ok(pushes.length === 0, "非週日 19:00 不叫");
 }
-{ // GET /feed/<名>：只有 wire、outdoor，讀 KV 原樣回，不需代碼、不寫 KV
+{ // GET /feed/<名>：白名單 wire、outdoor、football、extra_news、extra_barca，讀 KV 原樣回，不需代碼、不寫 KV
   const env = { NEST: kv({ "feed:wire": JSON.stringify({ items: [{ t: "甲" }], at: 1 }), "feed:outdoor": JSON.stringify([1, 2]) }) }; const before = JSON.stringify([...env.NEST.m]);
   for (const [n, want] of [["wire", { items: [{ t: "甲" }], at: 1 }], ["outdoor", [1, 2]]]) {
     const r = await call(env, "/feed/" + n, "GET");
     ok(r.status === 200 && eq(await r.json(), want), `feed/${n}：讀到 KV 的值、不需要代碼`);
     ok(r.headers.get("Cache-Control") === "public, max-age=60" && r.headers.get("Access-Control-Allow-Origin") === "*" && r.headers.get("Access-Control-Allow-Methods") === "GET, POST, OPTIONS" && r.headers.get("Content-Type") === "application/json", `feed/${n}：CORS 標頭與 Cache-Control 對`);
   }
+  const more = { "feed:football": { updated: "u", items: [{ a: 1 }], spend: { cycle: "c", usd: 1, calls: 2 }, tried: {} }, "feed:extra_news": { items: [] }, "feed:fb_raw": { items: [] }, "ai:spend:2026-12-13": { football: { usd: 3 } }, "push:vapid": { privateJwk: "secret" }, "push:sub:abcd": { endpoint: "x" }, "feed:ai:spend:2026-12-13": { x: 1 } };
+  for (const [k, v] of Object.entries(more)) env.NEST.m.set(k, JSON.stringify(v));
+  for (const n of ["football", "extra_news"]) { const r = await call(env, "/feed/" + n, "GET"); ok(r.status === 200 && eq(await r.json(), more["feed:" + n]), `feed/${n}：在白名單、讀到 KV 的值`); }
+  ok((await call(env, "/feed/extra_barca", "GET")).status === 404, "feed/extra_barca 沒有值：404（之後由別人寫）");
+  env.NEST.m.set("feed:extra_barca", JSON.stringify({ trikot: { read: true } })); ok((await (await call(env, "/feed/extra_barca", "GET")).json()).trikot.read === true, "feed/extra_barca 有值就回");
+  const snap = JSON.stringify([...env.NEST.m]), leaks = [];
+  for (const path of ["/feed/fb_raw", "/feed/ai:spend:2026-12-13", "/feed/ai", "/feed/spend", "/feed/ai%3Aspend%3A2026-12-13", "/feed/feed:football", "/feed/push:sub:abcd", "/feed/push", "/ai:spend:2026-12-13", "/push/vapid", "/push/sub", "/push/ai:spend:2026-12-13", "/feed/football/ai:spend:2026-12-13", "/feed/football%2Fx"]) {
+    const r = await call(env, path, "GET"), t = await r.text(); if (/usd|secret|endpoint|privateJwk/.test(t)) leaks.push(path);
+  }
+  ok(leaks.length === 0, "任何路由都不回傳 ai:*、push:*、fb_raw 的內容 " + leaks.join());
+  for (const path of ["/feed/fb_raw", "/feed/ai:spend:2026-12-13", "/feed/push:vapid"]) ok((await call(env, path, "GET")).status === 404, `${path}：404`);
   for (const path of ["/feed/other", "/feed/", "/feed", "/feed/wire/x", "/feed/__proto__", "/feed/push:vapid"]) ok((await call(env, path, "GET")).status === 404, `${path}：不在白名單 404`);
   const empty = { NEST: kv() }; ok((await call(empty, "/feed/wire", "GET")).status === 404, "feed 沒有值：404");
   const bad = { NEST: { get: async () => { throw new Error("KV down"); } } }; ok((await call(bad, "/feed/outdoor", "GET")).status === 503, "KV 讀取失敗：503");
-  ok((await call(env, "/feed/wire", "POST", {})).status === 405 && JSON.stringify([...env.NEST.m]) === before, "feed 只收 GET，不寫 KV");
+  ok((await call(env, "/feed/wire", "POST", {})).status === 405 && JSON.stringify([...env.NEST.m]) === snap, "feed 只收 GET，不寫 KV");
   ok((await call(env, "/feed/wire", "OPTIONS")).status === 204, "OPTIONS 照舊 204");
 }
 { // init：只能一次
@@ -641,6 +661,284 @@ function metered(env) {
   ok(pushes.length === 4, "新 id 又各送一次");
   site["content/push-ping.json"] = {}; await tick(env, tw(D, "15:20")); ok(pushes.length === 4, "ping 檔沒 id：不送");
   delete site["content/push-ping.json"]; await tick(env, tw(D, "15:25")); ok(pushes.length === 4, "ping 檔不存在：不送、不報錯");
+}
+
+// ======== AI 那一輪（scripts/nest-ai.js）：足球翻譯、新聞號外、花費帳。假 fetch、假 KV，不連網、不叫真的 API ========
+{
+  const AIM = await import("./nest-ai.js");
+  const KEY = "sk-test-KEY-12345", AI_CRON = "12,42 * * * *", HR = 3600e3;
+  const NOWAI = tw("2026-12-16", "12:12"), BOOK = "ai:spend:2026-12-13";
+  const stampTW = (ms) => new Date(ms + 8 * HR).toISOString().slice(0, 16) + "+08:00";
+  let ev = [], apiLog = [];
+  // 假 KV：記每次讀寫（含順序）、可指定哪些 key 讀／寫會丟錯
+  const aikv = (init = {}, opt = {}) => {
+    const m = new Map(Object.entries(init).map(([k, v]) => [k, typeof v === "string" ? v : JSON.stringify(v)])), o = { m, n: 0, puts: [], putAt: {} };
+    o.NEST = {
+      async get(k, t) { o.n++; ev.push("get:" + k); if ((opt.failGet || []).includes(k)) throw new Error("KV down"); const v = m.get(k); return v == null ? null : t === "json" ? JSON.parse(v) : v; },
+      async put(k, v) { o.n++; ev.push("put:" + k); if ((opt.failPut || []).includes(k)) throw new Error("KV full"); o.puts.push(k); (o.putAt[k] ||= []).push(Date.now()); m.set(k, v); },
+    };
+    return o;
+  };
+  const J = (kvo, k) => (kvo.m.has(k) ? JSON.parse(kvo.m.get(k)) : undefined);
+  const reply = (answer, { inT = 1000, outT = 500, model = "claude-sonnet-5-5", stop = "end_turn", usage } = {}) => ({ status: 200, json: { model, stop_reason: stop, content: [{ type: "text", text: typeof answer === "string" ? answer : JSON.stringify(answer) }], usage: usage ?? { input_tokens: inT, output_tokens: outT } } });
+  // 假 Anthropic：handler(body, n, init) → reply(...) | {status, json} | "throw"
+  const useApi = (handler) => {
+    apiLog = [];
+    aiApi = async (url, init) => {
+      const body = JSON.parse(init.body); apiLog.push({ body, headers: init.headers, url: String(url) }); ev.push("fetch");
+      const r = handler(body, apiLog.length, init);
+      if (r === "throw") throw new TypeError("network down");
+      return new Response(JSON.stringify(r.json ?? {}), { status: r.status });
+    };
+  };
+  const isFb = (b) => b.system === AIM.FB_PROMPT;
+  const fbAnswer = (b) => reply({ items: JSON.parse(b.messages[0].content).map((x) => ({ i: x.i, title: "譯" + x.title, lead: "導" + x.desc })) });
+  const raw = (k, o = {}) => ({ src: "BBC", title: "Title " + k, desc: "Desc " + k, url: "https://x.example/" + k, time: stampTW(NOWAI - k * 60e3), ...o });
+  const fbRaw = (items, failed = []) => ({ updated: "u", items, window: items.map((i) => i.url), failed });
+  const wireOf = (n, o = {}) => ({ updated: "u", items: Array.from({ length: n }, (_, k) => ({ src: "中央社", title: `外電 ${k}`, lead: `導言 ${k}`, url: `https://w.example/${k}`, time: stampTW(NOWAI - k * 60e3), ...o })) });
+  const run = (kvo, o = {}) => AIM.runAi({ NEST: kvo.NEST }, o.now ?? NOWAI, { key: "key" in o ? o.key : KEY, gapMs: 0, ...o.deps });
+  const reset2 = () => { ev = []; aiCalls = 0; logs = []; };
+  const spendOK = (b, f, e) => b && Math.abs(b.football.usd - f) < 1e-9 && Math.abs(b.extra.usd - e) < 1e-9;
+
+  { // 期：每月 13 日 00:00 UTC 換
+    const c = (s) => AIM.cycleOf(Date.parse(s)).toISOString();
+    ok(c("2026-12-12T23:59:59Z") === "2026-12-13T00:00:00.000Z" && c("2026-12-13T00:00:00Z") === "2026-12-13T00:00:00.000Z" && c("2026-12-13T00:00:01Z") === "2026-12-13T00:00:00.000Z", "期：第一期從 2026-12-13 00:00 UTC 起（之前也算它）");
+    ok(c("2027-01-10T13:04:59Z") === "2026-12-13T00:00:00.000Z" && c("2027-01-10T13:05:00Z") === "2027-01-10T13:05:00.000Z" && c("2027-02-10T13:05:00Z") === "2027-02-10T13:05:00.000Z", "期：每月 10 日 13:05 UTC 換（13:04 還是舊期、13:05 新期）");
+    ok(AIM.bookKey(AIM.cycleOf(Date.parse("2027-01-10T13:05:00Z"))) === "ai:spend:2027-01-10", "新期的 key＝ai:spend:2027-01-10");
+    ok(AIM.bookKey(AIM.cycleOf(NOWAI)) === BOOK, "帳的 key＝ai:spend:<期的起日>");
+  }
+  { // 足球一般一輪：請求內容、帳、輸出形狀
+    reset2(); const k = aikv({ "feed:fb_raw": fbRaw([raw(1), raw(2), raw(3)]) });
+    useApi((b) => fbAnswer(b));
+    const r = await run(k);
+    ok(apiLog.length === 1 && apiLog[0].url === "https://api.anthropic.com/v1/messages", "一批新稿只送一個請求");
+    const q = apiLog[0].body, h = apiLog[0].headers;
+    ok(q.model === "claude-sonnet-5-5" && q.max_tokens === 8000 && q.system === AIM.FB_PROMPT && q.fallbacks === "default" && q.output_config.effort === "low" && q.output_config.format.type === "json_schema" && eq(q.output_config.format.schema, AIM.FB_SCHEMA), "足球請求：模型、max_tokens、system、fallbacks、effort、schema 照搬 football.py");
+    ok(h["x-api-key"] === KEY && h["anthropic-version"] === "2026-10-21" && h["anthropic-beta"] === "server-side-fallback-2026-07-01" && h["content-type"] === "application/json", "足球請求：標頭與 claude() 同（金鑰、版本、beta）");
+    ok(eq(JSON.parse(q.messages[0].content), [1, 2, 3].map((x, i) => ({ i, title: "Title " + x, desc: "Desc " + x }))), "送出的內容是 [{i,title,desc}]");
+    const fb = J(k, "feed:football");
+    ok(keys(fb) === "updated,items,spend,tried" && fb.items.length === 3 && fb.items.every((i) => keys(i) === "src,title,lead,url,time,came" && i.title.startsWith("譯") && i.lead.startsWith("導")), "feed:football 形狀＝舊 football.json：updated,items,spend,tried");
+    ok(/^\d{4}-\d{2}-\d{2}T\d{2}:(00|30)\+08:00$/.test(fb.updated) && fb.items.every((i) => i.came === fb.updated), "updated＝半點、新稿 came＝當半點");
+    const b = J(k, BOOK);
+    ok(spendOK(b, (1000 * 2 + 500 * 10) / 1e6, 0) && b.football.calls === 1 && b.cycle === "2026-12-13T00:00:00+00:00", "帳：按 bill_of 記（1000 入、500 出＝0.007 美元）");
+    ok(eq(fb.spend, { cycle: b.cycle, usd: b.football.usd, calls: 1 }), "feed:football 的 spend 是帳的顯示副本");
+    ok(ev.indexOf("put:" + BOOK) < ev.indexOf("fetch") && ev.indexOf("put:" + BOOK) >= 0, "先記帳（put 帳）、再送請求");
+    ok(r.football.wrote && r.extra.skipped, "沒有外電時號外不做事");
+    ok(!logs.some((l) => l.includes(KEY)), "記錄裡沒有金鑰");
+  }
+  { // 只翻新條目；翻過的沿用、不再送
+    reset2(); const prev = { updated: "u", items: [{ src: "BBC", title: "舊譯", lead: "舊導", url: "https://x.example/1", time: raw(1).time, came: "c0" }], spend: { cycle: "c", usd: 1, calls: 1 }, tried: {} };
+    const k = aikv({ "feed:fb_raw": fbRaw([raw(1), raw(2)]), "feed:football": prev }); useApi((b) => fbAnswer(b));
+    await run(k);
+    ok(apiLog.length === 1 && eq(JSON.parse(apiLog[0].body.messages[0].content).map((x) => x.title), ["Title 2"]), "只送沒翻過的那一則");
+    const fb = J(k, "feed:football");
+    ok(fb.items.length === 2 && fb.items.find((i) => i.url.endsWith("/1")).title === "舊譯" && fb.items.find((i) => i.url.endsWith("/1")).came === "c0" && fb.items.find((i) => i.url.endsWith("/2")).title === "譯Title 2", "舊的沿用（title、came 不變）、新的是新翻的");
+    await run(k); ok(apiLog.length === 1, "再跑一次：沒有新稿，不送");
+    ok(J(k, "feed:football").items.length === 2, "沒有新稿時仍照常寫回（updated 照走）");
+  }
+  { // 每次最多 8 則、其餘等下次
+    reset2(); const k = aikv({ "feed:fb_raw": fbRaw(Array.from({ length: 12 }, (_, i) => raw(i + 1))) }); useApi((b) => fbAnswer(b));
+    await run(k); ok(JSON.parse(apiLog[0].body.messages[0].content).length === 8 && J(k, "feed:football").items.length === 8, "PER_RUN 8：一次送最新 8 則");
+    await run(k); ok(JSON.parse(apiLog[1].body.messages[0].content).length === 4 && J(k, "feed:football").items.length === 12, "其餘 4 則下一輪送");
+  }
+  { // 標題 40 字、導語 90 字（碼位）；不合格記 tried，兩次後不再送
+    reset2(); const k = aikv({ "feed:fb_raw": fbRaw([raw(1), raw(2), raw(3), raw(4)]) });
+    useApi((b, n) => (n > 1 ? reply({ items: [] }) : reply({ items: [{ i: 0, title: "字".repeat(40), lead: "導".repeat(90) }, { i: 1, title: "字".repeat(41), lead: "" }, { i: 2, title: "😀".repeat(40), lead: "x" }, { i: 9, title: "越界", lead: "" }] })));
+    await run(k); let fb = J(k, "feed:football");
+    ok(fb.items.map((i) => i.url.slice(-1)).sort().join() === "1,3" && fb.tried["https://x.example/2"] === 1 && fb.tried["https://x.example/4"] === 1 && !fb.tried["https://x.example/1"], "40 字／90 字（碼位算）過；41 字、越界、沒答的記 tried 一次（emoji 一個算一字）");
+    await run(k); fb = J(k, "feed:football"); ok(fb.tried["https://x.example/2"] === 2 && apiLog.length === 2, "第二次還是不合格：tried 2");
+    await run(k); ok(apiLog.length === 2, "tried 到 2（GIVE_UP）：不再送");
+  }
+  { // 整批用不上 → 逐則重送（含 400 退路）
+    reset2(); const k = aikv({ "feed:fb_raw": fbRaw([raw(1), raw(2)]) });
+    useApi((b, n) => (n === 1 ? reply("not json at all") : fbAnswer(b)));
+    await run(k); const fb = J(k, "feed:football");
+    ok(apiLog.length === 3 && fb.items.length === 2 && JSON.parse(apiLog[1].body.messages[0].content).length === 1, "整批不是 JSON：每則各送一次");
+    ok(J(k, BOOK).football.calls === 3, "三個請求三筆帳");
+    reset2(); const k2 = aikv({ "feed:fb_raw": fbRaw([raw(1), raw(2)]) }); useApi((b) => reply({ items: [] }, { stop: "max_tokens" }));
+    await run(k2); ok(apiLog.length === 2 && J(k2, "feed:football").tried["https://x.example/1"] === 1 && !J(k2, "feed:football").tried["https://x.example/2"], "max_tokens／拒絕也算整批沒用上；第一則單獨重送仍不能用：這一輪停（只 2 個請求），那一則記 tried、其餘下輪再試");
+  }
+  { // 400 → 不帶 fallback 再問一次（第二個請求另記帳，只計一次費）
+    reset2(); const k = aikv({ "feed:fb_raw": fbRaw([raw(1)]) });
+    useApi((b, n) => (n === 1 ? { status: 400, json: { error: { type: "invalid_request_error", message: "unknown beta" } } } : fbAnswer(b)));
+    const r = await run(k);
+    ok(apiLog.length === 2 && apiLog[0].headers["anthropic-beta"] && apiLog[0].body.fallbacks === "default" && !apiLog[1].headers["anthropic-beta"] && !("fallbacks" in apiLog[1].body), "400：第二次不帶 beta 標頭與 fallbacks");
+    ok(spendOK(J(k, BOOK), 0.007, 0) && J(k, BOOK).football.calls === 1 && J(k, "feed:football").items.length === 1, "被 400 拒的那次不計費，只計成功那次");
+  }
+  { // 計費：非 Sonnet 往高算；iterations 取大；沒回應記 NO_ANSWER_USD；非 2xx 不計費
+    reset2(); let k = aikv({ "feed:fb_raw": fbRaw([raw(1)]) }); useApi((b) => ({ ...fbAnswer(b), json: { ...fbAnswer(b).json, model: "claude-opus-5-5" } })); await run(k);
+    ok(spendOK(J(k, BOOK), (1000 * 8 + 500 * 40) / 1e6, 0), "退路換了模型：照 PRICE_OTHER（8／40）");
+    reset2(); k = aikv({ "feed:fb_raw": fbRaw([raw(1)]) }); useApi((b) => reply({ items: [{ i: 0, title: "t", lead: "" }] }, { usage: { input_tokens: 100, output_tokens: 50, cache_read_input_tokens: 10, iterations: [{ input_tokens: 800, output_tokens: 100 }, { input_tokens: 1000, output_tokens: 500 }] } })); await run(k);
+    ok(spendOK(J(k, BOOK), (1800 * 2 + 600 * 10) / 1e6, 0), "iterations 各次加總（比頂層大就用加總）；快取讀算輸入");
+    reset2(); k = aikv({ "feed:fb_raw": fbRaw([raw(1)]) }); useApi(() => "throw"); await run(k);
+    ok(spendOK(J(k, BOOK), 0.04, 0) && J(k, BOOK).football.calls === 1 && ev.indexOf("put:" + BOOK) < ev.indexOf("fetch"), "沒有回應：按 NO_ANSWER_USD 0.04 記，且是先記再送");
+    ok(!J(k, "feed:football").tried["https://x.example/1"] && J(k, "feed:football").items.length === 0, "沒有回應：稿子不記 tried、等下一輪");
+    reset2(); k = aikv({ "feed:fb_raw": fbRaw([raw(1)]) }); useApi(() => ({ status: 429, json: { error: { type: "rate_limit_error" } } })); await run(k);
+    ok(spendOK(J(k, BOOK), 0, 0) && J(k, BOOK).football.calls === 0 && !J(k, "feed:football")?.tried?.["https://x.example/1"], "429：沒答案不計費、不記 tried（沒有可放的稿就不寫，照舊）");
+    reset2(); k = aikv({ "feed:fb_raw": fbRaw([raw(1)]) }); useApi(() => ({ status: 200, json: { model: "claude-sonnet-5-5", stop_reason: "end_turn", content: [] } })); await run(k);
+    ok(spendOK(J(k, BOOK), 0.04, 0), "2xx 卻沒有 usage：帳上留 0.04");
+  }
+  { // 帳讀不到／壞掉／寫不進去：不花、不發
+    const bad = [["讀不到", null, { failGet: [BOOK] }], ["不是 JSON", "oops{"], ["陣列", "[]"], ["期對不上", { cycle: "2026-11-10T00:00:00+00:00", football: { usd: 0, calls: 0 }, extra: { usd: 0, calls: 0 } }],
+      ["usd 負數", { cycle: "2026-12-13T00:00:00+00:00", football: { usd: -1, calls: 0 }, extra: { usd: 0, calls: 0 } }], ["usd 是字串", { cycle: "2026-12-13T00:00:00+00:00", football: { usd: "3", calls: 0 }, extra: { usd: 0, calls: 0 } }],
+      ["缺 extra", { cycle: "2026-12-13T00:00:00+00:00", football: { usd: 0, calls: 0 } }], ["calls 不是整數", { cycle: "2026-12-13T00:00:00+00:00", football: { usd: 0, calls: 1.5 }, extra: { usd: 0, calls: 0 } }]];
+    for (const [name, v, opt] of bad) {
+      reset2(); const init = { "feed:fb_raw": fbRaw([raw(1)]), "feed:wire": wireOf(2) }; if (v !== null) init[BOOK] = v;
+      const k = aikv(init, opt || {}), before = k.m.get(BOOK); useApi((b) => (isFb(b) ? fbAnswer(b) : reply({ picks: [{ i: 0, why: "x" }] })));
+      await run(k);
+      ok(apiLog.length === 0 && aiCalls === 0 && k.m.get(BOOK) === before && !k.puts.includes(BOOK), `帳${name}：不送請求、不覆寫帳`);
+      ok(!J(k, "feed:extra_news")?.items?.length, `帳${name}：號外不發`);
+    }
+    reset2(); let k = aikv({ "feed:fb_raw": fbRaw([raw(1), raw(2)]), "feed:wire": wireOf(2), "feed:football": { updated: "u", items: [{ src: "BBC", title: "舊譯", lead: "", url: "https://x.example/1", time: raw(1).time }], tried: {} } }, { failPut: [BOOK] }); useApi((b) => fbAnswer(b));
+    await run(k); ok(apiLog.length === 0 && !k.m.has(BOOK), "帳寫不進去：不送請求（足球與號外都不送）");
+    ok(J(k, "feed:football")?.items.length === 1 && J(k, "feed:football").items[0].title === "舊譯", "帳寫不進去：已有的稿照常寫回（不翻新的）");
+    reset2(); k = aikv({ "feed:fb_raw": fbRaw([raw(1)]), "feed:wire": wireOf(2), [BOOK]: { cycle: "2026-12-13T00:00:00+00:00", football: { usd: 0, calls: 0 }, extra: { usd: 0, calls: 0 } } }); useApi((b) => (isFb(b) ? fbAnswer(b) : reply({ picks: [] })));
+    await run(k); ok(apiLog.length === 2 && ev.filter((e) => e === "put:" + BOOK).length >= 2, "帳讀得到、寫得進去：正常花");
+  }
+  { // 上限：足球 20、號外 12、換期歸零
+    const mk = (f, e, cyc = "2026-12-13T00:00:00+00:00") => ({ cycle: cyc, football: { usd: f, calls: 9 }, extra: { usd: e, calls: 9 } });
+    reset2(); let k = aikv({ "feed:fb_raw": fbRaw([raw(1)]), "feed:wire": wireOf(2), [BOOK]: mk(20, 0) }); useApi((b) => (isFb(b) ? fbAnswer(b) : reply({ picks: [] })));
+    await run(k); ok(apiLog.length === 1 && !isFb(apiLog[0].body), "足球到 20 美元：足球停、號外照做");
+    ok(J(k, "feed:football") !== undefined && J(k, BOOK).football.usd === 20, "足球停了：稿照常寫回、帳不動");
+    reset2(); k = aikv({ "feed:fb_raw": fbRaw([raw(1)]), "feed:wire": wireOf(2), [BOOK]: mk(0, 12) }); useApi((b) => (isFb(b) ? fbAnswer(b) : reply({ picks: [] }))); await run(k); ok(apiLog.length === 1 && isFb(apiLog[0].body), "號外到 12 美元：號外停、足球照做");
+    reset2(); k = aikv({ "feed:wire": wireOf(2), [BOOK]: mk(180, 10) }); useApi(() => reply({ picks: [] })); await run(k); ok(apiLog.length === 0, "兩件合計到 190：號外不送（MONTH_CAP）");
+    reset2(); k = aikv({ "feed:wire": wireOf(2), [BOOK]: mk(0, 10) }); useApi(() => reply({ picks: [] })); await run(k); ok(apiLog.length === 1, "對照：合計 10，號外照送");
+    reset2(); k = aikv({ "feed:fb_raw": fbRaw([raw(1)]), "feed:wire": wireOf(2), [BOOK]: mk(19.99, 11.99) }); useApi((b) => (isFb(b) ? fbAnswer(b) : reply({ picks: [] }))); await run(k); ok(apiLog.length === 2, "差一分到上限：還能送（上限用 >=，只多一個請求）");
+    reset2(); k = aikv({ "feed:fb_raw": fbRaw([raw(1)]), "feed:wire": wireOf(2), [BOOK]: mk(19.99, 0) }); useApi((b) => (isFb(b) ? ({ ...fbAnswer(b), json: { ...fbAnswer(b).json, usage: { input_tokens: 1e6, output_tokens: 0 } } }) : reply({ picks: [] })));
+    await run(k); ok(J(k, BOOK).football.usd > 20, "記帳照實（一次超過也記）；下一輪就停"); reset2(); k.m.set("feed:fb_raw", JSON.stringify(fbRaw([raw(1), raw(2)]))); useApi((b) => fbAnswer(b)); await run(k); ok(apiLog.length === 0, "超過後下一輪足球不再送");
+    // 換期：舊期的帳到頂，新期從零
+    reset2(); k = aikv({ "feed:fb_raw": fbRaw([raw(1, { time: stampTW(Date.parse("2027-01-10T13:03:00Z")) })]) }); useApi((b) => fbAnswer(b));
+    k.m.set(BOOK, JSON.stringify(mk(20, 12)));
+    await run(k, { now: Date.parse("2027-01-10T13:04:00Z") }); ok(apiLog.length === 0, "2027-01-10 13:04 UTC 還是舊期（帳到頂：不送）");
+    await run(k, { now: Date.parse("2027-01-10T13:12:00Z") }); const NB = "ai:spend:2027-01-10"; ok(apiLog.length === 1 && spendOK(J(k, NB), 0.007, 0) && J(k, NB).football.calls === 1 && J(k, NB).cycle === "2027-01-10T13:05:00+00:00", "13:05 後換期：新 key 從 0 起記");
+    ok(J(k, BOOK).football.usd === 20, "舊期的帳不動");
+  }
+  { // 帳的寫入間隔：同一個 key 至少隔 gapMs
+    reset2(); const k = aikv({ "feed:fb_raw": fbRaw([raw(1), raw(2)]) }); useApi((b, n) => (n === 1 ? reply("x") : fbAnswer(b)));
+    await run(k, { deps: { gapMs: 120 } }); const t = k.putAt[BOOK], gaps = t.slice(1).map((x, i) => x - t[i]);
+    ok(t.length >= 4 && gaps.every((g) => g >= 110), `帳的 put 兩次之間至少隔 gapMs（${t.length} 次，最短 ${Math.min(...gaps)} ms）`);
+  }
+  { // 一件失敗不影響另一件
+    const book0 = { cycle: "2026-12-13T00:00:00+00:00", football: { usd: 0, calls: 0 }, extra: { usd: 0, calls: 0 } };
+    const base = () => ({ "feed:fb_raw": fbRaw([raw(1)]), "feed:wire": wireOf(2), [BOOK]: book0 });
+    reset2(); let k = aikv(base()); useApi((b) => (isFb(b) ? "throw" : reply({ picks: [{ i: 0, why: "地震" }] })));
+    await run(k); ok(J(k, "feed:football") !== undefined && J(k, "feed:extra_news").items.length === 1 && spendOK(J(k, BOOK), 0.04, 0.007), "足球沒回應（記 0.04）：號外照發、照記");
+    reset2(); k = aikv(base()); useApi((b) => (isFb(b) ? fbAnswer(b) : "throw")); await run(k);
+    ok(J(k, "feed:football").items.length === 1 && J(k, "feed:extra_news") && spendOK(J(k, BOOK), 0.007, 0.04) && Object.keys(J(k, "feed:extra_news").tried).length === 0, "號外沒回應：足球照翻；號外的稿不記 tried");
+    reset2(); k = aikv(base(), { failGet: ["feed:fb_raw"] }); useApi((b) => reply({ picks: [{ i: 1, why: "戰爭" }] })); const r = await run(k);
+    ok(r.football.error && J(k, "feed:extra_news").items.length === 1 && J(k, "feed:extra_news").items[0].title === "外電 1", "足球讀不到原稿（KV 丟錯）：號外照做");
+    reset2(); k = aikv(base(), { failPut: ["feed:football"] }); useApi((b) => (isFb(b) ? fbAnswer(b) : reply({ picks: [{ i: 0, why: "x" }] }))); const r2 = await run(k);
+    ok(r2.football.error && J(k, "feed:extra_news").items.length === 1 && spendOK(J(k, BOOK), 0.007, 0.007), "feed:football 寫不進去：號外照發、帳都收到");
+    reset2(); k = aikv(base(), { failGet: ["feed:wire"] }); useApi((b) => fbAnswer(b)); const r3 = await run(k);
+    ok(r3.extra.error && J(k, "feed:football").items.length === 1, "外電讀不到：號外出錯、足球照翻");
+    reset2(); k = aikv(base()); useApi((b) => (isFb(b) ? reply({ items: [] }, { stop: "refusal" }) : reply({ picks: [{ i: 0, why: "x" }] }))); await run(k);
+    ok(J(k, "feed:extra_news").items.length === 1, "足球被拒絕：號外不受影響");
+  }
+  { // 新聞號外
+    const book0 = { cycle: "2026-12-13T00:00:00+00:00", football: { usd: 0, calls: 0 }, extra: { usd: 0, calls: 0 } };
+    reset2(); let k = aikv({ "feed:wire": wireOf(3), [BOOK]: book0 }); useApi(() => reply({ picks: [{ i: 1, why: "元首去世，" + "長".repeat(80) }, { i: 1, why: "重複" }, { i: 7, why: "越界" }] }, { inT: 2000, outT: 50 }));
+    await run(k); const e = J(k, "feed:extra_news"), q = apiLog[0].body;
+    ok(q.system === AIM.EX_PROMPT && q.max_tokens === 2000 && q.model === "claude-sonnet-5-5" && eq(q.output_config.format.schema, AIM.EX_SCHEMA) && q.fallbacks === "default", "號外請求：prompt、schema、模型、max_tokens 2000 照搬 extra.py");
+    ok(eq(JSON.parse(q.messages[0].content), { wire: [0, 1, 2].map((i) => ({ i, src: "中央社", title: `外電 ${i}`, lead: `導言 ${i}` })), done: [] }), "送出 {wire:[{i,src,title,lead}], done:[]}");
+    ok(keys(e) === "updated,items,judged,tried" && e.items.length === 1 && keys(e.items[0]) === "id,kind,how,title,url,at,until" && e.items[0].id === "news:https://w.example/1" && e.items[0].kind === "news" && e.items[0].how === "news" && e.items[0].title === "外電 1", "feed:extra_news：只放 news，形狀 updated,items,judged,tried；重複與越界的 pick 不發");
+    ok(e.items[0].at === stampTW(NOWAI) && e.items[0].until === "2026-12-17T07:30+08:00", "號外 at＝現在、until＝隔天發刊時間 07:30");
+    ok(Object.keys(e.judged).length === 3 && Object.values(e.judged).every((v) => v === "2026-12-16T12:00+08:00") && spendOK(J(k, BOOK), 0, (2000 * 2 + 50 * 10) / 1e6), "送出的 3 則記入 judged（半點時間）；帳記在號外名下");
+    await run(k); ok(apiLog.length === 1, "判過的不再送");
+    // done：近 3 天已發的標題
+    reset2(); k = aikv({ "feed:wire": wireOf(2, { url: undefined }), [BOOK]: book0 }); // 沒有 https 網址的外電不算
+    useApi(() => reply({ picks: [] })); await run(k); ok(apiLog.length === 0, "沒有 https 網址的外電不送");
+    reset2(); const old = [{ id: "news:a", kind: "news", how: "news", title: "三天內", url: "https://o/1", at: stampTW(NOWAI - 2 * 864e5), until: stampTW(NOWAI + HR) }, { id: "news:b", kind: "news", how: "news", title: "四天前", url: "https://o/2", at: stampTW(NOWAI - 4 * 864e5), until: stampTW(NOWAI + HR) }, { id: "news:c", kind: "news", how: "news", title: "九天前", url: "https://o/3", at: stampTW(NOWAI - 9 * 864e5), until: stampTW(NOWAI + HR) }, { id: "barca:z", kind: "barca", how: "x", title: "巴薩", url: "", at: stampTW(NOWAI), until: stampTW(NOWAI + HR) }];
+    k = aikv({ "feed:wire": wireOf(1), "feed:extra_news": { updated: "u", items: old, judged: {}, tried: {} }, [BOOK]: book0 }); useApi(() => reply({ picks: [] })); await run(k);
+    ok(eq(JSON.parse(apiLog[0].body.messages[0].content).done.map((x) => x.title), ["三天內"]), "done＝近 3 天已發的標題");
+    ok(J(k, "feed:extra_news").items.map((x) => x.id).join() === "news:a,news:b", "items 只留 news、8 天內（九天前的、別類的不留）");
+    // 時段：07:30–23:00（以半點算）
+    for (const [hm, want] of [["07:12", false], ["07:42", true], ["12:12", true], ["23:12", true], ["23:42", false], ["02:12", false]]) {
+      reset2(); k = aikv({ "feed:wire": wireOf(1), [BOOK]: book0 }); useApi(() => reply({ picks: [] })); await run(k, { now: tw("2026-12-16", hm) }); ok((apiLog.length === 1) === want, `號外時段：${hm} ${want ? "判" : "不判"}`);
+    }
+    // 22:00 後做的號外，多留一天
+    reset2(); k = aikv({ "feed:wire": wireOf(1), [BOOK]: book0 }); useApi(() => reply({ picks: [{ i: 0, why: "x" }] })); await run(k, { now: tw("2026-12-16", "22:12") });
+    ok(J(k, "feed:extra_news").items[0].until === "2026-12-18T07:30+08:00", "22:00 後做的：until 再晚一天");
+    // 回答不合格：記 tried、不算判過；兩次後不再送
+    reset2(); k = aikv({ "feed:wire": wireOf(1), [BOOK]: book0 }); useApi(() => reply("{}")); await run(k);
+    ok(J(k, "feed:extra_news").tried["https://w.example/0"] === 1 && !Object.keys(J(k, "feed:extra_news").judged).length && !J(k, "feed:extra_news").items.length, "回答沒有 picks：不發、記 tried、不算判過");
+    await run(k); await run(k); ok(apiLog.length === 2 && J(k, "feed:extra_news").tried["https://w.example/0"] === 2, "tried 到 2 不再送");
+    // 上一版讀不懂：不做不寫
+    reset2(); k = aikv({ "feed:wire": wireOf(1), "feed:extra_news": "{oops", [BOOK]: book0 }); useApi(() => reply({ picks: [{ i: 0, why: "x" }] })); await run(k);
+    ok(apiLog.length === 0 && k.m.get("feed:extra_news") === "{oops", "號外上一版讀不懂：不送、不寫（發兩次比漏發糟）");
+    reset2(); k = aikv({ "feed:wire": wireOf(1), "feed:extra_news": { items: [] }, [BOOK]: book0 }, { failGet: ["feed:extra_news"] }); await run(k); ok(apiLog.length === 0, "號外上一版 KV 讀不到：不送");
+    // 30 則上限
+    reset2(); k = aikv({ "feed:wire": wireOf(40), [BOOK]: book0 }); useApi(() => reply({ picks: [] })); await run(k); ok(JSON.parse(apiLog[0].body.messages[0].content).wire.length === 30, "號外一次最多 30 則");
+    // 沒有金鑰
+    reset2(); k = aikv({ "feed:wire": wireOf(1), "feed:fb_raw": fbRaw([raw(1)]), "feed:football": { updated: "u", items: [{ src: "BBC", title: "舊譯", lead: "", url: "https://x.example/1", time: raw(1).time }], tried: {} }, [BOOK]: book0 }); useApi(() => reply({ picks: [] })); await run(k, { key: "" }); ok(apiLog.length === 0 && J(k, "feed:extra_news") && J(k, "feed:football"), "沒有金鑰：不送，稿照常寫回");
+  }
+  { // 子請求：最壞情況與尋常情況（KV 讀寫與 fetch 都算）
+    const book0 = { cycle: "2026-12-13T00:00:00+00:00", football: { usd: 0, calls: 0 }, extra: { usd: 0, calls: 0 } };
+    reset2(); let k = aikv({ "feed:fb_raw": fbRaw(Array.from({ length: 12 }, (_, i) => raw(i + 1))), "feed:wire": wireOf(30), [BOOK]: book0 });
+    useApi((b) => (b.fallbacks ? { status: 400, json: { error: { message: "no" } } } : reply({ items: [] }, { stop: "max_tokens", inT: 100, outT: 10 })));
+    const r = await run(k); const total = k.n + apiLog.length;
+    ok(total <= 50 && r.used <= 48 && aiCalls === apiLog.length, `最壞（每個請求 400 重送、整批失敗逐則送滿）：子請求 ${total}（KV ${k.n}＋fetch ${apiLog.length}），自己數的 ${r.used}，不超過 48`);
+    ok(apiLog.length >= 4, `最壞情形請求數 ${apiLog.length}（足球 批＋第一則各 400 重送＝4，之後這一輪停；號外 400 重送）`);
+    ok(J(k, "feed:football") !== undefined && J(k, "feed:extra_news") !== undefined, "最壞情形：兩份稿都寫得出去（收尾的子請求有留）");
+    say(`  最壞一輪：子請求 ${total}、KV 寫入 ${k.puts.length}（帳 ${k.puts.filter((x) => x === BOOK).length}）、請求 ${apiLog.length}`);
+    reset2(); k = aikv({ "feed:fb_raw": fbRaw([raw(1), raw(2)]), "feed:wire": wireOf(3), [BOOK]: book0 }); useApi((b) => (isFb(b) ? fbAnswer(b) : reply({ picks: [] }))); await run(k);
+    ok(k.n + apiLog.length <= 14, `尋常一輪：子請求 ${k.n + apiLog.length}（KV ${k.n}、fetch ${apiLog.length}）`);
+  }
+  { // 逐則重送：連續 2 則沒譯成就停；跳過寫入時紀錄不寫「已寫」
+    reset2(); const k = aikv({ "feed:fb_raw": fbRaw(Array.from({ length: 8 }, (_, i) => raw(i + 1))) });
+    useApi((b) => (JSON.parse(b.messages[0].content).length > 1 ? reply("x") : reply({ items: [{ i: 0, title: "長".repeat(60), lead: "" }] })));
+    await run(k); ok(apiLog.length === 3 && Object.keys(J(k, "feed:football").tried).length === 2, "整批不能用、單則都不合格：批＋2 則就停（3 個請求），其餘下輪再試");
+    reset2(); const k2 = aikv({ "feed:fb_raw": fbRaw(Array.from({ length: 4 }, (_, i) => raw(i + 1))) });
+    useApi((b) => (JSON.parse(b.messages[0].content).length > 1 ? reply("x") : JSON.parse(b.messages[0].content)[0].title === "Title 2" ? reply({ items: [] }) : fbAnswer(b)));
+    await run(k2); ok(apiLog.length === 1 + 4 && J(k2, "feed:football").items.length === 3, "沒有連續 2 則沒譯成：照常送完");
+    reset2(); const k3 = aikv({ "feed:wire": wireOf(1), [BOOK]: { cycle: "2026-12-13T00:00:00+00:00", football: { usd: 0, calls: 0 }, extra: { usd: 0, calls: 0 } } }); useApi(() => reply({ picks: [] }));
+    const r1 = await run(k3); const r2 = await run(k3, { now: NOWAI + 1800e3 });
+    ok(r1.extra.wrote === true && r2.extra.wrote === false && k3.puts.filter((x) => x === "feed:extra_news").length === 1, "內容沒變且不到 60 分鐘：紀錄 wrote:false、沒有寫");
+  }
+  { // 一整天（48 輪 AI）的 KV 寫入次數：回答一直不能用、beta 一直被拒、尋常日
+    const book0 = { cycle: "2026-12-13T00:00:00+00:00", football: { usd: 0, calls: 0 }, extra: { usd: 0, calls: 0 } };
+    const day = async (api, grow) => {
+      reset2(); const k = aikv({ "feed:fb_raw": fbRaw(Array.from({ length: 8 }, (_, i) => raw(i + 1))), "feed:wire": wireOf(30), [BOOK]: book0 }); useApi(api);
+      let w = 0, f = 0;
+      for (let i = 0; i < 48; i++) {
+        const now = NOWAI + i * 1800e3;
+        if (grow) { if (i % 2 === 0) k.m.set("feed:fb_raw", JSON.stringify(fbRaw([...JSON.parse(k.m.get("feed:fb_raw")).items, raw(100 + i, { time: stampTW(now) })]))); const wr = JSON.parse(k.m.get("feed:wire")); wr.items.unshift({ src: "中央社", title: "新" + i, lead: "", url: "https://w.example/n" + i, time: stampTW(now) }); k.m.set("feed:wire", JSON.stringify(wr)); }
+        await AIM.runAi({ NEST: k.NEST }, now, { key: KEY, gapMs: 0 });
+      }
+      return { writes: k.puts.length, book: k.puts.filter((x) => x === BOOK).length, req: apiLog.length };
+    };
+    const A = await day(() => reply("not json at all"), false), Bq = await day((b) => (b.fallbacks ? { status: 400, json: { error: { message: "no" } } } : reply("not json at all")), false), N = await day((b) => (isFb(b) ? fbAnswer(b) : reply({ picks: [] })), true);
+    say(`  AI 一天 48 輪 KV 寫入：回答一直不能用 ${A.writes}（帳 ${A.book}、請求 ${A.req}）；beta 也一直被拒 ${Bq.writes}（帳 ${Bq.book}、請求 ${Bq.req}）；尋常日（每小時 1 則新足球稿、每輪 1 則新外電）${N.writes}（帳 ${N.book}、請求 ${N.req}）`);
+    ok(A.writes < 300 && Bq.writes < 400, `一直不能用的一天：寫入 ${A.writes}／${Bq.writes}，遠低於舊的 541／906`);
+  }
+  { // 推播那一輪絕不碰 AI；AI 那一輪也不碰推播
+    const env = await freshEnv({ ANTHROPIC_API_KEY: KEY }); const [a] = await enroll(env, 1);
+    env.NEST.m.set("feed:fb_raw", JSON.stringify(fbRaw([raw(1)]))); env.NEST.m.set("feed:wire", JSON.stringify(wireOf(2)));
+    site = { "content/push-brief.json": { push: [a.hash], issues: [issueRow("2026-12-17")] }, "content/late.json": {}, "content/push-ping.json": { id: "pz" } };
+    const snap = () => JSON.stringify([...env.NEST.m].filter(([k2]) => k2.startsWith("ai:") || k2 === "feed:football" || k2 === "feed:extra_news"));
+    aiCalls = 0; useApi(() => reply({ items: [] }));
+    for (const ev2 of [{ scheduledTime: tw("2026-12-17", "07:35") }, { cron: "*/5 * * * *", scheduledTime: tw("2026-12-17", "07:40") }, { cron: "12,42 * * * * ", scheduledTime: tw("2026-12-17", "12:12") }, { cron: "*/5 * * * *", scheduledTime: tw("2026-12-17", "12:12") }, { cron: undefined, scheduledTime: tw("2026-12-17", "12:42") }, {}]) await W.scheduled(ev2, env);
+    ok(aiCalls === 0 && snap() === "[]", "推播那一輪（沒有 cron、*/5、字串打錯、同一分鐘）：不呼叫 Anthropic、不寫 ai:* 與 feed:football／extra_news");
+    ok(pushes.length >= 1, "推播那一輪照常送出刊推播");
+    pushes = []; siteCalls = []; reset2(); useApi((b) => (isFb(b) ? fbAnswer(b) : reply({ picks: [] }))); const pingBefore = env.NEST.m.get("push:ping:last");
+    await W.scheduled({ cron: AI_CRON, scheduledTime: tw("2026-12-17", "12:12") }, env);
+    ok(aiCalls === 2 && pushes.length === 0 && siteCalls.length === 0 && env.NEST.m.get("push:ping:last") === pingBefore, "AI 那一輪：只做 AI，不送推播、不抓網站、不碰推播旗標");
+    ok(J(env.NEST, "feed:football").items.length === 1 && J(env.NEST, BOOK) !== undefined, "AI 那一輪（event.cron 對上）寫出 feed:football 與帳");
+  }
+  { // 金鑰：同一個 helper（NTHROPIC_API_KEY 也行）；TOGETHER 絕不讀；記錄裡沒有金鑰
+    const read = []; const k = aikv({ "feed:fb_raw": fbRaw([raw(1)]) });
+    const env = new Proxy({ NEST: k.NEST, NTHROPIC_API_KEY: KEY, TOGETHER: "2020-02-02", OWNER_YARDS: "NEST-AAAA-BBBB", LETTERS_KEY: "lk" }, { get(t, p) { read.push(String(p)); return t[p]; } });
+    reset2(); useApi((b) => fbAnswer(b)); await W.scheduled({ cron: AI_CRON, scheduledTime: NOWAI }, env);
+    ok(apiLog.length === 1 && apiLog[0].headers["x-api-key"] === KEY, "金鑰照 ask() 的讀法：ANTHROPIC_API_KEY || NTHROPIC_API_KEY");
+    ok(!read.includes("TOGETHER") && !read.includes("OWNER_YARDS") && !read.includes("LETTERS_KEY") && !read.includes("ANTHROPIC_ADMIN_KEY"), "AI 那一輪不讀 TOGETHER 與其他秘密：實際讀了 " + [...new Set(read)].join());
+    ok(![...k.m.values()].some((v) => v.includes("2020-02-02") || v.includes(KEY)) && !logs.some((l) => l.includes(KEY) || l.includes("2020-02-02")), "KV 與記錄裡沒有金鑰、沒有 TOGETHER");
+  }
+  { // PROMPT 與 football.py／extra.py 逐字相同（舊程式還在 repo 裡時才比）
+    const { readFileSync, existsSync } = await import("node:fs"), { fileURLToPath } = await import("node:url");
+    const py = (f) => { const p = fileURLToPath(new URL("./" + f, import.meta.url)); return existsSync(p) ? readFileSync(p, "utf8").match(/\nPROMPT = """([\s\S]*?)"""/)?.[1] : null; };
+    const f = py("football.py"), e = py("extra.py");
+    ok(f === null || f === AIM.FB_PROMPT, "足球 PROMPT 與 football.py 逐字相同"); ok(e === null || e === AIM.EX_PROMPT, "號外 PROMPT 與 extra.py 逐字相同");
+    ok(f !== undefined && e !== undefined, "（比對有取到 PROMPT）");
+  }
 }
 
 console.error = origErr; console.log = origLog;

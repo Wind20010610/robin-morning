@@ -1,9 +1,11 @@
-// robin-feed：不用 AI 的搬家工作（外電、出門前），取代舊 GitHub Actions 的 wire.py 與 outdoor.py。
+// robin-feed：不用 AI 的搬家工作（外電、足球原稿、出門前），取代舊 GitHub Actions 的 wire.py、football.py 的抓取段與 outdoor.py。
 // 綁 KV 「NEST」（與 robin-nest 同一個命名空間，key 一律 feed: 開頭）。只設一個 */5 cron，依分鐘輪流、一次只做一件，
 // 所以每件都獨享一次 invocation 的 10 ms CPU 與 50 個子請求（KV 讀寫也算子請求）。
 // 打包：~/.bun/bin/bun build scripts/feed-worker.js --target=browser --format=esm --outfile=<單檔>，貼到儀表板。
-// 讀取由 robin-nest 的 GET /feed/<名> 代送（白名單：wire、outdoor），這裡不開對外讀取。
+// 讀取由 robin-nest 的 GET /feed/<名> 代送（白名單見 nest-worker.js FEEDS），這裡不開對外讀取。
+// 足球原稿（fb_raw）只是給 robin-nest 翻譯用的半成品：robin-nest 的 AI 那一輪（12,42 分）會讀它，所以排在 :05／:35，比 AI 那一輪早。
 import { WINDOW_MS, SOURCES as WIRE_SOURCES, readFeed, merge } from "./feed/wire.js";
+import { FB_SOURCES, FB_MAX, readFootball } from "./feed/football.js";
 import { TW_MS, isoTW } from "./feed/util.js";
 import { parseAirlist, station } from "./feed/outdoor-air.js";
 import { parseCwa } from "./feed/outdoor-cwa.js";
@@ -11,16 +13,24 @@ import { parseNcdr } from "./feed/outdoor-ncdr.js";
 import { parseNds } from "./feed/outdoor-nds.js";
 
 export const UA = "RobinMorningBot/1.0";
-export const KEYS = { wire: "feed:wire", outdoor: "feed:outdoor" };
+export const KEYS = { wire: "feed:wire", outdoor: "feed:outdoor", fb_raw: "feed:fb_raw" };
 
-// 每 5 分鐘一格，每半小時一輪：第 0 格（:00／:30）外電、第 3 格（:15／:45）出門前。其餘格不做事。
-// KV 寫入估算（每天）：外電 48 + 出門前 48 = 96 次，加上讀取各 48 次；免費額度寫 1,000／天，robin-nest 自己另算。
-export const SLOTS = { 0: "wire", 3: "outdoor" };
+// 每 5 分鐘一格，每半小時一輪：第 0 格（:00／:30）外電、第 1 格（:05／:35）足球原稿、第 3 格（:15／:45）出門前。其餘格不做事。
+// KV 寫入估算（每天）：外電 48 + 出門前 48 + 足球原稿至多 48（內容有變才寫）= 至多 144 次，加上讀取各 48 次；免費額度寫 1,000／天，robin-nest 自己另算。
+export const SLOTS = { 0: "wire", 1: "fb_raw", 3: "outdoor" };
 export function slotOf(ms) {
   const minute = new Date(ms + TW_MS).getUTCMinutes();
   return SLOTS[Math.floor(minute / 5) % 6] ?? null;
 }
 
+// KV 免費方案每天只能寫 1,000 次（三個 Worker 共用）：內容（不含 updated、fetched 這兩個每次都變的時間）沒變，
+// 且上一版寫入距今不到 60 分鐘，就不寫；所以每件最多每 60 分鐘多寫一次。出門前 App 以 fetched 超過 3 小時判「抓不到」，60 分鐘夠用。
+const KEEP_FRESH_MS = 60 * 60e3;
+const stable = (v) => JSON.stringify(v, (k, x) => (k === "updated" || k === "fetched" ? undefined : x));
+export function sameAsKept(before, data, now) {
+  const at = Date.parse(before?.updated);
+  return Boolean(before) && !Number.isNaN(at) && now - at < KEEP_FRESH_MS && stable(before) === stable(data);
+}
 const MAX_SUBREQUESTS = 48; // 平台上限 50，留 2 的餘裕
 const PER_REQUEST_MS = 15000;
 const CWA_MAX_AGE_MS = 3 * 3600e3;
@@ -78,8 +88,41 @@ export async function runWire(run) {
   const stamp = isoTW(stampMs);
   const was = new Map(beforeItems.filter((i) => i && i.url).map((i) => [i.url, i.came || ""]));
   const data = { updated: stamp, items: out.map((i) => ({ ...i, came: was.has(i.url) ? was.get(i.url) : stamp })) };
+  if (sameAsKept(before, data, now)) return { wrote: false, failed, count: data.items.length };
   await run.kvPut(KEYS.wire, data);
   return { wrote: true, failed, count: data.items.length };
+}
+
+// ---- 足球原稿（football.py 的 read()）--------------------------------------------------------------------------------
+// 寫進 feed:fb_raw：{updated, items:[{src,title,desc,url,time}…≤12], window:[窗口內全部網址], failed:[這次讀不到的來源]}。
+// items 是各來源取最新 6 則後合併（新到舊）；window 與 failed 給 robin-nest 修剪 tried 用（舊程式的規則原樣）。
+// 讀不到的來源沿用上一版該來源的條目（窗口內）；全部讀不到就不寫；內容（不含 updated）沒變也不寫。
+export async function runFbRaw(run) {
+  const now = run.now;
+  const before = (await run.kvGet(KEYS.fb_raw)) ?? {};
+  const beforeItems = Array.isArray(before.items) ? before.items.filter((i) => i && i.url && i.src) : [];
+  const fresh = [], windowUrls = [], failed = [];
+  for (const [name, url, take] of FB_SOURCES) {
+    try {
+      const { status, body } = await run.get(url, "application/rss+xml, application/xml, text/xml");
+      if (status !== 200) throw new Error(`HTTP ${status}`);
+      if (!/<(?:rss|rdf:RDF)\b/i.test(body.slice(0, 2000))) throw new Error("not a feed");
+      const got = readFootball(body, name, now);
+      windowUrls.push(...got.map((i) => i.url));
+      fresh.push(...got.slice(0, take));
+    } catch (e) {
+      failed.push(name);
+      console.error(`${name}: ${e.message || e}`);
+      fresh.push(...beforeItems.filter((i) => i.src === name && now - Date.parse(i.time) <= WINDOW_MS));
+    }
+  }
+  if (failed.length === FB_SOURCES.length) { console.error("no football feed read; feed:fb_raw left as it was"); return { wrote: false, failed }; }
+  fresh.sort((a, b) => (a.time < b.time ? 1 : a.time > b.time ? -1 : 0));
+  const body = { items: fresh.slice(0, FB_MAX), window: [...new Set(windowUrls)], failed };
+  const same = JSON.stringify({ items: before.items, window: before.window, failed: before.failed }) === JSON.stringify(body);
+  if (same) return { wrote: false, failed, count: body.items.length };
+  await run.kvPut(KEYS.fb_raw, { updated: isoTW(now), ...body });
+  return { wrote: true, failed, count: body.items.length };
 }
 
 // ---- 出門前（outdoor.py）--------------------------------------------------------------------------------------------
@@ -155,11 +198,12 @@ export async function runOutdoor(run) {
     if (got[i].status === "fulfilled") data[k] = got[i].value;
     else { console.error(`${k}: ${got[i].reason?.message || got[i].reason}`); data[k] = kept(before[k]); }
   });
-  await run.kvPut(KEYS.outdoor, data); // 每次都寫（含產出時間）；App 以 fetched 超過 3 小時判「抓不到」
+  if (sameAsKept(before, data, run.now)) return { wrote: false, sections: Object.fromEntries(names.map((k) => [k, data[k].ok ? "ok" : data[k].stale ? "kept" : "none"])) };
+  await run.kvPut(KEYS.outdoor, data); // 內容有變、或距上次寫入滿 60 分鐘才寫（含產出時間）；App 以 fetched 超過 3 小時判「抓不到」
   return { wrote: true, sections: Object.fromEntries(names.map((k) => [k, data[k].ok ? "ok" : data[k].stale ? "kept" : "none"])) };
 }
 
-export const JOBS = { wire: runWire, outdoor: runOutdoor };
+export const JOBS = { wire: runWire, fb_raw: runFbRaw, outdoor: runOutdoor };
 
 export async function runSlot(env, scheduledMs = Date.now(), fetchFn) {
   const job = slotOf(scheduledMs);

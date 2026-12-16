@@ -7,6 +7,10 @@
 //      Settings → Variables and Secrets, type Secret: OWNER_YARDS (the owner's yard code) and LETTERS_KEY (a long random
 //      string, the same one the letters routine has); without them the owner's yard has no letters, asking, diary or credits.
 //      TOGETHER (a date, YYYY-MM-DD): the day the owner's yard counts 在一起第幾天 from; without it the 後院 page shows no count.
+//      Cron Triggers（Settings → Trigger Events，共兩個，字串要逐字照打，空格也不能多）：
+//        `*/5 * * * *`    推播那一輪
+//        `12,42 * * * *`  AI 那一輪（足球翻譯、新聞號外；程式裡的 AI_CRON）
+//      AI 那一輪用的金鑰就是問這篇那把 secret（ANTHROPIC_API_KEY）。它寫 feed:football、feed:extra_news 與花費帳 ai:spend:<期>（見 scripts/nest-ai.js）。
 //   3. Its address (https://robin-nest.<account>.workers.dev) goes into content/config.json as `"nest": {"api": "…"}`
 //      and into index.html's Content-Security-Policy `connect-src`.
 //
@@ -15,6 +19,8 @@
 // kept: a nest's members are the names its readers chose, their ids random strings. Anyone holding the code can read
 // and feed the nest — the code is the whole secret, which is what an invite code is for.
 import { b64u, unb64u, generateVapidKeys, sendPush } from "./push-crypto.mjs"; // bundled into the one file the dashboard takes
+import { creditCycle } from "./credit-cycle.js"; // 額度的期：每月 10 日 13:05 UTC，第一期從 2026-12-13 00:00 UTC 起
+import { runAi } from "./nest-ai.js"; // 足球翻譯與新聞號外（AI 兩件），只在 AI_CRON 那一輪跑
 const CODE = /^NEST-[A-Z2-9]{4}-[A-Z2-9]{4}$/;
 const FEED = (f) => f && typeof f.d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(f.d) && typeof f.w === "string" && /^[A-Z2-9]{8}$/.test(f.w) && typeof f.k === "string" && /^\d{4}-\d{2}-\d{2}\/[\w-]{1,40}$/.test(f.k);
 const MAX_FEEDS = 20000, MAX_MEMBERS = 12;
@@ -87,10 +93,12 @@ const flat = (b) => !b || typeof b !== "object" ? "" : b.type === "table" ? [b.t
   : b.type === "list" ? (b.items || []).map((i) => `- ${typeof i === "string" ? i : flat(i)}`).join("\n")
   : b.type === "paper" ? ["論文：", b.citation, b.design, b.sample, b.evidence, b.access].filter(Boolean).join(" ")
   : b.type === "figure" ? (b.caption ? `［圖］${b.caption}` : "") : [b.type === "h" ? `## ${b.text || ""}` : b.text, b.caption].filter(Boolean).join("\n") + (Array.isArray(b.blocks) ? `\n${b.blocks.map(flat).join("\n")}` : "") + (Array.isArray(b.items) ? `\n${b.items.map(flat).join("\n")}` : "");
+// Anthropic 金鑰只有這一種讀法（問這篇、問博物學家、日記、AI 那一輪都用它）：secret 起初存成 NTHROPIC_API_KEY（2026-11-10），兩個名字都認。
+const apiKey = (env) => env.ANTHROPIC_API_KEY || env.NTHROPIC_API_KEY;
 async function ask(req, env, code) {
   const no = notOwner(env, code, "asking"); if (no) return no;
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
-  const KEY = env.ANTHROPIC_API_KEY || env.NTHROPIC_API_KEY; // the secret was first saved as NTHROPIC_API_KEY (2026-11-10)
+  const KEY = apiKey(env);
   if (!KEY) return json({ error: "not set up" }, 503);
   let body;
   try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
@@ -145,7 +153,7 @@ function blEntry(D, id, where) {
 async function blAsk(req, env, code) {
   const no = notOwner(env, code, "asking"); if (no) return no;
   if (req.method !== "POST") return json({ error: "POST only" }, 405);
-  const KEY = env.ANTHROPIC_API_KEY || env.NTHROPIC_API_KEY;
+  const KEY = apiKey(env);
   if (!KEY) return json({ error: "not set up" }, 503);
   let body;
   try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
@@ -341,7 +349,7 @@ async function diary(req, env, code) {
   const key = `diary:${code}`, all = (await env.NEST.get(key, "json")) || [];
   if (req.method === "GET") return (await reader(req, env, code)) ? json({ entries: all }) : json({ error: "not in this yard" }, 403);
   if (req.method !== "POST") return json({ error: "GET or POST only" }, 405);
-  const KEY = env.ANTHROPIC_API_KEY || env.NTHROPIC_API_KEY;
+  const KEY = apiKey(env);
   if (!KEY) return json({ error: "not set up" }, 503);
   let body;
   try { body = await req.json(); } catch { return json({ error: "bad json" }, 400); }
@@ -389,15 +397,7 @@ async function diary(req, env, code) {
 // counts the 13th to the 13th (its cycle()[0] must come to this from: 2026-12-13, then 2027-01-10). The grant of 12-10 is
 // counted from 12-13 00:00 UTC, when the first one (11-10, an odd 33 days) expired: until then the old one was drawn
 // (Billing: 0.12 of the new one used by the evening of 12-13).
-const GRANT = { day: 10, h: 13, m: 5 };
-function creditCycle(now) {
-  const at = (y, mo) => new Date(Date.UTC(y, mo, GRANT.day, GRANT.h, GRANT.m));
-  let start = at(now.getUTCFullYear(), now.getUTCMonth());
-  if (start > now) start = at(now.getUTCFullYear(), now.getUTCMonth() - 1);
-  const ends = at(start.getUTCFullYear(), start.getUTCMonth() + 1);
-  const first = new Date("2026-12-13T00:00:00Z");
-  return { from: start < first ? first : start, ends };
-}
+// （GRANT 與 creditCycle 搬到 scripts/credit-cycle.js：額度頁與 AI 花費帳（scripts/nest-ai.js）共用同一個期）
 async function credits(req, env, code) {
   const no = notOwner(env, code, "credits"); if (no) return no;
   if (!(await reader(req, env, code))) return json({ error: "not in this yard" }, 403);
@@ -774,7 +774,7 @@ async function issueNotice(env, now) {
 // ---- 第二組：補刊、午間與晚間提醒、晚安、百靈誌稀有現身 (scripts/push.py's cmd_late, cmd_remind, cmd_goodnight, cmd_bailing; the
 // old run asked this Worker over HTTP for /done, /gnh, /blp: here the same keys are read from KV directly) ----
 // Same shape as the 07:30 notice: "due, not yet sent, still in time"; the flag push:sent:<kind>:<date>…:<hash> is written before the send and kept
-// on 2xx / 404 / 410, deleted on anything else; only devices on index.json's `push` list (the brief) hear anything.
+// on 2xx / 404 / 410; a 5xx / network failure / timeout overwrites it with "retry #k" (never deleted: see sendOnce); only devices on index.json's `push` list (the brief) hear anything.
 const REMIND = { // 21:00
   "文藝": [["今天的報紙還攤在桌上", "晚上了，剩下的幾篇還亮著燈。"], ["有幾頁還沒翻", "睡前讀完，今天才算收好。"], ["知更鳥還沒回巢", "你的那一期還差一點。"]],
   "俏皮": [["報紙還沒讀完", "郵票還沒蓋，今天不算數。"], ["還差幾篇，別裝沒看到", "讀完再睡，很快。"], ["今天的報紙在等你", "它不會自己讀完。"]],
@@ -923,6 +923,14 @@ async function bailingNotice(env, now) {
 // still waiting / regenerating. A 補刊 given up already apologised at that moment (lateFinish) and is not called again.
 const ALERT_FROM = 7 * 60 + 45, ALERT_UNTIL = 8 * 60 + 30, SUNDAY_FROM = 8 * 60 + 15, SUNDAY_UNTIL = 8 * 60 + 45, EVENING_FROM = 19 * 60, EVENING_UNTIL = 20 * 60, STUCK_MS = 30 * 60e3;
 // Sundays the morning check waits for 08:15: a quota-out Sunday's late.json says "waiting" only once the 07:05/07:12 push has deployed.
+// The push list as the last round that read the brief saw it, kept in KV (written only when it changed) so that a round which cannot read the
+// site still knows whom to tell. Called at the end of every round; the brief is the one the parts already fetched (shared in RUN.memo): no extra fetch.
+async function keepList(env) {
+  const brief = RUN?.memo["content/push-brief.json"];
+  if (!brief || !Array.isArray(brief.push) || !room()) return;
+  const hashes = pickOf(brief.push), kept = await env.NEST.get("push:brief:list", "json");
+  if (JSON.stringify(kept) !== JSON.stringify(hashes)) try { await env.NEST.put("push:brief:list", JSON.stringify(hashes)); } catch (e) { console.error(`list not kept ${e?.message || e}`); }
+}
 // How many of `hashes` took the 07:30 notice: "sent", or "pending" for less than 30 minutes (on its way); "retry", "failed", or pending for long: not delivered.
 // -1: the run is out of subrequests, nothing can be said.
 async function reachedCount(env, hashes, date, now) {
@@ -942,13 +950,9 @@ async function watch(env, now) {
   for (let i = 0; i < 2 && !brief; i++) { // read twice in the same round: a single hiccup of the site is not "the site cannot be read"
     try { brief = await siteJson("content/push-brief.json", now); if (!brief || !Array.isArray(brief.push)) brief = null; } catch (e) { console.error(`watch: brief unreadable ${e?.message || e}`); }
   }
-  const LIST = "push:brief:list"; // the push list as last read from the site, kept so that a round that cannot read the site still knows whom to tell
+  const LIST = "push:brief:list"; // kept by keepList() every round that read the brief: whom to tell when the site cannot be read
   if (brief) {
     hashes = pickOf(brief.push);
-    if (room()) { // written only when it changed
-      const kept = await env.NEST.get(LIST, "json");
-      if (JSON.stringify(kept) !== JSON.stringify(hashes)) try { await env.NEST.put(LIST, JSON.stringify(hashes)); } catch (e) { console.error(`watch: list not kept ${e?.message || e}`); }
-    }
   } else { // 網站讀不到: its own alert and flag (it must not use up the day's one 缺欄／沒送到 alert); not at all when the 07:30 notice already reached a device
     if (!morning || !room()) return;
     const kept = await env.NEST.get(LIST, "json");
@@ -999,28 +1003,41 @@ async function pingTest(env, now) {
   await env.NEST.put("push:ping:last", id);
 }
 
+// AI 那一輪的 cron，robin-nest 的第二個 Cron Trigger（免費方案每個帳號最多 5 個；儀表板 Settings → Trigger Events 加 `12,42 * * * *`）：
+// 每小時 :12 與 :42，晚於 robin-feed 寫 feed:wire（:00/:30）與 feed:fb_raw（:05/:35），又避開推播那一輪的 5 的倍數分鐘。
+// 萬一儀表板字串打錯、對不上這一串，只會多一輪無害的推播，不會兩輪同時跑，也不會有 AI 跑進推播那一輪。
+const AI_CRON = "12,42 * * * *";
 // Anything that throws (a KV hiccup, Anthropic's API unreachable, a malformed %-escape in the address) answers as JSON
 // with the CORS headers, so the phone reads an error it knows rather than a bare 500 it cannot read (audit 2026-11-11).
 export default {
   async fetch(req, env) {
     try { return await route(req, env); } catch (e) { console.error(e); return json({ error: "server error" }, 500); } // the cause stays in the Workers logs
   },
+  // 兩個 cron（儀表板設定，字串逐字照打）：`*/5 * * * *` 是推播那一輪，AI_CRON 是 AI 那一輪。
   // The cron trigger (`*/5 * * * *`, set in the dashboard). Each part is "due, not yet sent, still in time", so a late or a
   // missed tick costs a few minutes, never the notice; one part failing does not stop the others.
   async scheduled(event, env) {
     const now = event?.scheduledTime ?? Date.now();
+    // 第二個 cron（AI_CRON）只做 AI 那一輪：足球翻譯、新聞號外（scripts/nest-ai.js）。其餘任何一次觸發，不管帶什麼字串（測試不帶），
+    // 都走下面的推播那一輪，那一輪絕不碰 AI。AI 那一輪自己數子請求，不動 RUN、meter 與網站快取，Claude 回得慢也不會干擾推播那一輪。
+    if (event?.cron === AI_CRON) {
+      try { await runAi(env, now, { key: apiKey(env), gapMs: KV_GAP_MS }); } catch (e) { console.error("ai round", e?.stack || e); }
+      return;
+    }
     RUN = { n: 0, memo: {}, att: {}, now };
     try {
       const metered = meter(env);
       for (const part of [issueNotice, bailingNotice, lateFinish, watch, goodnightNotice, remind, pingTest]) {
         try { await part(metered, now); } catch (e) { console.error(part.name, e?.message || e); }
       }
+      try { await keepList(metered); } catch (e) { console.error("keepList", e?.message || e); }
     } finally { RUN = null; }
   },
 };
-// GET /feed/wire and /feed/outdoor: the two public feeds robin-feed (scripts/feed-worker.js) writes to the same KV, as JSON under
-// feed:wire / feed:outdoor, answered as kept. Nothing here writes, and no yard code is needed (the data is public anyway).
-const FEEDS = { wire: "feed:wire", outdoor: "feed:outdoor" };
+// GET /feed/<名>：各 Worker 放在同一個 KV 的公開資料（JSON，key 為 feed:<名>），原樣回。wire、outdoor 由 robin-feed 寫（scripts/feed-worker.js）；
+// football、extra_news 由這裡的 AI 那一輪寫（scripts/nest-ai.js）；extra_barca 由巴薩號外與球衣寫（還沒人寫，沒有值就回 404）。
+// 這裡不寫入，也不需要院子代碼（資料本來就公開）。白名單是封閉的：ai:*（花費帳）、push:*、feed:fb_raw（足球原稿，只給 AI 那一輪讀）都不在上面。
+const FEEDS = { wire: "feed:wire", outdoor: "feed:outdoor", football: "feed:football", extra_news: "feed:extra_news", extra_barca: "feed:extra_barca" };
 async function feed(req, env, parts) {
   if (req.method !== "GET") return json({ error: "GET only" }, 405);
   const key = parts.length === 2 && Object.hasOwn(FEEDS, parts[1]) ? FEEDS[parts[1]] : null;
