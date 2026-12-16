@@ -25,5 +25,10 @@
       "news"
     ],
     "note": "精簡：canon、football。非比賽夜（男足當晚無賽），football 完整鏈；女足歐冠與 Real Sociedad 國王盃終場比分留給第 4 班更新"
+  },
+  "4": {
+    "finished_at": "2026-12-17T05:39:41+08:00",
+    "missing": [],
+    "note": "巴薩小幅更新（國王盃終場、女足進行中，精簡：football）；快訊、訃聞（Wally Serote）走精簡流程各修正一輪（精簡：news、obituary）；寰宇片場靜默（來源受限）；快訊可用 aljazeera/france24/cna/pts/focustaiwan，不可用 cna rss、focustaiwan rss；無缺稿"
   }
 }
