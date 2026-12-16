@@ -1,7 +1,7 @@
 {
  "filters": {},
  "resultSet": {
-  "count": 17
+  "count": 21
  },
  "matches": [
   {
@@ -579,6 +579,158 @@
     "id": 79,
     "name": "CA Osasuna",
     "shortName": "Osasuna"
+   },
+   "score": {
+    "winner": null,
+    "duration": "REGULAR",
+    "fullTime": {
+     "home": 1,
+     "away": 0
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    }
+   }
+  },
+  {
+   "_name": "pk_won_day_lost_pk",
+   "_hours": -20,
+   "id": 1040,
+   "status": "FINISHED",
+   "stage": "LAST_16",
+   "competition": {
+    "id": 2001,
+    "code": "CL"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 9999,
+    "name": "FK Zzyzx United",
+    "shortName": "Zzyzx"
+   },
+   "score": {
+    "winner": null,
+    "duration": "PENALTY_SHOOTOUT",
+    "fullTime": {
+     "home": 5,
+     "away": 5
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    },
+    "regularTime": {
+     "home": 2,
+     "away": 1
+    },
+    "extraTime": {
+     "home": 0,
+     "away": 0
+    },
+    "penalties": {
+     "home": 3,
+     "away": 4
+    }
+   }
+  },
+  {
+   "_name": "et_no_extratime",
+   "_hours": -20,
+   "id": 1041,
+   "status": "FINISHED",
+   "stage": "LAST_16",
+   "competition": {
+    "id": 2001,
+    "code": "CL"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 9999,
+    "name": "FK Zzyzx United",
+    "shortName": "Zzyzx"
+   },
+   "score": {
+    "winner": null,
+    "duration": "EXTRA_TIME",
+    "fullTime": {
+     "home": 2,
+     "away": 1
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    },
+    "regularTime": {
+     "home": 1,
+     "away": 1
+    }
+   }
+  },
+  {
+   "_name": "pk_fulltime_level",
+   "_hours": -20,
+   "id": 1042,
+   "status": "FINISHED",
+   "stage": "LAST_16",
+   "competition": {
+    "id": 2001,
+    "code": "CDR"
+   },
+   "homeTeam": {
+    "id": 9999,
+    "name": "FK Zzyzx United",
+    "shortName": "Zzyzx"
+   },
+   "awayTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "score": {
+    "winner": null,
+    "duration": "PENALTY_SHOOTOUT",
+    "fullTime": {
+     "home": 1,
+     "away": 1
+    },
+    "halfTime": {
+     "home": 0,
+     "away": 0
+    },
+    "penalties": {
+     "home": 3,
+     "away": 4
+    }
+   }
+  },
+  {
+   "_name": "lille",
+   "_hours": -20,
+   "id": 1043,
+   "status": "FINISHED",
+   "stage": "LEAGUE_STAGE",
+   "competition": {
+    "id": 2001,
+    "code": "CL"
+   },
+   "homeTeam": {
+    "id": 81,
+    "name": "FC Barcelona",
+    "shortName": "Barça"
+   },
+   "awayTeam": {
+    "id": 521,
+    "name": "Lille OSC",
+    "shortName": "Lille"
    },
    "score": {
     "winner": null,

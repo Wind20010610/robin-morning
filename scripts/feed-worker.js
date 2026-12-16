@@ -58,10 +58,10 @@ export function makeRun(env, now, fetchFn = (...a) => globalThis.fetch(...a)) {
       }
       return r;
     },
-    // 帶自訂標頭的 GET（football-data 用）：不重試——它的 403 是方案沒權限，重試只多燒一個子請求；一樣計入子請求。網路錯誤與逾時會丟出。
+    // 帶自訂標頭的 GET（football-data 用）：不重試、不跟轉址（金鑰標頭不能帶去別的網域）——它的 403 是方案沒權限，重試只多燒一個子請求；一樣計入子請求。網路錯誤與逾時會丟出。
     async getKeyed(url, headers) {
       spend();
-      const res = await fetchFn(url, { headers: { "User-Agent": UA, Accept: "application/json", ...headers }, redirect: "follow", signal: AbortSignal.timeout(PER_REQUEST_MS) });
+      const res = await fetchFn(url, { headers: { "User-Agent": UA, Accept: "application/json", ...headers }, redirect: "error", signal: AbortSignal.timeout(PER_REQUEST_MS) });
       return { status: res.status, body: await res.text() };
     },
     async kvGet(key) { spend(); return (await env.NEST.get(key, "json")) ?? null; }, // 讀不到（丟錯）就讓整次中止，不覆蓋

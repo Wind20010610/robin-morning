@@ -4,8 +4,8 @@ export const BAR_ID = 81, REAL_ID = 86;
 const H = 3600e3, DAY = 864e5;
 export const TRIKOT_BACK_MS = 2 * DAY, TRIKOT_AHEAD_MS = 10 * DAY; // 球衣：現在−2 天到現在+10 天開賽的比賽
 export const DERBY_WITHIN_MS = 36 * H;                              // 贏皇馬：開賽 36 小時內才新增
-// 淘汰賽的德比牽涉兩回合加總，留第二段；這幾個 stage 不發
-const KNOCKOUT = new Set(["PLAYOFFS", "LAST_16", "QUARTER_FINALS", "SEMI_FINALS", "FINAL"]);
+// 淘汰賽的德比牽涉兩回合加總，留第二段：歐冠只有這兩個 stage（白名單）才發；缺值或沒見過的 stage 一律不發
+const CL_OK = new Set(["LEAGUE_STAGE", "GROUP_STAGE"]);
 
 // 各隊自己的名字（社長 2026-12-07 選的，舊檔 NATIVE 的值），用在球衣郵戳。對不上的用 football-data 的 shortName、name。
 export const NATIVE = {
@@ -122,7 +122,7 @@ export function normName(s) {
 }
 let NATIVE_BY_NORM = null;
 function nativeOf(team) {
-  if (!NATIVE_BY_NORM) { NATIVE_BY_NORM = new Map(); for (const v of Object.values(NATIVE)) NATIVE_BY_NORM.set(normName(v), v); }
+  if (!NATIVE_BY_NORM) { NATIVE_BY_NORM = new Map(); for (const k of Object.keys(NATIVE)) NATIVE_BY_NORM.set(normName(k), NATIVE[k]); for (const v of Object.values(NATIVE)) NATIVE_BY_NORM.set(normName(v), v); } // 鍵與值都建索引，都比得上就用 NATIVE 的值
   for (const x of [team.shortName, team.name]) { const v = x && NATIVE_BY_NORM.get(normName(x)); if (v) return v; }
   return String(team.shortName || team.name || "").trim();
 }
@@ -136,12 +136,13 @@ const pair = (o) => (o && typeof o === "object" && int(o.home) && int(o.away) ? 
 // 點球大戰時 fullTime 可能把 PK 進球加進去，要減掉 penalties，減完必須平手才採用。
 export function goalsOf(score) {
   if (!score || typeof score !== "object") return null;
-  const reg = pair(score.regularTime);
-  if (reg) { const ex = pair(score.extraTime) || [0, 0]; return [reg[0] + ex[0], reg[1] + ex[1]]; }
-  const full = pair(score.fullTime);
+  const reg = pair(score.regularTime), ex = pair(score.extraTime), full = pair(score.fullTime);
+  // 有 regularTime 就用它加 extraTime；延長賽（EXTRA_TIME、PENALTY_SHOOTOUT）卻沒有 extraTime，regularTime 只是 90 分鐘，不能用，改走 fullTime
+  const cut = (score.duration === "EXTRA_TIME" || score.duration === "PENALTY_SHOOTOUT") && !ex;
+  if (reg && !cut) { const e = ex || [0, 0]; return [reg[0] + e[0], reg[1] + e[1]]; }
   if (!full) return null;
-  if (score.duration !== "PENALTY_SHOOTOUT") return full;
-  const pen = pair(score.penalties);
+  if (score.duration !== "PENALTY_SHOOTOUT" || full[0] === full[1]) return full; // fullTime 已平手：不含 PK 進球
+  const pen = pair(score.penalties); // 不平手：可能把 PK 進球加進去，減掉後必須平手
   if (!pen) return null;
   const g = [full[0] - pen[0], full[1] - pen[1]];
   return g[0] === g[1] && g[0] >= 0 ? g : null;
@@ -161,7 +162,7 @@ export function rowOf(m) {
     if (!g) { row.st = "in"; return row; } // 讀不出比分的完賽：當作還在踢（不蓋章），下一輪再讀
     const [a, b] = home ? g : [g[1], g[0]];
     const p = m.score.duration === "PENALTY_SHOOTOUT" ? pair(m.score.penalties) : null;
-    const pens = p && p[0] !== p[1] ? (home ? p : [p[1], p[0]]) : null;
+    const pens = a === b && p && p[0] !== p[1] ? (home ? p : [p[1], p[0]]) : null;
     row.a = a; row.b = b; row.pens = pens; row.won = a > b || (a === b && pens !== null && pens[0] > pens[1]);
   }
   return row;
@@ -173,7 +174,7 @@ export function derbyOf(m, row) {
   const oppId = m.homeTeam.id === BAR_ID ? m.awayTeam.id : m.homeTeam.id;
   const code = m.competition && m.competition.code;
   if (oppId !== REAL_ID || m.status !== "FINISHED") return null;
-  if (!(code === "PD" || (code === "CL" && !KNOCKOUT.has(m.stage)))) return null;
+  if (!(code === "PD" || (code === "CL" && CL_OK.has(m.stage)))) return null;
   return { id: row.id, a: row.a, b: row.b, at: row.at };
 }
 export const derbyTitle = (d) => `巴薩 ${d.a}：${d.b} 皇馬，國家德比贏了`;

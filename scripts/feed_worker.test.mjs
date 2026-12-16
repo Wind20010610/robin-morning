@@ -330,7 +330,7 @@ let out1;
   const quiet = () => { console.log = saved; console.error = saved; };
   const reqs = [];
   const api = (resp) => async (url, init) => {
-    reqs.push({ url, headers: init.headers });
+    reqs.push({ url, headers: init.headers, redirect: init.redirect });
     if (resp === "throw") throw new Error("network down " + KEY);
     return new Response(typeof resp.body === "string" ? resp.body : JSON.stringify(resp.body), { status: resp.status ?? 200 });
   };
@@ -360,6 +360,7 @@ let out1;
     ok(g.reqs.length === 1 && q.origin + q.pathname === "https://api.football-data.org/v4/teams/81/matches", "請求：teams/81/matches 一個");
     ok(q.searchParams.get("dateFrom") === d(NOW - 20 * 864e5) && q.searchParams.get("dateTo") === d(NOW + 10 * 864e5), "請求：dateFrom＝今天−20 天、dateTo＝今天+10 天（UTC）");
     ok(g.reqs[0].headers["X-Auth-Token"] === KEY, "請求：標頭 X-Auth-Token");
+    ok(g.reqs[0].redirect === "error", "請求：不跟轉址（金鑰標頭不帶去別的網域）");
     ok(g.used === 3, `子請求 3（1 抓＋KV 讀寫），實際 ${g.used}`);
   }
   for (const [what, resp] of [["網路錯誤", "throw"], ["500", { status: 500, body: "boom " + KEY }], ["不是 JSON", { body: "<html>" }], ["沒有 matches", { body: { error: 1 } }]]) {
@@ -379,6 +380,7 @@ let out1;
     const s5 = kv(); await go(s5, names(["cl_league_phase"])); ok(JSON.parse(s5.m.get(KV)).items.length === 1, "歐冠聯賽階段德比：發");
     for (const st of ["PLAYOFFS", "QUARTER_FINALS", "SEMI_FINALS", "FINAL"]) { const sx = kv(); await go(sx, names(["pd_win"], { pd_win: { competition: { code: "CL" }, stage: st } })); ok(JSON.parse(sx.m.get(KV)).items.length === 0, `歐冠 ${st}：不發`); }
     const s6 = kv(); await go(s6, names(["pd_win"], { pd_win: { status: "IN_PLAY" } })); ok(JSON.parse(s6.m.get(KV)).items.length === 0, "還沒完賽：不發");
+    for (const st of [undefined, "ROUND_OF_16", "GROUP_STAGE"]) { const sx = kv(); await go(sx, names(["pd_win"], { pd_win: { competition: { code: "CL" }, stage: st } })); ok(JSON.parse(sx.m.get(KV)).items.length === (st === "GROUP_STAGE" ? 1 : 0), `歐冠 stage ${st}：${st === "GROUP_STAGE" ? "發" : "白名單外不發"}`); }
     const s7 = kv(); await go(s7, names(["pd_win"], { pd_win: { competition: { code: "CDR" } } })); ok(JSON.parse(s7.m.get(KV)).items.length === 0, "盃賽（非 PD／CL）：第一段不發");
   }
   { // 36 小時前的德比不補發
@@ -424,7 +426,15 @@ let out1;
     ok(by["1012"].name === "Atlético de Madrid" && by["1011"].name === "Osasuna" && by["1013"].name === "Bayern München", "當地名：Club Atlético de Madrid／FC Bayern München 對上 NATIVE 的值");
     // 與 App 的球衣讀法接得上
     const M = await import("../assets/masthead.js");
-    ok(typeof M.trikotOf === "function" && M.trikotOf({ trikot: d.trikot }, NOW + 20 * H) !== undefined, "App trikotOf 讀得動（不丟錯）");
+    const one = (id) => ({ trikot: { matches: [by[id]] } }), tk = (id) => M.trikotOf(one(id), Date.parse(by[id].at) + H);
+    const t1 = tk("1001"), t2 = tk("1010");
+    ok(t1 && t1.id === "1001" && t1.name === "REAL MADRID" && t1.won && t1.won.a === 2 && t1.won.b === 1 && t1.won.pens === null, "App trikotOf：寫出來的資料讀得懂（name 大寫、won 2:1）");
+    ok(t2 && t2.won && t2.won.a === 1 && t2.won.b === 1 && t2.won.pens.join() === "4,3", "App trikotOf：PK 勝讀到 1:1、pens 4:3");
+    ok(tk("1002") && tk("1002").won === null && tk("1020") === null, "App trikotOf：平手不蓋章；沒定時間（tbd）不穿");
+    ok(by["1040"].a === 2 && by["1040"].b === 1 && by["1040"].pens === null && by["1040"].won === true && tk("1040").won.pens === null, "當天贏、PK 輸：pens null、won true（不蓋 PK）");
+    ok(by["1041"].a === 2 && by["1041"].b === 1 && by["1041"].won === true && by["1041"].st === "post", "延長賽有 regularTime 沒 extraTime：用 fullTime 2:1");
+    ok(by["1042"].st === "post" && by["1042"].a === 1 && by["1042"].b === 1 && by["1042"].pens.join() === "4,3" && by["1042"].won === true, "PK：fullTime 已平手就直接用（客場，pens 以巴薩為先）");
+    ok(by["1043"].opp === "Lille OSC" && by["1043"].name === "LOSC Lille", "Lille（NATIVE 的鍵）→ LOSC Lille");
   }
   { // 紀錄一行對表；金鑰不在紀錄與 KV
     const s = kv(), g = await go(s, names(["pd_win", "scheduled"]));
