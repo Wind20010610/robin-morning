@@ -369,6 +369,9 @@ console.log("12 真的種類表（2026-12-16 晚起一種一個專長）：每�
   ok(T.every((d) => [...d.desc].length <= 40), `說明都在 40 字內（最長 ${Math.max(...T.map((d) => [...d.desc].length))} 字）`);
   ok(T.filter((d) => d.kind === "mark").every((d) => d.sayBack) && T.filter((d) => d.kind === "evolveNow").every((d) => d.say.includes("{to}")), "記號類有回來那一行、當場進化寫得出變成誰");
   ok(new Set(T.map((d) => d.zh)).size === T.length, "500 個專長名不重複");
+  const NLm = NL.map((o) => WR.moves[o.move.key]);
+  ok(NLm.every((d) => /有時|偶爾|常常/.test(d.desc)), "非傳說每一招的說明都寫明是「有時／偶爾」（只用機率，不讀成每次都會）");
+  ok(!NLm.some((d) => ["tierUp", "newDraw"].includes(d.kind) && d.when && d.when.music), "換種的招不配「曲子招來」（曲子招來的那一隻引擎不換種，配了永遠不發動）");
   ok(WR.sp.every((o) => E.partyKey(WR, o.id) === null), "共用專長全停：每一種 partyKey 都是空的（留住、安撫、採花蜜……不再生效）");
   // 舊存檔：game.js 載入時照隨行的種重算 state.party，帶的是 nectar 的那隻現在什麼都不加
   const nec = W.sp.find((o) => o.skill === "nectar" && o.rarity === "common");
