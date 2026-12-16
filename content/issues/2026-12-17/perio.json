@@ -1,0 +1,236 @@
+{
+  "column": "perio",
+  "date": "2026-12-17",
+  "title": "植體十年存活 96.4%，少算了誰",
+  "dek": "大家常引的植體十年存活率，只算了有回來檢查的病人。把沒回來的那兩成算回去，數字會掉多少？",
+  "brief": "英國 Howe 等人 2019 年合併 18 篇前瞻研究，現代植體十年存活率是 96.4%，但只算了有回診的病人。十年後平均兩成病人沒回來，假設他們失敗率是 5 倍再算一次，降到 93.2%，失敗風險約加倍。證據確定性極低，跟病人講「九成多」比講「接近百分之百」實在。",
+  "takeaway": "植體十年存活率常引的 **96.4%**，只算了有回診的病人；把失聯的人補回去，降到 **93.2%**，失敗風險約加倍。跟病人講「十年九成多還在」，別講接近百分之百，並把定期回診講清楚。",
+  "chairside": "研究追蹤十年，一百支植體裡大約 93 到 96 支還在用。不過這些數字多半來自大學醫院，沒回來檢查的人也不容易算進去，所以定期回來檢查，對您很重要。",
+  "topic_key": "perio:doi:10.1016/j.jdent.2019.03.008",
+  "form": "number",
+  "voice": "colleague",
+  "updated_at": "2026-12-17T00:55:28+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Four_mandibular_implants_with_Novaloc_abutments.jpg/1280px-Four_mandibular_implants_with_Novaloc_abutments.jpg",
+    "width": 1280,
+    "height": 853,
+    "alt": "沒有牙齒的下排牙床特寫：四個深色金屬基台頭從粉紅色牙齦穿出，排成一道弧線；畫面上方是舌頭，下緣露出透明的拉唇器。",
+    "caption": "下顎四支 Straumann 植體，裝上 Novaloc 基台，用來扣住全口活動假牙。Ian Furst 2019 年拍攝，與 Howe 等人回顧的受試者無關。",
+    "credit": "Ian Furst／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Four_mandibular_implants_with_Novaloc_abutments.jpg",
+    "made": "2019 年"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "病人問「植牙可以用多久」，我們常回「十年九成五以上」。今天這篇在拆這個數字。它發現十年下來，**平均有 20% 的病人沒回來檢查**，而大家常引的存活率，沒把這些人算進去。"
+    },
+    {
+      "type": "p",
+      "text": "作者是英國的 **Howe、Keys、Richards**，2019 年刊在 Journal of Dentistry。這是一篇系統性回顧加統合分析，就是照事先登錄的方法把相關研究全找出來，再用統計合成一個數字。最後收了 18 篇：4 篇隨機對照試驗、14 篇前瞻世代研究，只收兩段式、微粗糙表面的現代鈦植體。"
+    },
+    {
+      "type": "p",
+      "text": "為什麼今天講它？因為「十年 95% 以上」我們天天在講，卻很少回頭看它怎麼算的。"
+    },
+    {
+      "type": "h",
+      "text": "96.4% 怎麼來的"
+    },
+    {
+      "type": "p",
+      "text": "主要分析收了 2,688 支植體，掉了 98 支，十年存活率 96.4%，95% 信賴區間 95.2% 到 97.5%。信賴區間講的是平均值大概落在哪。作者也說，這跟之前幾篇回顧算的差不多。"
+    },
+    {
+      "type": "p",
+      "text": "有兩件事要注意。第一，「存活」門檻很低，十年時植體還在嘴裡、還能用就算。順便複習一下，**存活不等於成功**，成功還要看骨流失、發炎和併發症。第二，它只算追到最後的人，沒回來的直接不算，等於假設沒回來的人結果跟有回來的一樣。"
+    },
+    {
+      "type": "h",
+      "text": "沒回來的那兩成"
+    },
+    {
+      "type": "p",
+      "text": "十年下來平均 20% 的病人沒出現，只有 22% 的研究資料完整。失聯原因裡，過世 10.5%，病到不能來 5.2%，搬家 5.2%，剩下 79.1% 是沒來或沒分類。作者提醒，失聯超過兩成的研究，結果可能有偏差，尤其沒回來跟植體失敗有關的時候。"
+    },
+    {
+      "type": "h",
+      "text": "算回來，掉到 93.2%"
+    },
+    {
+      "type": "p",
+      "text": "所以他們換個算法：假設失聯者的失敗率是有回診者的 5 倍，把缺的補回去。技術上已經失敗、只是還沒拿掉的植體，也算失敗。"
+    },
+    {
+      "type": "p",
+      "text": "結果 2,701 支裡掉了 199 支，存活率降到 93.2%，95% 信賴區間 90.1% 到 95.8%。存活率看起來只小降，**失敗風險卻約加倍**，相對比值 1.8。病人失聯每多 1%，補回後的存活率就少 0.6%。"
+    },
+    {
+      "type": "svg",
+      "title": "同一批 18 篇研究，算法一換，10 年存活率就往下走",
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 330\" role=\"img\" aria-label=\"三種算法下的植體 10 年存活率：點是估計值，粗線是 95% 信賴區間，細線是預測區間\"><rect class=\"paper\" x=\"0\" y=\"0\" width=\"640\" height=\"330\"/><line class=\"muted\" x1=\"170.0\" y1=\"40\" x2=\"170.0\" y2=\"262\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"170.0\" y=\"282\" font-size=\"14\" text-anchor=\"middle\">75%</text><line class=\"muted\" x1=\"258.0\" y1=\"40\" x2=\"258.0\" y2=\"262\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"258.0\" y=\"282\" font-size=\"14\" text-anchor=\"middle\">80%</text><line class=\"muted\" x1=\"346.0\" y1=\"40\" x2=\"346.0\" y2=\"262\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"346.0\" y=\"282\" font-size=\"14\" text-anchor=\"middle\">85%</text><line class=\"muted\" x1=\"434.0\" y1=\"40\" x2=\"434.0\" y2=\"262\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"434.0\" y=\"282\" font-size=\"14\" text-anchor=\"middle\">90%</text><line class=\"muted\" x1=\"522.0\" y1=\"40\" x2=\"522.0\" y2=\"262\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"522.0\" y=\"282\" font-size=\"14\" text-anchor=\"middle\">95%</text><line class=\"muted\" x1=\"610.0\" y1=\"40\" x2=\"610.0\" y2=\"262\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"3 4\"/><text class=\"muted\" x=\"610.0\" y=\"282\" font-size=\"14\" text-anchor=\"middle\">100%</text><text class=\"ink\" x=\"10\" y=\"78\" font-size=\"15\">完整個案分析</text><text class=\"muted\" x=\"10\" y=\"95\" font-size=\"12\">只算有回來的人</text><line class=\"muted\" x1=\"460.4\" y1=\"80\" x2=\"599.4\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"2\"/><line class=\"muted\" x1=\"460.4\" y1=\"74\" x2=\"460.4\" y2=\"86\" stroke=\"currentColor\" stroke-width=\"2\"/><line class=\"muted\" x1=\"599.4\" y1=\"74\" x2=\"599.4\" y2=\"86\" stroke=\"currentColor\" stroke-width=\"2\"/><line class=\"accent\" x1=\"525.5\" y1=\"80\" x2=\"566.0\" y2=\"80\" stroke=\"currentColor\" stroke-width=\"7\"/><circle class=\"accent\" cx=\"546.6\" cy=\"80\" r=\"6\" fill=\"currentColor\"/><text class=\"accent\" x=\"546.6\" y=\"66\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">96.4%</text><text class=\"ink\" x=\"10\" y=\"158\" font-size=\"15\">補回失聯的人</text><text class=\"muted\" x=\"10\" y=\"175\" font-size=\"12\">假設失敗率 5 倍</text><line class=\"muted\" x1=\"198.2\" y1=\"160\" x2=\"610.0\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"2\"/><line class=\"muted\" x1=\"198.2\" y1=\"154\" x2=\"198.2\" y2=\"166\" stroke=\"currentColor\" stroke-width=\"2\"/><line class=\"muted\" x1=\"610.0\" y1=\"154\" x2=\"610.0\" y2=\"166\" stroke=\"currentColor\" stroke-width=\"2\"/><line class=\"ink\" x1=\"435.8\" y1=\"160\" x2=\"536.1\" y2=\"160\" stroke=\"currentColor\" stroke-width=\"7\"/><circle class=\"ink\" cx=\"490.3\" cy=\"160\" r=\"6\" fill=\"currentColor\"/><text class=\"ink\" x=\"490.3\" y=\"146\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">93.2%</text><text class=\"ink\" x=\"10\" y=\"238\" font-size=\"15\">補回後・65 歲以上</text><text class=\"muted\" x=\"10\" y=\"255\" font-size=\"12\">子群，只有估計值</text><circle class=\"ink\" cx=\"460.4\" cy=\"240\" r=\"6\" fill=\"currentColor\"/><text class=\"ink\" x=\"460.4\" y=\"226\" font-size=\"16\" font-weight=\"700\" text-anchor=\"middle\">91.5%</text><line class=\"ink\" x1=\"170\" y1=\"300\" x2=\"200\" y2=\"300\" stroke=\"currentColor\" stroke-width=\"7\"/><text class=\"ink\" x=\"208\" y=\"305\" font-size=\"13\">95% 信賴區間</text><line class=\"muted\" x1=\"330\" y1=\"300\" x2=\"360\" y2=\"300\" stroke=\"currentColor\" stroke-width=\"2\"/><text class=\"ink\" x=\"368\" y=\"305\" font-size=\"13\">預測區間</text></svg>",
+      "caption": "點是估計值，粗線是 95% 信賴區間，細線是預測區間（下一個類似研究可能落在的範圍）。「補回失聯的人」假設沒回診的病人失敗率是有回診者的 5 倍；65 歲以上那一列摘要只報估計值。依 Howe、Keys、Richards（2019）摘要與作者接受稿數據重繪，示意，不按實際研究權重。",
+      "credit": "依 Howe、Keys、Richards（2019）數據繪製"
+    },
+    {
+      "type": "p",
+      "text": "摘要特別點出 65 歲以上，在補回的分析裡是 91.5%。不過同一篇裡，年齡在統合迴歸並不顯著。所以別說年紀大失敗就加倍，這篇證明不到那裡。"
+    },
+    {
+      "type": "h",
+      "text": "下一個病人會落在哪"
+    },
+    {
+      "type": "p",
+      "text": "這篇最有用的是預測區間。它講的是下一個類似研究可能落在多寬的範圍，所以比信賴區間寬。只算回診者是 91.5% 到 99.4%，補回之後寬到 76.6% 到 100%。作者自己翻成白話是這樣："
+    },
+    {
+      "type": "quote",
+      "text": "用白話說，一位因為外傷掉牙的年輕病人，10 年內失敗的風險可能低到百分之一；一位因為嚴重的補綴失敗和牙周骨流失而掉牙的年長病人，風險可能高到五分之一。",
+      "original": "In plain language, for a young patient who has lost a tooth as the consequence of trauma, the risk of failure could be predicted as low as 1-in-100 and for an elderly patient whose tooth loss is due to severe restorative failure and periodontal bone loss the risk could be as high as 1-in-5 over a 10-years period.",
+      "cite": "Howe、Keys、Richards，*J Dent* 2019，討論「預測區間」一節（作者接受稿）；本文自譯"
+    },
+    {
+      "type": "h",
+      "text": "證據有多硬"
+    },
+    {
+      "type": "p",
+      "text": "老實說，不硬。作者用國際通用的 GRADE 分級自評，**證據確定性極低**，因為各篇方法不一、缺資料多。5 倍也是比較極端的假設，作者自己說真正的倍數大概在 2 到 5 之間。"
+    },
+    {
+      "type": "p",
+      "text": "還有，18 篇裡 15 篇在大學教學醫院做，3 篇在私人專科診所，病人都歸為健康。放射治療過的骨頭、大量垂直骨增量這些難的病人，一開始就排除了。"
+    },
+    {
+      "type": "quote",
+      "text": "納入的研究都有選擇偏差，所以結果只代表在大學或專科診所放的植體。",
+      "original": "The included studies all suffered from selection bias making the results only representative of implants placed in university or specialist practice.",
+      "cite": "Howe、Keys、Richards，*J Dent* 2019，限制一節（作者接受稿）；本文自譯"
+    },
+    {
+      "type": "table",
+      "title": "「植體可以用幾年」：幾篇系統性回顧給的數字",
+      "head": [
+        "回顧",
+        "收了什麼",
+        "時間",
+        "植體存活率"
+      ],
+      "rows": [
+        [
+          "Jung 等 2012",
+          "46 篇研究，支撐單顆牙冠的植體",
+          "10 年",
+          "95.2%（95% CI 91.8–97.2%）"
+        ],
+        [
+          "Pjetursson 等 2012",
+          "32 篇研究，支撐固定牙橋的植體",
+          "10 年",
+          "93.1%"
+        ],
+        [
+          "Howe 等 2019",
+          "18 篇前瞻研究、2,688 支現代粗糙面植體，只算有回診的人",
+          "10 年",
+          "96.4%（95% CI 95.2–97.5%）"
+        ],
+        [
+          "Howe 等 2019",
+          "同上，把失聯者補回（假設失敗率 5 倍）",
+          "10 年",
+          "93.2%（95% CI 90.1–95.8%）"
+        ],
+        [
+          "Kupka 等 2024",
+          "3 篇前瞻研究、237 支植體",
+          "20 年",
+          "92%；補回失聯資料後 78%"
+        ]
+      ],
+      "caption": "Jung 2012、Pjetursson 2012、Kupka 2024 依 PubMed 摘要；Howe 2019 依摘要與作者接受稿。各篇收的研究、植體設計與失敗定義不同，數字不宜直接相減。"
+    },
+    {
+      "type": "h",
+      "text": "明天怎麼用"
+    },
+    {
+      "type": "p",
+      "text": "我會這樣跟病人講：一百支植體，十年後大約 93 到 96 支還在用，而且這是大學醫院和專科診所的數字。不要講接近百分之百。"
+    },
+    {
+      "type": "p",
+      "text": "20 年的資料更少。德國 Kupka 等人 2024 年合併 3 篇前瞻研究，補上失聯資料後是 78%，數字很粗。他們的結論倒很實在：追蹤不該在裝完、甚至十年後就停。"
+    },
+    {
+      "type": "paper",
+      "citation": "Howe MS, Keys W, Richards D. Long-term (10-year) dental implant survival: A systematic review and sensitivity meta-analysis. *J Dent*. 2019;84:9–21.",
+      "doi": "10.1016/j.jdent.2019.03.008",
+      "pmid": "30904559",
+      "link": "https://pubmed.ncbi.nlm.nih.gov/30904559/",
+      "access": "依 PubMed 摘要與利物浦大學典藏的作者接受稿全文（表格內容未收錄於接受稿）整理",
+      "evidence": "系統性回顧與統合分析：18 篇前瞻研究、2,688 支植體；GRADE 證據確定性極低",
+      "design": "系統性回顧與統合分析（PROSPERO 登錄）：4 篇隨機對照試驗、14 篇前瞻世代研究；主要分析為完整個案分析，另做把失聯者補回的敏感度分析",
+      "sample": "18 篇研究，2,688 支兩段式、微粗糙表面、實心螺紋鈦植體，追蹤 10 年；15 篇在大學教學醫院、3 篇在私人專科診所",
+      "question": "現代植體 10 年後還有多少留在嘴裡？把沒回診的病人算進來，數字會變多少？"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Long-term (10-year) dental implant survival: A systematic review and sensitivity meta-analysis（PubMed 30904559）",
+      "publisher": "Journal of Dentistry 2019;84:9–21；National Library of Medicine",
+      "date": "2019-03-20",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30904559/",
+      "note": "Howe、Keys、Richards；E-utilities efetch 取得摘要，Crossref 核對卷期頁"
+    },
+    {
+      "title": "Long-term (10-year) dental implant survival: A systematic review and sensitivity meta-analysis（作者接受稿）",
+      "publisher": "University of Liverpool Repository",
+      "date": "2019-05-15",
+      "url": "https://livrepository.liverpool.ac.uk/3041376/",
+      "note": "讀 Word 檔全文：方法、結果、討論、限制；表 1–7 與圖在接受稿只留標題"
+    },
+    {
+      "title": "Systematic review of the survival rate and the incidence of biological, technical, and aesthetic complications of single crowns on implants reported in longitudinal studies with a mean follow-up of 5 years（PubMed 23062124）",
+      "publisher": "Clinical Oral Implants Research 2012;23(Suppl 6):2–21（Jung、Zembic、Pjetursson、Zwahlen、Thoma）",
+      "date": "2012-10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23062124/",
+      "note": "依摘要"
+    },
+    {
+      "title": "A systematic review of the survival and complication rates of implant-supported fixed dental prostheses (FDPs) after a mean observation period of at least 5 years（PubMed 23062125）",
+      "publisher": "Clinical Oral Implants Research 2012;23(Suppl 6):22–38（Pjetursson、Thoma、Jung、Zwahlen、Zembic）",
+      "date": "2012-10",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23062125/",
+      "note": "依摘要"
+    },
+    {
+      "title": "Outcomes of implants and restorations placed in general dental practices: a retrospective study by the Practitioners Engaged in Applied Research and Learning (PEARL) Network（PubMed 24982276）",
+      "publisher": "Journal of the American Dental Association 2014;145(7):704–713（Da Silva 等）",
+      "date": "2014-07",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24982276/",
+      "note": "依摘要；回溯研究，只作背景對照"
+    },
+    {
+      "title": "How far can we go? A 20-year meta-analysis of dental implant survival rates",
+      "publisher": "Clinical Oral Investigations 2024;28(10):541（Kupka、König、Al-Nawas、Sagheb、Schiegnitz）",
+      "date": "2024-09-21",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11416373/",
+      "note": "PMID 39305362；依摘要"
+    },
+    {
+      "title": "Dental Implant ‘drop out’ rates at 10 years – do they matter?",
+      "publisher": "National Elf Service（Colin Levey）",
+      "date": "2019-11-13",
+      "url": "https://www.nationalelfservice.net/dentistry/restorative-dentistry/dental-implant-drop-out-rates-10-years/",
+      "note": "只用來對照已刊版的研究數、植體支數與失敗支數，與接受稿一致"
+    }
+  ]
+}
