@@ -559,8 +559,8 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), { status
 
 // ---- 出刊推播 (Web Push from the Worker; scripts/push.py's rules, moved here) ----
 // KV: push:vapid {publicKey, privateJwk} and push:vapid:lock (only POST /push/init writes them, once, never over); push:sub:<hash>
-// {endpoint, keys, at}; push:sent:issue:<Taiwan date>:<hash> and push:sent:ping:<id>:<hash> ("pending <time>": written BEFORE the send,
-// a send is never attempted when it cannot be written; kept on 2xx and 404/410, deleted on 403/5xx/network/timeout so the next round retries); push:ping:last.
+// {endpoint, keys, at}; push:sent:issue:<Taiwan date>:<hash> and push:sent:ping:<id>:<hash> ("pending <time> #k": written BEFORE the send,
+// a send is never attempted when it cannot be written; kept on 2xx and 404/410; a 5xx/network/timeout overwrites it with "retry #k" (up to 4 attempts a day), a 403 or the fourth failure with "failed #k"; the 07:30 notice's flag turns "sent #k" on 2xx: see sendOnce); push:ping:last.
 // The hash is the one assets/notify.js and scripts/build_index.py use: the first 16 hex of the endpoint's SHA-256.
 // Which devices get a notice is index.json's `push` list, read from content/push-brief.json (scripts/build_index.py), a few
 // hundred bytes: the free plan gives a cron run 10 ms of CPU, too little to parse index.json every five minutes.
@@ -659,42 +659,88 @@ function issuePayload(date, row) {
 const lateNotice = (date) => ({ title: "早安，今天這期延到下午", body: "本週的 AI 額度凌晨用完了。週日不拿備稿充數：下午 3 點額度重置後整期重寫，出齊再叫你。", url: "./#/", tag: "issue-" + date });
 const PING = { title: "通知開好了", body: "之後每天 07:30 新的一期一出爐，我就叫你。", url: "./#/", tag: "test" };
 
+// One cron run (`RUN`): the parts below share what they read from the site (the brief and late.json are fetched once a run, not
+// once a part) and count the subrequests (KV calls and fetches: the free plan allows 50 a run); when the count is near the
+// limit a part stops starting devices and the next round takes the rest (every send is "due, not yet sent": nothing is lost).
+let RUN = null; // { n: subrequests so far, memo: what the parts share, att: attempt number of each flag that is due }
+const SUBREQ_ROOM = 40;
+const room = () => !RUN || RUN.n < SUBREQ_ROOM;
+const meter = (env) => { const k = env.NEST, c = (f) => (...a) => { RUN.n++; return k[f](...a); }; return { ...env, NEST: { get: c("get"), put: c("put"), delete: c("delete"), list: c("list") } }; };
 async function siteJson(path, now, soft) {
+  if (RUN && path in RUN.memo) return RUN.memo[path];
   try {
+    if (RUN) RUN.n++;
     const r = await fetch(`${SITE}/${path}?t=${now}`, { headers: { "Cache-Control": "no-cache" }, cf: { cacheTtl: 0 } });
     if (!r.ok) throw new Error(`${path} ${r.status}`);
-    return await r.json();
+    const j = await r.json();
+    if (RUN) RUN.memo[path] = j;
+    return j;
   } catch (e) { if (soft) return soft; throw e; }
 }
 async function vapidOf(env) {
+  if (RUN?.memo.vapid) return RUN.memo.vapid;
   const v = await env.NEST.get("push:vapid", "json"); // never made here: the key is only ever made by POST /push/init
   if (!v?.publicKey || !v?.privateJwk) throw new Error("push:vapid missing (POST /push/init first)");
-  return { subject: SITE, publicKey: v.publicKey, privateJwk: v.privateJwk };
+  const out = { subject: SITE, publicKey: v.publicKey, privateJwk: v.privateJwk };
+  if (RUN) RUN.memo.vapid = out;
+  return out;
 }
 // One device. "ok" = the push service took it (2xx); "gone" = 404/410, the subscription is deleted; "fail" = anything else (a 403 too: kept).
 // push-crypto's sendPush takes no AbortSignal, so the wait is raced against a 10 s timer (the fetch itself is left to end alone).
-async function pushTo(env, vapid, hash, sub, payload, now) {
+async function pushTo(env, vapid, hash, sub, payload, now, ttl = PUSH_TTL) {
   let timer;
   try {
+    if (RUN) RUN.n++;
     const timeout = new Promise((_, no) => { timer = setTimeout(() => no(new Error("timeout 10s")), SEND_TIMEOUT_MS); });
-    const r = await Promise.race([sendPush({ subscription: sub, payload: JSON.stringify(payload), vapid: { ...vapid, now }, ttl: PUSH_TTL, urgency: "high" }), timeout]);
+    const r = await Promise.race([sendPush({ subscription: sub, payload: JSON.stringify(payload), vapid: { ...vapid, now }, ttl, urgency: "high" }), timeout]);
     if (r.status >= 200 && r.status < 300) return "ok";
     if (r.gone) { await env.NEST.delete(`push:sub:${hash}`); console.log(`push ${hash} gone ${r.status}`); return "gone"; }
     console.error(`push ${hash} status ${r.status}`);
+    if (r.status === 403) return "denied"; // the service refuses this sender: trying again in five minutes cannot change that
   } catch (e) { console.error(`push ${hash} ${e?.message || e}`); } finally { clearTimeout(timer); }
   return "fail";
 }
-// Flag first, then send: no flag written, no send. 2xx and 404/410 keep the flag; anything else deletes it so the next round retries.
-async function sendOnce(env, vapid, flagKey, hash, sub, payload, now) {
+// Flag first, then send: no flag written, no send. The flag's value says where the one send stands:
+//   pending <time> #k   attempt k is on its way, or was cut off, or got 404 / 410, or an overwrite failed: never sent again
+//   sent <time> #k      (07:30 notice only) attempt k got 2xx; one more write, so the morning check can tell "took it" from "stuck at pending"
+//   retry #k <time>     attempt k got a definite failure (5xx, network, timeout): the next round may try attempt k+1, up to 4 attempts a day
+//   failed #k <time>    403, or attempt 4 failed: given up for the day (kept, so index/alert can see it was not delivered)
+// Failures overwrite the flag (never delete it): one more KV write each. A device that always fails costs at most 8 writes a day on one notice (4 pending, 3 retry, 1 failed); a 403 costs 2; one that is taken costs 1 (the 07:30 notice 2: pending, sent).
+// The trade-off is on purpose: a flag stuck at `pending` (the isolate cut off in mid-send, or the overwrite after a failure lost) means
+// this one notice is missed rather than possibly sent twice — better one missed than the same notice twice on a phone.
+// Attempt k+1 waits 5, 20, 60 minutes after attempt k failed (the time is in the value): a push service that is down for an hour is
+// still tried at the end of it, not three times in fifteen minutes. 4 attempts a day.
+const MAX_ATTEMPTS = 4, RETRY_WAIT_MIN = [5, 20, 60];
+const attemptOf = (v, now) => {
+  if (v === null) return 1;
+  const m = /^retry #(\d) (\S+)/.exec(String(v));
+  if (!m || Number(m[1]) >= MAX_ATTEMPTS) return 0;
+  const k = Number(m[1]), t = Date.parse(m[2]);
+  return Number.isNaN(t) || now - t >= RETRY_WAIT_MIN[k - 1] * 60e3 - 30e3 ? k + 1 : 0; // 0: not due (yet)
+};
+// is the flag free to (re)try? remembers the attempt number for sendOnce
+async function dueFlag(env, key) {
+  const k = attemptOf(await env.NEST.get(key), RUN?.now ?? Date.now());
+  if (k && RUN) RUN.att[key] = k;
+  return k > 0;
+}
+async function sendOnce(env, vapid, flagKey, hash, sub, payload, now, ttl = PUSH_TTL) {
+  const k = RUN?.att[flagKey] ?? 1, at = new Date(now).toISOString(), nap = (ms) => new Promise((go) => setTimeout(go, ms));
   let wroteAt;
-  try { await env.NEST.put(flagKey, `pending ${new Date(now).toISOString()}`, { expirationTtl: 3 * 86400 }); wroteAt = Date.now(); }
+  try { await env.NEST.put(flagKey, `pending ${at} #${k}`, { expirationTtl: 3 * 86400 }); wroteAt = Date.now(); }
   catch (e) { console.error(`push ${hash} flag not written, not sent: ${e?.message || e}`); return "skip"; }
-  const r = await pushTo(env, vapid, hash, sub, payload, now);
-  if (r === "fail") { // KV allows one write per key per second (a delete counts): keep 1.1 s after the put, retry the delete once after 1.1 s
-    const nap = (ms) => new Promise((go) => setTimeout(go, ms));
+  const r = await pushTo(env, vapid, hash, sub, payload, now, ttl);
+  if (r === "fail" || r === "denied") {
+    const stop = r === "denied" || k >= MAX_ATTEMPTS, value = stop ? `failed #${k} ${at}` : `retry #${k} ${at}`;
+    // KV allows one write per key per second: keep 1.1 s after the put, overwrite once more after 1.1 s if that failed
     await nap(Math.max(0, KV_GAP_MS - (Date.now() - wroteAt)));
-    try { await env.NEST.delete(flagKey); }
-    catch { await nap(KV_GAP_MS); try { await env.NEST.delete(flagKey); } catch (e) { console.error(`push ${hash} flag not deleted, this one is missed: ${e?.message || e}`); } }
+    const write = () => env.NEST.put(flagKey, value, { expirationTtl: 3 * 86400 });
+    try { await write(); }
+    catch { await nap(KV_GAP_MS); try { await write(); } catch (e) { console.error(`push ${hash} flag not overwritten, this one is missed: ${e?.message || e}`); } }
+  }
+  if (r === "ok" && flagKey.startsWith("push:sent:issue:")) { // the issue notice's flag says it was taken: watch() calls a flag stuck at pending for 30 minutes "not delivered"
+    await nap(Math.max(0, KV_GAP_MS - (Date.now() - wroteAt)));
+    try { await env.NEST.put(flagKey, `sent ${at} #${k}`, { expirationTtl: 3 * 86400 }); } catch (e) { console.error(`push ${hash} sent-mark not written: ${e?.message || e}`); }
   }
   return r;
 }
@@ -704,7 +750,7 @@ async function issueNotice(env, now) {
   if (min < ISSUE_FROM || min >= ISSUE_UNTIL) return;
   const brief = await siteJson("content/push-brief.json", now);
   const todo = [];
-  for (const h of Array.isArray(brief.push) ? brief.push : []) if (HASH.test(h) && (await env.NEST.get(`push:sent:issue:${date}:${h}`)) === null) todo.push(h);
+  for (const h of Array.isArray(brief.push) ? brief.push : []) if (HASH.test(h) && room() && (await dueFlag(env, `push:sent:issue:${date}:${h}`))) todo.push(h);
   if (!todo.length) return;
   const late = (await siteJson("content/late.json", now, {}))[date];
   let payload, from = ISSUE_FROM;
@@ -718,10 +764,225 @@ async function issueNotice(env, now) {
   if (min < from) return;
   const vapid = await vapidOf(env);
   for (const h of todo) {
+    if (!room()) { console.error("issue: subrequest budget used, the rest next round"); break; }
     const sub = await env.NEST.get(`push:sub:${h}`, "json");
     if (!sub) continue;
     await sendOnce(env, vapid, `push:sent:issue:${date}:${h}`, h, sub, payload, now);
   }
+}
+
+// ---- 第二組：補刊、午間與晚間提醒、晚安、百靈誌稀有現身 (scripts/push.py's cmd_late, cmd_remind, cmd_goodnight, cmd_bailing; the
+// old run asked this Worker over HTTP for /done, /gnh, /blp: here the same keys are read from KV directly) ----
+// Same shape as the 07:30 notice: "due, not yet sent, still in time"; the flag push:sent:<kind>:<date>…:<hash> is written before the send and kept
+// on 2xx / 404 / 410, deleted on anything else; only devices on index.json's `push` list (the brief) hear anything.
+const REMIND = { // 21:00
+  "文藝": [["今天的報紙還攤在桌上", "晚上了，剩下的幾篇還亮著燈。"], ["有幾頁還沒翻", "睡前讀完，今天才算收好。"], ["知更鳥還沒回巢", "你的那一期還差一點。"]],
+  "俏皮": [["報紙還沒讀完", "郵票還沒蓋，今天不算數。"], ["還差幾篇，別裝沒看到", "讀完再睡，很快。"], ["今天的報紙在等你", "它不會自己讀完。"]],
+};
+const REMIND_NOON = { // 12:30
+  "文藝": [["午安。早上的報紙還沒看完", "吃飯的時候，正好讀一篇。"], ["半天過去了，字還在原處", "午休比想像中長，夠讀兩篇。"], ["報紙在桌角等中午", "先吃飯，再讀一段。"]],
+  "俏皮": [["午休先別滑別的", "早上那期還沒讀完，便當配一篇。"], ["中午了，報紙還熱著嗎", "再不讀，晚上會被提醒第二次。"], ["半天了，還差幾篇", "吃飯配報紙，古典的吃法。"]],
+};
+// the lines by how far the day's reading has got, sent along as `alt` (the phone picks one, sw.js): start = nothing read, last = one article left
+const REMIND_BY = {
+  noon: {
+    start: { "文藝": [["午安。今天的報紙還沒翻開", "整份都還在，挑一篇配午飯。"]], "俏皮": [["早上那份，一頁都還沒動", "便當打開的時候，報紙也打開。"]] },
+    last: { "文藝": [["只差最後一篇", "午休剩下的幾分鐘，剛好讀完。"]], "俏皮": [["只差最後一篇了", "吃完這口飯，順手收尾。"]] },
+  },
+  evening: {
+    start: { "文藝": [["今天的報紙還摺著", "從第一篇讀起，讀到哪算哪。"]], "俏皮": [["今天的報紙還沒打開過", "它等了一整天，翻一頁也好。"]] },
+    last: { "文藝": [["只差最後一篇", "讀完它，今天才算收好。"]], "俏皮": [["只差最後一篇，郵票在等", "讀完再睡，這次是真的很快。"]] },
+  },
+};
+const GOODNIGHT = ["小瓜還醒著", "睡前跟牠說聲晚安。"];
+const BAILING = { rare: ["阿姆澤爾博士的便條", "溫室外的灌木叢有不尋常的動靜，像是稀有的那幾種。"], legend: ["博士：快來！", "我這輩子沒見過幾次——傳說中的那一位，就在窗外。"] };
+const REMIND_WIN = { noon: [12 * 60 + 30, 17 * 60], evening: [21 * 60, 23 * 60 + 30] }; // minutes after Taiwan midnight, [from, until)
+const GOODNIGHT_FROM = 23 * 60, GOODNIGHT_TTL = 3600, BAILING_FROM = 7 * 60, BAILING_TO = 23 * 60 + 30, BAILING_LATE = 20, BAILING_TTL = 30 * 60;
+const OPEN_LATE = ["waiting", "regenerating"]; // late.json states of a Sunday issue still to come
+const twClock = (now) => { const t = new Date(now + 8 * 3600e3); return { date: t.toISOString().slice(0, 10), min: t.getUTCHours() * 60 + t.getUTCMinutes() }; };
+const pickOf = (briefPush) => (Array.isArray(briefPush) ? briefPush : []).filter((h) => HASH.test(h));
+
+function remindPayload(date, noon) {
+  const d = dayNum(date), mood = d % 2 ? "俏皮" : "文藝", pool = (noon ? REMIND_NOON : REMIND)[mood], i = Math.floor(d / 6);
+  const [title, body] = pool[i % pool.length];
+  const alt = {};
+  for (const [k, v] of Object.entries(REMIND_BY[noon ? "noon" : "evening"])) { const [t, b] = v[mood][i % v[mood].length]; alt[k] = { title: t, body: b }; }
+  return { kind: "remind", date, title, body, url: "./#/", tag: "remind-" + date, alt };
+}
+// a 週日補刊 given up: one apology on the issue's own tag, not a nudge to finish a paper that never came (the owner, 2026-11-08)
+const unfinishedNotice = (date) => ({ kind: "issue", date, title: "今天的補刊沒能全部完成，抱歉", body: "明天 07:30 照常出刊。", url: "./#/", tag: "issue-" + date });
+
+// The hashes with no flag yet (each check is a KV read: stops when the run's subrequests run low).
+async function unsent(env, hashes, flagOf) {
+  const todo = [];
+  for (const h of hashes) { if (!room()) break; if (await dueFlag(env, flagOf(h))) todo.push(h); }
+  return todo;
+}
+// Send one payload to each hash in `todo` that has a subscription; the same flag/retry rules as the 07:30 notice.
+async function fanOut(env, now, todo, flagOf, payload, ttl) {
+  let vapid;
+  for (const h of todo) {
+    if (!room()) { console.error(`${payload.tag}: subrequest budget used, the rest next round`); break; }
+    const sub = await env.NEST.get(`push:sub:${h}`, "json");
+    if (!sub) continue;
+    vapid = vapid || await vapidOf(env);
+    await sendOnce(env, vapid, flagOf(h), h, sub, payload, now, ttl);
+  }
+}
+
+// 補刊完成／放棄 (cmd_late): late.json's entry for today turns "done" (and the deployed brief carries the finished issue: row.late, from
+// build_index) → 「補刊出爐了，第 N 期」 on the issue's own tag, which is what the 07:30 「出齊再叫你」 promised; turns "unfinished" → the
+// apology. Once a device each, and only while today is still today. The 12:30 / 21:00 nudges stay silent in those states (below).
+async function lateFinish(env, now) {
+  const { date, min } = twClock(now);
+  if (min < ISSUE_FROM) return;
+  const late = (await siteJson("content/late.json", now, {}))[date], st = late?.state;
+  if (st !== "done" && st !== "unfinished") return;
+  const brief = await siteJson("content/push-brief.json", now), hashes = pickOf(brief.push);
+  if (!hashes.length) return;
+  let payload;
+  if (st === "unfinished") payload = unfinishedNotice(date);
+  else {
+    const row = (brief.issues || []).find((i) => i.date === date);
+    if (!row?.titled || row.late !== "done") return; // the site does not carry the finished issue yet
+    payload = issuePayload(date, { missing: [], reserve_heavy: false });
+    payload.title = Number.isInteger(row.no) ? `補刊出爐了，第 ${row.no} 期` : "補刊出爐了";
+  }
+  const flagOf = (h) => `push:sent:late:${date}:${st}:${h}`;
+  await fanOut(env, now, await unsent(env, hashes, flagOf), flagOf, payload, PUSH_TTL);
+}
+
+// 午間 12:30–17:00 and 晚間 21:00–23:30 提醒 (cmd_remind): a device whose reader has finished the day (KV done:<date>:<hash>, written by POST /done) is
+// left out, and marked so with its own flag, so a day opened again later does not nudge after the hour. Nothing while a 補刊 is held or
+// given up, or while the site has no issue for today.
+async function remind(env, now) {
+  const { date, min } = twClock(now);
+  const which = min >= REMIND_WIN.noon[0] && min < REMIND_WIN.noon[1] ? "noon" : min >= REMIND_WIN.evening[0] && min < REMIND_WIN.evening[1] ? "evening" : null;
+  if (!which) return;
+  const brief = await siteJson("content/push-brief.json", now), hashes = pickOf(brief.push);
+  if (!hashes.length) return;
+  const flagOf = (h) => `push:sent:remind:${date}:${which}:${h}`, todo = await unsent(env, hashes, flagOf);
+  if (!todo.length) return;
+  const ent = (await siteJson("content/late.json", now, {}))[date], st = ent?.state;
+  if (which === "noon" ? ent : OPEN_LATE.includes(st) || st === "unfinished") return; // a 週日補刊 day says nothing at noon whatever its state (the 補刊 notice is the day's word); the evening nudge stays after a finished one
+  if (!(brief.issues || []).find((i) => i.date === date)?.titled) return;
+  const payload = remindPayload(date, which === "noon"), reading = [];
+  for (const h of todo) {
+    if (!room()) break;
+    if ((await env.NEST.get(`done:${date}:${h}`)) === null) { reading.push(h); continue; }
+    if (!room()) break;
+    try { await env.NEST.put(flagOf(h), `done ${new Date(now).toISOString()}`, { expirationTtl: 3 * 86400 }); } catch (e) { console.error(`remind ${h} done-mark not written: ${e?.message || e}`); }
+  }
+  await fanOut(env, now, reading, flagOf, payload, PUSH_TTL);
+}
+
+// 晚安提醒 23:00–24:00 (cmd_goodnight): only to a device that belongs to a yard (KV gnh:<hash>) whose member has not said goodnight tonight
+// (the yard's list gn:<code>); a device with no yard is never asked. Short TTL: a phone switched off hears nothing after midnight.
+async function goodnightNotice(env, now) {
+  const { date, min } = twClock(now);
+  if (min < GOODNIGHT_FROM) return;
+  const brief = await siteJson("content/push-brief.json", now), hashes = pickOf(brief.push);
+  if (!hashes.length) return;
+  const flagOf = (h) => `push:sent:goodnight:${date}:${h}`, todo = await unsent(env, hashes, flagOf), lists = {}, awake = [];
+  for (const h of todo) {
+    if (!room()) break;
+    const w = await env.NEST.get(`gnh:${h}`, "json");
+    if (typeof w?.c !== "string" || typeof w?.w !== "string") continue;
+    if (!(w.c in lists)) { if (!room()) break; lists[w.c] = (await env.NEST.get(`gn:${w.c}`, "json")) || []; }
+    if (!lists[w.c].some((g) => g.w === w.w && g.n === date)) awake.push(h);
+  }
+  await fanOut(env, now, awake, flagOf, { kind: "goodnight", date, title: GOODNIGHT[0], body: GOODNIGHT[1], url: "./#/nest", tag: "goodnight-" + date }, GOODNIGHT_TTL);
+}
+
+// 百靈誌稀有現身 (cmd_bailing): at a half-hour tick 07:00–23:30, within 20 minutes after it, to each device whose phone told /blp that a rare (l: 0)
+// or legendary (l: 1) creature stirs at that tick; the notice never names it. KV blpi:<date> lists the ticks anybody asked for (one read), so
+// a tick nobody needs costs nothing more.
+async function bailingNotice(env, now) {
+  const { date, min } = twClock(now), off = min % 30, t = min - off;
+  if (off > BAILING_LATE || t < BAILING_FROM || t > BAILING_TO || !room()) return;
+  const m = String(Math.floor(t / 60)).padStart(2, "0") + String(t % 60).padStart(2, "0");
+  const idx = await env.NEST.get(`blpi:${date}`, "json");
+  if (!Array.isArray(idx) || !idx.includes(m)) return;
+  const hashes = pickOf((await siteJson("content/push-brief.json", now)).push);
+  const flagOf = (h) => `push:sent:bailing:${date}:${m}:${h}`, due = { rare: [], legend: [] };
+  for (const h of hashes) {
+    if (!room()) break;
+    const r = await env.NEST.get(`blp:${h}`, "json"), a = r && r.d === date && Array.isArray(r.at) ? r.at.find((x) => x?.m === m) : null;
+    if (a) due[a.l ? "legend" : "rare"].push(h);
+  }
+  for (const kind of ["rare", "legend"]) {
+    const todo = await unsent(env, due[kind], flagOf);
+    if (todo.length) await fanOut(env, now, todo, flagOf, { kind: "bailing", date, title: BAILING[kind][0], body: BAILING[kind][1], url: "./#/bailing", tag: `bailing-${date}-${m}` }, BAILING_TTL);
+  }
+}
+
+// 出刊檢查 (replaces watch.yml's issue + notify.yml alert; the owner approved 2026-12-16). Only what this Worker can read:
+// 07:45–08:30, once a day: (a) the brief has no issue for today, (b) today's issue has a column short, (c) devices are listed but the 07:30
+// notice reached none of them (the flags); (a) and (b) are expected while a 週日補刊 is held (waiting / regenerating) and do not count then.
+// Any of them → one line to every listed device (tag alert-<date>), naming which; none → nothing. Sundays 19:00–20:00, once: the 補刊 is
+// still waiting / regenerating. A 補刊 given up already apologised at that moment (lateFinish) and is not called again.
+const ALERT_FROM = 7 * 60 + 45, ALERT_UNTIL = 8 * 60 + 30, SUNDAY_FROM = 8 * 60 + 15, SUNDAY_UNTIL = 8 * 60 + 45, EVENING_FROM = 19 * 60, EVENING_UNTIL = 20 * 60, STUCK_MS = 30 * 60e3;
+// Sundays the morning check waits for 08:15: a quota-out Sunday's late.json says "waiting" only once the 07:05/07:12 push has deployed.
+// How many of `hashes` took the 07:30 notice: "sent", or "pending" for less than 30 minutes (on its way); "retry", "failed", or pending for long: not delivered.
+// -1: the run is out of subrequests, nothing can be said.
+async function reachedCount(env, hashes, date, now) {
+  let reached = 0;
+  for (const h of hashes) {
+    if (!room()) return -1;
+    const v = String(await env.NEST.get(`push:sent:issue:${date}:${h}`) ?? ""), t = Date.parse((/^pending (\S+)/.exec(v) || [])[1]);
+    if (v.startsWith("sent") || (v.startsWith("pending") && now - t < STUCK_MS)) reached++;
+  }
+  return reached;
+}
+async function watch(env, now) {
+  const { date, min } = twClock(now), sunday = new Date(date + "T00:00:00Z").getUTCDay() === 0;
+  const morning = sunday ? min >= SUNDAY_FROM && min < SUNDAY_UNTIL : min >= ALERT_FROM && min < ALERT_UNTIL, evening = sunday && min >= EVENING_FROM && min < EVENING_UNTIL;
+  if (!morning && !evening) return;
+  let brief = null, hashes;
+  for (let i = 0; i < 2 && !brief; i++) { // read twice in the same round: a single hiccup of the site is not "the site cannot be read"
+    try { brief = await siteJson("content/push-brief.json", now); if (!brief || !Array.isArray(brief.push)) brief = null; } catch (e) { console.error(`watch: brief unreadable ${e?.message || e}`); }
+  }
+  const LIST = "push:brief:list"; // the push list as last read from the site, kept so that a round that cannot read the site still knows whom to tell
+  if (brief) {
+    hashes = pickOf(brief.push);
+    if (room()) { // written only when it changed
+      const kept = await env.NEST.get(LIST, "json");
+      if (JSON.stringify(kept) !== JSON.stringify(hashes)) try { await env.NEST.put(LIST, JSON.stringify(hashes)); } catch (e) { console.error(`watch: list not kept ${e?.message || e}`); }
+    }
+  } else { // 網站讀不到: its own alert and flag (it must not use up the day's one 缺欄／沒送到 alert); not at all when the 07:30 notice already reached a device
+    if (!morning || !room()) return;
+    const kept = await env.NEST.get(LIST, "json");
+    hashes = Array.isArray(kept) ? pickOf(kept) : []; // no kept list: nobody to tell
+    if (!hashes.length) return;
+    const reached = await reachedCount(env, hashes, date, now);
+    if (reached !== 0) return; // some device took it (the site was only unreachable just now), or the run is out of room
+    const flagOf = (h) => `push:sent:alert-site:${date}:${h}`;
+    await fanOut(env, now, await unsent(env, hashes, flagOf), flagOf, { kind: "alert", date, title: "今天出刊有狀況", body: "網站讀不到。跟編輯部說一聲就會去查。", url: "./#/", tag: "alert-site-" + date }, PUSH_TTL);
+    return;
+  }
+  if (!hashes.length) return;
+  const st = ((await siteJson("content/late.json", now, {}))[date] || {}).state, held = OPEN_LATE.includes(st);
+  let payload, flagOf;
+  if (evening) {
+    if (!held) return;
+    payload = { kind: "alert", date, title: "週日補刊到 19:00 還沒完成", body: "補刊還在處理中。出齊了會再叫你，做不完也會跟你說。", url: "./#/", tag: `alert-${date}-eve` };
+    flagOf = (h) => `push:sent:alert19:${date}:${h}`;
+  } else {
+    flagOf = (h) => `push:sent:alert:${date}:${h}`;
+    const bad = [];
+    {
+      const row = (brief.issues || []).find((i) => i.date === date);
+      if (!held && !row?.titled) bad.push("網站上還沒有今天這期");
+      if (!held && row?.titled && row.missing?.length) bad.push("今天有欄沒趕上");
+      const reached = await reachedCount(env, hashes, date, now);
+      if (reached < 0) return;
+      const due = ISSUE_FROM + (!held && row?.missing?.length ? (sunday ? WAIT_SITE : WAIT_DEPLOY) : 0); // a short issue waits for its fill: not "undelivered" before then
+      if (!reached && min >= due) bad.push("07:30 的出刊通知一台都沒送到");
+    }
+    if (!bad.length) return;
+    payload = { kind: "alert", date, title: "今天出刊有狀況", body: `${bad.join("、")}。跟編輯部說一聲就會去查。`, url: "./#/", tag: "alert-" + date };
+  }
+  await fanOut(env, now, await unsent(env, hashes, flagOf), flagOf, payload, PUSH_TTL);
 }
 
 // 試推: content/push-ping.json {"id": "..."} — a new id sends the test notice once to every listed device; the id is kept
@@ -733,8 +994,8 @@ async function pingTest(env, now) {
   const brief = await siteJson("content/push-brief.json", now);
   const hashes = (Array.isArray(brief.push) ? brief.push : []).filter((h) => HASH.test(h));
   const subs = [];
-  for (const h of hashes) { const s = await env.NEST.get(`push:sub:${h}`, "json"); if (s && (await env.NEST.get(`push:sent:ping:${id}:${h}`)) === null) subs.push([h, s]); }
-  if (subs.length) { const vapid = await vapidOf(env); for (const [h, s] of subs) await sendOnce(env, vapid, `push:sent:ping:${id}:${h}`, h, s, PING, now); }
+  for (const h of hashes) { if (!room()) return; const s = await env.NEST.get(`push:sub:${h}`, "json"); if (s && (await dueFlag(env, `push:sent:ping:${id}:${h}`))) subs.push([h, s]); }
+  if (subs.length) { const vapid = await vapidOf(env); for (const [h, s] of subs) { if (!room()) return; await sendOnce(env, vapid, `push:sent:ping:${id}:${h}`, h, s, PING, now); } } // out of room: the id is not kept, the next round finishes
   await env.NEST.put("push:ping:last", id);
 }
 
@@ -745,18 +1006,37 @@ export default {
     try { return await route(req, env); } catch (e) { console.error(e); return json({ error: "server error" }, 500); } // the cause stays in the Workers logs
   },
   // The cron trigger (`*/5 * * * *`, set in the dashboard). Each part is "due, not yet sent, still in time", so a late or a
-  // missed tick costs a few minutes, never the notice; one part failing does not stop the other.
+  // missed tick costs a few minutes, never the notice; one part failing does not stop the others.
   async scheduled(event, env) {
     const now = event?.scheduledTime ?? Date.now();
-    for (const part of [issueNotice, pingTest]) {
-      try { await part(env, now); } catch (e) { console.error(part.name, e?.message || e); }
-    }
+    RUN = { n: 0, memo: {}, att: {}, now };
+    try {
+      const metered = meter(env);
+      for (const part of [issueNotice, bailingNotice, lateFinish, watch, goodnightNotice, remind, pingTest]) {
+        try { await part(metered, now); } catch (e) { console.error(part.name, e?.message || e); }
+      }
+    } finally { RUN = null; }
   },
 };
+// GET /feed/wire and /feed/outdoor: the two public feeds robin-feed (scripts/feed-worker.js) writes to the same KV, as JSON under
+// feed:wire / feed:outdoor, answered as kept. Nothing here writes, and no yard code is needed (the data is public anyway).
+const FEEDS = { wire: "feed:wire", outdoor: "feed:outdoor" };
+async function feed(req, env, parts) {
+  if (req.method !== "GET") return json({ error: "GET only" }, 405);
+  const key = parts.length === 2 && Object.hasOwn(FEEDS, parts[1]) ? FEEDS[parts[1]] : null;
+  if (!key) return json({ error: "no such feed" }, 404);
+  let v;
+  try { v = await env.NEST.get(key, "json"); } catch (e) { console.error(`feed ${key} ${e?.message || e}`); return json({ error: "unavailable" }, 503); }
+  if (v === null || v === undefined) return json({ error: "no data yet" }, 404);
+  const r = json(v);
+  r.headers.set("Cache-Control", "public, max-age=60");
+  return r;
+}
 async function route(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
     const parts = new URL(req.url).pathname.replace(/^\/+/, "").split("/");
     if (parts[0] === "push") return pushRoute(req, env, parts[1]); // 出刊推播 (registration, key); the sending is `scheduled`
+    if (parts[0] === "feed") return feed(req, env, parts); // public, read-only: what robin-feed keeps in KV (no code)
     if (parts[0] === "done") return done(req, env); // a push device, not a yard: no code (below)
     if (parts[0] === "gnh") return gnh(req, env); // a push device too: which yard member it is, for the 23:00 goodnight reminder
     if (parts[0] === "blp") return blp(req, env); // a push device too: when its 百靈誌 rare-creature notice is due (三、13)

@@ -2,14 +2,31 @@
 // deploy, so every half hour, by scripts/outdoor.py from the agencies' own public files (no key, no AI). Drawn by
 // outdoor-card.js (the card on today's front page); the file carries all six Taichung stations and outdoorLines takes
 // the station's name, so the one the card reads is a constant there (AIR_STATION).
-import { getJSON } from "./util.js";
+import { getJSON, within } from "./util.js";
+
+// robin-feed's copy (scripts/feed-worker.js, through robin-nest's GET /feed/outdoor) is read first, 4 seconds at most; the
+// file the site ships (content/outdoor.json) is the way back when it does not answer. app.js sets the address once.
+let feedBase = "";
+let lastGood = null; // the newest answer of the worker read so far (in memory)
+export function setOutdoorFeed(base) { feedBase = typeof base === "string" ? base.replace(/\/+$/, "") : ""; }
 
 // The file as it is, or null: no file (a preview, offline on a first run), a failed fetch, or something that is not one.
 export async function fetchOutdoor() {
+  const ok = (d) => (d && typeof d === "object" && !Array.isArray(d) ? d : null);
+  if (feedBase) {
+    try {
+      const r = await fetch(`${feedBase}/feed/outdoor`, { cache: "no-cache", ...within(4000) });
+      const d = r.ok ? ok(await r.json()) : null;
+      // the shape the worker writes: the three sections, each an object (anything else is no answer; the file is read)
+      if (d && ["air", "alerts", "closure"].every((k) => d[k] && typeof d[k] === "object" && !Array.isArray(d[k]))) return (lastGood = d);
+    } catch { /* the file below */ }
+  }
+  // The site's own file is gone since robin-feed took over, and the service worker may still hand back a copy from before:
+  // one no newer than the worker's last answer is not used.
   try {
-    const d = await getJSON("content/outdoor.json", { fresh: true });
-    return d && typeof d === "object" && !Array.isArray(d) ? d : null;
-  } catch { return null; }
+    const f = ok(await getJSON("content/outdoor.json", { fresh: true }));
+    return lastGood && !(Date.parse(f?.updated) > Date.parse(lastGood.updated)) ? lastGood : f;
+  } catch { return lastGood; }
 }
 
 // A section is believed while its data is under three hours old, whether read on the last run (ok) or kept from an

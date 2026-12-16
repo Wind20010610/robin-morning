@@ -13,6 +13,7 @@ import { pressHtml } from "./press.js";
 import { fetchWeather, keptWeather, shownDays, shownHtml, sunTimes } from "./wetter.js";
 import { skyLine, skyRow, eveningRain, ferienLine } from "./almanac.js";
 import { outdoorFront, closeOutdoor } from "./outdoor-card.js";
+import { setOutdoorFeed } from "./outdoor.js";
 import { rainBag, dropBag } from "./rainbag.js";
 import { stampHtml, milestoneOf, keepsakeOf, stampsAlbumHtml, wireStampsAlbum, stampsCloseHtml, wireStampsClose } from "./stamps.js";
 import { feastOf, churchSeason } from "./feasts.js";
@@ -67,6 +68,7 @@ async function loadData() {
     loadExtra(), // content/extra.json: the 號外 band is drawn with the front page's first layout, never put in later
   ]);
   S.cfg = cfg;
+  setOutdoorFeed(cfg.nest?.api); // 出門前 reads robin-feed's copy first (outdoor.js)
   S.index = index;
   loadLetters(); // needs the config (the yard's store); draws its slot when it arrives
   setLookup((date, column) => issueBy(date)?.articles?.find((a) => a.column === column)); // the yard names its songs after the music column read
@@ -819,7 +821,7 @@ function wireExtra() {
   });
 }
 // 外電 (Telegramme; scripts/wire.py, the owner 2026-11-07: the paper should not be finished once read): a thin bar under
-// the weather on the latest issue's front page, the newest wire on one line — 中央社 and 德國之聲 first, BBC 中文 and 法廣
+// the weather on the latest issue's front page, the newest wire on one line — 中央社 first, BBC 中文 and 法廣
 // filling in, all in Taiwan wording — and, opened, the last day's dozen with their leads. content/wire.json is rebuilt
 // every half hour at deploy (no AI); the bar fetches it on each draw and with the five-minute refresh, and keeps itself
 // open across a refill. With no file (a preview, offline on first run) it stays hidden.
@@ -862,6 +864,9 @@ function markWireSince(box, rows) {
 // content/football.json is fetched with the wires and kept like them (lastFb, rm.fb.last); its gold line is its own.
 let lastFb = null;
 const wireRows = (w) => (Array.isArray(w?.items) ? w.items : []).filter((i) => i?.title && /^https:\/\//.test(i.url || ""));
+// The site's own content/wire.json is gone since robin-feed took the wires over, and the service worker may still hand back a copy from before
+// (sw.js, content/ is network-first with a cache): a file no newer than the wires at hand is not used, nor kept; with none at hand, one over 26 hours old (the wires' window) counts as no wires.
+function fresherWire(f, had) { const h = Date.parse(had?.updated), u = Date.parse(f?.updated); return h > 0 ? u > h : u > Date.now() - 26 * 3600e3; }
 function fillWire() {
   const box = main.querySelector(".wrap > .wire");
   if (!box) return;
@@ -877,7 +882,10 @@ function fillWire() {
     else store.del("fb.last");
     if (box.isConnected && lastWire) drawWire(box, lastWire);
   }).catch(() => {});
-  getJSON("content/wire.json", { fresh: true }).then((w) => {
+  // robin-feed's copy first (robin-nest GET /feed/wire), 4 seconds at most; the site's own content/wire.json when it does not answer
+  // (an answer with no usable wires in it is no answer: the file is read then too)
+  const feed = S.cfg?.nest?.api ? fetch(`${S.cfg.nest.api}/feed/wire`, { cache: "no-cache", ...within(4000) }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then((w) => { if (!wireRows(w).length) throw new Error("empty"); return w; }) : Promise.reject(new Error("no feed"));
+  feed.catch(() => getJSON("content/wire.json", { fresh: true }).then((f) => { if (!fresherWire(f, lastWire)) throw new Error("older"); return f; })).then((w) => {
     const items = (Array.isArray(w?.items) ? w.items : []).filter((i) => i?.title && /^https:\/\//.test(i.url || ""));
     if (!items.length) return;
     lastWire = w;
@@ -894,7 +902,7 @@ function drawWire(box, w) {
   if (!fb.length) delete box.dataset.view; // the football gone while it was shown: the wires again
   const onFb = box.dataset.view === "fb", list = onFb ? fb : items;
   box.querySelector(".at").textContent = onFb ? (lastFb.updated ? `${wireTime(lastFb.updated)} 更新・BBC 足球、世界體育報（巴薩）` : "")
-    : w.updated ? `${wireTime(w.updated)} 更新・中央社、德國之聲、BBC 中文、法廣` : "";
+    : w.updated ? `${wireTime(w.updated)} 更新・中央社、BBC 中文、法廣` : "";
   box.querySelectorAll("summary .tab").forEach((t) => t.classList.toggle("on", (t.dataset.tab === "fb") === onFb));
   // The five-minute refetch mostly brings the same wires: then only the time above changes, and the list — with its
   // focus and the row under the reader's finger — is left alone. When wires did change while the list is open, the

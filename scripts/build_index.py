@@ -569,7 +569,9 @@ def push_brief(cfg, issues, hashes):
         have = {a["column"] for a in arts}
         missing = [c for c in expected_columns(cfg, day) if column_meta(cfg, c, day)["group"] != "verse" and c not in have]
         body = [a for a in arts if a.get("column") != "serial"]
-        out.append({"date": i["date"], "titled": any(a.get("title") for a in arts),
+        # `no` and `late` (late.json's state in this deploy) are for the after-fill notice 「補刊出爐了，第 N 期」: it goes out only when the
+        # live late.json says done AND this deploy already carries that state, i.e. the finished issue is on the site
+        out.append({"date": i["date"], "no": i.get("no"), "late": (i.get("late") or {}).get("state"), "titled": any(a.get("title") for a in arts),
                     "missing": ["「%s」" % (column_meta(cfg, c, day) or {}).get("name", c) for c in missing],
                     # always False for now: the first set has no after-fill notice, so the text must not promise one.
                     # Restore `all(... "reserve" ...)` when the second set (or the fill relay) sends it.
