@@ -12,6 +12,9 @@ const SKILL_MOVES = {"soothe": {"key": "vouch", "zh": "同族作保", "kind": "b
 const D = JSON.parse(RAW);
 for (const [k, m] of Object.entries(SKILL_MOVES)) if (D.rules.skills[k]) D.rules.skills[k].move = m;
 for (const s of D.species) if (s.rarity !== "legendary") delete s.move;
+// 傳說的招也凍在 12-16 晚改版前的樣子（legend_moves_1216.json）：舊的招種機制照舊測；新的傳說招在第 13 節用真資料測
+const LG16 = JSON.parse(readFileSync(here + "legend_moves_1216.json", "utf8"));
+for (const s of D.species) if (s.rarity === "legendary" && LG16[s.id]) s.move = LG16[s.id];
 const W = E.prepare(D);
 let fail = 0, pass = 0;
 function ok(cond, msg) { if (cond) { pass++; console.log("  ✓ " + msg); } else { fail++; console.log("  ✗ " + msg); } }
@@ -164,7 +167,7 @@ console.log("6 拋的時候的招");
   ok(r.res === "fled", "月鵝：沒擲中照樣逃");
   const e = E.startEncounter(W, st0([mv("feuervogel")]), { id: com.id }, DAY, {}, []);
   const fx = [];
-  ok(E.lastChance(W, st0([mv("feuervogel")]), e, YES(), fx) === true && fx[0].key === "feather", "火鳥：拋滿了多一拋");
+  ok(E.lastChance(W, st0([mv("feuervogel")]), e, YES(), fx)?.key === "feather" && fx[0].key === "feather", "火鳥：拋滿了多一拋（回中的那一招）");
   ok(E.lastChance(W, st0([mv("feuervogel")]), e, NO(), []) === false && E.lastChance(W, st0(), e, YES(), []) === false && E.lastChance(W, st0([mv("feuervogel")]), e, null, []) === false, "火鳥：沒擲中、沒帶、沒給 mr 都不發動");
   // mark：逃走點燭 → 下次第一拋 ×2、用掉
   const s = st0([mv("allerseelen")]);
@@ -279,8 +282,9 @@ console.log("11 game.js：抽種時的招，推播偷看釘的那一隻＝真的
 {
   const WX = JSON.parse(readFileSync(here + "fixtures/wx_2026-12-08.json", "utf8"));
   const SP = JSON.parse(RAW); // 測試用：把這幾招的機率調高，讓這條路一定跑到（只在這個測試裡）
-  for (const s of SP.species) if (["goldhahn", "einhorn", "sternschnuppe"].includes(s.id)) s.move.p = 0.9;
-  for (const s of SP.species) if (["gepard", "alraune"].includes(s.id)) s.move.p = 0.5; // 遇見時的招：一半一半，換隨行再遇見才看得出有沒有重擲
+  // 抽種時的招（2026-12-16 晚起傳說的「改此刻」：雨、春、夜）調高；遇見時的招一半一半，換隨行再遇見才看得出有沒有重擲
+  for (const s of SP.species) if (["leviathan", "hirsch", "johannisfeuer"].includes(s.id)) s.move.p = 0.9;
+  for (const s of SP.species) if (["gepard", "alraune"].includes(s.id)) s.move.p = 0.5;
   class FakeLS { constructor() { this.m = new Map(); } get length() { return this.m.size; } key(i) { return [...this.m.keys()][i] ?? null; } getItem(k) { return this.m.has(k) ? this.m.get(k) : null; } setItem(k, v) { this.m.set(k, String(v)); } removeItem(k) { this.m.delete(k); } }
   globalThis.window = {};
   globalThis.localStorage = new FakeLS();
@@ -304,8 +308,8 @@ console.log("11 game.js：抽種時的招，推播偷看釘的那一隻＝真的
     localStorage.setItem(K.device, `mv-${k}`);
     G.reload(); await G.ready();
     at("2026-12-07", 1200); await G.look();
-    window.__blGrant = { ids: ["goldhahn", "einhorn", "sternschnuppe", "gepard", "alraune"] }; G.house();
-    G.setParty(k % 2 ? ["gepard", "alraune", "einhorn"] : ["goldhahn", "einhorn", "sternschnuppe"]);
+    window.__blGrant = { ids: ["leviathan", "hirsch", "johannisfeuer", "gepard", "alraune", "einhorn"] }; G.house();
+    G.setParty(k % 2 ? ["gepard", "alraune", "einhorn"] : ["leviathan", "hirsch", "johannisfeuer"]);
     if (k === 0) G.rename("einhorn", "小白");
     at(DATE, 450);
     const p = await G.pushPlan();
@@ -349,7 +353,7 @@ console.log("11 game.js：抽種時的招，推播偷看釘的那一隻＝真的
   G.setParty(G.party()); // 存一次
   const sv2 = JSON.parse(localStorage.getItem(K.save));
   ok(Array.isArray(sv2.state.moves) && sv2.state.moves.length === G.party().length && G.party().length > 0 && sv2.state.marks && typeof sv2.state.marks === "object", "舊存檔（沒有 moves、marks）：讀進來照隨行補上");
-  ok(G.moveOf("feuervogel").zh === "一根羽毛" && G.moveOf(SP.species.find((x) => x.rarity === "common").id).zh, "圖鑑用的 moveOf：傳說、常見都拿得到自己那一招");
+  ok(G.moveOf("feuervogel").zh === "火鳥的羽毛" && G.moveOf(SP.species.find((x) => x.rarity === "common").id).zh, "圖鑑用的 moveOf：傳說、常見都拿得到自己那一招");
 }
 
 console.log("12 真的種類表（2026-12-16 晚起一種一個專長）：每一種自己一招、越稀有能用的招越大、共用專長不再帶");

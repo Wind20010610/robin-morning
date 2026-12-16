@@ -967,10 +967,11 @@ export function openMeet(uid, { onClose } = {}) {
   }
   // 隨行絕技（2026-12-16，編輯部自訂）：game.js 給的 move 每招一行（say），金緞紅字；好幾招就一行接一行。
   //   遇見時發動的（抽種時、遇見那一刻）不擋人：拋出去就收掉；拋出時、掙脫時、收到或逃走以後的照流程停一下讓人讀
-  const END_K = new Set(["evolveNow", "pack", "mask", "dupeDrop", "gift"]);
+  const END_K = new Set(["evolveNow", "pack", "mask", "dupeDrop", "gift", "share", "hatch", "amberNow", "refund"]); // refund：逃走以後才寫（還在的話照「留下來」那一組）
+  const STAY_K = new Set(["hold", "lastChance", "encore", "refund"]); // 牠還在時寫的（拉一把、謝幕、火鳥的羽毛、撈回金笛）
   const isEnd = (e) => END_K.has(e.kind) || (e.kind === "mark" && !e.back);
   const silverN = (fx) => fx.filter((e) => e.t === "silver_made").length + fx.filter((e) => e.t === "silver_got").reduce((a, e) => a + (e.n || 1), 0); // 湊成的＋絕技送的（三博士星駝）
-  // 緞帶預先載入的字：現在隨行那幾隻的絕技那一行（和萬靈燭光回來那一行）、夥伴的名字、躍龍門可能變成的
+  // 緞帶預先載入的字：現在隨行那幾隻的絕技那一行（含記號回來那一行）、夥伴的名字、躍龍門可能變成的
   //   （只放這幾招，不放全部：字越多、手機第一次開遭遇頁等字型越久；隨行換過、抽種時另一隻發動的那一行晚一步換字型）
   function moveGlyphs() {
     try {
@@ -982,7 +983,6 @@ export function openMeet(uid, { onClose } = {}) {
         if (mv) out.push(mv.say || "", mv.sayBack || "");
         out.push((d && d.rep && d.rep.name) || (d && d.zh) || "");
       }
-      const candle = byId.get("allerseelen"); if (candle && candle.move) out.push(candle.move.sayBack || "");
       for (const id of lineIds || []) if (id) out.push((G.species(id) || {}).zh || "");
       return out.join("").replace(/\{名\}|\{to\}/g, "");
     } catch { return ""; }
@@ -1166,7 +1166,7 @@ export function openMeet(uid, { onClose } = {}) {
     const r = G.throwBell(uid, { item: slot.dataset.item, timing: timed });
     if (!r) { finish("left", true); return; }
     thrown++; lastR = r;
-    const mvT = mvLines(r.fx, (e) => !isEnd(e) && e.kind !== "hold" && e.kind !== "lastChance"); // 這一拋發動的（抓準時機的火舌、燭光）：鈴飛出去時寫
+    const mvT = mvLines(r.fx, (e) => !isEnd(e) && !STAY_K.has(e.kind)); // 這一拋發動的（抓準時機的火舌、燭光）：鈴飛出去時寫
     if (mvT.length) say(mvT.join("・"), true, 0);
     if (r.done) { outcome = r.result; fxAll = [...meetFx, ...(r.all || r.fx || [])]; }
     have = { ...have, ...G.items() };
@@ -1211,8 +1211,8 @@ export function openMeet(uid, { onClose } = {}) {
     if (dead) return;
     breaks++;
     if (r.fled) { await flee(slot, fly, bob, dx, dy, sc, item); return; }
-    const mvK = mvLines(r.fx, (e) => e.kind === "hold" || e.kind === "lastChance"); // 絕技把牠留下了（拉一把、謝幕、火鳥的羽毛）
-    if (mvK.length) say(mvK[0], true, 2600); else say("掙脫了，再拋一次", false, 2200);
+    const mvK = mvLines(r.fx, (e) => STAY_K.has(e.kind)); // 絕技把牠留下了（拉一把、謝幕、火鳥的羽毛、撈回金笛）
+    if (mvK.length) sayChain(mvK, 2600); else say("掙脫了，再拋一次", false, 2200); // 火舌替牠再擲的那一行在前，一行接一行
     // 還在：環更緊
     ringState(RING_ST[tension()]);
     set(ring, null, 0);

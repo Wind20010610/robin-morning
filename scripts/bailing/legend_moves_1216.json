@@ -1,0 +1,254 @@
+{
+ "schwan": {
+  "key": "curtain",
+  "zh": "謝幕八十九次",
+  "kind": "hold",
+  "p": 0.4,
+  "desc": "牠要逃時，四成機會觀眾不肯走、牠留下來",
+  "say": "觀眾不肯走——牠回來再謝一次幕"
+ },
+ "feuervogel": {
+  "key": "feather",
+  "zh": "一根羽毛",
+  "kind": "lastChance",
+  "p": 0.4,
+  "desc": "拋滿了還沒收到，四成機會多給一拋",
+  "say": "火鳥揮了一下羽毛——再一次"
+ },
+ "sternfalter": {
+  "key": "starfire",
+  "zh": "星光燃燒",
+  "kind": "tierUp",
+  "when": {
+   "slot": [
+    "night"
+   ]
+  },
+  "to": "rare",
+  "p": 0.1,
+  "desc": "夜裡來的，一成機會換成稀有的",
+  "say": "夜之后的星光引來一隻稀有的"
+ },
+ "sternschnuppe": {
+  "key": "wish",
+  "zh": "勞倫斯的眼淚",
+  "kind": "newDraw",
+  "p": 0.1,
+  "desc": "來的那一隻，一成機會換成還沒收過的",
+  "say": "流星螢許的願成真了"
+ },
+ "leviathan": {
+  "key": "wave",
+  "zh": "誰能用魚鉤釣牠",
+  "kind": "boost",
+  "when": {
+   "wet": true
+  },
+  "catch": 1.5,
+  "p": 0.3,
+  "desc": "下雨時來的，三成機會巨浪困住牠、這一場比較好收",
+  "say": "巨浪把牠困住了"
+ },
+ "meiyu": {
+  "key": "plumrain",
+  "zh": "七個禮拜的雨",
+  "kind": "gift",
+  "when": {
+   "wet": true
+  },
+  "items": {
+   "nectar": 2
+  },
+  "p": 0.3,
+  "desc": "下雨時來的，遭遇結束時三成機會多接兩口花蜜",
+  "say": "梅霖白龍接了兩口雨露花蜜"
+ },
+ "hirsch": {
+  "key": "cross",
+  "zh": "角間的十字",
+  "kind": "boost",
+  "when": {
+   "isNew": true
+  },
+  "catch": 1.5,
+  "p": 0.25,
+  "desc": "遇見沒收過的，四分之一機會牠轉過身來、這一場比較好收",
+  "say": "牠轉過身來，角間亮著十字"
+ },
+ "alraune": {
+  "key": "scream",
+  "zh": "拔根的尖叫",
+  "kind": "boost",
+  "flee": 0.3,
+  "p": 0.25,
+  "desc": "遇見時，四分之一機會一聲尖叫把牠嚇呆、這一場很少逃",
+  "say": "曼德拉草一聲尖叫，牠嚇呆了"
+ },
+ "einhorn": {
+  "key": "horn",
+  "zh": "寶庫之角",
+  "kind": "shiny",
+  "p": 0.03,
+  "desc": "來的那一隻，有時變成異色（約五倍常見）",
+  "say": "獨角獸的角亮了一下：是異色"
+ },
+ "frostwolf": {
+  "key": "pack",
+  "zh": "一窩小狼",
+  "kind": "pack",
+  "p": 0.15,
+  "desc": "收到時（傳說除外），一成半機會同伴也跟來、多收一隻",
+  "say": "牠的同伴也跟來了"
+ },
+ "goldhahn": {
+  "key": "crow",
+  "zh": "有敵才啼",
+  "kind": "tierUp",
+  "when": {
+   "slot": [
+    "dawn"
+   ]
+  },
+  "to": "rare",
+  "p": 0.1,
+  "desc": "清晨來的，一成機會換成稀有的",
+  "say": "金雞啼了一聲：來的是稀有的"
+ },
+ "pummerin": {
+  "key": "bell",
+  "zh": "新年鐘聲",
+  "kind": "boost",
+  "when": {
+   "vienna": true
+  },
+  "catch": 2,
+  "p": 0.5,
+  "desc": "維也納整點後那幾分鐘來的，一半機會鐘聲定住牠、收服加倍",
+  "say": "鐘聲響了，牠定住不動"
+ },
+ "pfingsttaube": {
+  "key": "tongues",
+  "zh": "舌如火焰",
+  "kind": "timing",
+  "p": 0.3,
+  "catch": 2,
+  "desc": "抓準時機那一拋，三成機會火舌落下、收服加倍",
+  "say": "火舌落在環上"
+ },
+ "martinsgans": {
+  "key": "cloak",
+  "zh": "分你半件斗篷",
+  "kind": "dupeDrop",
+  "p": 0.5,
+  "drops": 1,
+  "desc": "收到重複的，一半機會多分你一滴靈露",
+  "say": "斗篷鵝分你半件斗篷：多一滴靈露"
+ },
+ "johannisfeuer": {
+  "key": "baldmountain",
+  "zh": "禿山之夜",
+  "kind": "size",
+  "when": {
+   "slot": [
+    "night"
+   ]
+  },
+  "p": 0.25,
+  "desc": "夜裡來的，四分之一機會變成巨型或掌心",
+  "say": "禿山上的女巫把牠變了大小"
+ },
+ "allerseelen": {
+  "key": "candle",
+  "zh": "萬靈燭光",
+  "kind": "mark",
+  "p": 0.5,
+  "catch": 2,
+  "desc": "生靈逃走時（傳說除外）一半機會點燭；下次遇到同一種，第一拋加倍",
+  "say": "白蛾后替牠點了一盞燭",
+  "sayBack": "燭光還亮著：第一拋加倍"
+ },
+ "donauweibchen": {
+  "key": "rivergift",
+  "zh": "河裡的寶",
+  "kind": "gift",
+  "items": {
+   "gold": 1
+  },
+  "p": 0.005,
+  "desc": "遭遇結束時，偶爾從河裡撈起一支金笛秘印",
+  "say": "多瑙水后從河裡撈起一支金笛秘印"
+ },
+ "karpfen": {
+  "key": "dragongate",
+  "zh": "躍龍門",
+  "kind": "evolveNow",
+  "p": 0.1,
+  "desc": "收到有下一階的，一成機會當場進化",
+  "say": "牠躍過龍門，變成了{to}"
+ },
+ "palmbuschen": {
+  "key": "sevenpalms",
+  "zh": "七種棕枝",
+  "kind": "gift",
+  "items": {
+   "egg": 1
+  },
+  "p": 0.01,
+  "desc": "遭遇結束時，偶爾在苔巢裡放一顆蛋",
+  "say": "棕枝王在苔巢裡放了一顆蛋"
+ },
+ "nebelzypresse": {
+  "key": "millennia",
+  "zh": "三千年",
+  "kind": "gift",
+  "items": {
+   "amber": 1
+  },
+  "p": 0.01,
+  "desc": "遭遇結束時，偶爾在樹根下找到一塊琥珀",
+  "say": "神木王的樹根下有一塊琥珀"
+ },
+ "kamel": {
+  "key": "magi",
+  "zh": "黃金乳香沒藥",
+  "kind": "gift",
+  "items": {
+   "gold": 1,
+   "silver": 1,
+   "nectar": 1
+  },
+  "p": 0.004,
+  "desc": "遭遇結束時，偶爾卸下三份禮：金笛、銀環、花蜜",
+  "say": "三博士星駝卸下三份禮"
+ },
+ "gepard": {
+  "key": "sprint",
+  "zh": "時速一百",
+  "kind": "boost",
+  "throws": 1,
+  "p": 0.3,
+  "desc": "遇見時，三成機會繞到前面擋住、這一場多一拋",
+  "say": "流星豹繞到前面擋住了：多一拋"
+ },
+ "kindergeige": {
+  "key": "prodigy",
+  "zh": "神童",
+  "kind": "boost",
+  "when": {
+   "music": true
+  },
+  "catch": 2,
+  "p": 0.5,
+  "desc": "曲子招來的那一隻，一半機會聽得入迷、收服加倍",
+  "say": "小提琴拉起那首曲子，牠聽得入迷"
+ },
+ "faschingsmaske": {
+  "key": "mask",
+  "zh": "金假面",
+  "kind": "mask",
+  "shinyKind": "goldleaf",
+  "p": 0.1,
+  "desc": "收到時（傳說除外），一成機會戴上金假面、變成金箔異色",
+  "say": "牠戴上了金假面"
+ }
+}

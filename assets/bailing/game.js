@@ -643,6 +643,7 @@ function stirRecord(date, key, i, kind, r, ctx, mu = null, s = null) {
     ctx: copy(ctx), tries: 0,
     ...(s && Number.isFinite(s.abs) ? { at: s.abs } : {}), ...(s && s.carry ? { carry: true } : {}),
     ...(Array.isArray(r.moves) && r.moves.length ? { moves: r.moves.map(copy) } : {}), // 抽種時發動的絕技（遇見時寫那一行）
+    ...(r.stay > 0 ? { stay: r.stay } : {}), // 夜之后星蛾：這一處多待幾分鐘（alive／leaveAt）
   };
 }
 
@@ -661,7 +662,7 @@ function drawOne(day, ctx0, s, kind, mu) {
   const f = takeOnce("__blForce");
   if (f) r = forced(f, r, ctx, rng);
   if (!r) return { key: s.key, i: s.i, kind, status: "none", date: day.date };
-  return stirRecord(day.date, s.key, s.i, kind, r, ctx, mu, s);
+  return stirRecord(day.date, s.key, s.i, kind, r, r.ctx || ctx, mu, s); // r.ctx＝傳說改過的此刻（雨、夜、春、曲子），那一處照它記
 }
 
 // 傳說那一處的 key 不帶時辰（2026-12-15）：一天最多擲中一次，推播偷看與真的打開不在同一個時辰也認得出是同一處。
@@ -680,11 +681,11 @@ function drawLegend(day, ctx, id, w = null) {
 function alive(x, T, inCur) {
   if (x.status !== "wait") return false;
   if (x.legend && Number.isFinite(x.until)) return T < x.until;
-  if (Number.isFinite(x.at)) return T < x.at + W.arr.stay;
+  if (Number.isFinite(x.at)) return T < x.at + W.arr.stay + (x.stay > 0 ? x.stay : 0);
   return !!x.carry || inCur;
 }
 /** 這一處還在的話，哪一刻走（絕對分鐘）；不設期限的回 null。 */
-const leaveAt = (x) => (x.legend && Number.isFinite(x.until) ? x.until : Number.isFinite(x.at) ? x.at + W.arr.stay : null);
+const leaveAt = (x) => (x.legend && Number.isFinite(x.until) ? x.until : Number.isFinite(x.at) ? x.at + W.arr.stay + (x.stay > 0 ? x.stay : 0) : null);
 const absNow = (gc) => dayN(gc.date) * 1440 + gc.t;
 
 /** dayOf(日序) → 那一天的世界（world.js openNow 看天氣一變、遷徙日、沒打開的日子的傳說）；一次打開裡同一天只算一次。 */
@@ -733,6 +734,7 @@ export async function look() {
   const carry = E.legacyCarry(W, st, day, ctx, dev); // 2026-12-15 前的存檔：上一版留下來的動靜，第一次打開照舊給完（要在 beginDay 換掉 today 之前）
   if (!st.today || st.today.date !== day.date) {
     E.beginDay(W, st, day, ctx, E.makeRng(E.slotSeed(dev, day.date, "begin")), fx);
+    E.dawnGift(W, st, E.makeRng(E.slotSeed(dev, day.date, "dawnGift")), fx, day.n); // 三博士星駝：自己的種子（沒帶的人一個數都不多取）
     gotMore = true;
   }
   if (st.amber.length && takeOnce("__blAmber", (f) => f.revive === true)) { reviveAmberNow(day, ctx, fx); gotMore = true; }
@@ -877,7 +879,7 @@ export async function pushPlan() {
 function peekOne(day, st, s, mu) {
   const ctx = moonCtx(s.ctx);
   const r = E.drawStir(W, st, ctx, E.makeRng(E.stirSeed(dev, day, s)), { ...s, music: false }, E.makeRng(E.moveSeed(dev, day, s)));
-  return r ? stirRecord(day.date, s.key, s.i, s.kind, r, ctx, mu, s) : null;
+  return r ? stirRecord(day.date, s.key, s.i, s.kind, r, r.ctx || ctx, mu, s) : null; // 傳說改過的此刻照存（跟 drawOne 一樣）
 }
 
 /** 驗收台「琥珀馬上復原」：送在學會的每一塊現在就復原。挑法照 world.js beginDay 的琥珀那一段（pickAmber：沒收過的加權、obtain via amber）。 */
@@ -1043,12 +1045,15 @@ export function meet(uid, { nectar = 0 } = {}) {
   const rng = E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:enc:${stir.tries}`));
   live.set(uid, { enc, rng, stir, throws: 0 });
   sayMoves(fx);
+  // 三博士星駝那一行：那一天第一次打開時送的，寫在當天第一場遭遇（只寫一次）
+  const st0 = S.state.today, news = st0 && Array.isArray(st0.news) && !st0.newsSaid ? st0.news.map((x) => ({ t: "move", key: x.key, by: x.by, id: stir.id })) : [];
+  if (news.length) st0.newsSaid = true;
   save();
   return {
     uid, id: stir.id, tier: stir.tier, legend: stir.legend, isNew: enc.isNew, shiny: stir.shiny, size: stir.size, form: stir.form,
     music: !!stir.music, fork: !!stir.fork, tune: stir.tune ? copy(stir.tune) : null,
     nectar: enc.nectar, meetIdx: enc.meetIdx, last: enc.last, item: E.pickItem(W, S.state, enc), items: items(), fx,
-    moves: [...sayMoves((stir.moves || []).map((x) => ({ t: "move", key: x.key, by: x.by, id: stir.id }))), ...fx.filter((e) => e.t === "move")],
+    moves: [...sayMoves(news), ...sayMoves((stir.moves || []).map((x) => ({ t: "move", key: x.key, by: x.by, id: stir.id }))), ...fx.filter((e) => e.t === "move")],
   };
 }
 
@@ -1060,7 +1065,7 @@ function sayMoves(fx) {
   for (const e of fx || []) {
     if (!e || e.t !== "move") continue;
     const d = W.moves && W.moves[e.key];
-    e.kind = d ? d.kind : null;
+    e.kind = e.as || (d ? d.kind : null); // 火舌替別隻再擲的那一行（as）照被幫的那一招歸類（遭遇頁決定什麼時候寫）
     const tpl = d ? (e.back && d.sayBack ? d.sayBack : d.say) || "" : "";
     e.say = tpl.replace(/\{名\}/g, mateName(e.by)).replace(/\{to\}/g, e.to && SPD[e.to] ? SPD[e.to].zh : "");
     out.push(e);
@@ -1106,23 +1111,36 @@ export function throwBell(uid, { item, timing = false } = {}) {
   let used = item || E.pickItem(W, st, enc);
   if (!["bronze", "silver", "gold"].includes(used)) used = "bronze";
   if (used !== "bronze" && !(st.items[used] > 0)) used = "bronze";
-  const tm = !!timing;
+  const tm = !!timing || !!enc.autoT; // 獵戶流星豹：這一場每一拋都算抓準時機
   const roll = E.makeRng(rng.state()).random(); // throwOnce 判收服用的下一個亂數（只為了算掙脫在第幾下）
   const before = snap();
   const fx = [];
   const n0 = stir.thrown || 0, cap = maxOf(stir);
-  const mr = E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:move:t${n0}`)); // 絕技：第幾拋一個種子（存在紀錄上的拋數，重開也一樣）
-  const res0 = E.throwOnce(W, st, enc, { item: used, timing: tm, mr, last: n0 + 1 >= cap }, rng, fx);
+  // 絕技：第幾拋一個種子。用只增不減的 stir.mt（謝幕把拋數歸零、金雞不算那一拋，都不重用同一個種子）；舊的進行中那一處從拋數接著
+  const mi = Number.isFinite(stir.mt) ? stir.mt : n0;
+  stir.mt = mi + 1;
+  const mr = E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:move:t${mi}`));
+  const fk = stir.featherKey, fd = fk && W.moves ? W.moves[fk] : null; // 火鳥的羽毛多給的那一拋：不耗道具、另乘 catch（用一次）
+  if (fk) stir.featherKey = null;
+  const res0 = E.throwOnce(W, st, enc, { item: used, timing: tm, mr, last: n0 + 1 >= cap, free: !!(fd && fd.free), bonus: fd && fd.catch > 0 ? fd.catch : 1 }, rng, fx);
   const p = enc.lastP; // throwOnce 這一拋真的用的收服率（含絕技的倍數）
   h.throws++;
   stir.thrown = n0 + 1; // 這一隻總共拋了幾次（存在紀錄上：走開再回來、重開 app 也接著算）
+  // 金雞（hold 的 noCount）：拉住的那一拋不算
+  if (res0 === "stay" && fx.some((e) => e.t === "move" && !e.as && W.moves[e.key] && W.moves[e.key].kind === "hold" && W.moves[e.key].noCount)) stir.thrown = n0;
   let res = res0;
   if (res0 !== "caught" && stir.thrown >= maxOf(stir)) { // 拋完還沒收到：牠走了（傳說照樣留蹤跡）——隨行的 lastChance 一處只擲一次，中了多留一拋
     res = "fled";
     if (!stir.lastTried) {
       stir.lastTried = true;
-      if (E.lastChance(W, st, enc, E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:move:last`)), fx)) { stir.feather = true; res = "stay"; }
+      const lc = E.lastChance(W, st, enc, E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:move:last`)), fx);
+      if (lc) { stir.feather = true; res = "stay"; const d = W.moves[lc.key]; if (d && (d.free || d.catch > 0)) stir.featherKey = lc.key; }
     }
+  }
+  // 天鵝湖月鵝（encore）：逃走了（拋滿或逃掉；傳說除外），一處擲一次，中了整場重來（拋數歸零，結束的事都還沒發生）
+  if (res === "fled" && !stir.encoreTried) {
+    stir.encoreTried = true;
+    if (E.encore(W, st, enc, E.makeRng(E.slotSeed(dev, stir.date, `${stir.key}:move:encore`)), fx)) { stir.thrown = 0; res = "stay"; }
   }
   sayMoves(fx);
   (h.fxAll || (h.fxAll = [])).push(...fx);
