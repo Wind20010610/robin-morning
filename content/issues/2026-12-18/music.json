@@ -1,0 +1,280 @@
+{
+  "column": "music",
+  "date": "2026-12-18",
+  "title": "被罵「噪音」的葛利格協奏曲，現在全世界都在演",
+  "dek": "1885 年有樂評說它只配讓眼鏡蛇和熊聽；今天它是全世界音樂廳排得最多的鋼琴協奏曲之一。到底誰說得對？",
+  "brief": "葛利格 24 歲寫了這首鋼琴協奏曲，首演時他人不在場；李斯特看著手稿視奏完，叫他別被人嚇到，1885 年卻有樂評罵它「像音樂的噪音」。今天它是全世界音樂廳排得最多的鋼琴協奏曲之一，還被英國電視喜劇拿來開過玩笑。",
+  "topic_key": "music:grieg-op16",
+  "updated_at": "2026-12-18T00:59:42+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "argument",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "portrait",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/9/98/Edvard_Grieg_OB.F16136c.jpg",
+    "width": 487,
+    "height": 800,
+    "alt": "葛利格的半身黑白照片，男子微側著臉，朝向畫面一側。",
+    "caption": "挪威作曲家葛利格（Edvard Grieg, 1843–1907）的半身照，攝於約 1870 至 1880 年間，奧斯陸博物館（Oslo Museum）館藏；協奏曲 1869 年首演時他本人不在場，這張是首演後約十年內的樣子。",
+    "credit": "Claus Peter Knudsen／奧斯陸博物館，經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Edvard_Grieg_OB.F16136c.jpg",
+    "made": "約 1870–1880（照片）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "先看一段 1885 年的樂評。它罵的，就是今天要聽的這首曲子："
+    },
+    {
+      "type": "quote",
+      "text": "至於葛利格的 A 小調協奏曲，音樂會主辦人往後請自己省省、也替聽眾省省吧。這種「像音樂的噪音」，或許剛好夠讓眼鏡蛇在夢裡裹起來、讓受訓的熊生出節奏感；音樂廳可不適合。",
+      "cite": "Hugo Wolf，維也納樂評，1885 年 1 月 18 日（轉引自 Hella Brock，《法蘭克福音樂學期刊》1998；本文自譯，原文後半「除非你想跟蘇丹人一起經營他們的旋律性喧鬧」略去）",
+      "original": "Das A-moll-Konzert von Grieg aber mögen die Konzertgeber sich und dem Publikum künftighin schenken. Dieses musik-ähnelnde Geräusch mag vielleicht gut genug sein, Brillenschlangen in Träume zu hüllen oder rhythmische Gefühle in abzurichtenden Bären zu erwecken; - in den Konzertsaal taugt es nicht, man hielte es denn mit den Sudanesen und ließe sich die Pflege ihres melodischen Charivari angelegen sein - dann allenfalls."
+    },
+    {
+      "type": "p",
+      "text": "寫的人是 Hugo Wolf，作曲家，以藝術歌曲出名，1880 年代在維也納寫樂評，毒舌出了名。他罵的是 **葛利格（Edvard Grieg）的《A 小調鋼琴協奏曲》**。葛利格是挪威作曲家，11 月 5 日這欄聊過的〈清晨〉就是他寫的。協奏曲是一件獨奏樂器（這首是鋼琴）和整個樂團一唱一和、互相較勁的長曲子，這首約 30 分鐘。"
+    },
+    {
+      "type": "p",
+      "text": "有意思的是，挪威大百科說它今天「在全世界大受歡迎」，是這個類型裡演出次數最多的曲子之一。同一首曲子，一邊被說成噪音，一邊排進全世界的音樂廳。"
+    },
+    {
+      "type": "h",
+      "text": "24 歲，在丹麥度假時寫的"
+    },
+    {
+      "type": "p",
+      "text": "1868 年夏天，葛利格 24 歲，帶著年輕的太太在丹麥的 Søllerød（哥本哈根北邊）度假養身體，把這首寫了出來。這是他唯一完成的鋼琴協奏曲；後來他動手寫第二首，沒寫完，從此沒再寫過。"
+    },
+    {
+      "type": "p",
+      "text": "他有個範本。他在萊比錫念書時，聽過克拉拉・舒曼彈她丈夫的鋼琴協奏曲。那首也是 A 小調，開頭也是樂團一下、鋼琴從高處衝下來。維基百科說，葛利格這首的風格，比起其他任何一位作曲家都更近舒曼。"
+    },
+    {
+      "type": "h",
+      "text": "首演那天，作曲家不在場"
+    },
+    {
+      "type": "p",
+      "text": "1869 年 4 月 3 日，這首曲子在哥本哈根首演。獨奏是挪威鋼琴家 Edmund Neupert，**葛利格本人沒到**：他在克里斯蒂安尼亞（今天的奧斯陸）有指揮樂團的差事，走不開。同年 8 月在挪威的首演，他也還是不在。"
+    },
+    {
+      "type": "p",
+      "text": "現場倒是很熱鬧。當時正在丹麥巡演的安東・魯賓斯坦（Anton Rubinstein）把自己的演奏會鋼琴借給 Neupert，人也坐在台下；丹麥樂界的人和 Louise 王后都來了。據 Interlude 的文章轉述，聽眾每個樂章後都鼓掌，第一樂章結尾那段獨奏炫技一完，掌聲就響起來，還有評論說它呈現了「整個挪威的千變萬化與統一」。"
+    },
+    {
+      "type": "p",
+      "text": "出版就沒這麼順：兩家出版社拒絕過，三年後才由 Fritzsch 出了總譜。"
+    },
+    {
+      "type": "h",
+      "text": "李斯特看著手稿，把整首彈完"
+    },
+    {
+      "type": "p",
+      "text": "李斯特（Franz Liszt）是十九世紀最有名的鋼琴家兼作曲家，當時 58 歲，住在羅馬，一眼看譜就能彈（視奏）是他的招牌。他先寫了一封沒人要求的信，讚美葛利格的小提琴奏鳴曲，邀他去威瑪；這封信幫葛利格拿到旅費補助，去了羅馬。"
+    },
+    {
+      "type": "p",
+      "text": "1870 年 2 月，李斯特在羅馬視奏了那首奏鳴曲。約六週後，葛利格第二次登門，這次帶的是還沒出版的協奏曲手稿。**李斯特直接看著手稿，把整首視奏了一遍**，邊彈邊評點他喜歡的段落。彈完，他對葛利格說了這句話："
+    },
+    {
+      "type": "quote",
+      "text": "繼續走下去，我的朋友，你有這份本事。還有，千萬別讓他們把你嚇住！",
+      "cite": "李斯特對葛利格說，1870 年 4 月，羅馬，李斯特視奏完葛利格的協奏曲手稿之後（葛利格事後的回憶，據 Mária Eckhardt 論文所引英譯；本文自譯）",
+      "original": "You carry on, my friend, you have the right stuff in you. And don't ever let them frighten you!"
+    },
+    {
+      "type": "p",
+      "text": "葛利格後來回憶，這句話對他無比重要，裡面有一種他稱為「神聖」的東西。"
+    },
+    {
+      "type": "h",
+      "text": "一直改到去世前"
+    },
+    {
+      "type": "p",
+      "text": "首演之後，葛利格沒停手。這首曲子他**至少修訂了七次**，和最初的配器相差三百多處。1872 年起一路改到 1907 年，最後一批修改那年 7 月寄給出版社，約六週後他就去世了。今天樂團演的，就是這最後一版。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "artwork",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/PS_Kr%C3%B8yer%2C_Edvard_og_Nina_Grieg_ved_klaveret%2C_1899%2C_KKS6062a%2C_Statens_Museum_for_Kunst.jpg/1280px-PS_Kr%C3%B8yer%2C_Edvard_og_Nina_Grieg_ved_klaveret%2C_1899%2C_KKS6062a%2C_Statens_Museum_for_Kunst.jpg",
+      "width": 1280,
+      "height": 1047,
+      "alt": "黑白蝕刻畫：一位白髮、留鬍子的男子側身坐在鋼琴前，雙手放在琴鍵上；一位女士站在他身後，琴上擺著燭台和花。",
+      "caption": "丹麥畫家 P. S. Krøyer 的蝕刻與乾刻版畫《葛利格夫婦在鋼琴旁》（Edvard og Nina Grieg ved klaveret），1899 年，386×485 毫米，丹麥國家美術館（Statens Museum for Kunst）藏，編號 KKS6062a。畫的是葛利格 56 歲時，不是 1868 年寫協奏曲的場景。",
+      "credit": "Peder Severin Krøyer／丹麥國家美術館，經 Wikimedia Commons",
+      "license": "CC0 1.0（數位影像）；原作公版",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://commons.wikimedia.org/wiki/File:PS_Kr%C3%B8yer,_Edvard_og_Nina_Grieg_ved_klaveret,_1899,_KKS6062a,_Statens_Museum_for_Kunst.jpg",
+      "made": "1899"
+    },
+    {
+      "type": "h",
+      "text": "這首聽什麼"
+    },
+    {
+      "type": "p",
+      "text": "這首曲子有兩處，按下播放就認得出來。第一處是開頭：定音鼓先滾起來，鋼琴馬上用很大的力氣，一路彈著和弦衝下來，Classic FM 形容那是「開頭幾小節雷鳴般的定音鼓滾奏」。第二處是最後的樂章：它是一首活潑的舞曲，節奏接近挪威的 halling（哈林舞，一種節奏有力、帶踢腿跳躍感的民間舞曲）。BSO 的曲目介紹把這首稱為浪漫派音樂裡，挪威民族主義最完整的音樂表達。"
+    },
+    {
+      "type": "h",
+      "text": "你大概在哪裡聽過"
+    },
+    {
+      "type": "p",
+      "text": "最有名的一次在英國電視上。1971 年 BBC 的聖誕特別節目，英國 1970 年代最受歡迎的喜劇雙人組 **Morecambe and Wise** 演了一段短劇：指揮 André Previn（當時的倫敦交響樂團首席指揮）以為今天要指揮 Yehudi Menuhin 拉孟德爾頌，Menuhin「不克出席」，換成 Eric Morecambe 來彈葛利格。Previn 抱怨他彈錯音，Eric 回他：「我彈的全是對的音……只是不一定照對的順序。」"
+    },
+    {
+      "type": "p",
+      "text": "Classic FM 把它稱為「史上最難忘的電視短劇之一」。Previn 2009 年告訴 Classic FM：「怎麼取笑我都行，但我不准你們拿音樂開玩笑。」他還說，直到今天走在倫敦街上，還是會有人對他喊「Hey, Mr. Preview」。維基百科另外列了 1939 年的電影《Intermezzo》、1945 年的《The Seventh Veil》和 1961 年美國排進前十名的〈Asia Minor〉。"
+    },
+    {
+      "type": "h",
+      "text": "所以，好不好"
+    },
+    {
+      "type": "p",
+      "text": "我的答案是好。首演每個樂章後都有掌聲，李斯特看完手稿叫作曲家別被嚇到，葛利格自己改了三十多年，到去世前幾週才放手。罵它的 Wolf 是作曲家，不是外行；BSO 的曲目介紹也提到，蕭伯納和德布西批評過它，還說它多年來被演得太多，尤其是以葛利格生平編成的歌舞劇《Song of Norway》。可是一百多年過去，樂團還在排它。"
+    },
+    {
+      "type": "p",
+      "text": "這次選的錄音是 Radu Lupu 鋼琴、André Previn 指揮、倫敦交響樂團，Decca，1973 年錄音。Previn 就是前面被 Eric 整的那位指揮，這張是他認真指揮的版本。BBC Music Magazine 的 Jessica Duchen 給了五顆星，說它「當之無愧」列在 Decca 的傳奇演出系列裡。"
+    },
+    {
+      "type": "music",
+      "composer": "葛利格（Edvard Grieg）",
+      "work": "A 小調鋼琴協奏曲，作品 16",
+      "work_original": "Piano Concerto in A minor, Op. 16",
+      "composed": "1868–1869 年（之後陸續修訂，最後一版 1907 年）",
+      "performers": "拉杜・魯普（Radu Lupu）鋼琴、安德烈・普列文（André Previn）指揮 倫敦交響樂團（London Symphony Orchestra）",
+      "recording": "Decca，1973 年錄音（Decca Legends 系列再版）",
+      "duration": "約 30 分鐘",
+      "movements": [
+        "I. Allegro molto moderato",
+        "II. Adagio",
+        "III. Allegro moderato molto e marcato – Quasi presto – Andante maestoso"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Grieg Piano Concerto in A minor Op. 16 Radu Lupu Previn London Symphony Orchestra",
+        "artist_hint": "Lupu",
+        "track_filter": [
+          "Piano Concerto in A minor",
+          "Allegro molto moderato",
+          "Adagio",
+          "Allegro moderato molto e marcato"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Grieg: Piano Concerto",
+      "publisher": "Boston Symphony Orchestra（BSO），Steven Ledbetter 撰",
+      "date": "",
+      "url": "https://www.bso.org/works/grieg-piano-concerto",
+      "note": "作曲經過、首演、李斯特視奏、修訂年份、評價；頁面未標發布日期；2026-12-17 查閱"
+    },
+    {
+      "title": "A-mollkonserten",
+      "publisher": "Store norske leksikon（snl.no）",
+      "date": "",
+      "url": "https://snl.no/A-mollkonserten",
+      "note": "葛利格缺席首演、首演與各地首演日期、修訂年份；2026-12-17 查閱，頁面未標日期"
+    },
+    {
+      "title": "Piano Concerto (Grieg)",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Piano_Concerto_(Grieg)",
+      "note": "曲式、修訂次數、李斯特建議小號、Morecambe and Wise、其他出現處（該節標示缺引用，只供列名）；2026-12-17 查閱"
+    },
+    {
+      "title": "Liszt's relations with the Scandinavian composers of his time",
+      "publisher": "Mária Eckhardt（李斯特學者），格里格學會羅馬研討會論文",
+      "date": "2004",
+      "url": "https://griegsociety.com/wp-content/uploads/2015/09/Maria-Eckhardt-paper-2004.pdf",
+      "note": "李斯特視奏協奏曲手稿的時間、場合與贈言（英譯）；2026-12-17 查閱"
+    },
+    {
+      "title": "Grieg: Piano Concerto in A minor, op. 16",
+      "publisher": "Aspen Music Festival（曲目介紹，署名 SL）",
+      "date": "",
+      "url": "https://www.aspenmusicfestival.com/program_notes/view/grieg-piano-concerto-in-a-minor-op.-16",
+      "note": "民間音樂元素、李斯特的贈言（另一英譯）、評價；頁面未標發布日期"
+    },
+    {
+      "title": "Piano Concerto in A minor (Grieg)",
+      "publisher": "The Cleveland Orchestra，Hugh Macdonald 撰",
+      "date": "",
+      "url": "https://www.clevelandorchestra.com/works/piano-concerto-in-a-minor-grieg",
+      "note": "舒曼協奏曲為範本、編制、第二樂章與終樂章描述；頁面未標發布日期"
+    },
+    {
+      "title": "Zu Klaus Henning Oelmanns Anmerkung über meinen Aufsatz Edvard Grieg als Musikerzieher",
+      "publisher": "Hella Brock，《法蘭克福音樂學期刊》第 1 卷第 2 期（Bern 大學線上版）",
+      "date": "1998",
+      "url": "https://bop.unibe.ch/EJM/article/download/6092/8330/21043",
+      "note": "Hugo Wolf 1885 年 1 月 18 日樂評德文原文"
+    },
+    {
+      "title": "Klavierkonzert-Highlight Grieg",
+      "publisher": "G. Henle Verlag",
+      "date": "",
+      "url": "https://www.henle.de/media/8b/0d/69/1730901338/EN_Klavierkonzert-Highlight_Grieg.pdf",
+      "note": "出版社宣傳頁：修訂至少七次、無根本更動；頁面未標日期（檔案建於 2024-11）"
+    },
+    {
+      "title": "On This Day: 3 April: Grieg's Piano Concerto Was Premiered",
+      "publisher": "Interlude.hk，Georg Predota",
+      "date": "2023-04-03",
+      "url": "https://interlude.hk/on-this-day-3-april-grieg-piano-concerto-was-premiered/",
+      "note": "首演現場、魯賓斯坦借琴、出版社拒稿；轉述他人評論"
+    },
+    {
+      "title": "André Previn on Morecambe and Wise is still the greatest classical music comedy sketch ever",
+      "publisher": "Classic FM",
+      "date": "",
+      "url": "https://www.classicfm.com/artists/andre-previn/guides/morecambe-wise-previn/",
+      "note": "1971 年段子的設定與 Previn 2009 年的回應；頁面未標日期"
+    },
+    {
+      "title": "Edvard Grieg: Piano Concerto in A minor",
+      "publisher": "Classic FM",
+      "date": "",
+      "url": "https://www.classicfm.com/composers/grieg/music/piano-concerto-minor/",
+      "note": "開頭定音鼓滾奏；Morecambe and Wise 段子的地位；頁面未標日期"
+    },
+    {
+      "title": "Schumann, Grieg: Piano Concertos（唱片評論）",
+      "publisher": "BBC Music Magazine（classical-music.com），Jessica Duchen",
+      "date": "2012-01-20",
+      "url": "https://www.classical-music.com/reviews/orchestral/schumann-grieg-0",
+      "note": "Lupu／Previn／LSO，Decca，1973 年錄音與評語"
+    },
+    {
+      "title": "File:Edvard Grieg OB.F16136c.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Edvard_Grieg_OB.F16136c.jpg",
+      "note": "頭圖：作者、館藏編號、年代範圍、授權"
+    },
+    {
+      "title": "File:PS Krøyer, Edvard og Nina Grieg ved klaveret, 1899, KKS6062a, Statens Museum for Kunst.jpg",
+      "publisher": "Wikimedia Commons／丹麥國家美術館",
+      "date": "2026-12-17",
+      "url": "https://commons.wikimedia.org/wiki/File:PS_Kr%C3%B8yer,_Edvard_og_Nina_Grieg_ved_klaveret,_1899,_KKS6062a,_Statens_Museum_for_Kunst.jpg",
+      "note": "正文圖：媒材、尺寸、年代、館藏編號、授權"
+    }
+  ]
+}
