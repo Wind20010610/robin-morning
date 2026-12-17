@@ -1,0 +1,192 @@
+{
+ "column": "perio",
+ "date": "2026-12-18",
+ "title": "糖尿病不另立診斷，像牙周炎的卻可能是癌",
+ "dek": "同樣是全身病加上牙周破壞，有的只在診斷後面加幾個字，有的得先切片，才知道到底是不是牙周炎。",
+ "brief": "2017 年世界研討會把會破壞牙周的全身病分成三種關係。糖尿病、抽菸很常見，卻不另立一種牙周炎，只寫成描述詞、影響 Grade；Papillon-Lefèvre 症候群這類罕見遺傳病，牙周炎才算是全身病的表現。另一組根本不靠菌斑，像長在牙齦的鱗狀細胞癌，看起來就像牙周炎，常常要切片才分得出來。",
+ "takeaway": "糖尿病、抽菸不另立一種牙周炎：照常分期分級，寫成描述詞，程度影響 Grade。很年輕就嚴重破壞、乳牙恆牙早掉，想到罕見全身病，轉介確認；局部腫脹潰瘍、顎骨溶骨病灶，送切片。",
+ "chairside": "糖尿病不會讓您得另一種牙周病，但會讓牙周病更常見、也更嚴重。所以我會把糖尿病寫進您的牙周診斷，血糖控制得怎麼樣，也會算進去。",
+ "topic_key": "perio:doi:10.1002/jper.16-0480",
+ "form": "flow",
+ "voice": "colleague",
+ "updated_at": "2026-12-18T00:57:00+08:00",
+ "spoiler": null,
+ "disclaimer": "醫學教學導讀，非個別診療建議。",
+ "hero": {
+  "type": "svg",
+  "title": "全身疾病和牙周組織破壞的三種關係",
+  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 680 470\">\n<rect class=\"paper\" x=\"0\" y=\"0\" width=\"680\" height=\"470\"/>\n<text class=\"ink\" x=\"20\" y=\"30\" font-size=\"17\" font-weight=\"bold\">全身疾病和牙周組織破壞的三種關係</text>\n<text class=\"muted\" x=\"20\" y=\"52\" font-size=\"12\">依 2017 年世界研討會第 3 工作小組共識的分組；示意，例子只列一部分</text>\n<rect class=\"soft\" x=\"20\" y=\"68\" width=\"200\" height=\"386\" rx=\"10\"/>\n<rect class=\"soft\" x=\"240\" y=\"68\" width=\"200\" height=\"386\" rx=\"10\"/>\n<rect class=\"soft\" x=\"460\" y=\"68\" width=\"200\" height=\"386\" rx=\"10\"/>\n<text class=\"accent\" x=\"32\" y=\"96\" font-size=\"15\" font-weight=\"bold\">罕見，影響大</text>\n<text class=\"muted\" x=\"32\" y=\"118\" font-size=\"12\">多半很早就出現</text>\n<text class=\"muted\" x=\"32\" y=\"134\" font-size=\"12\">嚴重的牙周炎</text>\n<text class=\"ink\" x=\"32\" y=\"166\" font-size=\"12.5\" font-weight=\"bold\">例子</text>\n<text class=\"ink\" x=\"32\" y=\"186\" font-size=\"12.5\">Papillon-Lefèvre 症候群</text>\n<text class=\"ink\" x=\"32\" y=\"206\" font-size=\"12.5\">白血球黏附缺陷</text>\n<text class=\"ink\" x=\"32\" y=\"226\" font-size=\"12.5\">低磷酸酯酶症</text>\n<text class=\"ink\" x=\"32\" y=\"246\" font-size=\"12.5\">唐氏症</text>\n<line class=\"muted\" stroke-width=\"1\" x1=\"32\" y1=\"330\" x2=\"208\" y2=\"330\"/>\n<text class=\"ink\" x=\"32\" y=\"354\" font-size=\"12.5\" font-weight=\"bold\">診斷怎麼寫</text>\n<text class=\"ink\" x=\"32\" y=\"376\" font-size=\"12.5\">牙周炎是這個病的表現</text>\n<text class=\"ink\" x=\"32\" y=\"396\" font-size=\"12.5\">照原發疾病的</text>\n<text class=\"ink\" x=\"32\" y=\"416\" font-size=\"12.5\">ICD 碼分類</text>\n<text class=\"accent\" x=\"252\" y=\"96\" font-size=\"15\" font-weight=\"bold\">常見，影響不一</text>\n<text class=\"muted\" x=\"252\" y=\"118\" font-size=\"12\">牙周炎變多、變重</text>\n<text class=\"muted\" x=\"252\" y=\"134\" font-size=\"12\">長相沒有特別之處</text>\n<text class=\"ink\" x=\"252\" y=\"166\" font-size=\"12.5\" font-weight=\"bold\">例子</text>\n<text class=\"ink\" x=\"252\" y=\"186\" font-size=\"12.5\">糖尿病</text>\n<text class=\"ink\" x=\"252\" y=\"206\" font-size=\"12.5\">抽菸（尼古丁依賴）</text>\n<text class=\"muted\" x=\"252\" y=\"230\" font-size=\"12\">同組還有肥胖、骨質疏鬆、</text>\n<text class=\"muted\" x=\"252\" y=\"246\" font-size=\"12\">關節炎、壓力與憂鬱、藥物</text>\n<line class=\"muted\" stroke-width=\"1\" x1=\"252\" y1=\"330\" x2=\"428\" y2=\"330\"/>\n<text class=\"ink\" x=\"252\" y=\"354\" font-size=\"12.5\" font-weight=\"bold\">診斷怎麼寫</text>\n<text class=\"ink\" x=\"252\" y=\"376\" font-size=\"12.5\">不另立一種病</text>\n<text class=\"ink\" x=\"252\" y=\"396\" font-size=\"12.5\">照常分期分級，糖尿病</text>\n<text class=\"ink\" x=\"252\" y=\"416\" font-size=\"12.5\">與抽菸寫成描述詞，</text>\n<text class=\"ink\" x=\"252\" y=\"436\" font-size=\"12.5\">程度影響 Grade</text>\n<text class=\"accent\" x=\"472\" y=\"96\" font-size=\"15\" font-weight=\"bold\">不靠菌斑也會破壞</text>\n<text class=\"muted\" x=\"472\" y=\"118\" font-size=\"12\">多半罕見，</text>\n<text class=\"muted\" x=\"472\" y=\"134\" font-size=\"12\">有些長得像牙周炎</text>\n<text class=\"ink\" x=\"472\" y=\"166\" font-size=\"12.5\" font-weight=\"bold\">例子</text>\n<text class=\"ink\" x=\"472\" y=\"186\" font-size=\"12.5\">口腔鱗狀細胞癌</text>\n<text class=\"ink\" x=\"472\" y=\"206\" font-size=\"12.5\">轉移到牙周組織的腫瘤</text>\n<text class=\"ink\" x=\"472\" y=\"226\" font-size=\"12.5\">蘭格漢斯細胞組織球增生症</text>\n<text class=\"ink\" x=\"472\" y=\"246\" font-size=\"12.5\">副甲狀腺功能亢進</text>\n<line class=\"muted\" stroke-width=\"1\" x1=\"472\" y1=\"330\" x2=\"648\" y2=\"330\"/>\n<text class=\"ink\" x=\"472\" y=\"354\" font-size=\"12.5\" font-weight=\"bold\">診斷怎麼寫</text>\n<text class=\"ink\" x=\"472\" y=\"376\" font-size=\"12.5\">記為這個病造成的</text>\n<text class=\"ink\" x=\"472\" y=\"396\" font-size=\"12.5\">附著喪失；常常要靠</text>\n<text class=\"ink\" x=\"472\" y=\"416\" font-size=\"12.5\">切片與病理檢查才分得出</text>\n</svg>",
+  "caption": "依 Jepsen 等 2018 年第 3 工作小組共識報告的分組與表 1（改編自 Albandar 等 2018 年表 1）繪製。「照原發疾病的 ICD 碼分類」依 Papapanou 等 2018 年第 2 工作小組共識報告；糖尿病與抽菸影響 Grade，依 Jepsen 等 2018。各組只列部分例子。",
+  "credit": "本報原創圖解"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "長在牙齦上的**口腔鱗狀細胞癌**，約占全部口腔鱗狀細胞癌的一成，而且常常長得就像局部牙周炎：牙齦紅腫、探得深，X 光上也有骨流失。論文的結論也說，有些全身病最早的徵兆，可能就在牙周。"
+  },
+  {
+   "type": "p",
+   "text": "寫這篇的是天普大學的 **Albandar** 等三人。2017 年 11 月，美國牙周病學會和歐洲牙周病聯盟在芝加哥合辦世界研討會，要換掉 1999 年的分類；這篇是會前委託的論文，替會破壞牙周的全身病訂病例定義。"
+  },
+  {
+   "type": "p",
+   "text": "星期五輪到全身疾病。研討會管這塊的小組照這篇的表寫了共識，把全身病分成三格：罕見但影響大的，糖尿病這類常見的，還有不靠菌斑也能破壞牙周的，開頭那個癌就在第三格。先說天天碰到的糖尿病，共識講得很乾脆："
+  },
+  {
+   "type": "quote",
+   "text": "糖尿病病人的牙周炎，沒有它獨有的臨床特徵。據此，糖尿病相關牙周炎不是一種獨立的疾病。不過，糖尿病是牙周炎重要的修飾因子，應當以描述詞的形式寫進牙周炎的臨床診斷。",
+   "original": "There are no characteristic phenotypic features that are unique to periodontitis in patients with diabetes mellitus. On this basis diabetes-associated periodontitis is not a distinct disease. Nevertheless, diabetes is an important modifying factor of periodontitis, and should be included in a clinical diagnosis of periodontitis as a descriptor.",
+   "cite": "Jepsen 等，2017 年世界研討會第 3 工作小組共識報告（2018）；本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "抽菸也一樣：它讓牙周炎風險高 2 到 5 倍，但也沒有獨特的樣子。所以兩種病人都照常分期分級，**糖尿病和抽菸寫成描述詞**，血糖控制和目前抽多少會影響 Grade。"
+  },
+  {
+   "type": "p",
+   "text": "第一格才叫「牙周炎作為全身疾病的表現」，Papillon-Lefèvre 症候群、白血球黏附缺陷這類遺傳病都在這裡，分類照原發疾病的 ICD 碼。白血球黏附缺陷的嗜中性球被困在血管裡，牙周組織裡根本沒有。看到**很年輕就嚴重破壞，乳牙恆牙都早掉**，就往嘴外找線索，轉介確認。"
+  },
+  {
+   "type": "table",
+   "title": "看起來像牙周炎，線索在別處",
+   "head": [
+    "疾病",
+    "嘴裡看到什麼",
+    "嘴外的線索",
+    "怎麼確認"
+   ],
+   "rows": [
+    [
+     "Papillon-Lefèvre 症候群",
+     "牙齦嚴重發炎，骨頭很早就快速流失，乳牙與恆牙都早掉",
+     "手掌、腳掌、手肘、膝蓋的皮膚角化過度",
+     "驗 cathepsin C（CTSC）基因突變；另有驗尿篩檢 cathepsin C 活性的方法"
+    ],
+    [
+     "白血球黏附缺陷",
+     "牙齦嚴重發炎、急性牙齦病灶，骨頭很早就快速流失，乳牙與恆牙都早掉",
+     "反覆嚴重感染卻不化膿；白血球數常偏高",
+     "流式細胞儀：嗜中性球的 CD18 或 CD15 表現低於正常的 5%；驗 ITGB2 基因"
+    ],
+    [
+     "低磷酸酯酶症",
+     "牙骨質有缺陷，齒槽骨流失，牙齒過早脫落",
+     "輕型：腳痛、蹠骨疲勞性骨折；重型：骨骼變形、身材矮小、骨痛、容易骨折",
+     "抽血看血清鹼性磷酸酶是否偏低；驗 ALPL 基因"
+    ],
+    [
+     "牙齦的鱗狀細胞癌",
+     "牙齦局部腫脹或潰瘍，常在下顎臼齒區，其他表現像局部的牙周炎",
+     "附近淋巴結腫大",
+     "切片"
+    ],
+    [
+     "蘭格漢斯細胞組織球增生症",
+     "乳牙過早萌出，牙周組織有溶骨病灶，全口發炎、囊袋加深、骨頭嚴重流失，牙齒過早脫落",
+     "表現很多樣，例如單一的慢性骨病灶、尿崩症、眼球突出",
+     "骨或皮膚病灶切片，免疫染色 CD1a 與 CD207 陽性"
+    ],
+    [
+     "副甲狀腺功能亢進",
+     "牙周韌帶腔變寬，顎骨有單一或多個溶骨病灶（棕色瘤），看起來像牙周炎造成的骨流失",
+     "無力、腎結石、多尿、腹痛、骨頭與關節痛",
+     "抽血：副甲狀腺素升高；切片"
+    ]
+   ],
+   "caption": "依 Albandar、Susin、Hughes 2018 年論文表 2、4、9、10 的病例定義與診斷考量整理（本文自譯）。這幾種病的證據多半來自病例報告、病例系列與敘述性回顧。"
+  },
+  {
+   "type": "p",
+   "text": "第三格最容易被當成牙周炎治。除了根尖牙周炎，這格多半是罕見病，很多是腫瘤，從深部長出來，伸到牙齦邊緣時就可能像牙周炎。"
+  },
+  {
+   "type": "figure",
+   "id": "f1",
+   "kind": "photo",
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Langerhans_cell-histiocytosis_CD1a.jpg/1280px-Langerhans_cell-histiocytosis_CD1a.jpg",
+   "width": 1280,
+   "height": 949,
+   "alt": "顯微鏡下的組織切片。淺藍色背景裡散著深藍色的細胞核，畫面中央偏下有一大團細胞被染成深咖啡色，周圍還有零星的咖啡色細胞。",
+   "caption": "蘭格漢斯細胞組織球增生症標本的免疫組織化學染色：染成咖啡色的是 CD1a 陽性的組織球。Albandar 等 2018 年把骨或皮膚病灶切片上 CD1a 與 CD207 染色陽性列為這個病的確認方法。上傳者未註明標本取自哪個部位，與本文論文無關。",
+   "credit": "Jensflorian，經 Wikimedia Commons",
+   "license": "CC BY-SA 3.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Langerhans_cell-histiocytosis_CD1a.jpg",
+   "made": "2010"
+  },
+  {
+   "type": "quote",
+   "text": "這些病灶的鑑別診斷，以及在臨床上把牙周炎和其他會影響牙周組織的疾病區分開來，對臨床醫師是相當大的挑戰，常常只能靠切片與組織病理檢查解決。",
+   "original": "Differential diagnosis of these lesions, and distinguishing clinically between periodontitis and other conditions affecting periodontal tissue, presents a considerable challenge to clinicians and can often only be resolved by biopsy and histopathologic examination",
+   "cite": "Albandar、Susin、Hughes（2018），第 3 節「不依賴牙周炎而造成牙周組織喪失的全身疾病」；本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "會讓人起疑的，是牙齦局部腫脹或潰瘍、附近淋巴結腫大、顎骨裡往外撐的溶骨病灶。**看到這些就送切片**。"
+  },
+  {
+   "type": "p",
+   "text": "證據要分兩層看。分類是研討會的共識，等級最高；底下每個病的材料就薄了。作者說多數病罕見，只有病例報告，少數常見病才有系統性回顧，所以不評證據品質，只把關聯強度分六級。分類可以放心照用，罕見病的細節則是一個個病例拼出來的。"
+  },
+  {
+   "type": "p",
+   "text": "順手複習：2017 年以後牙周炎只有三種形式，壞死性牙周病、牙周炎作為全身疾病的直接表現，和牙周炎。中間那種只收第一格的罕見病，糖尿病不算。"
+  },
+  {
+   "type": "paper",
+   "citation": "Albandar JM, Susin C, Hughes FJ. Manifestations of systemic diseases and conditions that affect the periodontal attachment apparatus: Case definitions and diagnostic considerations. *J Periodontol*. 2018;89 Suppl 1:S183–S203.",
+   "doi": "10.1002/JPER.16-0480",
+   "pmid": "29926941",
+   "link": "https://doi.org/10.1002/JPER.16-0480",
+   "evidence": "2017 世界研討會病例定義論文，分類經第 3 工作小組共識採納",
+   "design": "2017 年美國牙周病學會（AAP）與歐洲牙周病聯盟（EFP）世界研討會委託的回顧與病例定義論文：在 PubMed 檢索 1950 年至 2017 年 3 月的文獻，逐病評估與牙周組織喪失的關聯強度，提出病例定義與診斷考量。罕見病多半只有病例報告，較常見的病才有系統性回顧。同文同步刊於 J Clin Periodontol 2018;45 Suppl 20:S171–S189（doi 10.1111/jcpe.12947）。",
+   "sample": "表 1 把全身疾病與狀況分成三大組並附 ICD-10 碼；表 2–10 逐病列出關聯強度、證據類型、生物機制、病例定義與診斷考量",
+   "question": "哪些全身疾病與藥物會造成或伴隨牙周支持組織喪失？這些關聯的證據有多強？",
+   "access": "依 J Periodontol 版全文（出版社排版 PDF），並對照第 3 工作小組共識報告（Jepsen 等 2018）全文整理"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Manifestations of systemic diseases and conditions that affect the periodontal attachment apparatus: Case definitions and diagnostic considerations",
+   "publisher": "Journal of Periodontology 2018;89 Suppl 1:S183–S203（Albandar JM、Susin C、Hughes FJ）",
+   "date": "2018-06-21",
+   "url": "https://doi.org/10.1002/JPER.16-0480",
+   "note": "主角文獻。PMID 29926941（E-utilities efetch 回查標題一致），卷期頁與線上日期以 Crossref、Europe PMC 核對。同文同步刊於 J Clin Periodontol 2018;45 Suppl 20:S171–S189（doi 10.1111/jcpe.12947，PMID 29926486，線上 2018-06-20）。Wiley 全文頁回 403，全文改讀下一項。"
+  },
+  {
+   "title": "Manifestations of systemic diseases and conditions that affect the periodontal attachment apparatus（全文 PDF）",
+   "publisher": "弗羅茨瓦夫醫科大學網站（umw.edu.pl）存放的出版社排版 PDF",
+   "date": "2018-06-21",
+   "url": "https://www.umw.edu.pl/sites/default/files/2022-04/Article13.pdf",
+   "note": "讀全文：引言與方法（檢索 1950 年至 2017 年 3 月、關聯強度評等）、表 1–10、第 1.1.4 節糖尿病段、第 2、3 節與結論。date 為論文線上日期。"
+  },
+  {
+   "title": "Periodontal manifestations of systemic diseases and developmental and acquired conditions: Consensus report of workgroup 3 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions",
+   "publisher": "Journal of Periodontology 2018;89 Suppl 1:S237–S248（Jepsen S、Caton JG、Albandar JM 等 25 人）",
+   "date": "2018-06-21",
+   "url": "https://doi.org/10.1002/JPER.17-0733",
+   "note": "PMID 29926943（Europe PMC），線上日期以 Crossref 核對。讀 umw.edu.pl 存放的全文 PDF（https://www.umw.edu.pl/sites/default/files/2022-04/Article16.pdf）：摘要、全身疾病一節的三組分法、表 1、糖尿病與抽菸兩問、病例定義。"
+  },
+  {
+   "title": "Periodontitis: Consensus report of workgroup 2 of the 2017 World Workshop on the Classification of Periodontal and Peri-Implant Diseases and Conditions",
+   "publisher": "Journal of Clinical Periodontology 2018;45 Suppl 20:S162–S170（Papapanou PN、Sanz M 等）",
+   "date": "2018-06-20",
+   "url": "https://doi.org/10.1111/jcpe.12946",
+   "note": "PMID 29926490（Europe PMC）。讀 umw.edu.pl 存放的全文 PDF（Article8.pdf）：牙周炎的三種形式，「牙周炎作為全身疾病的直接表現」照原發疾病的 ICD 碼分類那一段。"
+  },
+  {
+   "title": "A new classification scheme for periodontal and peri-implant diseases and conditions – Introduction and key changes from the 1999 classification",
+   "publisher": "Journal of Clinical Periodontology 2018;45 Suppl 20:S1–S8（Caton JG、Armitage G、Berglundh T 等）",
+   "date": "2018-06-20",
+   "url": "https://doi.org/10.1111/jcpe.12935",
+   "note": "PMID 29926489（Europe PMC）。讀 umw.edu.pl 存放的全文 PDF（Article4.pdf）：研討會由 AAP 與 EFP 合辦，2017 年 11 月 9–11 日在芝加哥，委託 19 篇回顧與 4 份共識報告；1999 年分類把牙周炎分為慢性、侵襲型、壞死性與全身疾病的表現。"
+  },
+  {
+   "title": "File:Langerhans cell-histiocytosis CD1a.jpg",
+   "publisher": "Wikimedia Commons（Jensflorian，CC BY-SA 3.0）",
+   "date": "2010-10-18",
+   "url": "https://commons.wikimedia.org/wiki/File:Langerhans_cell-histiocytosis_CD1a.jpg",
+   "note": "正文圖。檔案說明：蘭格漢斯細胞組織球增生症標本的免疫組織化學染色，可見大量 CD1a 陽性組織球；未註明標本部位。"
+  }
+ ]
+}
