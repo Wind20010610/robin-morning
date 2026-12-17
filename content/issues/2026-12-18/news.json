@@ -1,0 +1,262 @@
+{
+  "column": "news",
+  "date": "2026-12-18",
+  "title": "國會推翻川普否決，艾普斯坦檔案新法生效",
+  "dek": "伊朗一天內至少擊中 8 艘油輪，菲律賓副總統被免職，台灣出現第一例本土茲卡病毒感染。",
+  "brief": "美國國會兩院推翻川普的否決，艾普斯坦檔案的新法成為法律。伊朗被指一天內至少擊中 8 艘油輪，油價跟著漲。美國商務部長在參議院聽證會上，被兩黨議員追問輝達晶片走私。",
+  "topic_key": "news:2026-12-18",
+  "form": "list",
+  "voice": "wire",
+  "updated_at": "2026-12-18T05:31:13+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "美國國會 17 日推翻川普的否決，艾普斯坦檔案新法成為法律。台灣則出現第一例本土茲卡病毒感染。"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "國會推翻川普的否決",
+          "summary": "川普否決了公開更多已故性犯罪者艾普斯坦檔案的法案。眾院 **415 比 5**、參院 **98 比 1** 推翻否決，法案成為法律，讓議員和受害者能告司法部。接下來看 **12 月 24 日**，議員葛西亞要司法部交出提到川普的文件。",
+          "source": "半島電視台、法國 24 電視台",
+          "url": "https://www.aljazeera.com/news/2026/12/17/congress-overrides-trumps-epstein-files-veto-what-happens-next",
+          "when": "12 月 17 日（美東），美國華盛頓",
+          "place": [
+            "US"
+          ]
+        },
+        {
+          "headline": "伊朗一天擊中 8 艘油輪",
+          "summary": "路透社引消息人士說，伊朗 24 小時內至少擊中 **8 艘油輪**，是這場戰爭單日最多；伊朗沒有回應。沙烏地與吉布提外海各有一艘船被擊中，**3 人、7 人失蹤**。17 日布倫特原油收 **89.66 美元**，漲約 4%。接下來看失蹤船員的搜救。",
+          "source": "半島電視台、中央社",
+          "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+          "when": "12 月 16–17 日，波斯灣、荷莫茲海峽與亞丁灣一帶",
+          "place": [
+            "IR",
+            "IQ",
+            "AE",
+            "SA"
+          ]
+        },
+        {
+          "headline": "商務部長被追問晶片走私",
+          "summary": "輝達是美國 AI 晶片大廠。商務部長盧特尼克 17 日在參院被兩黨議員追問，說新加坡業者走私輝達晶片到中國，前高階主管**黃樂**很快被起訴。商務部擬規定，讓晶片**進了中國就停止運轉**，一個月內有進展。",
+          "source": "中央社、半島電視台",
+          "url": "https://www.cna.com.tw/news/aopl/202612180009.aspx",
+          "when": "12 月 17 日（美東），美國華盛頓",
+          "place": [
+            "US",
+            "CN"
+          ]
+        },
+        {
+          "headline": "菲律賓副總統被免職",
+          "summary": "菲律賓參議院 17 日以 **15 票對 4 票**判副總統**莎拉·杜特蒂**財產來源不明有罪，免職並終身不得任公職。她在 2028 年總統民調領先，否認指控，說是政治迫害。接下來看總統提名誰接任。",
+          "source": "法國 24 電視台、公視新聞網",
+          "url": "https://www.france24.com/en/asia-pacific/20261217-senate-votes-to-oust-philippine-vp-duterte-from-office",
+          "when": "12 月 17 日，菲律賓",
+          "place": [
+            "PH"
+          ]
+        },
+        {
+          "headline": "歐洲央行升息 英國按兵不動",
+          "summary": "中東戰事推高能源價格，歐洲央行 17 日升息 0.25 個百分點，存款利率 **2.75%**。英國央行以 **5 票對 4 票**維持利率 4%，出乎預料。接下來看英國央行 2 月會議。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/aopl/202612170365.aspx",
+          "when": "12 月 17 日，歐洲與英國（當地時間）",
+          "place": [
+            "DE",
+            "GB"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "央行升息半碼 放寬房貸",
+          "summary": "中央銀行 17 日升息半碼，**重貼現率升到 2.125%**，18 年來最高。楊金龍說是預防性升息，漲價的項目增到 **283 項**。房市管制放寬 4 項，**12 月 18 日**起實施。接下來看銀行會不會調房貸利率。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/afe/202612170338.aspx",
+          "when": "12 月 17 日，台灣時間",
+          "place": "TW"
+        },
+        {
+          "headline": "首例本土茲卡病毒感染",
+          "summary": "疾病管制署 17 日公布台灣首例**本土茲卡病毒感染**：台中一名 60 多歲男性，發病前沒出國，感染源還在查。茲卡病毒由蚊子傳染，孕婦感染可能讓胎兒小頭畸形。接下來看社區監測到 **1 月 16 日**。",
+          "source": "疾病管制署、公視新聞網",
+          "url": "https://www.cdc.gov.tw/Bulletin/Detail/HOlgj8OO50A99G3pEYXDJQ?typeid=9",
+          "when": "12 月 17 日，台灣時間；台中市",
+          "place": "TW"
+        },
+        {
+          "headline": "3 架 F-16V 今天抵台",
+          "summary": "空軍採購 66 架 F-16V 戰機，**第 3 批首 3 架** 18 日飛抵台東志航基地，累計到台 **8 架**。接下來看第 2 波何時交機。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/aipl/202612170322.aspx",
+          "when": "12 月 18 日，台灣時間；台東志航基地",
+          "place": "TW"
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "接下來的日子",
+      "items": [
+        {
+          "when": "12.18",
+          "label": "央行房市管制四項鬆綁開始實施；第 3 批 F-16V 首 3 架抵台東志航基地",
+          "note": "台灣時間 12 月 18 日"
+        },
+        {
+          "when": "12.24",
+          "label": "美國眾院監督委員會預定主席葛西亞要求司法部交出提到川普的文件",
+          "note": "信中日期；司法部長布蘭奇表示司法部可能對新法部分條文提出挑戰"
+        },
+        {
+          "when": "2027.1.16",
+          "label": "台中茲卡病毒社區監測期止；咬人狗坑步道告示牌到 1 月 17 日",
+          "note": "疾管署公告"
+        },
+        {
+          "when": "2027.1",
+          "label": "盧特尼克說的晶片追蹤規定預計有進展",
+          "note": "他 12 月 17 日說「未來一個月」內會看到進展，無確切日期"
+        },
+        {
+          "when": "2027.2",
+          "label": "英國央行下次利率會議，通膨加劇就可能升息",
+          "note": "月份依中央社報導，日期未寫"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Congress overrides Trump's Epstein files veto: What happens next?",
+      "publisher": "半島電視台",
+      "date": "2026-12-17",
+      "url": "https://www.aljazeera.com/news/2026/12/17/congress-overrides-trumps-epstein-files-veto-what-happens-next",
+      "note": "W1：眾院、參院推翻否決、後續法律途徑"
+    },
+    {
+      "title": "US House has enough votes to override Trump veto of Epstein bill",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-17",
+      "url": "https://www.france24.com/en/americas/20261217-us-house-has-enough-votes-to-override-trump-veto-of-epstein-bill",
+      "note": "W1：參院 98 比 1、眾院 415 比 5"
+    },
+    {
+      "title": "川普否決艾普斯坦檔案公開法案 遭美眾院壓倒性推翻",
+      "publisher": "中央社",
+      "date": "2026-12-18",
+      "url": "https://www.cna.com.tw/news/aopl/202612180004.aspx",
+      "note": "W1：路透說法、民主黨 1 月接掌國會"
+    },
+    {
+      "title": "Iran attacks most tankers in single day since start of war",
+      "publisher": "半島電視台",
+      "date": "2026-12-17",
+      "url": "https://www.aljazeera.com/news/2026/12/17/iran-attacks-most-tankers-in-single-day-since-start-of-war",
+      "note": "W2：至少 8 艘油輪、各地點"
+    },
+    {
+      "title": "中東油輪遇襲加劇供應疑慮 國際油價續漲",
+      "publisher": "中央社",
+      "date": "2026-12-18",
+      "url": "https://www.cna.com.tw/news/afe/202612180010.aspx",
+      "note": "W2：布倫特收 89.66 美元；美以 2 月 28 日空襲伊朗見 BoE 稿"
+    },
+    {
+      "title": "美商務部長：將發布晶片追蹤新規定 防堵走私中國",
+      "publisher": "中央社",
+      "date": "2026-12-18",
+      "url": "https://www.cna.com.tw/news/aopl/202612180009.aspx",
+      "note": "W3：晶片內建追蹤機制、一個月內有進展"
+    },
+    {
+      "title": "盧特尼克赴參院作證 稱輝達晶片流入中國、黃樂會被起訴",
+      "publisher": "中央社",
+      "date": "2026-12-17",
+      "url": "https://www.cna.com.tw/news/aopl/202612170380.aspx",
+      "note": "W3：Megaspeed、黃樂、11 月下旬列黑名單"
+    },
+    {
+      "title": "'You're hurting your country': Lutnick grilled over Nvidia scandal",
+      "publisher": "半島電視台",
+      "date": "2026-12-17",
+      "url": "https://www.aljazeera.com/news/2026/12/17/youre-hurting-your-country-lutnick-grilled-over-nvidia-scandal",
+      "note": "W3：參議員反應、盧特尼克說法"
+    },
+    {
+      "title": "Senate votes to oust Philippine VP Duterte, barring her presidential bid",
+      "publisher": "法國 24 電視台",
+      "date": "2026-12-17",
+      "url": "https://www.france24.com/en/asia-pacific/20261217-senate-votes-to-oust-philippine-vp-duterte-from-office",
+      "note": "W4：15 比 4、1 票棄權、終身禁任公職、後續"
+    },
+    {
+      "title": "菲律賓副總統彈劾案 參議院投票通過免職",
+      "publisher": "公視新聞網",
+      "date": "2026-12-17",
+      "url": "https://news.pts.org.tw/article/840517",
+      "note": "W4：指控、審理經過、2028 大選"
+    },
+    {
+      "title": "歐洲央行升息1碼符合預期 持續緊盯通膨壓力",
+      "publisher": "中央社",
+      "date": "2026-12-17",
+      "url": "https://www.cna.com.tw/news/aopl/202612170365.aspx",
+      "note": "W5：ECB 存款利率 2.75%、歐元區通膨 3.7%、聲明"
+    },
+    {
+      "title": "英國央行意外維持利率不變 保留明年2月升息空間",
+      "publisher": "中央社",
+      "date": "2026-12-17",
+      "url": "https://www.cna.com.tw/news/aopl/202612170349.aspx",
+      "note": "W5：BoE 4%、5 比 4"
+    },
+    {
+      "title": "楊金龍定調預防性升息半碼 是否進入升息循環將逐季觀察",
+      "publisher": "中央社",
+      "date": "2026-12-17",
+      "url": "https://www.cna.com.tw/news/afe/202612170338.aspx",
+      "note": "T1：重貼現率 2.125%、預測、三大考量"
+    },
+    {
+      "title": "房市管制4鬆綁 楊金龍：抵銷升息衝擊、房價再飆漲機率不高",
+      "publisher": "中央社",
+      "date": "2026-12-17",
+      "url": "https://www.cna.com.tw/news/afe/202612170319.aspx",
+      "note": "T1：房市管制四項調整、18 日起實施"
+    },
+    {
+      "title": "國內出現首例本土茲卡病毒感染症確定病例",
+      "publisher": "疾病管制署",
+      "date": "2026-12-17",
+      "url": "https://www.cdc.gov.tw/Bulletin/Detail/HOlgj8OO50A99G3pEYXDJQ?typeid=9",
+      "note": "T2：病例、疾管署作為、風險區至 1 月 17 日"
+    },
+    {
+      "title": "台中男子確診茲卡病毒 國內首度出現本土案例",
+      "publisher": "公視新聞網",
+      "date": "2026-12-17",
+      "url": "https://news.pts.org.tw/article/840510",
+      "note": "T2：登山步道告示、醫師提醒"
+    },
+    {
+      "title": "第3批首3架F-16V飛交返國 12/18飛抵台東志航基地",
+      "publisher": "中央社",
+      "date": "2026-12-17",
+      "url": "https://www.cna.com.tw/news/aipl/202612170322.aspx",
+      "note": "T3：第 3 批、鳳翔專案、預算"
+    }
+  ]
+}
