@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "complete": true,
   "note": "",
   "incomplete_since": null,
@@ -7,7 +7,6 @@
     "ntch:30383": {
       "title": "《神隱少女》舞台劇",
       "shows": [
-        "2026-12-17 台北",
         "2026-12-18 台北",
         "2026-12-19 台北",
         "2026-12-20 台北",
@@ -178,9 +177,9 @@
     "opentix": {
       "ok": true,
       "note": "",
-      "new": 51,
+      "new": 74,
       "pages": 80,
-      "left": 41,
+      "left": 64,
       "newest": "2026-12-14"
     },
     "venues": {
@@ -189,12 +188,12 @@
       "read": {
         "ntch": {
           "ok": true,
-          "n": 127,
+          "n": 129,
           "note": ""
         },
         "wwy": {
           "ok": true,
-          "n": 118,
+          "n": 117,
           "note": ""
         },
         "ntt": {
@@ -211,12 +210,6 @@
     }
   },
   "log": [
-    {
-      "date": "2026-12-04",
-      "feed": true,
-      "opentix": true,
-      "venues": true
-    },
     {
       "date": "2026-12-05",
       "feed": true,
@@ -291,6 +284,12 @@
     },
     {
       "date": "2026-12-17",
+      "feed": true,
+      "opentix": true,
+      "venues": true
+    },
+    {
+      "date": "2026-12-18",
       "feed": true,
       "opentix": true,
       "venues": true
