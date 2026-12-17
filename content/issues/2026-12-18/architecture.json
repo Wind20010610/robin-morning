@@ -1,0 +1,211 @@
+{
+  "column": "architecture",
+  "date": "2026-12-18",
+  "title": "山頂那座教堂，底下墊了四間地下室",
+  "dek": "1421 年唱詩席連同底下一部分地下室一起塌了。重蓋的時候，舊柱子是不是被包起來繼續用？",
+  "brief": "聖米歇爾山修道院蓋在法國海灣的一座岩島頂上，教堂靠山坡上的四間地下室托住。1421 年百年戰爭期間，教堂的唱詩席塌了，連底下一部分地下室一起垮。順著官方的 16 站路線往下走，能看到後人怎麼重蓋，也能看到今天還剩多少是原來的。",
+  "topic_key": "architecture:mont-saint-michel-abbey",
+  "name_zh": "聖米歇爾山修道院",
+  "updated_at": "2026-12-18T02:14:30+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "walk",
+  "voice": "walker",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Mont-Saint-Michel_vu_du_ciel.jpg/1280px-Mont-Saint-Michel_vu_du_ciel.jpg",
+    "width": 1280,
+    "height": 720,
+    "alt": "日出時從空中拍的小岩島：島頂是一組淺褐色的石造建築，最高處立著一根細長的尖塔；山腰是成排的瓦屋頂房子，外圍一圈石牆和圓塔，四面是平靜、泛著粉橘光的淺水。",
+    "caption": "聖米歇爾山，無人機拍攝，2018 年 9 月 9 日日出時。最高處的尖塔是 1897 年加上的，塔下是修道院教堂。",
+    "credit": "Amaustan／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mont-Saint-Michel_vu_du_ciel.jpg",
+    "made": "2018"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "1421 年，聖米歇爾山修道院的教堂塌了一塊。塌的是最東邊、修士每天唱詩做禮拜的那一段，叫**唱詩席**。中世紀建築史學者 Yves Gallet 說，它倒下去的時候，**底下撐著它的一部分地下室也跟著垮了**。"
+    },
+    {
+      "type": "p",
+      "text": "那是百年戰爭期間，也就是英國和法國打了一百多年的那場仗。"
+    },
+    {
+      "type": "p",
+      "text": "這座修道院在法國諾曼第的海灣裡，蓋在一座小岩島的頂上。1979 年，島和海灣一起登錄世界遺產。島上供奉的是聖米歇爾，一位天使長；中世紀的人相信，審判日那天他會替死者秤靈魂。"
+    },
+    {
+      "type": "p",
+      "text": "傳說 708 年，主教奧貝連著三次夢到他，要他在山上蓋聖堂。官方的說法只到「傳說」為止。真正上山住的是本篤會修士，也就是照聖本篤訂的規則過日子的那一批，966 年由諾曼第公爵理查一世安置上去。教堂 1023 年開工，這個年份官方寫的是「依傳統說法」。教堂的中殿是羅馬式，那是中世紀早中期的風格，牆厚、拱是圓的、窗小。"
+    },
+    {
+      "type": "facts",
+      "title": "聖米歇爾山修道院（Abbaye du Mont-Saint-Michel）",
+      "items": [
+        [
+          "所在",
+          "法國諾曼第，海灣中的岩島頂上"
+        ],
+        [
+          "年代",
+          "966 年本篤會修士上山；羅馬式教堂 1023 年開工（依傳統說法）；1421 年唱詩席倒塌，15–16 世紀以火焰式哥德重建；奇蹟樓 13 世紀初"
+        ],
+        [
+          "設計者",
+          "沒有單一設計者；歷代院長與工匠接力，1897 年尖頂由建築師 Victor Petitgrand 設計"
+        ],
+        [
+          "世界遺產",
+          "1979 年登錄「聖米歇爾山及其海灣」"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "text": "官方導覽有一條 16 站的路線，先往上爬，再一路往下走。我們照這張路線圖看，而且倒著看：教堂擺在上面，先看撐著它的東西。"
+    },
+    {
+      "type": "svg",
+      "title": "走讀路線：16 站，上、中、下三層",
+      "svg": "<svg viewBox=\"0 0 680 380\" role=\"img\" aria-label=\"聖米歇爾山修道院官方導覽的 16 站，依上、中、下三層排列的路線示意\"><rect class=\"soft\" x=\"10\" y=\"50\" width=\"660\" height=\"100\"/><text class=\"muted\" x=\"18\" y=\"68\" font-size=\"13\">上層</text><rect class=\"paper\" x=\"10\" y=\"150\" width=\"660\" height=\"100\"/><text class=\"muted\" x=\"18\" y=\"168\" font-size=\"13\">中層</text><rect class=\"soft\" x=\"10\" y=\"250\" width=\"660\" height=\"100\"/><text class=\"muted\" x=\"18\" y=\"268\" font-size=\"13\">下層</text><text class=\"ink\" x=\"340\" y=\"28\" font-size=\"15\" text-anchor=\"middle\">官方導覽 16 站：先上、再下、再下</text><polyline class=\"accent\" fill=\"none\" stroke-width=\"2\" stroke-dasharray=\"5 4\" points=\"60,320 135,320 135,100 250,100 365,100 480,100 600,200 545,200 490,200 435,200 380,200 325,200 270,200 215,200 250,320 350,320\"/><circle class=\"paper\" cx=\"60\" cy=\"320\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"60\" y=\"324\" font-size=\"12\" text-anchor=\"middle\">1</text><text class=\"ink\" x=\"60\" y=\"346\" font-size=\"11\" text-anchor=\"middle\">衛兵廳</text><circle class=\"paper\" cx=\"135\" cy=\"320\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"135\" y=\"324\" font-size=\"12\" text-anchor=\"middle\">2</text><text class=\"ink\" x=\"135\" y=\"346\" font-size=\"11\" text-anchor=\"middle\">大階梯</text><circle class=\"paper\" cx=\"135\" cy=\"100\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"135\" y=\"104\" font-size=\"12\" text-anchor=\"middle\">3</text><text class=\"ink\" x=\"135\" y=\"126\" font-size=\"11\" text-anchor=\"middle\">西平台</text><circle class=\"gold\" cx=\"250\" cy=\"100\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"250\" y=\"104\" font-size=\"12\" text-anchor=\"middle\">4</text><text class=\"ink\" x=\"250\" y=\"83\" font-size=\"11\" text-anchor=\"middle\">教堂</text><circle class=\"paper\" cx=\"365\" cy=\"100\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"365\" y=\"104\" font-size=\"12\" text-anchor=\"middle\">5</text><text class=\"ink\" x=\"365\" y=\"126\" font-size=\"11\" text-anchor=\"middle\">迴廊</text><circle class=\"paper\" cx=\"480\" cy=\"100\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"480\" y=\"104\" font-size=\"12\" text-anchor=\"middle\">6</text><text class=\"ink\" x=\"480\" y=\"83\" font-size=\"11\" text-anchor=\"middle\">食堂</text><circle class=\"paper\" cx=\"600\" cy=\"200\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"600\" y=\"204\" font-size=\"12\" text-anchor=\"middle\">7</text><text class=\"ink\" x=\"600\" y=\"226\" font-size=\"11\" text-anchor=\"middle\">賓客廳</text><circle class=\"gold\" cx=\"545\" cy=\"200\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"545\" y=\"204\" font-size=\"12\" text-anchor=\"middle\">8</text><text class=\"ink\" x=\"545\" y=\"183\" font-size=\"11\" text-anchor=\"middle\">大圓柱地下室</text><circle class=\"gold\" cx=\"490\" cy=\"200\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"490\" y=\"204\" font-size=\"12\" text-anchor=\"middle\">9</text><text class=\"ink\" x=\"490\" y=\"226\" font-size=\"11\" text-anchor=\"middle\">聖馬丁地下室</text><circle class=\"paper\" cx=\"435\" cy=\"200\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"435\" y=\"204\" font-size=\"12\" text-anchor=\"middle\">10</text><text class=\"ink\" x=\"435\" y=\"183\" font-size=\"11\" text-anchor=\"middle\">輪子室</text><circle class=\"paper\" cx=\"380\" cy=\"200\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"380\" y=\"204\" font-size=\"12\" text-anchor=\"middle\">11</text><text class=\"ink\" x=\"380\" y=\"226\" font-size=\"11\" text-anchor=\"middle\">聖艾蒂安禮拜堂</text><circle class=\"paper\" cx=\"325\" cy=\"200\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"325\" y=\"204\" font-size=\"12\" text-anchor=\"middle\">12</text><text class=\"ink\" x=\"325\" y=\"183\" font-size=\"11\" text-anchor=\"middle\">南北向階梯</text><circle class=\"paper\" cx=\"270\" cy=\"200\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"270\" y=\"204\" font-size=\"12\" text-anchor=\"middle\">13</text><text class=\"ink\" x=\"270\" y=\"226\" font-size=\"11\" text-anchor=\"middle\">修士長廊</text><circle class=\"paper\" cx=\"215\" cy=\"200\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"215\" y=\"204\" font-size=\"12\" text-anchor=\"middle\">14</text><text class=\"ink\" x=\"215\" y=\"183\" font-size=\"11\" text-anchor=\"middle\">抄寫室</text><circle class=\"paper\" cx=\"250\" cy=\"320\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"250\" y=\"324\" font-size=\"12\" text-anchor=\"middle\">15</text><text class=\"ink\" x=\"250\" y=\"346\" font-size=\"11\" text-anchor=\"middle\">濟貧所</text><circle class=\"paper\" cx=\"350\" cy=\"320\" r=\"11\" stroke-width=\"1.5\"/><text class=\"ink\" x=\"350\" y=\"324\" font-size=\"12\" text-anchor=\"middle\">16</text><text class=\"ink\" x=\"350\" y=\"346\" font-size=\"11\" text-anchor=\"middle\">貯藏室</text><text class=\"muted\" x=\"340\" y=\"372\" font-size=\"11\" text-anchor=\"middle\">示意，不按比例，也不是平面圖；依官方導覽的站序與分層（Centre des monuments nationaux），金色圓圈是文中講到的三處。</text></svg>",
+      "caption": "官方導覽的 16 站順序與分層，示意，不按比例。資料依據：Centre des monuments nationaux「Finding your way around the monument」。",
+      "credit": "本報原創"
+    },
+    {
+      "type": "h",
+      "text": "先爬上去：衛兵廳、大階梯、西平台"
+    },
+    {
+      "type": "p",
+      "text": "圖上 1 號是衛兵廳，修道院設防的入口，朝聖者在這裡受接待，百年戰爭時駐了兵。2 號是大階梯，一路爬到上層。路的右邊是教堂，左邊是院長的住處，兩邊靠懸空的走道連著。"
+    },
+    {
+      "type": "p",
+      "text": "3 號是西平台。這裡原本是教堂的前庭，加上中殿最前面的三段。18 世紀一場大火把這一塊燒掉了，現在的古典式正面是 1784 年重蓋的。"
+    },
+    {
+      "type": "p",
+      "text": "從平台往外看是海灣，西邊是康卡勒岩，東邊是諾曼第的懸崖。海上的蕭塞群島，是蓋這座修道院用的花崗岩的產地。平台上方最高處，是 1897 年加的新哥德式尖頂，頂上是鍍金銅像聖米歇爾，頭圖裡那根細尖塔就是它。像由雕塑家 Emmanuel Frémiet 做，2016 年重新鍍過金。這根尖頂不是中世紀的東西。"
+    },
+    {
+      "type": "h",
+      "text": "4 號教堂：一邊羅馬式，一邊哥德式"
+    },
+    {
+      "type": "p",
+      "text": "官方導覽說，教堂最高處高 80 公尺，平台長 80 公尺。這麼大的東西放在一塊岩頂上，靠的是中世紀工匠在山的四周預先蓋好的**四間地下室**，由它們托住山頂的建築。考古學者 Florence Margo 的說法是，地形限制太嚴，修道院只能往上蓋。"
+    },
+    {
+      "type": "p",
+      "text": "中殿的立面分三層：最下面一排拱廊，中間是樓廊，最上面是高窗，屋頂一向是木構。兩邊側廊的拱頂還不是同一種。官方自己都把這座教堂叫作「建築迷宮」。"
+    },
+    {
+      "type": "p",
+      "text": "東邊的唱詩席是另一個年代的東西。1421 年塌了以後，一個世紀後才完全重建，用的是火焰式哥德，也就是哥德式晚期，窗花的線條像火焰。Larousse 的建築年表把這段重建寫成 1446 到 1521 年。"
+    },
+    {
+      "type": "h",
+      "text": "5 到 7 號：迴廊、食堂、賓客廳"
+    },
+    {
+      "type": "p",
+      "text": "5 號是迴廊，四面有廊的方形中庭，修士在這裡走動、默想。它在奇蹟樓的頂層。奇蹟樓是 13 世紀初蓋的三層樓，貼著山的北面，官方說它是為了撐住迴廊才蓋的。迴廊的廊用木構架，為了減輕重量；西側中間那一跨面向大海，本來是要通往一間從來沒蓋的會議室。"
+    },
+    {
+      "type": "p",
+      "text": "6 號食堂，修士默默吃飯，一個人在南牆的講壇上朗讀。7 號賓客廳就在食堂正下方，接待國王和貴族。"
+    },
+    {
+      "type": "h",
+      "text": "8、9 號地下室：舊柱子可能還在裡面"
+    },
+    {
+      "type": "p",
+      "text": "8 號是大圓柱地下室，15 世紀中葉蓋的哥德式地下室，專門撐新的唱詩席。Gallet 說，唱詩席和這間地下室，是在 15 世紀後半用最純的哥德式重蓋的。新的唱詩席牆比舊的高，柱子要撐起這個高度。"
+    },
+    {
+      "type": "p",
+      "text": "接下來是 Gallet 的**推測**：舊的羅馬式唱詩席，有幾根柱子撐過了倒塌，後來被「包上外殼」加固，拿去撐更高的哥德式唱詩席。2016 年秋天，用透地雷達往這些柱子裡探。Gallet 說，探測顯示哥德式柱子裡面有一個不同石頭的芯。結果和他的推測對得上。"
+    },
+    {
+      "type": "p",
+      "text": "你看到的是 15 世紀的哥德式柱子，裡面可能還包著更早的羅馬式老柱。"
+    },
+    {
+      "type": "p",
+      "text": "9 號是聖馬丁地下室，羅馬式，西元 1000 年後不久蓋的，是教堂橫出去那一翼的基礎，拱頂跨度 9 公尺。Larousse 的年表把地下室和聖馬丁禮拜堂放在 1023 到 1048 年。這兩間地下室，差了差不多四百年。"
+    },
+    {
+      "type": "h",
+      "text": "輪子、抄寫室、貯藏室"
+    },
+    {
+      "type": "p",
+      "text": "10 號輪子室裡有一個巨大的輪子，1818 年裝的，用來把食物吊給囚犯。它是照中世紀工地用的輪子複製的。14 號是抄寫室，也是為了撐住迴廊蓋的哥德式大廳，修士在這裡抄寫、研讀手稿；修道院的兩百份中世紀手稿，今天保存在亞夫朗什。最後一站 16 號貯藏室，原本放的是用大輪子吊上來的食物，輪子已經不在了，現在是書店和禮品店。"
+    },
+    {
+      "type": "h",
+      "text": "現在有多少是原來的"
+    },
+    {
+      "type": "list",
+      "items": [
+        "中殿：羅馬式，1023 年起（官方：依傳統說法）。",
+        "**唱詩席**：1421 年塌了，15 到 16 世紀用火焰式哥德重建；有些柱子可能是舊的。",
+        "教堂西邊最前面的三段：18 世紀大火後毀掉，正面 1784 年重建。",
+        "尖頂和銅像：1897 年。",
+        "室內空間：19 世紀變成監獄時，大部分被整個改造。"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "監獄這一段是這樣來的。17 世紀朝聖的人少了，修士開始收以密令關押的囚犯，修道院漸漸成了監獄，外號「**海上的巴士底**」。法國大革命時，國家把教產收歸國有，修士被趕出去。19 世紀這裡成了中央監獄，囚犯有 Armand Barbès 和 Auguste Blanqui。1863 年監獄永久關閉，修道院已經完全破敗。"
+    },
+    {
+      "type": "p",
+      "text": "官方頁面的一句話是：「這段關押的歲月雖然黑暗，卻幫著讓修道院免於完全被毀。」1874 年它列為歷史古蹟，修復開始。1969 年，一小群本篤會修士進駐；2001 年換成耶路撒冷修道會。今天約有一打修士與修女住在裡面。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Finding your way around the monument",
+      "publisher": "Abbaye du Mont-Saint-Michel（Centre des monuments nationaux）",
+      "date": "",
+      "url": "https://www.abbaye-mont-saint-michel.fr/en/discover/finding-your-way-around-the-monument",
+      "note": "2026-12-17 讀全文（頁面無發布日期）。用到：16 站順序與各站說明、四間地下室、1023、1421、1784、1897、輪子 1818、花崗岩來自蕭塞群島。"
+    },
+    {
+      "title": "History of the monument",
+      "publisher": "Abbaye du Mont-Saint-Michel（Centre des monuments nationaux）",
+      "date": "",
+      "url": "https://www.abbaye-mont-saint-michel.fr/en/discover/history-of-the-monument",
+      "note": "2026-12-17 讀全文（頁面無發布日期）。用到：708 傳說、966、朝聖者、百年戰爭、監獄、1863、1874、1969、2001、1979、尖頂像。"
+    },
+    {
+      "title": "The abbey church",
+      "publisher": "Abbaye du Mont-Saint-Michel（Centre des monuments nationaux）",
+      "date": "",
+      "url": "https://www.abbaye-mont-saint-michel.fr/en/discover/the-abbey-church",
+      "note": "2026-12-17 讀全文（頁面無發布日期）。用到：80 公尺、四間地下室、石階迷宮、教堂歷次毀損。"
+    },
+    {
+      "title": "Mont Saint Michel Reveals New Secrets",
+      "publisher": "CNRS News（Laure Cailloce）",
+      "date": "2018-08-03",
+      "url": "https://news.cnrs.fr/articles/mont-saint-michel-reveals-new-secrets",
+      "note": "2026-12-17 讀相關段落。用到：Yves Gallet 的 1421 與大圓柱地下室說法、2016 年透地雷達、Florence Margo 的地下室與地形說法。"
+    },
+    {
+      "title": "Le Mont-Saint-Michel (50116)：Chronologie des constructions",
+      "publisher": "Larousse",
+      "date": "",
+      "url": "https://www.larousse.fr/encyclopedie/ville/Le_Mont-Saint-Michel_50116/133946",
+      "note": "2026-12-17 讀建築年表。用到：地下室 1023–1048、羅馬式教堂 1060–1080、奇蹟樓 1203–1228、大圓柱地下室與唱詩席 1446–1521。"
+    }
+  ]
+}
