@@ -25,5 +25,10 @@
       "news"
     ],
     "note": "精簡：football（timeline／fan，非比賽夜，初稿）、concept（qa／tutor，供需曲線）；皆查事實＋試讀＋自己改一次；第1班已回報，無接手"
+  },
+  "4": {
+    "finished_at": "2026-12-18T06:03:15+08:00",
+    "missing": [],
+    "note": "巴薩小幅更新（國王盃四場結果、FIFA 回應、Getafe 勝 Ajax；next 不動）；訃聞刊出 Dunja Vejzović；山德森觀測站靜默（來源受限）；快訊 8 則刊出，實測可用 aljazeera/france24(WebFetch)/cna.com.tw(list 頁)/news.pts.org.tw/un.org(--compressed)/cdc.gov.tw，不可用 focustaiwan.tw(404)、cna rss；查事實後修正 3 篇（news、obituary、football），重寫 0 篇；精簡：news、obituary、football；全刊無缺稿"
   }
 }
