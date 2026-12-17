@@ -5,7 +5,7 @@
   "dek": "女足在 Bayern 手上輸了聯賽階段第一場，還是以第 4 名直接進八強；男足這邊，Pedri 傷後第一次回到全隊訓練。",
   "brief": "巴薩女足歐冠聯賽階段最後一輪客場 2–4 輸給 Bayern Munich，是這個階段第一場輸球，最後排第 4，直接進八強。男足從女足開賽到對皇家社會開球之前都沒有比賽，Pedri 傷後第一次回到全隊訓練，做了一部分課表。下一場是台灣時間 12 月 20 日週日清晨 4 點主場對皇家社會，這是男足年內最後一場。",
   "topic_key": "football:2026-12-18",
-  "updated_at": "2026-12-18T05:58:00+08:00",
+  "updated_at": "2026-12-18T06:02:36+08:00",
   "form": "timeline",
   "voice": "fan",
   "spoiler": null,
@@ -80,11 +80,6 @@
           "note": "Celta Vigo 那場之後第一次；Espart 週一起全練；官網頁面只標發稿日 12-17"
         },
         {
-          "when": "12.17 21:59",
-          "label": "比利時足協：考慮對 FIFA 採法律行動（Balogun 案）",
-          "note": "ESPN 發稿 13:59 UTC"
-        },
-        {
           "when": "12.17（德國週四訓練時段，確切鐘點無報導）",
           "label": "Bayern 訓練場：蒙面男子爬上照明燈柱",
           "note": "警消到場；查閱時無結局報導"
@@ -98,6 +93,11 @@
           "when": "12.18 04:00",
           "label": "國王盃：Real Ávila 對 Real Madrid、Granada 對 Athletic；聯賽盃 Fleetwood 對 Everton",
           "note": "結果見正文；聯賽盃準決賽抽籤約 06:15"
+        },
+        {
+          "when": "12.18 04:29",
+          "label": "比利時足協：考慮對 FIFA 採法律行動（Balogun 案）",
+          "note": "ESPN 發稿 20:29 UTC（含 FIFA 回應）"
         },
         {
           "when": "12.18 18:00",
@@ -270,7 +270,7 @@
         },
         {
           "headline": "比利時足協考慮對 FIFA 採取法律行動，FIFA 說「感到意外」",
-          "summary": "比利時足協 12 月 17 日發聲明，主席 Pascale van Damme 說，在沒有具體進展的情況下，決定尋求外部法律專業意見，研究有哪些法律途徑，現在期待具體的答覆和決定。起因是美國前鋒 Folarin Balogun 在世界盃 32 強對波士尼亞與赫塞哥維納吃了紅牌，FIFA 紀律委員會把自動一場禁賽改成一年緩刑，他才能踢 7 月 6 日對比利時的 16 強，那場比利時 4–1 贏。這件事 12 月 16 日在卡達的 FIFA 理事會又被提起，規則沒有改。FIFA 當天稍晚回應，說對比利時的聲明「surprised」（感到意外）；FIFA 法律委員會會繼續討論 Article 27（Balogun 那次緩刑所依據的紀律條文），「到時」再做決定。",
+          "summary": "比利時足協 12 月 17 日發聲明，主席 Pascale van Damme 說，在沒有具體進展的情況下，決定尋求外部法律專業意見，研究有哪些法律途徑，現在期待具體的答覆和決定。起因是美國前鋒 Folarin Balogun 在世界盃 32 強對波士尼亞與赫塞哥維納吃了紅牌，FIFA 紀律委員會把自動一場禁賽改成一年緩刑，他才能踢 7 月 6 日對比利時的 16 強，那場比利時 4–1 贏。這件事 12 月 16 日在卡達的 FIFA 理事會又被提起，規則沒有改。FIFA 當天稍晚回應，說對比利時的聲明「surprised」（感到意外）；FIFA 法律委員會會繼續討論（週三的聲明提到 Article 27，也就是 Balogun 緩刑所依據的紀律條文），「適當時候」再做決定。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50808810/belgium-fifa-folarin-balogun-ban",
           "when": "12 月 17 日",
@@ -291,7 +291,7 @@
         {
           "headline": "Getafe 在阿姆斯特丹 2–1 逆轉 Ajax",
           "summary": "歐洲協會聯賽（歐洲第三級的歐戰）聯賽階段，Getafe 作客 Ajax。Aaron Bouwman 第 21 分鐘遠射先讓 Ajax 領先；ESPN 紀錄 Ajax 的 Arokodare 第 5 分鐘因暴力行為吃紅牌，Ajax 少一人踢了大半場。Getafe 下半場第 83 分鐘 Alberto Risco 禁區內低射追平，第 87 分鐘 Zaid Romero 接 Borja Mayoral 的角球頭球破門，逆轉 2–1。",
-          "source": "ESPN；UEFA",
+          "source": "ESPN",
           "url": "https://www.espn.com/soccer/match/_/gameId/401915731/getafe-ajax-amsterdam",
           "when": "12 月 17 日",
           "place": [
@@ -579,6 +579,20 @@
       "note": "比利時足協 12-17 聲明（van Damme）；FIFA 回應「surprised」、法律委員會續議 Article 27；ESPN 發稿 12-17 20:29Z；背景：世界盃 Balogun 紅牌改緩刑"
     },
     {
+      "title": "President Donald Trump confirms he asked FIFA to review Balogun red card",
+      "publisher": "ESPN",
+      "date": "2026-07-07",
+      "url": "https://now.core.api.espn.com/v1/sports/news/49286603",
+      "note": "世界盃 32 強美國 2–0 波士尼亞與赫塞哥維納，Balogun 64' 紅牌；FIFA 紀律委員會暫緩該場禁賽；Trump 承認致電 Infantino（ESPN 發稿 2026-07-07T01:00Z）"
+    },
+    {
+      "title": "USMNT's Folarin Balogun: World Cup ban overturn affected teammates",
+      "publisher": "ESPN",
+      "date": "2026-07-14",
+      "url": "https://now.core.api.espn.com/v1/sports/news/49358886",
+      "note": "FIFA 紀律委員會把 Balogun 的一場禁賽緩刑一年（suspended for a year）；Balogun 受訪說法（ESPN 發稿 2026-07-14T16:17Z）"
+    },
+    {
       "title": "Police rush to Bayern Munich's training ground after masked man climbs floodlight",
       "publisher": "ESPN（AP）",
       "date": "2026-12-17",
@@ -709,7 +723,7 @@
       "publisher": "UEFA",
       "date": "2026-12-17",
       "url": "https://www.uefa.com/uefaconferenceleague/match/2050401--ajax-vs-getafe/",
-      "note": "搜尋摘要所見的賽事頁：Getafe 2–1 逆轉、Risco 追平、Romero 頭球（Mayoral 角球）、Bouwman 進球；頁面本身無法直接抓取"
+      "note": "賽事頁存在（UEFA 歐協聯 Ajax vs Getafe，12-17）；頁面抓不到比分，不拿它撐比分，比分以 ESPN 比賽紀錄為準"
     }
   ]
 }
