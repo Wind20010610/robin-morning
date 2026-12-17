@@ -1,0 +1,371 @@
+{
+  "column": "geography",
+  "date": "2026-12-18",
+  "title": "被 49 度線切下來的美國，回家要先過加拿大",
+  "dek": "一條照緯度畫的直線，把加拿大一座半島的尖端切給了美國。這一刀是沒看清楚，還是故意的？碑上刻的 49 度，其實也不在 49 度上。",
+  "brief": "羅伯茨角是美國華盛頓州的一小塊地，在溫哥華南邊，陸路只連著加拿大，從美國本土開車去要過兩次國境。原因是 1846 年美英把西部國界定在北緯 49 度線，這條直線剛好從半島中間切過去。這一刀是當年沒看清楚地圖還是刻意的，兩種說法到現在都有人講。",
+  "topic_key": "geography:border-namerica-point-roberts",
+  "form": "number",
+  "voice": "cartographer",
+  "spot": {
+    "name": "羅伯茨角",
+    "lat": 48.9847,
+    "lon": -123.0678,
+    "country": "US"
+  },
+  "updated_at": "2026-12-18T02:08:15+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Pointrobertswide_oli_2020210_lrg.jpg/1280px-Pointrobertswide_oli_2020210_lrg.jpg",
+    "src_large": "https://upload.wikimedia.org/wikipedia/commons/2/25/Pointrobertswide_oli_2020210_lrg.jpg",
+    "width": 1280,
+    "height": 853,
+    "alt": "從太空往下看的衛星影像，橫的長方形畫面。上半部是灰色的城市街區和綠色農田，一條土黃色的大河從右往左彎彎曲曲流進海裡，河口外的海面被染成一大片黃綠色的泥水。左下角是一串細長的綠色島嶼。畫面中間偏上有一條細白線從左到右橫過去，只在左邊轉成斜線往下伸進海裡。白線下方、畫面正中偏左，有一小塊綠色陸地從北邊的半島垂下來，四面是海，只有上緣接著白線。",
+    "caption": "2020 年 7 月 29 日，Landsat 8 衛星拍下的溫哥華南邊海岸，上方是北。橫過畫面的細白線是沿北緯 49 度線劃的美加國界，線上方是加拿大，下方是美國。正中偏左那塊從半島垂到線下面的小綠地就是羅伯茨角：屬於美國，陸路卻只連著加拿大。上方那條土黃色的大河是菲沙河，河口外的泥水是它帶進海峽的泥沙。",
+    "credit": "NASA Earth Observatory，Lauren Dauphin 製圖，Landsat 資料來自美國地質調查所（USGS），Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pointrobertswide_oli_2020210_lrg.jpg",
+    "made": "2020"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "從美國華盛頓州開車去**羅伯茨角**，要過兩次國境。它是美國的地，陸路卻只連著加拿大：得先出美國、進加拿大，開一段加拿大的路，再進美國才到得了。"
+    },
+    {
+      "type": "p",
+      "text": "它在北美洲，美國華盛頓州最西北的一角。你在地圖上先找到加拿大的溫哥華，往南看，海邊垂下一塊小半島，尖端就是羅伯茨角，離溫哥華市中心大約 30 公里。面積約 13 平方公里，比台北市大安區大一點；2020 年美國人口普查，那裡住了 1,191 人。"
+    },
+    {
+      "type": "p",
+      "text": "會長成這樣，是因為一個數字：49。1846 年，美國和英國把西部的國界定在**北緯 49 度**，在地圖上就是一條橫的直線。這條線從半島中間直直切過，線南邊那截尖端就歸了美國。"
+    },
+    {
+      "type": "facts",
+      "title": "羅伯茨角",
+      "items": [
+        [
+          "位置",
+          "美國華盛頓州 Whatcom County，加拿大溫哥華南邊茨瓦森半島的南端（北美洲）"
+        ],
+        [
+          "面積",
+          "約 13 平方公里，比台北市大安區（11.36 平方公里）略大"
+        ],
+        [
+          "人口",
+          "1,191 人（2020 年美國人口普查）；夏天度假的人來了會變成三倍以上"
+        ],
+        [
+          "國界",
+          "北緯 49 度線；1846 年 6 月 15 日《奧勒岡條約》劃定"
+        ],
+        [
+          "界碑",
+          "1 號界碑（花崗岩方尖碑），1861 年立在西岸懸崖上"
+        ],
+        [
+          "回美國本土",
+          "陸路要先穿過加拿大、再過一次國境"
+        ]
+      ]
+    },
+    {
+      "type": "detail",
+      "of": "hero",
+      "region": [
+        0.37,
+        0.42,
+        0.16,
+        0.17
+      ],
+      "position": "畫面正中偏左，白線下方，約佔寬度六分之一",
+      "caption": "放大看羅伯茨角：國界白線從茨瓦森半島中間直直切過，線下那塊尖端就是美國領土，南北約 3.4 公里、東西約 5 公里。"
+    },
+    {
+      "type": "h",
+      "text": "49 是怎麼來的"
+    },
+    {
+      "type": "p",
+      "text": "49 度線第一次寫進條約是 1818 年，美國和英國把邊界定在 49 度，從中部的森林湖畫到洛磯山脈。山的西邊叫奧勒岡地區，包括今天的奧勒岡州、華盛頓州和加拿大英屬哥倫比亞的大部分，那次沒分。美國想把 49 度線拉到太平洋。英國要往西畫到哥倫比亞河，再順著河出海；照這個版本，羅伯茨角也在英國那邊。"
+    },
+    {
+      "type": "p",
+      "text": "兩邊一僵就是二十幾年。1843 年美國國會還有人喊「54 度 40 分，不然就開戰」，那條線在 49 度北邊大約 630 公里。最後美國總統波克向英國提 49 度線，英國接受，只改一處：整座溫哥華島留給英國。1846 年 6 月 15 日條約簽字：沿 49 度線往西，畫到隔開大陸和溫哥華島那道海峽的中間，再往南出海。"
+    },
+    {
+      "type": "h",
+      "text": "這一刀，是失手還是故意"
+    },
+    {
+      "type": "p",
+      "text": "半島尖端就這樣掉到線下。當年是沒注意，還是有意這樣切，有兩種說法。學者 Nossal 寫，在華盛頓開會的談判代表不太懂西岸地理，根本沒想到這行字會切出一塊飛地，也就是被別國隔開、走陸路回不了本土的領土。羅伯茨角歷史學會的 Mark Swenson 說法相反：很多人以為這是失誤，其實是刻意的，要讓美國在戰略上佔點便宜。兩種說法到現在都有人講。"
+    },
+    {
+      "type": "p",
+      "text": "線其實只要再往南 1 分 50 秒，大約 3.4 公里，整個半島就都在加拿大。後來負責在地上標線的英美國界委員會也知道這個問題，據一些說法，英方提議把這塊讓給英國、在別處換地，但偏離條約就得重談，最後沒有下文。"
+    },
+    {
+      "type": "table",
+      "title": "線畫在哪一度，羅伯茨角會怎樣",
+      "head": [
+        "那條線",
+        "誰要的",
+        "羅伯茨角會在哪一邊"
+      ],
+      "rows": [
+        [
+          "北緯 54 度 40 分（今天阿拉斯加與加拿大邊界的起點）",
+          "1840 年代美國國會的擴張派：「54 度 40 分，不然就開戰」",
+          "整個半島連同溫哥華都在美國這邊，不會是飛地"
+        ],
+        [
+          "北緯 49 度（實際的線）",
+          "1818 年起美國的提議，1846 年波克總統再提，英國接受",
+          "半島尖端掉到線下，成了美國飛地"
+        ],
+        [
+          "北緯約 48 度 58 分（比現行國界往南 3.4 公里以上）",
+          "假設的線，本文推算",
+          "整個半島都在加拿大，沒有飛地"
+        ],
+        [
+          "往西畫到哥倫比亞河、順河出海",
+          "英國堅持的主張",
+          "河以北都歸英國，羅伯茨角也在其中"
+        ]
+      ],
+      "caption": "54°40′ 與 49 度的主張取自美國國務院史學家辦公室；54°40′ 的位置取自阿拉斯加大學地球物理研究所《Alaska Science Forum》；哥倫比亞河構成華盛頓州與奧勒岡州州界，取自美國地質調查所。48°58′ 一列是本文依 OpenStreetMap 普查區範圍（最南約北緯 48.9715 度）推算，四列的「會在哪一邊」都是本文推論。"
+    },
+    {
+      "type": "h",
+      "text": "碑上刻 49，碑卻不在 49"
+    },
+    {
+      "type": "p",
+      "text": "1861 年，英方在羅伯茨角西岸懸崖上立了一座花崗岩方尖碑，編號 **1 號界碑**，標示這段國界的起點。碑面刻的是北緯 49 度 0 分 0 秒。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Boundary_monument_at_Point_Roberts_-_Lat._49_0_0%2C_Long.%2C_erected_1861_LCCN2005680439.jpg/1280px-Boundary_monument_at_Point_Roberts_-_Lat._49_0_0%2C_Long.%2C_erected_1861_LCCN2005680439.jpg",
+      "width": 1280,
+      "height": 1604,
+      "alt": "泛黃的老照片，直立畫面。一座方尖碑立在正中，上面是尖頂的細長石柱，下面是方形的大底座。底座正面刻著三行字：「LAT 49 0 0」「LONG」「ERECTED 1861」，「LONG」後面是空的。碑前圍著一圈參差不齊的木柵欄，前景橫躺著好幾根砍倒的大樹幹和斷枝。",
+      "caption": "1861 年，羅伯茨角西岸懸崖上剛立好的 1 號界碑，標示這段美加國界起點的紀念碑。碑面刻的緯度是 49 度 0 分 0 秒，經度那一格這時還空著；後來補刻成西經 123 度 3 分 53 秒。國界委員會今天的官方座標表上，這座碑的緯度是 49 度 0 分 8 秒。",
+      "credit": "英國西北國界測量隊相片集（Photographs of British Northwest Boundary Survey, 1858–1861），美國國會圖書館藏，Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Boundary_monument_at_Point_Roberts_-_Lat._49_0_0,_Long.,_erected_1861_LCCN2005680439.jpg",
+      "made": "1861"
+    },
+    {
+      "type": "p",
+      "text": "可是美加兩國合組、專管界碑的國界委員會，在今天的官方座標表上，把這座碑記在北緯 **49 度 0 分 8 秒**，往東的界碑也一路在 8 秒上下。緯度 1 秒在地上大約 31 公尺，8 秒就差了將近 250 公尺。"
+    },
+    {
+      "type": "p",
+      "text": "當年的測量隊就發現，各站算出來的緯度對不起來。1908 年的美英條約乾脆說死：界碑標出來、畫在圖上的那條線，就是國界。1937 年國界委員會的報告也寫得很老實：整條線「充其量只是天文上 49 度線的近似」。"
+    },
+    {
+      "type": "h",
+      "text": "住在線下面的人"
+    },
+    {
+      "type": "p",
+      "text": "1960 年代那裡缺水，飲用水得從美國那頭的布萊恩用卡車運來。美國的郡、州、聯邦都不想為三百個人、只有一半是美國公民的社區花大錢；加拿大認為那是美國的地，當時也不出口水。拖到 1987 年，羅伯茨角跟大溫哥華簽約，每天買 84 萬加侖的水。"
+    },
+    {
+      "type": "p",
+      "text": "四年級以上的孩子到布萊恩上學，每天來回 86 公里，過四次國境。2009 年的一篇地方史寫，店裡的收銀機有兩個抽屜，一邊找加幣，一邊找美金。2020 年 3 月邊境因為 COVID-19 關閉，居民只能為了工作、拿藥、看醫生過境。Saltwater Café 的老闆 **Tamra Hansen** 說，生意掉了 75%。"
+    },
+    {
+      "type": "timeline",
+      "title": "49 度線和羅伯茨角",
+      "items": [
+        {
+          "when": "1818.10.20",
+          "label": "美英協約定下 49 度線",
+          "note": "從森林湖到洛磯山脈；山以西的奧勒岡地區先擱著，雙方共用十年"
+        },
+        {
+          "when": "1827 年",
+          "label": "無限期擱置",
+          "note": "任何一方提前一年通知就能重談"
+        },
+        {
+          "when": "1846.6.15",
+          "label": "《奧勒岡條約》簽字",
+          "note": "49 度線延伸到海峽中線；6 月 18 日美國參議院 41 票對 14 票批准"
+        },
+        {
+          "when": "1857 年",
+          "label": "開始在半島西側測量",
+          "note": "英美國界委員會動工"
+        },
+        {
+          "when": "1861 年",
+          "label": "西岸懸崖立起 1 號界碑",
+          "note": "碑上刻北緯 49 度 0 分 0 秒"
+        },
+        {
+          "when": "1908.4.11",
+          "label": "美英條約",
+          "note": "以界碑標出、畫在圖上的線為正式國界"
+        },
+        {
+          "when": "1971.4.21",
+          "label": "兩國把羅伯茨角交給國際聯合委員會",
+          "note": "缺水、就醫、執法等問題"
+        },
+        {
+          "when": "1977.8.16",
+          "label": "研究喊停",
+          "note": "國際公園的提議被居民與州議會反對，沒有提出任何建議"
+        },
+        {
+          "when": "1987.8",
+          "label": "跟大溫哥華買水",
+          "note": "每天 84 萬加侖，水從加拿大來"
+        },
+        {
+          "when": "2020.3",
+          "label": "邊境因 COVID-19 關閉",
+          "note": "居民只能為工作、拿藥、看病過境"
+        },
+        {
+          "when": "2021.8.9",
+          "label": "加拿大對打完疫苗的美國人開放入境",
+          "note": "打完疫苗的美國公民和住在美國的永久居民，可以入境加拿大做非必要旅行"
+        }
+      ],
+      "caption": "1818、1846 年取自條約原文（Avalon Project）與美國國務院史學家辦公室；1857、1971、1977、1987 年取自 Nossal（2020）；1861 年取自國界委員會 1937 年報告所錄碑文「ERECTED 1861」與美國國會圖書館藏 1861 年照片；1908 年取自國界委員會 1937 年報告所收條約全文；2020 年取自 NASA Earth Observatory 與 High Country News；2021 年取自加拿大公共衛生署新聞稿。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Treaty with Great Britain, in Regard to Limits Westward of the Rocky Mountains; June 15, 1846",
+      "publisher": "The Avalon Project, Yale Law School（耶魯法學院）",
+      "date": "",
+      "url": "https://avalon.law.yale.edu/19th_century/br-1846.asp",
+      "note": "[S1] 2026-12-17 讀全文（頁面未標日期）。第一條原文（沿 49 度線往西到分隔大陸與溫哥華島的海峽中線，再往南經海峽到太平洋）、簽字日期地點、簽約人 Buchanan 與 Pakenham。"
+    },
+    {
+      "title": "Convention of Commerce between His Majesty and the United States of America; October 20, 1818",
+      "publisher": "The Avalon Project, Yale Law School（耶魯法學院）",
+      "date": "",
+      "url": "https://avalon.law.yale.edu/19th_century/conv1818.asp",
+      "note": "[S2] 2026-12-17 讀第二、三條原文（頁面未標日期）。49 度線從森林湖到 Stony Mountains；山以西「free and open」十年。"
+    },
+    {
+      "title": "The Oregon Territory, 1846（Milestones in the History of U.S. Foreign Relations）",
+      "publisher": "Office of the Historian, U.S. Department of State（美國國務院史學家辦公室）",
+      "date": "",
+      "url": "https://history.state.gov/milestones/1830-1860/oregon-territory",
+      "note": "[S3] 2026-12-17 讀全文（系列已停止維護，頁面未標日期）。奧勒岡地區範圍、雙方主張依據、美國提 49 度／英國要哥倫比亞河、擱置十年與 1827 年無限期擱置、「54 degrees 40 minutes or fight」、波克提 49 度線、Pakenham 與 Buchanan 的妥協、溫哥華島歸英國、參議院 41–14 批准、海峽邊界仲裁判美國勝。"
+    },
+    {
+      "title": "Joint Report upon the Survey and Demarcation of the Boundary between the United States and Canada from the Gulf of Georgia to the Northwesternmost Point of Lake of the Woods",
+      "publisher": "International Boundary Commission（美加國界委員會），U.S. Government Printing Office",
+      "date": "1937",
+      "url": "https://internationalboundarycommission.org/uploads/sectional-reports/Gulf%20of%20Georgia%20to%20Northwesternmost%20Point%20of%20Lake%20of%20the%20Woods%201937.pdf",
+      "note": "[S4] 2026-12-17 下載 502 頁 PDF，讀條約全文（1908 年第六、七條、1925 年條約）、界碑說明（1 號花崗岩方尖碑四面刻字、0 號界碑）、Appendix III 原始測量紀錄（1860 年會議紀錄、Hawkins 1861 年 4 月 12 日信、mean parallel、方尖碑高出海面約 160 英尺、往東 2 英里 704 碼的鐵柱）、全線 926 座界碑與 1,296.9 英里長度、「approximation of the astronomic 49th parallel」與 plumb line 偏差一段。轉送函日期 1937-10-27。"
+    },
+    {
+      "title": "49th Parallel (Pacific to Columbia Valley) – Geographical Coordinates listing",
+      "publisher": "International Boundary Commission（美加國界委員會）",
+      "date": "",
+      "url": "https://www.internationalboundarycommission.org/uploads/maps/25-49th_parallel_fraser_v/49th%20parallel%20pacific%20(english).pdf",
+      "note": "[S5] 2026-12-17 讀第一頁。NAD27 座標：MON 0 與 MON 1 皆為 N 49°00′08.03″，往東 MON 2、2B、3 為 08.05″、08.06″、08.07″；表下註明座標僅供參考，不是國界的正式定義。8 秒約 250 公尺為本文換算。"
+    },
+    {
+      "title": "A Square Peg: The Lessons of the Point Roberts Reference, 1971–1977",
+      "publisher": "Kim Richard Nossal，收於 Daniel Macfarlane、Murray Clamen 編 The First Century of the International Joint Commission（University of Calgary Press，第 6 章，CC BY-NC-ND）",
+      "date": "2020",
+      "url": "https://nossalk.org/wp-content/uploads/2020/01/nossal_2020_point-roberts.pdf",
+      "note": "[S6] 2026-12-17 讀作者網站上的章節 PDF 全文（pp. 195–209）。8,891 公里國界、12 平方公里、2010 年普查 1,314 人／678 戶／2,000 多間房、夏天 4,500 人、談判代表不知會切出飛地與英方提議換地（作者寫 by some accounts）、1857 年測量、1861–62 年方尖碑、原住民漁場、1857–58 淘金小鎮、1859 年保留地、1953 與 1959 年、1969 年居民與地主國籍、7 口井、1971 年 4 月 21 日交付 IJC、1973 年 Concept B、1977 年 8 月 16 日終止、Muldoon 引文、1987 年 8 月供水協議 84 萬加侖、86 公里通學、逮捕後只能走海空。"
+    },
+    {
+      "title": "Point Roberts -- Thumbnail History（HistoryLink.org Essay 9158）",
+      "publisher": "HistoryLink.org（Phil Dougherty）",
+      "date": "2009-09-15",
+      "url": "https://www.historylink.org/file/9158",
+      "note": "[S7] 2026-12-17 讀全文。4.9 平方英里、「not physically connected」原句、14 英里船程與將近兩倍車程、溫哥華市中心不到 20 英里、1791 年 Isla de Zepeda、1792 年以 Henry Roberts 命名、1861 年界碑、罐頭廠與 1934 年禁魚柵、1963 年小學關閉改到布萊恩上學、1992 年重開 K–2、1953 年加拿大人可買地、1959 年隧道、2000 年普查 1,308 人、夏天三倍以上、雙抽屜收銀機、900 泊位碼頭 1977 年。"
+    },
+    {
+      "title": "Point Roberts（Image of the Day）",
+      "publisher": "NASA Earth Observatory（Kathryn Hansen 文，Lauren Dauphin 圖）",
+      "date": "2021-05-28",
+      "url": "https://science.nasa.gov/earth/earth-observatory/point-roberts-148367/",
+      "note": "[S8] 2026-12-17 讀全文。2020-07-29 Landsat 8 OLI 影像、5 平方英里（13 平方公里）、「cross an international border twice」、飛地定義、「dangling below the 49th parallel」、Bald Eagle 高爾夫球場止於國界、渡輪碼頭、2020 年 3 月中邊境關閉、本土「just 25 miles away」、菲沙河泥沙。頭圖取自此篇（Commons 轉存）。"
+    },
+    {
+      "title": "Bungled Borders in the Pacific Northwest (Part 2)",
+      "publisher": "Library of Congress, Worlds Revealed（Tim St. Onge）",
+      "date": "2016-06-16",
+      "url": "https://blogs.loc.gov/maps/2016/06/bungled-borders-in-the-pacific-northwest-part-2/",
+      "note": "[S9] 2026-12-17 讀全文。羅伯茨角陸路只能經加拿大到達；海上國界 1872 年由德皇威廉一世仲裁。"
+    },
+    {
+      "title": "The Alaska-Canada Boundary（Alaska Science Forum）",
+      "publisher": "Geophysical Institute, University of Alaska Fairbanks（Fran Pedersen）",
+      "date": "1978-05-18",
+      "url": "https://gi.alaska.edu/alaska-science-forum/alaska-canada-boundary",
+      "note": "[S10] 2026-12-17 讀全文。阿拉斯加與加拿大邊界始於北緯 54°40′、Portland Canal 口北邊；1825 年 2 月由俄國與英國訂定。"
+    },
+    {
+      "title": "River Basins of the United States: The Columbia",
+      "publisher": "U.S. Geological Survey（美國地質調查所）",
+      "date": "1981",
+      "url": "https://pubs.usgs.gov/gip/70039373/report.pdf",
+      "note": "[S11] 2026-12-17 讀全文（GPO 印刷編號 1981）。哥倫比亞河在 Snake 河口以下往西 210 英里，構成華盛頓州與奧勒岡州的州界。"
+    },
+    {
+      "title": "A Washington town isolated from the U.S. is now cut off from Canada, too",
+      "publisher": "High Country News（Jane C. Hu）",
+      "date": "2020-08-04",
+      "url": "https://www.hcn.org/articles/north-covid19-a-washington-town-isolated-from-the-us-is-now-cut-off-from-canada-too",
+      "note": "[S12] 2026-12-17 讀全文。只補引言與封境期間的細節：Tamra Hansen（生意掉 75%）、Dean Priestman、Jessie Hettinga（一天過境九次）、Christopher Carleton、Mark Swenson（切出羅伯茨角是刻意的；劃界以來邊境沒關這麼久，九一一後不到一天）；過境限制與一週兩班 135 美元航班。「house arrest」那句原文說話人不明，不用。"
+    },
+    {
+      "title": "Point Roberts (Census Designated Place, Washington)",
+      "publisher": "City Population（Thomas Brinkhoff，彙整美國人口普查局資料）",
+      "date": "",
+      "url": "https://www.citypopulation.de/en/usa/places/washington/whatcom/5355015__point_roberts",
+      "note": "[S13] 2026-12-17 讀。1990 年 923、2000 年 1,308、2010 年 1,314、2020 年 1,191 人（四月一日普查）。普查局 QuickFacts 與 API 本日無法讀取（403／需金鑰），2000、2010 年數字分別與 HistoryLink、Nossal 相符。"
+    },
+    {
+      "title": "臺北市都市計畫區面積及人口（中華民國 113 年底）",
+      "publisher": "臺北市政府都市發展局",
+      "date": "2025-02-05",
+      "url": "https://udd.gov.taipei/assets/xhT28XAAmUs1YVxCNvCPRq/attachs/11920-01-01%E8%87%BA%E5%8C%97%E5%B8%82%E9%83%BD%E5%B8%82%E8%A8%88%E7%95%AB%E5%8D%80%E9%9D%A2%E7%A9%8D%E5%8F%8A%E4%BA%BA%E5%8F%A3.pdf",
+      "note": "[S14] 2026-12-17 讀全表。大安區 11.36 平方公里、現況人口 289,908 人。比例（約 1.14 倍、約 243 分之一）為本文換算。"
+    },
+    {
+      "title": "Government of Canada announces easing of border measures for fully vaccinated travellers",
+      "publisher": "Public Health Agency of Canada（加拿大公共衛生署）",
+      "date": "2021-07-19",
+      "url": "https://www.canada.ca/en/public-health/news/2021/07/government-of-canada-announces-easing-of-border-measures-for-fully-vaccinated-travellers.html",
+      "note": "[S15] 2026-12-17 經搜尋摘要讀到：2021 年 8 月 9 日起，打完疫苗的美國公民與住在美國的永久居民可入境加拿大做非必要旅行。"
+    },
+    {
+      "title": "Point Roberts（普查區 relation 12719804；村落節點 150945473；岬角節點 6228819692）",
+      "publisher": "OpenStreetMap Nominatim",
+      "date": "",
+      "url": "https://nominatim.openstreetmap.org/ui/details.html?osmtype=R&osmid=12719804",
+      "note": "[S16] 2026-12-17 查。只用於座標與推算：spot 取村落節點 48.9847, −123.0678，反查為 Whatcom County, Washington, United States；普查區範圍框 48.9715–49.0021°N、123.0908–123.0216°W（本文推算南北約 3.4 公里、東西約 5 公里，北緣在 49 度線北邊約 230 公尺）；岬角 48.9716°N；溫哥華市中心 49.2609, −123.1140（與村中心直線約 31 公里）。"
+    },
+    {
+      "title": "Boundary monument at Point Roberts - Lat. 49 0 0, Long., erected 1861（LCCN 2005680439）",
+      "publisher": "Library of Congress Prints and Photographs Division（經 Wikimedia Commons）",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Boundary_monument_at_Point_Roberts_-_Lat._49_0_0,_Long.,_erected_1861_LCCN2005680439.jpg",
+      "note": "[S17] 2026-12-17 讀 Commons 檔案頁（國會圖書館頁面本日 403）。1861 年蛋白相片，屬 Photographs of British Northwest Boundary Survey, 1858–1861；題名由館方擬定；No known restrictions on publication。碑面經度一格空白為看圖所見。"
+    }
+  ]
+}
