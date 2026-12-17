@@ -1,0 +1,346 @@
+{
+  "column": "concept",
+  "date": "2026-12-18",
+  "title": "價格為什麼停在 36 先令：從頭講供需曲線",
+  "dek": "1895 年一本經濟學課本的頁底，有張只有三列的小表。37 先令賣不完，35 先令不夠賣，市場最後怎麼會回到 36 先令？",
+  "brief": "供需曲線，就是把「每個價格下，買方想買多少、賣方想賣多少」各畫成一條線。馬歇爾用一個鄉下穀物市場示範：價格高了賣不完，低了不夠賣，只有 36 先令兩邊剛好都是 700 夸特。這張圖以他為名，可是至少有五個人比他先畫。",
+  "topic_key": "concept:supply-and-demand",
+  "form": "qa",
+  "voice": "tutor",
+  "updated_at": "2026-12-18T02:58:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "f1",
+    "kind": "document",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Principles_of_economics_%28IA_principlesofecon01marsrich%29.pdf/page448-1280px-Principles_of_economics_%28IA_principlesofecon01marsrich%29.pdf.jpg",
+    "width": 1280,
+    "height": 2164,
+    "alt": "一頁泛黃的英文書頁，頁首印著「410」和「TEMPORARY EQUILIBRIUM OF DEMAND AND SUPPLY.」，左上頁邊印著「BOOK V. CH. II.」。正文是密排的英文段落，數字 35s.、36s.、37s. 反覆出現。左側頁邊有一道手畫的直線，下半頁一句話底下有手畫的底線。頁底註腳排成三欄小表：At the price／Sellers will be willing to sell／Buyers will be willing to buy，三列是 37s. 1000 quarters 600 quarters、36s. 700 700、35s. 500 900。",
+    "caption": "馬歇爾《經濟學原理》第一卷第三版（倫敦：Macmillan，1895）第 410 頁，第五篇第二章〈需求與供給的暫時均衡〉。頁底註腳把一個鄉下穀物市場整理成三列：每夸特 37 先令時，賣方肯賣 1,000 夸特、買方只要 600；36 先令時兩邊都是 700；35 先令時賣方只肯賣 500、買方要 900。正文說，36 先令「有資格被稱為真正的均衡價格」。頁邊直線與句下底線是這本藏書上原有的手寫劃記，不是印刷內容。",
+    "credit": "Alfred Marshall 著；University of California Libraries 藏本，Internet Archive 掃描（principlesofecon01marsrich），經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Principles_of_economics_(IA_principlesofecon01marsrich).pdf",
+    "made": "1895（第三版；初版 1890）"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，先看頭圖。那是一本經濟學課本 1895 年第三版的第 410 頁。頁底有張只有三列的小表，記的是一個鄉下穀物市場：每夸特 37、36、35 先令的時候，賣方肯賣多少，買方想買多少。"
+    },
+    {
+      "type": "p",
+      "text": "寫書的是**馬歇爾**，英國經濟學家，1842 年生，1924 年過世。差不多從 1890 年起，英國經濟學界最有份量的就是他。這本書叫《經濟學原理》，1890 年初版。"
+    },
+    {
+      "type": "p",
+      "text": "新聞常說「供不應求，所以漲價」，或是「需求增加」。這些話背後都是**供需曲線**。今天就從那三列數字開始，一步一步把它做出來。"
+    },
+    {
+      "type": "h",
+      "text": "當初大家在吵什麼？"
+    },
+    {
+      "type": "p",
+      "text": "在馬歇爾寫這本書以前，經濟學家為一件事吵了很久：一樣東西值多少錢，到底由什麼決定。傳統的看法是看生產用掉多少勞動或成本。"
+    },
+    {
+      "type": "p",
+      "text": "1871 年，英國經濟學家傑文斯唱反調。他寫：「反覆想過、查過之後，我得到一個有點新奇的看法：價值完全取決於效用。」效用，就是這東西對人有多有用。"
+    },
+    {
+      "type": "p",
+      "text": "一邊看賣方花了多少，一邊看買方有多想要。馬歇爾的回答是一把剪刀。他說，爭論價值由效用還是成本決定，就跟爭論剪開紙的是上面那片刀還是下面那片一樣，說不通。"
+    },
+    {
+      "type": "p",
+      "text": "這個比喻有個地方不準。剪刀的兩片刀長得差不多，我們等一下畫出來的兩條線，一條往下斜，一條往上斜。剪刀只幫你記住一件事：少了哪一邊都剪不動。"
+    },
+    {
+      "type": "h",
+      "text": "那個穀物市場長什麼樣？"
+    },
+    {
+      "type": "p",
+      "text": "先講單位。先令是英國的舊錢，20 先令是 1 英鎊。夸特是英國量穀物的單位，1 夸特大約 291 公升。書裡只寫 corn，在英式英文裡是當地最主要的穀物，不是玉米。"
+    },
+    {
+      "type": "p",
+      "text": "為了簡單，馬歇爾假設穀物品質全都一樣。農夫肯在某個價格賣多少，看他手頭多缺現金，也看他怎麼估計現在和以後的行情。"
+    },
+    {
+      "type": "p",
+      "text": "接著馬歇爾讓一位精明的商人看看四周，估一估。如果一整天都賣得到 37 先令，農夫們加起來願意賣大約 1,000 夸特。如果最多只能賣 36 先令，有幾個人就不賣，或只賣一點，剩 700 夸特。到 35 先令，只剩大約 500 夸特。"
+    },
+    {
+      "type": "p",
+      "text": "再估買方，也就是磨坊主和其他要買的人。35 先令，他們要 900 夸特；36 先令，要 700；37 先令，只要 600。"
+    },
+    {
+      "type": "p",
+      "text": "先停一下。下面這張表，每一列都是一個「如果」。這一天真正用什麼價格成交，表上還沒有。"
+    },
+    {
+      "type": "table",
+      "title": "馬歇爾的穀物市場：三個價格，兩邊各想要多少",
+      "head": [
+        "每夸特價格",
+        "賣方願意賣",
+        "買方願意買",
+        "兩邊差多少",
+        "市場上會怎樣"
+      ],
+      "rows": [
+        [
+          "37 先令",
+          "1,000 夸特",
+          "600 夸特",
+          "賣方多出 400",
+          "價格偏高：買方觀望等降價，價格被壓下來"
+        ],
+        [
+          "36 先令",
+          "700 夸特",
+          "700 夸特",
+          "0",
+          "想賣的剛好等於想買的：均衡價格"
+        ],
+        [
+          "35 先令",
+          "500 夸特",
+          "900 夸特",
+          "買方多出 400",
+          "價格偏低：賣方寧可等，價格被抬上去"
+        ]
+      ],
+      "caption": "數量依馬歇爾《經濟學原理》第三版（1895）第 410 頁註 1，也就是頭圖頁底那張表；第八版（1920）把 35 先令時賣方肯賣的量改成 600 夸特。「兩邊差多少」為本文計算，最後一欄依同章正文的說明改寫。1 夸特是 8 蒲式耳，依英國 1824 年度量衡法約 291 公升；1 先令是 1 英鎊的二十分之一。"
+    },
+    {
+      "type": "h",
+      "text": "為什麼偏偏是 36 先令？"
+    },
+    {
+      "type": "p",
+      "text": "先做減法。37 先令時，賣方想賣的比買方想買的多出 400 夸特。35 先令時反過來，買方想買的比賣方肯賣的多出 400 夸特。只有 36 先令，兩邊都是 700。"
+    },
+    {
+      "type": "p",
+      "text": "可是沒有人替大家定價。馬歇爾寫，價格可能像羽毛球一樣被打過來打過去，看討價還價時哪一邊佔上風。買方會擋一擋，裝得沒那麼想要。"
+    },
+    {
+      "type": "p",
+      "text": "羽毛球這個比喻也不準。羽毛球落在哪裡都有可能，價格不是。馬歇爾說，除非兩邊實力差很多，價格不會離 36 先令太遠，到收市時幾乎一定很接近 36 先令。"
+    },
+    {
+      "type": "p",
+      "text": "把價格拉回來的，是**等**。價格明顯高過 36 先令，買方判斷貨會比人多，就先等著；他們一等，價格就被壓下來。價格遠低於 36 先令，農夫判斷想買的人會比貨多，也先等著；他們一等，價格就被抬上去。"
+    },
+    {
+      "type": "p",
+      "text": "馬歇爾說，36 先令「有資格叫做真正的均衡價格」，因為在這個價格，買方想買的量剛好等於賣方想賣的量。"
+    },
+    {
+      "type": "p",
+      "text": "把兩邊的數字畫成圖，價格放直的軸，數量放橫的軸。買方的線往右下斜，賣方的往右上斜，兩條線只在 36 先令、700 夸特碰頭。"
+    },
+    {
+      "type": "svg",
+      "title": "一天的穀物市場：兩條線只在 36 先令碰頭",
+      "svg": "<svg viewBox=\"0 0 640 430\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"馬歇爾穀物市場的供需圖。縱軸是每夸特的價格，35、36、37 先令；橫軸是數量，500 到 1000 夸特。需求線 D 從左上往右下：37 先令 600 夸特、36 先令 700、35 先令 900。供給線 S 從左下往右上：35 先令 500 夸特、36 先令 700、37 先令 1000。兩線在 36 先令、700 夸特相交，標為均衡。37 先令那一行，兩線之間差 400 夸特，標為過剩：賣方想賣的比買方想買的多。35 先令那一行，兩線之間也差 400 夸特，標為短缺：買方想買的比賣方肯賣的多。\"><text x=\"320\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" class=\"ink\">一天的穀物市場：兩條線只在 36 先令碰頭</text><line x1=\"100\" y1=\"330\" x2=\"590\" y2=\"330\" class=\"ink\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"330\" x2=\"100\" y2=\"60\" class=\"ink\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"285.0\" x2=\"590\" y2=\"285.0\" class=\"soft\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"92\" y=\"289.0\" font-size=\"13\" text-anchor=\"end\" class=\"ink\">35 先令</text><line x1=\"100\" y1=\"195.0\" x2=\"590\" y2=\"195.0\" class=\"soft\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"92\" y=\"199.0\" font-size=\"13\" text-anchor=\"end\" class=\"ink\">36 先令</text><line x1=\"100\" y1=\"105.0\" x2=\"590\" y2=\"105.0\" class=\"soft\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"92\" y=\"109.0\" font-size=\"13\" text-anchor=\"end\" class=\"ink\">37 先令</text><line x1=\"168.6\" y1=\"330\" x2=\"168.6\" y2=\"336\" class=\"ink\" stroke-width=\"1\"/><text x=\"168.6\" y=\"352\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">500</text><line x1=\"237.1\" y1=\"330\" x2=\"237.1\" y2=\"336\" class=\"ink\" stroke-width=\"1\"/><text x=\"237.1\" y=\"352\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">600</text><line x1=\"305.7\" y1=\"330\" x2=\"305.7\" y2=\"336\" class=\"ink\" stroke-width=\"1\"/><text x=\"305.7\" y=\"352\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">700</text><line x1=\"374.3\" y1=\"330\" x2=\"374.3\" y2=\"336\" class=\"ink\" stroke-width=\"1\"/><text x=\"374.3\" y=\"352\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">800</text><line x1=\"442.9\" y1=\"330\" x2=\"442.9\" y2=\"336\" class=\"ink\" stroke-width=\"1\"/><text x=\"442.9\" y=\"352\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">900</text><line x1=\"511.4\" y1=\"330\" x2=\"511.4\" y2=\"336\" class=\"ink\" stroke-width=\"1\"/><text x=\"511.4\" y=\"352\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">1,000</text><text x=\"590\" y=\"374\" font-size=\"13\" text-anchor=\"end\" class=\"ink\">數量（夸特）→</text><text x=\"20\" y=\"48\" font-size=\"13\" class=\"ink\">↑ 價格（每夸特）</text><line x1=\"237.1\" y1=\"105.0\" x2=\"511.4\" y2=\"105.0\" class=\"gold\" stroke-width=\"6\" opacity=\"0.55\"/><text x=\"374.3\" y=\"93.0\" font-size=\"13\" text-anchor=\"middle\" class=\"ink\">37 先令：想賣 1,000、想買 600，過剩 400</text><line x1=\"168.6\" y1=\"285.0\" x2=\"442.9\" y2=\"285.0\" class=\"gold\" stroke-width=\"6\" opacity=\"0.55\"/><text x=\"305.7\" y=\"307.0\" font-size=\"13\" text-anchor=\"middle\" class=\"ink\">35 先令：想買 900、肯賣 500，短缺 400</text><polyline points=\"237.1,105.0 305.7,195.0 442.9,285.0\" class=\"accent line\" stroke-width=\"3\" /><polyline points=\"168.6,285.0 305.7,195.0 511.4,105.0\" class=\"ink line\" stroke-width=\"3\" /><circle cx=\"237.1\" cy=\"105.0\" r=\"4.5\" class=\"accent\"/><circle cx=\"305.7\" cy=\"195.0\" r=\"4.5\" class=\"accent\"/><circle cx=\"442.9\" cy=\"285.0\" r=\"4.5\" class=\"accent\"/><circle cx=\"168.6\" cy=\"285.0\" r=\"4.5\" class=\"ink\"/><circle cx=\"305.7\" cy=\"195.0\" r=\"4.5\" class=\"ink\"/><circle cx=\"511.4\" cy=\"105.0\" r=\"4.5\" class=\"ink\"/><text x=\"450.9\" y=\"270.0\" font-size=\"15\" class=\"accent\">D 需求（買方）</text><text x=\"471.4\" y=\"129.0\" font-size=\"15\" class=\"ink\">S 供給（賣方）</text><circle cx=\"305.7\" cy=\"195.0\" r=\"9\" class=\"gold line\" stroke-width=\"2.5\"/><text x=\"288\" y=\"199.0\" font-size=\"14\" text-anchor=\"end\" class=\"ink\">均衡：36 先令、700 夸特</text></svg>",
+      "caption": "原創示意圖，數字取自馬歇爾《經濟學原理》第三版（1895）第 410 頁註 1。馬歇爾只給了三個價格，點與點之間用直線連起來只是示意。價格放縱軸、數量放橫軸，是今天教科書的慣例。"
+    },
+    {
+      "type": "h",
+      "text": "要是有人猜錯呢？"
+    },
+    {
+      "type": "p",
+      "text": "你可能會想，這得每個人都很懂行情才行。馬歇爾說不必。"
+    },
+    {
+      "type": "p",
+      "text": "他舉例：買方低估了農夫想賣的意願，一開始可能有 500 夸特用 37 先令以上成交。接著價格一定開始跌，大概再賣 200 夸特，收在 36 先令左右。賣出 700 夸特以後，沒有賣方急著用低於 36 先令多賣，也沒有買方急著用高於 36 先令多買，價格就停在那裡。"
+    },
+    {
+      "type": "h",
+      "text": "「需求」是一個數字嗎？"
+    },
+    {
+      "type": "p",
+      "text": "不是。經濟學家說「需求」，通常指一整條線：在一個個價格下，這樣東西會被要多少。在穀物市場裡，需求不是 700 夸特，是 600、700、900 這一整組。"
+    },
+    {
+      "type": "p",
+      "text": "這條線往右下斜，是因為**需求法則**：價格漲，要的量就少；價格跌，要的量就多。寫經濟學百科〈需求〉條目的亨德森說，這是經濟學家最有把握的定律。"
+    },
+    {
+      "type": "p",
+      "text": "常有人拿水反駁：水漲價了，大家還是得用。亨德森說，家裡也能省，衣服攢滿一次洗，淋浴洗快一點；用水最多的是農業和工業，農民可以換作物、換灌溉方式。"
+    },
+    {
+      "type": "h",
+      "text": "「需求增加」跟「需求量增加」差在哪？"
+    },
+    {
+      "type": "p",
+      "text": "在圖上，這是兩種不同的動作。第一種是價格變了。穀物從 36 先令漲到 37 先令，買方想買的從 700 變成 600。線沒動，只是在同一條線上從一個點走到另一個點。這叫需求量減少。"
+    },
+    {
+      "type": "p",
+      "text": "第二種是價格以外的事變了，像大家的預期、喜好、所得，或買方的人數。美國聖路易聯邦準備銀行的經濟教材舉巧克力：你聽說巧克力要缺貨、會漲價，就先多買幾條。這時每個價格下想買的都變多了，整條線往右搬。這叫需求增加。"
+    },
+    {
+      "type": "p",
+      "text": "回到穀物市場，我們自己假設一組數字：每個價格下，買方都多要 100 夸特。在 36 先令，想買的 800 比賣方的 700 多；在 37 先令，想買的 700 又比賣方的 1,000 少。新的價格就落在 36 和 37 先令之間，成交量也比 700 夸特多。",
+      "tag": "原創示範"
+    },
+    {
+      "type": "svg",
+      "title": "沿著線走，還是整條線搬家",
+      "svg": "<svg viewBox=\"0 0 640 430\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"兩種「變」的對照圖。座標同前：縱軸價格 35 到 37 先令，橫軸數量。原來的需求線 D 和供給線 S 在 36 先令、700 夸特相交。第一種變化：價格從 36 先令漲到 37 先令，沿著同一條 D 線往左上走，買方想買的從 700 夸特變成 600 夸特，這叫需求量減少。第二種變化：整條需求線往右搬 100 夸特，變成虛線 D′，在每個價格都多買 100 夸特，這叫需求增加。D′ 和 S 的新交點落在 36 與 37 先令之間，價格和成交量都比原來高。\"><text x=\"320\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" class=\"ink\">沿著線走，還是整條線搬家</text><line x1=\"100\" y1=\"330\" x2=\"590\" y2=\"330\" class=\"ink\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"330\" x2=\"100\" y2=\"60\" class=\"ink\" stroke-width=\"1.5\"/><line x1=\"100\" y1=\"285.0\" x2=\"590\" y2=\"285.0\" class=\"soft\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"92\" y=\"289.0\" font-size=\"13\" text-anchor=\"end\" class=\"ink\">35 先令</text><line x1=\"100\" y1=\"195.0\" x2=\"590\" y2=\"195.0\" class=\"soft\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"92\" y=\"199.0\" font-size=\"13\" text-anchor=\"end\" class=\"ink\">36 先令</text><line x1=\"100\" y1=\"105.0\" x2=\"590\" y2=\"105.0\" class=\"soft\" stroke-width=\"1\" stroke-dasharray=\"2 4\"/><text x=\"92\" y=\"109.0\" font-size=\"13\" text-anchor=\"end\" class=\"ink\">37 先令</text><line x1=\"168.6\" y1=\"330\" x2=\"168.6\" y2=\"336\" class=\"ink\" stroke-width=\"1\"/><text x=\"168.6\" y=\"352\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">500</text><line x1=\"237.1\" y1=\"330\" x2=\"237.1\" y2=\"336\" class=\"ink\" stroke-width=\"1\"/><text x=\"237.1\" y=\"352\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">600</text><line x1=\"305.7\" y1=\"330\" x2=\"305.7\" y2=\"336\" class=\"ink\" stroke-width=\"1\"/><text x=\"305.7\" y=\"352\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">700</text><line x1=\"374.3\" y1=\"330\" x2=\"374.3\" y2=\"336\" class=\"ink\" stroke-width=\"1\"/><text x=\"374.3\" y=\"352\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">800</text><line x1=\"442.9\" y1=\"330\" x2=\"442.9\" y2=\"336\" class=\"ink\" stroke-width=\"1\"/><text x=\"442.9\" y=\"352\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">900</text><line x1=\"511.4\" y1=\"330\" x2=\"511.4\" y2=\"336\" class=\"ink\" stroke-width=\"1\"/><text x=\"511.4\" y=\"352\" font-size=\"12\" text-anchor=\"middle\" class=\"muted\">1,000</text><text x=\"590\" y=\"374\" font-size=\"13\" text-anchor=\"end\" class=\"ink\">數量（夸特）→</text><text x=\"20\" y=\"48\" font-size=\"13\" class=\"ink\">↑ 價格（每夸特）</text><polyline points=\"168.6,285.0 305.7,195.0 511.4,105.0\" class=\"ink line\" stroke-width=\"3\" /><polyline points=\"237.1,105.0 305.7,195.0 442.9,285.0\" class=\"accent line\" stroke-width=\"3\" /><polyline points=\"305.7,105.0 374.3,195.0 511.4,285.0\" class=\"accent line\" stroke-width=\"3\" stroke-dasharray=\"9 6\" opacity=\"0.75\"/><path d=\"M299.7 187.0 L245.1 115.0\" class=\"gold line\" stroke-width=\"3\"/><path d=\"M245.1 129.0 L245.1 115.0 L259.1 117.0\" class=\"gold line\" stroke-width=\"3\"/><text x=\"130\" y=\"68\" font-size=\"13\" class=\"ink\">① 價格 36→37 先令：沿著 D 往上走</text><text x=\"130\" y=\"85\" font-size=\"13\" class=\"ink\">想買的從 700 變 600（需求量減少）</text><path d=\"M448 276 L490 276\" class=\"gold line\" stroke-width=\"3\"/><path d=\"M482 269 L491 276 L482 283\" class=\"gold line\" stroke-width=\"3\"/><text x=\"630\" y=\"304\" font-size=\"12.5\" text-anchor=\"end\" class=\"ink\">② 每個價格都多買 100 夸特：</text><text x=\"630\" y=\"320\" font-size=\"12.5\" text-anchor=\"end\" class=\"ink\">整條 D 搬到 D′（需求增加）</text><text x=\"217.1\" y=\"111.0\" font-size=\"15\" class=\"accent\">D</text><text x=\"519.4\" y=\"290.0\" font-size=\"15\" class=\"accent\">D′</text><text x=\"519.4\" y=\"110.0\" font-size=\"15\" class=\"ink\">S</text><circle cx=\"305.7\" cy=\"195.0\" r=\"6\" class=\"ink\"/><text x=\"288\" y=\"199.0\" font-size=\"12.5\" text-anchor=\"end\" class=\"muted\">原交點 36 先令、700 夸特</text><circle cx=\"357.1\" cy=\"172.5\" r=\"9\" class=\"gold line\" stroke-width=\"2.5\"/><line x1=\"364.1\" y1=\"178.5\" x2=\"410\" y2=\"206\" class=\"muted\" stroke-width=\"1\"/><text x=\"412\" y=\"214\" font-size=\"13\" class=\"ink\">新交點：價格、成交量都比原來高</text></svg>",
+      "caption": "原創示意圖。D、S 取自馬歇爾的穀物市場數字；D′ 是本文假設「每個價格都多買 100 夸特」畫出的新需求線，不是馬歇爾書中的數字。新交點位置依點與點之間以直線相連估算，只示意落在 36 與 37 先令之間。「需求量」與「需求」的區分依美國聖路易聯邦準備銀行的經濟教育教材。"
+    },
+    {
+      "type": "h",
+      "text": "這張圖是馬歇爾發明的嗎？"
+    },
+    {
+      "type": "p",
+      "text": "不是。這張圖常被叫做「馬歇爾交叉」，也有人叫「馬歇爾剪刀」。可是漢弗萊 1992 年在美國里奇蒙聯邦準備銀行的刊物上查過，至少有五個人比馬歇爾早用過它，而且大多彼此不知道對方。"
+    },
+    {
+      "type": "list",
+      "items": [
+        "1838 年，法國人**古諾**第一個畫出某樣商品的需求線和供給線，價格放在橫軸。",
+        "1841 年，德國經濟學家勞不知道古諾，也畫了，價格放縱軸。",
+        "1844 年的杜皮伊、1863 年的曼戈爾特，也都發表過。",
+        "1870 年前後，電機工程師詹金把它帶進英文的經濟學文獻。"
+      ]
+    },
+    {
+      "type": "p",
+      "text": "馬歇爾自己是 1879 年才畫，1890 年寫進《經濟學原理》。漢弗萊的評語是「定論，不是開路」：馬歇爾講得最完整、最有系統，名聲歸他，他也當得起。"
+    },
+    {
+      "type": "h",
+      "text": "最常聽錯的幾句"
+    },
+    {
+      "type": "list",
+      "items": [
+        "「需求增加就是需求量增加。」錯在：價格變只是沿著線走，價格以外的事變了，整條線才搬家。",
+        "「必需品漲價也不會少買。」錯在：會少買，只是可能少得不多，水也一樣。",
+        "「價格要走到均衡，得每個人都懂行情。」錯在：有人猜錯，價格還是會在成交裡被推回 36 先令附近。"
+      ]
+    },
+    {
+      "type": "h",
+      "text": "正式的說法"
+    },
+    {
+      "type": "p",
+      "text": "供需曲線是兩條線，一條記下每個價格下買方想買多少，一條記下賣方想賣多少，兩線交叉的價格就是均衡價格。放回穀物市場，就是 36 先令、700 夸特。"
+    },
+    {
+      "type": "callout",
+      "label": "用一句話說",
+      "items": [
+        "供需曲線就是把「每個價格下，買的人想買多少、賣的人想賣多少」各畫成一條線；在馬歇爾的穀物市場裡，只有 36 先令能讓想買的 700 夸特剛好等於想賣的 700 夸特，價格高了賣不完、低了不夠賣，成交價就會被推回兩條線交叉的那一點。"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Principles of Economics, 8th ed., Book V, Chapter II: Temporary Equilibrium of Demand and Supply",
+      "publisher": "Alfred Marshall，Macmillan 1920；Library of Economics and Liberty（Econlib）",
+      "date": "1920",
+      "url": "https://www.econlib.org/library/Marshall/marP.html?chapter_num=30",
+      "note": "§2 鄉下穀物市場：37／36／35 先令對應賣方 1,000／700／600 夸特、買方 600／700／900 夸特；「higgling and bargaining」、價格像羽毛球被拋來拋去；高於 36 先令買方等待、低於 36 先令賣方等待；36 先令「has thus some claim to be called the true equilibrium price」；不必每個商人都完全了解市場；500 夸特先以 37 先令成交、之後再賣 200 夸特收在約 36 先令。§1 舊畫、稀有錢幣無法分級的交易。"
+    },
+    {
+      "title": "Principles of Economics, 8th ed., Book V, Chapter III: Equilibrium of Normal Demand and Supply",
+      "publisher": "Alfred Marshall，Macmillan 1920；Library of Economics and Liberty（Econlib）",
+      "date": "1920",
+      "url": "https://www.econlib.org/library/Marshall/marP.html?chapter_num=31",
+      "note": "§7 剪刀比喻全文、魚市場當天價格幾乎全看攤上存貨與需求、拍賣行稀有書、期間越短需求影響越大、越長生產成本影響越大；「cost of production」或「utility」決定價值之爭。"
+    },
+    {
+      "title": "File:Principles of economics (IA principlesofecon01marsrich).pdf",
+      "publisher": "Wikimedia Commons（Internet Archive 掃描，University of California Libraries 藏本）",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Principles_of_economics_(IA_principlesofecon01marsrich).pdf",
+      "note": "頭圖：PDF 第 448 頁（書頁 410）；第 447 頁（書頁 409）頁首「MARKET DAY IN A LOCAL CORN-EXCHANGE.」、§2 開頭。書名頁：Vol. I、Third Edition、1895，作者頭銜 Professor of Political Economy in the University of Cambridge；First Edition 1890、Second 1891、Third 1895（Internet Archive 全文 https://archive.org/details/principlesofecon01marsrich）。Commons 標 Public domain。"
+    },
+    {
+      "title": "Principles of Economics, Vol. I（1890 年初版，Google 掃描）",
+      "publisher": "Alfred Marshall，Macmillan 1890；Internet Archive（principlesecono00marsgoog）",
+      "date": "1890",
+      "url": "https://archive.org/details/principlesecono00marsgoog",
+      "note": "OCR 全文核對：初版已有鄉下穀物市場的例子，35 先令時賣方「some 500 quarters」；剪刀比喻在初版是講「cost of production principle」與「final utility」principle，各比作剪刀的一片刀刃，並引 Jevons 批評 Mill 的話。OCR 品質差，只用來確認初版已有這兩處。"
+    },
+    {
+      "title": "Marshallian Cross Diagrams and Their Uses before Alfred Marshall: The Origins of Supply and Demand Geometry",
+      "publisher": "Thomas M. Humphrey，Federal Reserve Bank of Richmond Economic Review 78(2):3–23；FRASER（St. Louis Fed）存檔",
+      "date": "1992-03",
+      "url": "https://fraser.stlouisfed.org/files/docs/publications/frbrichreview/rev_frbrich199203.pdf",
+      "note": "全文讀過：古諾 1838 年第一個畫出特定商品的市場需求與供給曲線，價格放橫軸；勞 1841 年獨立畫出、價格放縱軸並用來說明偏離均衡的拉回力量；杜皮伊 1844、曼戈爾特 1863、詹金 1870；馬歇爾 1879《The Pure Theory of Domestic Values》、1890《經濟學原理》；「Marshallian cross」或「Marshallian scissors」名稱來自剪刀比喻；結論：至少五人先於馬歇爾、多重獨立發現、Stigler 命名定律、「His account was definitive, not pathbreaking.」詹金是電機工程師，沒受過經濟學正式訓練。"
+    },
+    {
+      "title": "Demand",
+      "publisher": "David R. Henderson，The Concise Encyclopedia of Economics（Econlib）",
+      "date": "",
+      "url": "https://www.econlib.org/library/Enc/Demand.html",
+      "note": "需求指整條需求曲線而非單一數量；需求法則是經濟學家最有把握的定律；水的例子：漲價時家庭洗衣、洗澡可省，最大用水者是農業與工業；彈性定義；所得、替代品（Camry 與 Maxima）、互補品（汽油與汽車）會讓需求變動。"
+    },
+    {
+      "title": "Alfred Marshall（1842–1924）",
+      "publisher": "The Concise Encyclopedia of Economics（Econlib）",
+      "date": "",
+      "url": "https://www.econlib.org/library/Enc/bios/Marshall.html",
+      "note": "約 1890 年起到 1924 年過世是英國經濟學的主導人物；《經濟學原理》強調價格與產量由供給與需求共同決定，兩條曲線像在均衡點交叉的剪刀刀刃；在倫敦中產家庭出生、家人原要他當神職人員；在劍橋聖約翰學院讀數學。"
+    },
+    {
+      "title": "William Stanley Jevons（1835–1882）",
+      "publisher": "The Concise Encyclopedia of Economics（Econlib）",
+      "date": "",
+      "url": "https://www.econlib.org/library/Enc/bios/Jevons.html",
+      "note": "邊際革命三人之一；古典價值理論認為價值來自生產所用的勞動或更廣義的生產成本；「Value depends entirely upon utility」。"
+    },
+    {
+      "title": "The Theory of Political Economy, Chapter I: Introduction",
+      "publisher": "W. Stanley Jevons，初版 1871；Econlib 所收版本",
+      "date": "1871",
+      "url": "https://www.econlib.org/library/YPDBooks/Jevons/jvnPE.html?chapter_num=5",
+      "note": "「Repeated reflection and inquiry have led me to the somewhat novel opinion, that value depends entirely upon utility. Prevailing opinions make labour rather than utility the origin of value」。Econlib 所收為後來的版本，句子在第一章。"
+    },
+    {
+      "title": "Economic Lowdown Podcast Series, Episode 6: Demand",
+      "publisher": "Federal Reserve Bank of St. Louis",
+      "date": "",
+      "url": "https://www.stlouisfed.org/education/economic-lowdown-podcast-series/episode-6-demand",
+      "note": "逐字稿：需求法則只講價格與需求量兩個變數；價格造成的變動叫 change in quantity demanded，在同一條需求曲線上移動；其他因素（相關商品價格、預期、偏好、所得、人數）造成的叫 change in demand，整條曲線左右移；預期巧克力漲價而先買，需求曲線右移。"
+    },
+    {
+      "title": "Quarter (unit)",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Quarter_(unit)",
+      "note": "轉引英國 Weights and Measures Act 1824：「Eight such Gallons shall be a Bushel, and Eight such Bushels a Quarter of Corn」；1 夸特 = 8 蒲式耳 = 64 英制加侖 ≈ 290.95 公升。"
+    },
+    {
+      "title": "Shilling (British coin)",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Shilling_(British_coin)",
+      "note": "1971 年改十進位以前，1 英鎊 = 20 先令，1 先令 = 12 便士。"
+    },
+    {
+      "title": "corn（noun）",
+      "publisher": "Merriam-Webster",
+      "date": "",
+      "url": "https://www.merriam-webster.com/dictionary/corn",
+      "note": "英式用法：一個地區主要穀類作物的穀粒，例如英格蘭的小麥、蘇格蘭和愛爾蘭的燕麥。"
+    }
+  ]
+}
