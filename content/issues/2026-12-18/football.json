@@ -5,7 +5,7 @@
   "dek": "女足在 Bayern 手上輸了聯賽階段第一場，還是以第 4 名直接進八強；男足這邊，Pedri 傷後第一次回到全隊訓練。",
   "brief": "巴薩女足歐冠聯賽階段最後一輪客場 2–4 輸給 Bayern Munich，是這個階段第一場輸球，最後排第 4，直接進八強。男足從女足開賽到對皇家社會開球之前都沒有比賽，Pedri 傷後第一次回到全隊訓練，做了一部分課表。下一場是台灣時間 12 月 20 日週日清晨 4 點主場對皇家社會，這是男足年內最後一場。",
   "topic_key": "football:2026-12-18",
-  "updated_at": "2026-12-18T03:04:00+08:00",
+  "updated_at": "2026-12-18T05:58:00+08:00",
   "form": "timeline",
   "voice": "fan",
   "spoiler": null,
@@ -92,12 +92,12 @@
         {
           "when": "12.18 02:00",
           "label": "國王盃：Cádiz 對 Sporting Gijón、Andorra 對 Tenerife",
-          "note": "Cádiz 對 Sporting Gijón、Andorra 對 Tenerife 開踢，結果下一版補"
+          "note": "Cádiz 對 Sporting Gijón、Andorra 對 Tenerife 已終場，結果見正文"
         },
         {
           "when": "12.18 04:00",
           "label": "國王盃：Real Ávila 對 Real Madrid、Granada 對 Athletic；聯賽盃 Fleetwood 對 Everton",
-          "note": "結果下一版補；聯賽盃準決賽抽籤約 06:15"
+          "note": "結果見正文；聯賽盃準決賽抽籤約 06:15"
         },
         {
           "when": "12.18 18:00",
@@ -269,8 +269,8 @@
           "place": "GB"
         },
         {
-          "headline": "比利時足協考慮對 FIFA 採取法律行動，起因是 Balogun 的紅牌",
-          "summary": "比利時足協 12 月 17 日發聲明，主席 Pascale van Damme 說，在沒有具體進展的情況下，決定尋求外部法律專業意見，研究有哪些法律途徑，現在期待具體的答覆和決定。起因是美國前鋒 Folarin Balogun 在世界盃 32 強對波士尼亞與赫塞哥維納吃了紅牌，FIFA 紀律委員會把自動一場禁賽改成一年緩刑，他才能踢 7 月 6 日對比利時的 16 強，那場比利時 4–1 贏。這件事 12 月 16 日在卡達的 FIFA 理事會又被提起，規則沒有改。",
+          "headline": "比利時足協考慮對 FIFA 採取法律行動，FIFA 說「感到意外」",
+          "summary": "比利時足協 12 月 17 日發聲明，主席 Pascale van Damme 說，在沒有具體進展的情況下，決定尋求外部法律專業意見，研究有哪些法律途徑，現在期待具體的答覆和決定。起因是美國前鋒 Folarin Balogun 在世界盃 32 強對波士尼亞與赫塞哥維納吃了紅牌，FIFA 紀律委員會把自動一場禁賽改成一年緩刑，他才能踢 7 月 6 日對比利時的 16 強，那場比利時 4–1 贏。這件事 12 月 16 日在卡達的 FIFA 理事會又被提起，規則沒有改。FIFA 當天稍晚回應，說對比利時的聲明「surprised」（感到意外）；FIFA 法律委員會會繼續討論 Article 27（Balogun 那次緩刑所依據的紀律條文），「到時」再做決定。",
           "source": "ESPN",
           "url": "https://www.espn.com/soccer/story/_/id/50808810/belgium-fifa-folarin-balogun-ban",
           "when": "12 月 17 日",
@@ -287,6 +287,17 @@
           "url": "https://www.espn.com/soccer/story/_/id/50810299/bayern-munich-police-training-masked-man",
           "when": "12 月 17 日",
           "place": "DE"
+        },
+        {
+          "headline": "Getafe 在阿姆斯特丹 2–1 逆轉 Ajax",
+          "summary": "歐洲協會聯賽（歐洲第三級的歐戰）聯賽階段，Getafe 作客 Ajax。Aaron Bouwman 第 21 分鐘遠射先讓 Ajax 領先；ESPN 紀錄 Ajax 的 Arokodare 第 5 分鐘因暴力行為吃紅牌，Ajax 少一人踢了大半場。Getafe 下半場第 83 分鐘 Alberto Risco 禁區內低射追平，第 87 分鐘 Zaid Romero 接 Borja Mayoral 的角球頭球破門，逆轉 2–1。",
+          "source": "ESPN；UEFA",
+          "url": "https://www.espn.com/soccer/match/_/gameId/401915731/getafe-ajax-amsterdam",
+          "when": "12 月 17 日",
+          "place": [
+            "ES",
+            "NL"
+          ]
         }
       ]
     },
@@ -387,7 +398,7 @@
     },
     {
       "type": "p",
-      "text": "國王盃 16 強目前確定的有 12 隊：巴薩、Atlético、Real Sociedad、Rayo Majadahonda、Valencia（2–1 Sant Andreu）、Deportivo（2–1 Mirandés）、Alavés（3–0 Girona）、Castellón（3–1 Albacete），還有 12 月 15 日晉級的 Real Betis、CE Europa、Antequera、Sevilla。剩下 4 個名額，要看 12 月 18 日清晨開踢的四場：2 點 Cádiz 對 Sporting Gijón、Andorra 對 Tenerife，4 點 Real Ávila 對 Real Madrid、Granada 對 Athletic。清晨開踢的場次，結果由下一版補。"
+      "text": "**國王盃 16 強的 16 隊，今天清晨湊齊了。**前面已經確定的 12 隊是：巴薩、Atlético、Real Sociedad、Rayo Majadahonda、Valencia（2–1 Sant Andreu）、Deportivo（2–1 Mirandés）、Alavés（3–0 Girona）、Castellón（3–1 Albacete），還有 12 月 15 日晉級的 Real Betis、CE Europa、Antequera、Sevilla。剩下四張門票，清晨這四場發完了。比分用 ESPN 和 Goal 的賽果表核對過，兩邊一致；進球者和分鐘取自 ESPN 的比賽紀錄，前兩場另有 Infobae（EFE）對照。Sporting Gijón 在 Cádiz 加時 4–2 贏。90 分鐘打成 1–1，Cádiz 有一人被紅牌罰下；加時 Cordero 先讓 Cádiz 2–1 領先，Gelabert 追平，Casas 再進一球。第四球 Infobae 記成 Casas 進球，ESPN 記成 Cádiz 的 Manuel Rivera 烏龍，兩邊說法不同。Tenerife 在 Andorra 踢完 120 分鐘還是 1–1，PK 3–1 晉級。Rijkhoff 先進球，Gomis 下半場追平；PK 大戰 Tenerife 的門將 De Vuyst 撲出三球。Athletic 在 Granada 6–0 大勝。Navarro 進兩球，Gerenabarrena、Nico Williams、Areso、Sannadi 各一球。Real Madrid 在 Real Ávila 3–1 過關。Dumfries、Espí、Vinícius 各進一球；Ávila 的那一球在補時，是 Madrid 門將 Lunin 的烏龍，前一刻 Ávila 的罰球剛踢中橫梁。後面兩場的進球細節，只有 ESPN 一個來源。"
     },
     {
       "type": "p",
@@ -561,11 +572,11 @@
       "note": "8 強賽程結果、Fleetwood–Everton 20:00 GMT、抽籤約 22:15 GMT、準決賽與決賽日期；Grace Allen"
     },
     {
-      "title": "Belgium consider legal action over FIFA decision to clear USMNT's Balogun",
+      "title": "FIFA 'surprised' by Belgium weighing legal action over Balogun case",
       "publisher": "ESPN（PA）",
       "date": "2026-12-17",
       "url": "https://now.core.api.espn.com/v1/sports/news/50808810",
-      "note": "比利時足協 12-17 聲明（van Damme）；背景：世界盃 Balogun 紅牌改緩刑"
+      "note": "比利時足協 12-17 聲明（van Damme）；FIFA 回應「surprised」、法律委員會續議 Article 27；ESPN 發稿 12-17 20:29Z；背景：世界盃 Balogun 紅牌改緩刑"
     },
     {
       "title": "Police rush to Bayern Munich's training ground after masked man climbs floodlight",
@@ -600,7 +611,7 @@
       "publisher": "ESPN",
       "date": "2026-12-17",
       "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261217",
-      "note": "12-18 清晨 02:00 Cádiz–Sporting Gijón、Andorra–Tenerife，04:00 Granada–Athletic、Real Ávila–Real Madrid；結果下一版補"
+      "note": "12-18 清晨 02:00 Cádiz–Sporting Gijón、Andorra–Tenerife，04:00 Granada–Athletic、Real Ávila–Real Madrid；四場都已終場，結果見正文"
     },
     {
       "title": "Logroño United, in cup round of 16",
@@ -636,6 +647,69 @@
       "date": "2026-12-06",
       "url": "https://www.goal.com/en-in/news/how-long-will-he-be-out-barcelona-issue-official-statement-on-pedri-injury/blt0f5e9d2b29c280c1",
       "note": "Pedri 傷勢（引《世界體育報》10–15 天）；未讀到官方公告原文，正文不寫部位"
+    },
+    {
+      "title": "Cádiz vs. Sporting Gijón 比賽紀錄（國王盃）",
+      "publisher": "ESPN",
+      "date": "2026-12-17",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938068",
+      "note": "keyEvents：Cádiz 先進球、Sporting 追平、紅牌、加時進球與 Manuel Rivera 烏龍；AET 2–4"
+    },
+    {
+      "title": "Andorra vs. Tenerife 比賽紀錄（國王盃）",
+      "publisher": "ESPN",
+      "date": "2026-12-17",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938073",
+      "note": "Rijkhoff、Gomis 進球；120 分鐘 1–1，PK 1–3"
+    },
+    {
+      "title": "Granada vs. Athletic 比賽紀錄（國王盃）",
+      "publisher": "ESPN",
+      "date": "2026-12-17",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938070",
+      "note": "0–6；Gerenabarrena、Navarro ×2、N. Williams、Areso、Sannadi；進球者只有 ESPN 一個來源"
+    },
+    {
+      "title": "Real Ávila vs. Real Madrid 比賽紀錄（國王盃）",
+      "publisher": "ESPN",
+      "date": "2026-12-17",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938083",
+      "note": "1–3；Dumfries、Espí、Vinícius；補時 Ávila 罰球中橫梁、Lunin 烏龍；進球細節只有 ESPN 一個來源"
+    },
+    {
+      "title": "Copa del Rey Match Fixtures & Results 2026/2027",
+      "publisher": "Goal",
+      "date": "2026-12-18",
+      "url": "https://www.goal.com/en-us/competition/copa-del-rey/fixtures-results/apdwh753fupxheygs8seahh7x",
+      "note": "12-18 查閱賽果表：四場皆 FT，比分與 ESPN 一致（頁面日期欄標 12-16，以 ESPN 開賽時間為準）"
+    },
+    {
+      "title": "2-4. El Sporting sentencia en la prórroga a un Cádiz diezmado",
+      "publisher": "Infobae（EFE）",
+      "date": "2026-12-17",
+      "url": "https://www.infobae.com/espana/agencias/2026/12/17/2-4-el-sporting-sentencia-en-la-prorroga-a-un-cadiz-diezmado/",
+      "note": "Sporting 加時 4–2；最後一球記 Casas（ESPN 記 Rivera 烏龍）；進球分鐘與 ESPN 差 1–2 分鐘，正文不寫"
+    },
+    {
+      "title": "1-1 (1-3). De Vuyst clasifica al Tenerife con tres paradas en la tanda de penaltis",
+      "publisher": "Infobae（EFE）",
+      "date": "2026-12-17",
+      "url": "https://www.infobae.com/espana/agencias/2026/12/17/1-1-1-3-de-vuyst-clasifica-al-tenerife-con-tres-paradas-en-la-tanda-de-penaltis/",
+      "note": "Rijkhoff、Gomis；PK 3–1，De Vuyst 三次撲救"
+    },
+    {
+      "title": "Ajax vs. Getafe 比賽紀錄（歐協聯）",
+      "publisher": "ESPN",
+      "date": "2026-12-17",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.europa.conf/summary?event=401915731",
+      "note": "FT 1–2；Bouwman 21'、Risco 83'、Zaid Romero 87'；Arokodare 5' 紅牌（只有 ESPN 一個來源）"
+    },
+    {
+      "title": "Ajax vs Getafe",
+      "publisher": "UEFA",
+      "date": "2026-12-17",
+      "url": "https://www.uefa.com/uefaconferenceleague/match/2050401--ajax-vs-getafe/",
+      "note": "搜尋摘要所見的賽事頁：Getafe 2–1 逆轉、Risco 追平、Romero 頭球（Mayoral 角球）、Bouwman 進球；頁面本身無法直接抓取"
     }
   ]
 }
