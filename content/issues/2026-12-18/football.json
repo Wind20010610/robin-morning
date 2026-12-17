@@ -1,0 +1,641 @@
+{
+  "column": "football",
+  "date": "2026-12-18",
+  "title": "巴薩女足最後一輪才輸球，Pedri 回來練球",
+  "dek": "女足在 Bayern 手上輸了聯賽階段第一場，還是以第 4 名直接進八強；男足這邊，Pedri 傷後第一次回到全隊訓練。",
+  "brief": "巴薩女足歐冠聯賽階段最後一輪客場 2–4 輸給 Bayern Munich，是這個階段第一場輸球，最後排第 4，直接進八強。男足這個時段沒有比賽，Pedri 傷後第一次回到全隊訓練，做了一部分課表。下一場是台灣時間 12 月 20 日週日清晨 4 點主場對皇家社會，這是男足年內最後一場。",
+  "topic_key": "football:2026-12-18",
+  "updated_at": "2026-12-18T02:54:00+08:00",
+  "form": "timeline",
+  "voice": "fan",
+  "spoiler": null,
+  "disclaimer": null,
+  "next": {
+    "opponent": "皇家社會",
+    "competition": "西甲",
+    "kickoff": "2026-12-20T04:00+08:00",
+    "venue": "Spotify Camp Nou",
+    "home": true
+  },
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Pedri_France_v_Spain_7.24.26-245.jpg/1280px-Pedri_France_v_Spain_7.24.26-245.jpg",
+    "width": 1280,
+    "height": 1920,
+    "alt": "一名黑色短髮、額頭帶汗的年輕男子，穿白底暗紅紋飾、領口與袖口有紅與黃邊的西班牙國家隊球衣，胸前是國家隊徽，下方小字寫「FRANCE VS SPAIN 14 JULY 2026 DALLAS」，背號 20；他嘴微張、望向鏡頭前方，背景是模糊的藍色看台。",
+    "caption": "Pedri 在 2026 年 7 月 14 日（球衣印字與 Commons 時間戳）達拉斯世界盃法國對西班牙的比賽中，Bryan Berlin 拍攝。資料照片，非當日比賽畫面，也不是巴薩球衣。",
+    "credit": "Bryan Berlin／Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pedri_France_v_Spain_7.24.26-245.jpg",
+    "made": "2026"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "**巴薩女足在慕尼黑被 Bayern Munich 打了 4–2。**開賽第 4 分鐘就丟球，打到第 18 分鐘已經 0–3。這是女子歐冠聯賽階段的最後一輪，台灣時間 12 月 17 日凌晨 4 點開踢。上一期寫到第 76 分鐘 4–1，比賽還沒完，這裡補上終場。"
+    },
+    {
+      "type": "p",
+      "text": "女子歐冠現在的賽制是這樣：18 隊先各踢 6 場，排成一張表，這叫聯賽階段。前 4 名直接進八強，第 5 到 12 名打雙回合附加賽搶剩下 4 個位子，第 13 名以後淘汰。巴薩女足是衛冕冠軍，這個階段 6 場 4 勝 1 和 1 負，**13 分排第 4**。第 4 是自動晉級的最後一個名額，所以輸了球，位子還在：官網說巴薩已經進八強，避開附加賽，只是沒能拿第一。"
+    },
+    {
+      "type": "p",
+      "text": "男足這個時段沒有比賽。另一件事是 Pedri：官網說他 12 月 17 日傷後第一次回到全隊訓練。下一場是台灣時間 12 月 20 日週日清晨 4 點，主場對皇家社會，男足今年最後一場。"
+    },
+    {
+      "type": "timeline",
+      "title": "12-17 清晨到 12-18 清晨（台灣時間）",
+      "caption": "依鐘點排列；12-18 清晨之後的場次與時間以官方或 ESPN 查閱為準，結果由第 4、5 班更新。",
+      "items": [
+        {
+          "when": "12.17 04:00",
+          "label": "巴薩女足客場 2–4 Bayern，女子歐冠聯賽階段最後一輪",
+          "note": "Tanikawa 4'、Bühl 6'、18'，Patri 60'、Imade 63'、Pina 90+3'；巴薩排第 4，直接進八強（上一期寫到 76' 4–1，本期補終場）"
+        },
+        {
+          "when": "12.17 04:00",
+          "label": "國王盃 32 強：Rayo Majadahonda 2–1 Osasuna",
+          "note": "Rayo 是第三級球隊，隊史第一次進 16 強；Herrando 烏龍 52'、Quintanilla 58'、Raúl García 67'"
+        },
+        {
+          "when": "12.17 04:00",
+          "label": "國王盃 32 強：Arosa 0–5 Atlético Madrid",
+          "note": "Romero 11'；Arnau Ortiz 56'、60'、74'、80' 四球"
+        },
+        {
+          "when": "12.17 04:00",
+          "label": "Coppa Italia 16 強：Napoli 1–1 Fiorentina，PK 4–5",
+          "note": "90+6' McTominay 與 Viery 雙紅牌；各禁賽三場，限 Coppa Italia"
+        },
+        {
+          "when": "12.17 04:00",
+          "label": "聯賽盃 8 強：Liverpool 4–2 Bournemouth",
+          "note": "Muñoz 兩球、McConnell、Nyoni 各一球；Liverpool 進準決賽"
+        },
+        {
+          "when": "12.17 白天",
+          "label": "官網：Pedri 重回部分全隊訓練",
+          "note": "Celta Vigo 那場之後第一次；Espart 週一起全練；官網頁面只標發稿日 12-17"
+        },
+        {
+          "when": "12.17 21:59",
+          "label": "比利時足協：考慮對 FIFA 採法律行動（Balogun 案）",
+          "note": "ESPN 發稿 13:59 UTC"
+        },
+        {
+          "when": "12.17 傍晚",
+          "label": "Bayern 訓練場：蒙面男子爬上照明燈柱",
+          "note": "警消到場；查閱時無結局報導"
+        },
+        {
+          "when": "12.18 02:00",
+          "label": "國王盃：Cádiz 對 Sporting Gijón、Andorra 對 Tenerife",
+          "note": "02:38 查閱時 Cádiz 1–0、Andorra 1–0，上半場；終場待第 4 班補"
+        },
+        {
+          "when": "12.18 04:00",
+          "label": "國王盃：Real Ávila 對 Real Madrid、Granada 對 Athletic；聯賽盃 Fleetwood 對 Everton",
+          "note": "結果待第 4、5 班補；聯賽盃準決賽抽籤約 06:15"
+        },
+        {
+          "when": "12.18 18:00",
+          "label": "巴薩男足賽前最後一次訓練（11:00 CET）",
+          "note": "官網 12-17 稿預告"
+        },
+        {
+          "when": "12.18 20:00",
+          "label": "Flick 賽前記者會（13:00 CET）；國王盃 16 強抽籤（13:00 CET）；女子歐冠淘汰賽抽籤（13:00 CET）",
+          "note": "三件同一鐘點；刊出時尚未發生"
+        },
+        {
+          "when": "12.20 04:00",
+          "label": "巴薩對 Real Sociedad，西甲，Spotify Camp Nou",
+          "note": "年內最後一場男足比賽；官網與 LaLiga 開球時間一致"
+        },
+        {
+          "when": "12.21 03:00",
+          "label": "巴薩女足客場 Logroño United，Copa de la Reina 16 強",
+          "note": "12-20 20:00 CET；官網稱年內最後一場"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "巴薩"
+    },
+    {
+      "type": "p",
+      "text": "先看女足怎麼輸的。Bayern 的 Momoko Tanikawa 第 4 分鐘頭球破門，Klara Bühl 第 6 分鐘接 Tanikawa 的傳球打進第二球，第 18 分鐘又接 Dallmann 的傳中，頭球補上第三球，半場 0–3。中場巴薩換上 Kika Nazareth（換下 Aitana Bonmatí）和 Sydney Schertenleib（換下 Aïcha Cámara）。第 60 分鐘 Patri Guijarro 先拉回一球，官網寫她和 Kika、Serrajordi 一來一往之後，在禁區邊低射。第 63 分鐘 Bayern 的 Edna Imade 進球，比分回到 4–1。補時 90+3 分鐘 Clàudia Pina 進了巴薩第二球，終場 4–2。"
+    },
+    {
+      "type": "p",
+      "text": "ESPN 的評分稿說，巴薩這個階段之前一場沒輸，進了 28 球，有 9 個人進過球，完美紀錄在最後一輪被 Bayern 打碎。這隊 Bayern 上個球季才被巴薩 7–1 打敗。"
+    },
+    {
+      "type": "table",
+      "title": "女子歐冠聯賽階段最終排名（前八名）",
+      "head": [
+        "名次",
+        "球隊",
+        "賽",
+        "勝–和–負",
+        "淨勝球",
+        "積分"
+      ],
+      "rows": [
+        [
+          "1",
+          "OL Lyonnes",
+          "6",
+          "5–1–0",
+          "+24",
+          "16"
+        ],
+        [
+          "2",
+          "Bayern Munich",
+          "6",
+          "4–2–0",
+          "+10",
+          "14"
+        ],
+        [
+          "3",
+          "Chelsea",
+          "6",
+          "4–2–0",
+          "+8",
+          "14"
+        ],
+        [
+          "4",
+          "巴薩",
+          "6",
+          "4–1–1",
+          "+21",
+          "13"
+        ],
+        [
+          "5",
+          "Real Madrid",
+          "6",
+          "3–3–0",
+          "+10",
+          "12"
+        ],
+        [
+          "6",
+          "Manchester City",
+          "6",
+          "3–3–0",
+          "+8",
+          "12"
+        ],
+        [
+          "7",
+          "Arsenal",
+          "6",
+          "3–2–1",
+          "+7",
+          "11"
+        ],
+        [
+          "8",
+          "Juventus",
+          "6",
+          "3–0–3",
+          "0",
+          "9"
+        ]
+      ],
+      "caption": "資料：ESPN 女子歐冠積分榜 API，12-18 02:45 查閱。前四名直接進八強，第 5 至 12 名打附加賽。"
+    },
+    {
+      "type": "p",
+      "text": "榜首是 OL Lyonnes，16 分，就是上季決賽 0–4 輸給巴薩的那隊。Bayern 和 Chelsea 都是 14 分，排第 2、第 3。第 5 到 12 名進附加賽：Real Madrid、Manchester City、Arsenal、Juventus、PSG、Paris FC、Benfica、Roma。最後一輪 Real Madrid 6–1 贏 Roma，Arsenal 6–1 贏 Inter，Alessia Russo 一個人進三球。"
+    },
+    {
+      "type": "p",
+      "text": "**Pedri 回來了。**官網 12 月 17 日寫：Pedri 今天重回全隊訓練，這是他在西甲對 Celta Vigo 那場受傷之後的第一次，他和隊友練了一部分課表。那場是 12 月 5 日週六，巴薩 4–1 贏。"
+    },
+    {
+      "type": "p",
+      "text": "什麼時候能上場？Goal 引《世界體育報》說，他預估要養 10 到 15 天，原本預期趕得上對皇家社會。同一篇另說他沒有被排除，但預期不會先發。這些是轉述，沒有 Flick 的原話；Flick 今天台灣時間晚上 8 點開記者會。"
+    },
+    {
+      "type": "p",
+      "text": "練球的地方是 Ciutat Esportiva Joan Gamper 的 Tito Vilanova 球場，Flick 把能用的一隊球員都帶上了，五個青訓球員也在：Àlex Campos、Ebrima Tunkara、Orian Goren、Jesse Bisiwu、Jordi Pesquer。Xavi Espart 週一起就跟全隊練。他是 10 月 25 日的 Clásico 被 Real Madrid 的 Tchouameni 鏟傷右腳踝韌帶；Goal 說他對 Zaragoza 沒進名單，對皇家社會可能有出場時間，這不是官方說法。Christensen、De Jong、Yamal 照 Goal 的說法仍然缺陣。"
+    },
+    {
+      "type": "p",
+      "text": "Orian Goren 12 月 15 日對 Zaragoza 穿 32 號首秀，他是 La Masia 出身的以色列籍球員。官網 12 月 17 日訪問他，他說這是從小就有的夢；Flick 對他的叮嚀是放鬆、有信心。"
+    },
+    {
+      "type": "news",
+      "title": "歐洲足壇速覽",
+      "items": [
+        {
+          "headline": "第三級的 Rayo Majadahonda 淘汰 Osasuna，隊史第一次進國王盃 16 強",
+          "summary": "Rayo Majadahonda 踢西班牙第三級，在自己那組排最後一名，國王盃 32 強 2–1 贏了 Osasuna。Osasuna 的 Jorge Herrando 第 52 分鐘踢進烏龍球，Rubén Quintanilla 第 58 分鐘再進一球。Osasuna 的 Raúl García 第 67 分鐘追回一球，沒能追平。",
+          "source": "Infobae（EFE）",
+          "url": "https://www.infobae.com/espana/agencias/2026/12/16/2-1-el-rayo-majadahonda-resiste-ante-el-osasuna-y-consigue-una-clasificacion-historica/",
+          "when": "12 月 16 日",
+          "place": "ES"
+        },
+        {
+          "headline": "Arnau Ortiz 下半場進四球，Atlético 5–0 贏 Arosa",
+          "summary": "國王盃 32 強，Atlético 第 11 分鐘由 Cristian Romero 頭球先開紀錄。下半場 Arnau Ortiz 在第 56、60、74、80 分鐘連進四球，終場 5–0，Atlético 晉級 16 強。",
+          "source": "Infobae（EFE）",
+          "url": "https://www.infobae.com/espana/agencias/2026/12/16/0-5-arnau-ortiz-liquida-al-arosa-con-cuatro-goles/",
+          "when": "12 月 16 日",
+          "place": "ES"
+        },
+        {
+          "headline": "McTominay 和 Viery 雙雙紅牌，Fiorentina 在 PK 淘汰 Napoli",
+          "summary": "義大利盃 16 強，Napoli 對 Fiorentina 90 分鐘 1–1，兩邊各進一球：Alieu Njie 第 24 分鐘先進，Costantino Favasuli 第 72 分鐘追平。補時 90+6 分鐘，Napoli 的 Scott McTominay（蘇格蘭中場，前曼聯球員）和 Fiorentina 的 Viery 起衝突，因暴力行為雙雙紅牌；PK 大戰 De Gea 撲出 Politano 和 Alisson Santos 的射門，Marco Brescianini 罰進致勝球，Fiorentina 以 5–4 過關。McTominay 事後在 Instagram 向球迷、Fiorentina 球員（特別是 Viery）和自己的隊友道歉，說這樣很不專業；Lega Serie A 各禁他們三場，只限義大利盃，不影響義甲與歐冠。",
+          "source": "ESPN",
+          "url": "https://now.core.api.espn.com/v1/sports/news/50802796",
+          "when": "12 月 16 日",
+          "place": "IT"
+        },
+        {
+          "headline": "Liverpool 4–2 贏 Bournemouth，聯賽盃進準決賽",
+          "summary": "英格蘭聯賽盃（Carabao Cup）8 強，James McConnell 先進球，Víctor Muñoz 上下半場各進一球，Trey Nyoni 單人突破再進一球。ESPN 的標題說，年輕球員表現出色，讓 Liverpool 教練 Iraola 看到新的選擇。另外三張準決賽門票：Crystal Palace 1–0 Sunderland、Man City 12 月 15 日 5–0 Bradford，最後一張等 Fleetwood 對 Everton，台灣今天清晨 4 點開踢，準決賽抽籤約清晨 6 點 15 分。",
+          "source": "ESPN",
+          "url": "https://now.core.api.espn.com/v1/sports/news/50803339",
+          "when": "12 月 16 日",
+          "place": "GB"
+        },
+        {
+          "headline": "比利時足協考慮對 FIFA 採取法律行動，起因是 Balogun 的紅牌",
+          "summary": "比利時足協 12 月 17 日發聲明，主席 Pascale van Damme 說，在沒有具體進展的情況下，決定尋求外部法律專業意見，研究有哪些法律途徑，現在期待具體的答覆和決定。起因是美國前鋒 Folarin Balogun 在世界盃 32 強對波士尼亞與赫塞哥維納吃了紅牌，FIFA 紀律委員會把自動一場禁賽改成一年緩刑，他才能踢 7 月 6 日對比利時的 16 強，那場比利時 4–1 贏。這件事 12 月 16 日在卡達的 FIFA 理事會又被提起，規則沒有改。",
+          "source": "ESPN",
+          "url": "https://now.core.api.espn.com/v1/sports/news/50808810",
+          "when": "12 月 17 日",
+          "place": [
+            "BE",
+            "US",
+            "QA"
+          ]
+        },
+        {
+          "headline": "Bayern 訓練場來了警察和消防：蒙面男子爬上照明燈柱",
+          "summary": "12 月 17 日，一名蒙面男子爬上 Bayern Munich 在 Säbener Straße 的訓練場照明燈柱，至少 10 公尺高，據報要求見 Kimmich（Bild 說是 Kimmich 和教練 Kompany 兩人）。警察、消防和高空救援到場，消防在燈柱下鋪了氣墊，警方說這個人「known to the police」（Sky 引述），也就是警方先前就知道他。結局目前還沒有報導；Bayern 這陣子場上也不順，Kane 受傷，歐冠 3–5 輸 Slavia、德甲 1–3 輸 Hoffenheim，目前德甲第 4。",
+          "source": "ESPN",
+          "url": "https://now.core.api.espn.com/v1/sports/news/50810299",
+          "when": "12 月 17 日",
+          "place": "DE"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "接下來"
+    },
+    {
+      "type": "p",
+      "text": "**下一場是巴薩對皇家社會。**西班牙時間 12 月 19 日週六晚上 9 點開球，台灣時間 12 月 20 日週日清晨 4 點，在 Spotify Camp Nou，台灣由 DAZN 轉播（官網轉播表）。官網稱這是 2026 年的最後一場。"
+    },
+    {
+      "type": "p",
+      "text": "巴薩西甲 17 場 48 分，領先第二名 Real Madrid 8 分。官網賽前稿的數字：過去 28 場主場西甲對皇家社會，贏了 27 場，去年主場 4–0。不過 Flick 自己對皇家社會踢過 4 場西甲，輸了 2 場，兩場都在聖塞巴斯蒂安。皇家社會排第 6，聯賽 4 連敗之後，12 月 13 日贏了 Getafe。"
+    },
+    {
+      "type": "table",
+      "title": "西甲積分榜前八名（台灣時間 12-18 02:45 查閱）",
+      "head": [
+        "名次",
+        "球隊",
+        "賽",
+        "勝–和–負",
+        "淨勝球",
+        "積分"
+      ],
+      "rows": [
+        [
+          "1",
+          "巴薩",
+          "17",
+          "16–0–1",
+          "+50",
+          "48"
+        ],
+        [
+          "2",
+          "Real Madrid",
+          "17",
+          "13–1–3",
+          "+30",
+          "40"
+        ],
+        [
+          "3",
+          "Atlético Madrid",
+          "17",
+          "11–2–4",
+          "+15",
+          "35"
+        ],
+        [
+          "4",
+          "Real Betis",
+          "16",
+          "9–4–3",
+          "+5",
+          "31"
+        ],
+        [
+          "5",
+          "Sevilla",
+          "16",
+          "7–5–4",
+          "+5",
+          "26"
+        ],
+        [
+          "6",
+          "Real Sociedad",
+          "17",
+          "8–1–8",
+          "−6",
+          "25"
+        ],
+        [
+          "7",
+          "Athletic Club",
+          "16",
+          "6–6–4",
+          "+9",
+          "24"
+        ],
+        [
+          "8",
+          "Villarreal",
+          "16",
+          "7–3–6",
+          "+6",
+          "24"
+        ]
+      ],
+      "caption": "資料：ESPN 西甲積分榜 API。12-16、12-17 沒有西甲賽事，與上一期相同。Betis、Sevilla、Athletic、Villarreal 少踢一場。"
+    },
+    {
+      "type": "p",
+      "text": "今天台灣時間下午 6 點，巴薩男足有年內最後一次賽前訓練；晚上 8 點 Flick 開賽前記者會，Barça Play 和官方 YouTube 直播。同一個鐘點還有兩場抽籤：國王盃 16 強抽籤（巴薩已經在 16 強裡，時間照官網 12 月 15 日的稿子），以及女子歐冠淘汰賽抽籤。"
+    },
+    {
+      "type": "p",
+      "text": "國王盃 16 強目前確定的有：巴薩、Atlético、Real Sociedad、Rayo Majadahonda、Valencia（2–1 Sant Andreu）、Deportivo（延長賽 2–1 Mirandés）、Alavés（3–0 Girona）、Castellón（3–1 Albacete）。清晨 2 點開踢的兩場，寫這篇的時候還在上半場，**比賽進行中**：Cádiz 1–0 Sporting Gijón、Andorra 1–0 Tenerife。4 點是 Real Ávila 對 Real Madrid、Granada 對 Athletic，這兩場寫這篇的時候還沒開踢。"
+    },
+    {
+      "type": "p",
+      "text": "女足下一場是 Copa de la Reina（西班牙女足盃賽）16 強，單場淘汰，客場對 Logroño United，西班牙時間 12 月 20 日週日晚上 8 點，台灣是 12 月 21 日週一凌晨 3 點。官網稱這是 2026 年的最後一場。"
+    },
+    {
+      "type": "p",
+      "text": "女子歐冠淘汰賽的日期：附加賽首回合 2027 年 2 月 3、4 日，次回合 2 月 10、11 日；八強首回合 3 月 23、24 日，次回合 3 月 31 日和 4 月 1 日；決賽 5 月 29 日在華沙。巴薩和 Lyonnes 都已經在八強的名單裡。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bayern 4-2 Barça: Tough night in Munich",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-16",
+      "url": "https://www.fcbarcelona.com/en/football/womens-football/news/4624944/bayern-4-2-barca-tough-night-in-munich",
+      "note": "女足終場 4–2、進球分鐘、巴薩已進八強；下一場 Copa de la Reina 客場 Logroño 12-20 20:00 CET（官網）"
+    },
+    {
+      "title": "Bayern Munich vs. Barcelona 比賽紀錄（女子歐冠）",
+      "publisher": "ESPN",
+      "date": "2026-12-16",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.wchampions/summary?event=401916972",
+      "note": "12-18 02:40 查閱：Full Time 4–2；keyEvents 進球與 45' 換人"
+    },
+    {
+      "title": "Bayern rout Barça in League Phase finale; Yohannes helps Lyonnes seal top spot",
+      "publisher": "ESPN（AP）",
+      "date": "2026-12-16",
+      "url": "https://now.core.api.espn.com/v1/sports/news/50802814",
+      "note": "聯賽階段名次、附加賽名單、Real Madrid 6–1 Roma、Arsenal 6–1 Inter、抽籤週五；AP 稱巴薩為 defending champions"
+    },
+    {
+      "title": "UEFA 女子歐冠 聯賽階段積分榜",
+      "publisher": "ESPN",
+      "date": "2026-12-18",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/uefa.wchampions/standings",
+      "note": "12-18 02:45 查閱：巴薩 6 賽 4–1–1、+21、13 分，第 4"
+    },
+    {
+      "title": "UEFA Women's Champions League knockout phase draw: Where is it, when is it, who is involved?",
+      "publisher": "UEFA",
+      "date": "2026-12-17",
+      "url": "https://www.uefa.com/womenschampionsleague/news/02ac-224bc8cf9707-b59fe43d179a-1000--uefa-women-s-champions-league-knockout-phase-draw-where-is/",
+      "note": "抽籤 12-18 13:00 CET；附加賽與八強日期；頁面未說明八強抽籤是否同一場"
+    },
+    {
+      "title": "Pedri back with the group",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-17",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4625253/pedri-back-with-the-group",
+      "note": "Pedri 重回部分全隊訓練；12-18 11:00 CET 訓練、13:00 CET 記者會；頁面寫 tomorrow，發稿日 12-17（HTML datePublished）"
+    },
+    {
+      "title": "Flick handed double boost ahead of Sociedad clash",
+      "publisher": "Goal",
+      "date": "2026-12-17",
+      "url": "https://www.goal.com/en-za/news/flick-handed-double-boost-ahead-of-sociedad-clash/blt28cad96346451030",
+      "note": "Pedri、Espart 傷情與預期出場；稿面只有 Last updated 17 Dec 2026 06:09（時區未標）；無 Flick 逐字引文；開球時間欄寫 14:00（時區不明，不採用）"
+    },
+    {
+      "title": "'I'm proud to make my first team debut'",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-17",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4625337/orian-goren-im-proud-to-make-my-first-team-debut",
+      "note": "Goren 專訪；只讀到網頁摘要，無逐字引文；頁面只有「4 hrs ago」"
+    },
+    {
+      "title": "Objective: end the year with a win",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-17",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4625227/aiming-to-end-2026-with-a-win",
+      "note": "賽前稿：年內最後一場、領先 8 分、27/28 主場、Flick 對皇家社會 4 場 2 敗；摘要，無逐字引文"
+    },
+    {
+      "title": "When and where to watch Barça v Real Sociedad",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-17",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4624896/when-and-where-to-watch-fc-barcelona-v-real-sociedad",
+      "note": "轉播表：西班牙 21:00、台灣（Chinese Taipei/Taiwan）12-20 04:00 DAZN"
+    },
+    {
+      "title": "FC Barcelona - Real Sociedad（西甲 2026-27）",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-18",
+      "url": "https://www.fcbarcelona.com/en/matches/138443/fc-barcelona-real-sociedad-la-liga-2026-2027",
+      "note": "12-18 查閱：Sat 19 Dec，Kickoff CET 21:00，Spotify Camp Nou，Matchday 17（正文不寫輪次）"
+    },
+    {
+      "title": "FC Barcelona vs Real Sociedad - LALIGA EA SPORTS",
+      "publisher": "LaLiga",
+      "date": "2026-12-18",
+      "url": "https://www.laliga.com/en-GB/match/temporada-2026-2027-laliga-ea-sports-fc-barcelona-real-sociedad-17",
+      "note": "12-18 查閱：SAT 19.12.2026 20:00 h（英國時間頁面），Spotify Camp Nou；與官網一致"
+    },
+    {
+      "title": "西甲積分榜",
+      "publisher": "ESPN",
+      "date": "2026-12-18",
+      "url": "https://site.api.espn.com/apis/v2/sports/soccer/esp.1/standings",
+      "note": "12-18 02:45（台灣時間）查閱：巴薩 17 場 48 分；12-16、12-17 無西甲賽事"
+    },
+    {
+      "title": "Rayo Majadahonda vs. Osasuna 比賽紀錄",
+      "publisher": "ESPN",
+      "date": "2026-12-16",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938067",
+      "note": "keyEvents：Herrando 烏龍 52'、Quintanilla 58'、Raúl García 67'；Full Time 2–1"
+    },
+    {
+      "title": "2-1. El Rayo Majadahonda resiste ante el Osasuna y consigue una clasificación histórica",
+      "publisher": "Infobae（EFE）",
+      "date": "2026-12-16",
+      "url": "https://www.infobae.com/espana/agencias/2026/12/16/2-1-el-rayo-majadahonda-resiste-ante-el-osasuna-y-consigue-una-clasificacion-historica/",
+      "note": "Rayo 為 Primera Federación、隊史首次進 16 強；進球分鐘與 ESPN 一致"
+    },
+    {
+      "title": "(Crónica) Valencia, Real Sociedad y Deportivo sufren para pasar y Osasuna se queda fuera",
+      "publisher": "Infobae（EFE）",
+      "date": "2026-12-16",
+      "url": "https://www.infobae.com/america/agencias/2026/12/16/cronica-valencia-real-sociedad-y-deportivo-sufren-para-pasar-y-osasuna-se-queda-fuera/",
+      "note": "同晚其他 32 強結果"
+    },
+    {
+      "title": "Arosa vs. Atlético Madrid 比賽紀錄",
+      "publisher": "ESPN",
+      "date": "2026-12-16",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/summary?event=401938081",
+      "note": "keyEvents：Romero 11'、Arnau Ortiz 56'、60'、74'、80'；Full Time 0–5"
+    },
+    {
+      "title": "0-5. Arnau Ortiz liquida al Arosa con cuatro goles",
+      "publisher": "Infobae（EFE）",
+      "date": "2026-12-16",
+      "url": "https://www.infobae.com/espana/agencias/2026/12/16/0-5-arnau-ortiz-liquida-al-arosa-con-cuatro-goles/",
+      "note": "第二來源：Atlético 5–0 Arosa，Ortiz 四球（只讀標題與搜尋摘要）"
+    },
+    {
+      "title": "McTominay red-carded for bloody brawl as Fiorentina oust Napoli from Coppa Italia",
+      "publisher": "ESPN（AP／PA）",
+      "date": "2026-12-17",
+      "url": "https://now.core.api.espn.com/v1/sports/news/50802796",
+      "note": "Coppa Italia 16 強；McTominay 道歉原文；文中寫 PK 6–5（把 1–1 一併計入）"
+    },
+    {
+      "title": "Napoli vs. Fiorentina 比賽紀錄（Coppa Italia）",
+      "publisher": "ESPN",
+      "date": "2026-12-16",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.coppa_italia/summary?event=401912251",
+      "note": "keyEvents：Njie 24'、Favasuli 72'、90+6' 雙紅牌；PK Fiorentina 5–4"
+    },
+    {
+      "title": "Lega Serie A announces bans for McTominay and Viery after bloody brawl",
+      "publisher": "Goal",
+      "date": "2026-12-17",
+      "url": "https://www.goal.com/en-in/news/lega-serie-a-announces-bans-for-mctominay-and-viery-after-bloody-brawl/bltd482c2646e7dfcaf",
+      "note": "各禁賽三場，只限 Coppa Italia；PK 5–4；頁面只寫「1 hour ago」，日期以 12-17 為準"
+    },
+    {
+      "title": "Iraola sees new options as youngsters shine, put Liverpool in cup semis",
+      "publisher": "ESPN",
+      "date": "2026-12-17",
+      "url": "https://now.core.api.espn.com/v1/sports/news/50803339",
+      "note": "Liverpool 4–2 Bournemouth；Iraola 賽後說法；Beth Lindop"
+    },
+    {
+      "title": "Carabao Cup semifinal draw: When is it, how to watch?",
+      "publisher": "ESPN",
+      "date": "2026-12-17",
+      "url": "https://now.core.api.espn.com/v1/sports/news/50797142",
+      "note": "8 強賽程結果、Fleetwood–Everton 20:00 GMT、抽籤約 22:15 GMT、準決賽與決賽日期；Grace Allen"
+    },
+    {
+      "title": "Belgium consider legal action over FIFA decision to clear USMNT's Balogun",
+      "publisher": "ESPN（PA）",
+      "date": "2026-12-17",
+      "url": "https://now.core.api.espn.com/v1/sports/news/50808810",
+      "note": "比利時足協 12-17 聲明（van Damme）；背景：世界盃 Balogun 紅牌改緩刑"
+    },
+    {
+      "title": "Police rush to Bayern Munich's training ground after masked man climbs floodlight",
+      "publisher": "ESPN（AP）",
+      "date": "2026-12-17",
+      "url": "https://now.core.api.espn.com/v1/sports/news/50810299",
+      "note": "Bayern 訓練場事件；Sky 引述；Bayern 週五對 Bremen；結局未報"
+    },
+    {
+      "title": "Kompany and Kimmich caught up in police operation at Bayern Munich: Säbener Straße cordoned off",
+      "publisher": "Goal",
+      "date": "2026-12-17",
+      "url": "https://www.goal.com/en/news/kompany-and-kimmich-caught-up-in-police-operation-at-bayern-munich-saebener-strasse-cordoned-off/bltaa9a041af8e6e894",
+      "note": "第二來源（引 Bild）：燈柱 10 公尺、氣墊、封街；結局未報；Last updated 17 Dec 11:22（時區不明）"
+    },
+    {
+      "title": "Un individuo encapuchado escala un mástil en pleno entrenamiento del Bayern Munich…",
+      "publisher": "Infobae",
+      "date": "2026-12-17",
+      "url": "https://www.infobae.com/espana/deportes/2026/12/17/un-individuo-encapuchado-escala-un-mastil-en-pleno-entrenamiento-del-bayern-munich-y-reclama-hablar-con-dos-jugadores-la-policia-y-los-bomberos-tuvieron-que-intervenir/",
+      "note": "引 Bild；結局未報"
+    },
+    {
+      "title": "File:Pedri France v Spain 7.24.26-245.jpg",
+      "publisher": "Wikimedia Commons",
+      "date": "2026-07-14",
+      "url": "https://commons.wikimedia.org/wiki/File:Pedri_France_v_Spain_7.24.26-245.jpg",
+      "note": "Bryan Berlin 攝，CC BY-SA 4.0；Commons 時間戳 2026-07-14，球衣印 FRANCE VS SPAIN 14 JULY 2026 DALLAS；檔名的 7.24.26 與此不符，不採用"
+    },
+    {
+      "title": "Copa del Rey 賽程（2026-12-17）",
+      "publisher": "ESPN",
+      "date": "2026-12-17",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261217",
+      "note": "12-18 02:38 查閱：Cádiz 1–0 Sporting Gijón、Andorra 1–0 Tenerife（上半場）；04:00 Granada–Athletic、Real Ávila–Real Madrid 未開賽"
+    },
+    {
+      "title": "Logroño United, in cup round of 16",
+      "publisher": "FC Barcelona",
+      "date": "2026-11-26",
+      "url": "https://www.fcbarcelona.com/en/football/womens-football/news/4615143/logrono-united-in-cup-round-of-16",
+      "note": "Copa de la Reina 16 強單回合，巴薩女足客場 Logroño United（Las Gaunas），12-19/20 週末"
+    },
+    {
+      "title": "Copa del Rey 賽程（2026-12-16）",
+      "publisher": "ESPN",
+      "date": "2026-12-16",
+      "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.copa_del_rey/scoreboard?dates=20261216",
+      "note": "12-16 晚七場 32 強結果：Castellón 3–1 Albacete、Alavés 3–0 Girona 等"
+    },
+    {
+      "title": "Real Zaragoza 0-3 FC Barcelona: Into the last 16",
+      "publisher": "FC Barcelona",
+      "date": "2026-12-15",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/news/4624414/real-zaragoza-0-3-fc-barcelona-into-the-last-16",
+      "note": "官網 12-15：16 強抽籤週五 13:00 CET（沿用上一期；第 4 班請再看官網有沒有更新）"
+    },
+    {
+      "title": "UWCL grades for all 18 teams: Bayern get A+ after surprise 4-2 win vs. Barcelona",
+      "publisher": "ESPN",
+      "date": "2026-12-17",
+      "url": "https://now.core.api.espn.com/v1/sports/news/50789758",
+      "note": "Emily Keogh；巴薩聯賽階段 28 球、9 人進球、前五輪未輸；Bayern 上季 1–7 輸巴薩"
+    },
+    {
+      "title": "How long will he be out? Barcelona issue official statement on Pedri injury",
+      "publisher": "Goal",
+      "date": "2026-12-06",
+      "url": "https://www.goal.com/en-in/news/how-long-will-he-be-out-barcelona-issue-official-statement-on-pedri-injury/blt0f5e9d2b29c280c1",
+      "note": "Pedri 傷勢（引《世界體育報》10–15 天）；未讀到官方公告原文，正文不寫部位"
+    }
+  ]
+}
