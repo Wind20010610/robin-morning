@@ -1,0 +1,353 @@
+{
+  "column": "civilization",
+  "date": "2026-12-19",
+  "title": "他本來只想去看一朵雲",
+  "dek": "79 年維蘇威火山爆發那天下午，羅馬艦隊司令老普林尼收到一封求救信。他改了計畫，派戰艦開向大家逃離的方向。",
+  "brief": "公元 79 年維蘇威火山爆發那天，羅馬艦隊司令老普林尼本來只想開船去看那朵怪雲。出門前收到山腳下一位女士的求救信，他改派戰艦，往大家逃離的方向開。他死在對岸的海邊，他的船救到了誰，沒人說得清。",
+  "form": "reverse",
+  "voice": "lecturer",
+  "topic_key": "civilization:rome-pliny-vesuvius-79",
+  "updated_at": "2026-12-19T02:05:05+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "kind": "artwork",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Pierre-Henri_de_Valenciennes_Eruption_du_Vesuve_Mus%C3%A9e_des_Augustins_Toulouse_78_1_1.jpg",
+    "width": 1280,
+    "height": 953,
+    "alt": "橫幅油畫。左側一座火山從山口噴出火焰，上方天空被染成一片紅，濃重的黑煙與黃白色煙霧滾過整個畫面，空中散落著石塊。左邊海面浪很大，幾艘帆船在浪裡顛簸；畫面中央偏右的岸邊，兩三個人擠在一起，其中一人癱倒、被旁人扶著。右側是正在崩塌的神殿與柱廊，碎石堆滿地面。",
+    "caption": "法國畫家**瓦朗謝訥**（Pierre-Henri de Valenciennes）1813 年畫的《79 年 8 月 24 日維蘇威火山爆發》。畫家把**老普林尼之死**放在前景，畫名用的是抄本記載的傳統日期；這是 1,700 多年後的想像，不是現場紀錄。油彩畫布，148 × 196 公分，法國土魯斯奧古斯丁博物館藏。",
+    "credit": "Pierre-Henri de Valenciennes；Photothèque Musée des Augustins, Toulouse（攝影 Daniel Martin）",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Pierre-Henri_de_Valenciennes_Eruption_du_Vesuve_Mus%C3%A9e_des_Augustins_Toulouse_78_1_1.jpg",
+    "made": "1813",
+    "depicts": "公元 79 年"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "從維蘇威火山噴發那天算起的第三天，天總算亮了。有人在斯塔比亞的海邊找到他：身體完整，沒有傷，衣服還穿得好好的，看起來比較像睡著了。"
+    },
+    {
+      "type": "p",
+      "text": "他是**老普林尼**，羅馬一支艦隊的司令，寫過 37 卷的《博物志》，那年大約 55 歲。他的艦隊駐在拿坡里灣西北角的米塞諾。斯塔比亞在海灣對岸，火山的東南方。他怎麼會死在那裡？"
+    },
+    {
+      "type": "p",
+      "text": "倒回兩天前。公元 79 年，抄本上寫的是 8 月 24 日，剛過中午，**維蘇威火山**爆發了，就是埋掉龐貝和赫庫蘭尼姆的那一次。他本來只想開快船去看天上那朵怪雲，出門前收到**一封求救信**，就改派戰艦去救人。船靠不了岸，他轉去斯塔比亞，隔天早上倒在海邊。"
+    },
+    {
+      "type": "p",
+      "text": "這些事是他的外甥**小普林尼**寫下來的，地理課講的「普林尼式噴發」，就是用外甥的名字。我想問的是：一個出門看雲的人，為什麼把船開向大家逃離的地方？最後誰付了代價？"
+    },
+    {
+      "type": "facts",
+      "title": "主角：老普林尼",
+      "items": [
+        [
+          "全名",
+          "蓋烏斯・普林尼烏斯・塞昆杜斯（Gaius Plinius Secundus），通稱老普林尼（Pliny the Elder）"
+        ],
+        [
+          "生卒",
+          "公元 23 或 24 年生於新科莫（今義大利科莫）；79 年死於斯塔比亞海邊，「在第五十六年」"
+        ],
+        [
+          "79 年的職位",
+          "羅馬兩支艦隊之一的司令，艦隊駐在拿坡里灣西北角的米塞諾"
+        ],
+        [
+          "著作",
+          "《博物志》37 卷，77 年出版，題獻給朋友提圖斯（後來的皇帝）"
+        ],
+        [
+          "這篇的時刻",
+          "火山噴發那天下午，把一趟「去看怪雲」的出航，改成派戰艦去救人"
+        ],
+        [
+          "記下這件事的人",
+          "外甥兼養子小普林尼，當年 17 歲，人在米塞諾；28 年後寫信給史家塔西佗"
+        ]
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "從第七時到第三天",
+      "caption": "日期用抄本記載的 8 月 24 日，實際可能是 10 月。羅馬人把白天平分成 12「時」，第七時從正午開始。",
+      "items": [
+        {
+          "when": "79.8.24 約第七時",
+          "label": "米塞諾：妹妹指給他看一朵怪雲",
+          "note": "他剛曬完太陽、沖過冷水，正在讀書；爬上高地看，雲像一棵松樹"
+        },
+        {
+          "when": "同日",
+          "label": "下令備快船，要去看個清楚",
+          "note": "問 17 歲的外甥要不要同行，外甥說寧可在家讀書"
+        },
+        {
+          "when": "同日",
+          "label": "出門時收到雷克蒂娜的求救信",
+          "note": "她的別墅在山腳下，只能坐船逃；他改派四列槳戰艦出港"
+        },
+        {
+          "when": "同日下午",
+          "label": "海上：灰、浮石、海水突然變淺",
+          "note": "舵手勸他掉頭，他說「勇者天助」，轉往斯塔比亞的龐波尼亞努斯家"
+        },
+        {
+          "when": "同日傍晚",
+          "label": "斯塔比亞：順風進港",
+          "note": "同一陣風讓朋友的船出不了港；他洗澡、吃晚飯，安撫大家"
+        },
+        {
+          "when": "夜裡",
+          "label": "火山冒火，他照樣去睡",
+          "note": "鼾聲門外都聽得見；院子被灰和浮石墊高，差點出不了房門"
+        },
+        {
+          "when": "深夜",
+          "label": "屋裡還是屋外",
+          "note": "房子被強震搖晃，最後選了屋外，頭上用布綁著枕頭"
+        },
+        {
+          "when": "8.25 早上",
+          "label": "斯塔比亞海邊：浪還是逆的",
+          "note": "別處天亮，這裡比夜還黑；硫磺味傳來，他靠兩個奴僕撐起，隨即倒下"
+        },
+        {
+          "when": "8.25 第一時",
+          "label": "米塞諾：外甥拉著母親逃",
+          "note": "天黑得像關了燈的密室；他們回到米塞諾，等舅舅的消息"
+        },
+        {
+          "when": "第三天",
+          "label": "找到遺體",
+          "note": "完整、沒有傷，衣服照穿著，像睡著了"
+        },
+        {
+          "when": "107–108 年",
+          "label": "小普林尼寫兩封信給塔西佗",
+          "note": "這是這次噴發最詳細的古代描述"
+        },
+        {
+          "when": "1980–90 年代",
+          "label": "赫庫蘭尼姆海邊船屋挖出 300 多具骨骸",
+          "note": "研究者認為他們在等救援，沒等到"
+        },
+        {
+          "when": "2018.10",
+          "label": "龐貝牆上的炭筆字「XVI K Nov」",
+          "note": "10 月 17 日；噴發日期之爭再起"
+        }
+      ]
+    },
+    {
+      "type": "h",
+      "text": "一朵像松樹的雲"
+    },
+    {
+      "type": "p",
+      "text": "那天中午過後，他剛曬完太陽、沖過冷水，正躺著讀書。他妹妹，也就是外甥的母親，叫他看天上一朵怪雲。他爬上高地去看，離太遠，看不出是哪座山冒出來的。外甥說那朵雲像一棵松樹，樹幹往上衝，到頂再往四面散開。"
+    },
+    {
+      "type": "p",
+      "text": "他覺得這事很大，值得靠近看。他叫人備一艘輕快的小船，問 17 歲的外甥要不要一起去。外甥說不了，他寧可讀書。"
+    },
+    {
+      "type": "h",
+      "text": "出門那一刻"
+    },
+    {
+      "type": "p",
+      "text": "正要出門，信到了。寫信的女士住在火山腳下，除了坐船沒有路可逃，求他來救。他當場改了計畫，下令四列槳戰艦出港，自己也上了船。那段海岸住了很多人，他要救的不只她一個。別人都往外逃，他往那邊趕，看到火山的每一個變化，都口述叫人記下來。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "map",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Mt_Vesuvius_79_AD_eruption.svg",
+      "width": 800,
+      "height": 482,
+      "alt": "拿坡里灣一帶的地圖，標有英文地名。左上是 Misenum 與 Neapolis，海灣東岸由北往南是 Herculaneum、Oplontis、Stabiae，內陸是 Pompeii 與 Nuceria；維蘇威火山東南方畫了一大片深色陰影，蓋過龐貝、斯塔比亞一帶並延伸到海上。右上有英里與公里比例尺。",
+      "caption": "79 年噴發影響的城鎮。老普林尼從左上角的**米塞諾**出發，橫越海灣，最後在東南岸的**斯塔比亞**上岸；深色區是落灰範圍示意。",
+      "credit": "MapMaster",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mt_Vesuvius_79_AD_eruption.svg",
+      "made": "2007"
+    },
+    {
+      "type": "h",
+      "text": "勇者天助"
+    },
+    {
+      "type": "p",
+      "text": "越靠近，落到船上的灰越燙、越密，接著是浮石和燒黑的石塊。然後海水突然變淺，山上崩下來的東西把岸邊堵住了。舵手勸他掉頭。他回了一句話，叫船改開去斯塔比亞的朋友家："
+    },
+    {
+      "type": "quote",
+      "text": "「勇者天助。開往龐波尼亞努斯那裡。」",
+      "original": "'Fortes' inquit 'fortuna iuvat: Pomponianum pete.'",
+      "cite": "老普林尼回答勸他掉頭的舵手，據小普林尼《書信集》6.16.11；本文自譯"
+    },
+    {
+      "type": "h",
+      "text": "同一陣風"
+    },
+    {
+      "type": "p",
+      "text": "那位朋友已經把行李搬上船，只等風停就走，因為風一直往岸上吹。同一陣風把朋友困在港裡，卻把老普林尼一路送了進來。他抱住嚇壞的朋友，叫人準備洗澡，洗完躺下來吃晚飯。外甥說他很高興，或者看起來很高興，這一樣了不起。"
+    },
+    {
+      "type": "p",
+      "text": "入夜以後，火山好幾處冒出大火。他跟大家說，那是農民逃走時沒熄的火，說完就去睡，而且真的睡著了，打呼聲門外都聽得到。後來院子被灰和浮石墊高，大家把他叫醒。屋裡被地震搖得厲害，外面有浮石往下掉。他們選了外面，用布把枕頭綁在頭上。"
+    },
+    {
+      "type": "h",
+      "text": "最後一個早上"
+    },
+    {
+      "type": "quote",
+      "text": "別處已經是白天，那裡卻是一個比任何夜晚都黑、都濃的夜。",
+      "original": "Iam dies alibi, illic nox omnibus noctibus nigrior densiorque.",
+      "cite": "小普林尼寫斯塔比亞的最後一個早上，《書信集》6.16.17；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "他們點著火把走到海邊，想看能不能出船，浪還是很大，而且還是逆的。他躺在一塊布上，兩次要冷水喝。接著先是硫磺味，然後是火，其他人都逃開了。他靠兩個奴僕撐著站起來，馬上又倒了下去。外甥推測，是濃煙堵住了他的呼吸，加上舅舅的氣管本來就弱。"
+    },
+    {
+      "type": "h",
+      "text": "誰付了代價"
+    },
+    {
+      "type": "p",
+      "text": "先是老普林尼自己。他派出去的戰艦有沒有救到人，沒人說得清。寫信的那位女士，我們只知道她的名字。"
+    },
+    {
+      "type": "p",
+      "text": "赫庫蘭尼姆早年很少挖到人骨，學者一度以為居民大多逃到拿坡里去了。到了 1980、90 年代，考古隊在海邊的石造船屋裡挖出**300 多人的骨骸**。研究者認為，他們是在等老普林尼的救援，等不到，被熱死的。整次噴發，大約死了 2,000 人。"
+    },
+    {
+      "type": "figure",
+      "id": "f2",
+      "kind": "photo",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Herculaneum_Boat_Houses_with_Human_Skeletons_01.jpg/1280px-Herculaneum_Boat_Houses_with_Human_Skeletons_01.jpg",
+      "width": 1280,
+      "height": 740,
+      "alt": "昏暗石室的近景。長滿青苔的深色石牆下，沙土地面上堆著許多人的骨骸：頭骨、肋骨、腿骨交疊在一起，有的半埋在土裡，中間一個頭骨張著嘴朝向鏡頭。",
+      "caption": "**赫庫蘭尼姆**古海岸一間石造船屋裡的骨骸，2019 年攝。1980、90 年代的發掘在這排船屋裡找到 300 多人的骨骸；研究者認為，他們是在等從海上來的救援時被熱死的。",
+      "credit": "Ad Meskens／Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Herculaneum_Boat_Houses_with_Human_Skeletons_01.jpg",
+      "made": "2019"
+    },
+    {
+      "type": "h",
+      "text": "這些事有多可靠"
+    },
+    {
+      "type": "p",
+      "text": "整件事幾乎全靠一個來源：外甥寫給史家塔西佗的兩封信，離噴發已經 28 年。塔西佗請他寫舅舅怎麼死的，好讓後世知道得更真實。外甥當年人在米塞諾，不在斯塔比亞。他說寫的是親眼看到的，和事後馬上聽來的。講到死因，他自己用的是「我推測」。他也提醒塔西佗："
+    },
+    {
+      "type": "quote",
+      "text": "信是一回事，歷史是另一回事；寫給朋友是一回事，寫給所有人是另一回事。",
+      "original": "aliud est enim epistulam aliud historiam, aliud amico aliud omnibus scribere.",
+      "cite": "小普林尼給塔西佗的信末，《書信集》6.16.22；本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "日期也有爭議。8 月 24 日出自一本 9 世紀的抄本，別的抄本寫法不一樣。遺址裡有秋天才收的石榴和核桃，魚醬的分析卻看來支持 8 月。2018 年，龐貝牆上又挖出一行炭筆字，寫著 10 月 17 日，可惜沒有年份。2019 年有研究者整理正反證據，認為天平偏向秋天，也許是 10 月 24 日。"
+    }
+  ],
+  "sources": [
+    {
+      "title": "C. Plinius Caecilius Secundus, Epistularum Liber Sextus（6.16、6.20）",
+      "publisher": "The Latin Library",
+      "date": "未註明",
+      "url": "https://www.thelatinlibrary.com/pliny.ep6.html",
+      "note": "兩封寫給塔西佗的信拉丁原文；引文與時間點（約第七時、白天第一時、第三天）依此本；2026-12-19 查閱"
+    },
+    {
+      "title": "C. Plinius Caecilius Secundus, Epistularum Liber Tertius（3.5）",
+      "publisher": "The Latin Library",
+      "date": "未註明",
+      "url": "https://www.thelatinlibrary.com/pliny.ep3.html",
+      "note": "小普林尼列舅舅的著作與作息；《博物志》37 卷、「在第五十六年」去世依此本"
+    },
+    {
+      "title": "Letters of Pliny（William Melmoth 譯，F. C. T. Bosanquet 修訂）",
+      "publisher": "Project Gutenberg（eBook #2811）",
+      "date": "2001-09-01",
+      "url": "https://www.gutenberg.org/ebooks/2811",
+      "note": "6.16（LXV）、6.20（LXVI）、3.5 英譯與書前小傳，對照拉丁原文用；3.5 英譯作「sixty-sixth year」，與拉丁原文不合，未採用；雷克蒂娜丈夫之名英譯作 Bassus，與拉丁本 Tascus 不同"
+    },
+    {
+      "title": "When Did Vesuvius Erupt? The Evidence for and against August 24",
+      "publisher": "Getty News & Stories（Kenneth Lapatin）",
+      "date": "2019-08-23",
+      "url": "https://www.getty.edu/news/when-did-vesuvius-erupt-august-october-24/",
+      "note": "兩信寫作年代、抄本日期異文、考古與科學證據、作者結論；頭圖畫作的說明"
+    },
+    {
+      "title": "Find suggests Pompeii eruption in Oct",
+      "publisher": "ANSA English",
+      "date": "2018-10-16",
+      "url": "https://www.ansa.it/english/news/lifestyle/arts/2018/10/16/find-suggests-pompeii-eruption-in-oct_9d778882-2364-4a15-b6e6-6e8ca49b9571.html",
+      "note": "龐貝第五區炭筆字（10 月 17 日）與文化部長博諾利的說法"
+    },
+    {
+      "title": "Pliny the Elder",
+      "publisher": "Livius.org（Jona Lendering）",
+      "date": "2020-10-11",
+      "url": "https://www.livius.org/articles/person/pliny-the-elder/",
+      "note": "出生年與地點、騎士階層；日期為最後修改日"
+    },
+    {
+      "title": "Pliny the Elder (2)",
+      "publisher": "Livius.org（Jona Lendering）",
+      "date": "2020-10-11",
+      "url": "https://www.livius.org/articles/person/pliny-the-elder/pliny-the-elder-2/",
+      "note": "財務官員經歷、米塞諾艦隊司令、《博物志》77 年出版並題獻提圖斯；日期為最後修改日"
+    },
+    {
+      "title": "Tacitus",
+      "publisher": "Livius.org",
+      "date": "2020-04-21",
+      "url": "https://www.livius.org/sources/content/tacitus",
+      "note": "塔西佗生卒、著作與《歷史》出版年代；日期為最後修改日"
+    },
+    {
+      "title": "Hora（Leonhard Schmitz 撰），A Dictionary of Greek and Roman Antiquities（William Smith 編，1875）",
+      "publisher": "LacusCurtius（University of Chicago, Bill Thayer）",
+      "date": "1875",
+      "url": "https://penelope.uchicago.edu/Thayer/E/Roman/Texts/secondary/SMIGRA*/Hora.html",
+      "note": "羅馬白天分 12 時、時長隨季節變；第七時冬夏都從正午開始"
+    },
+    {
+      "title": "Volcano Hazards Program Glossary: Plinian",
+      "publisher": "U.S. Geological Survey",
+      "date": "未註明",
+      "url": "https://www.usgs.gov/glossary/volcano-hazards-program-glossary",
+      "note": "普林尼式噴發的定義與命名由來；約 2,000 人死亡"
+    },
+    {
+      "title": "A Roman beach destroyed by Mount Vesuvius is open to the public for the first time",
+      "publisher": "NPR（Rachel Treisman；OPB 轉載）",
+      "date": "2024-06-22",
+      "url": "https://www.opb.org/article/2024/06/22/a-roman-beach-destroyed-by-mount-vesuvius-is-open-to-the-public-for-the-first-time/",
+      "note": "赫庫蘭尼姆船屋 300 多具骨骸與研究者的解讀；NPR 原頁查閱時回 503，讀的是 OPB 轉載版"
+    },
+    {
+      "title": "Vesuvius Victim Identified as Elite Roman Soldier Sent on Failed Rescue Mission",
+      "publisher": "Smithsonian Magazine（Livia Gershon）",
+      "date": "2021-05-14",
+      "url": "https://www.smithsonianmag.com/smart-news/vesuvius-victim-identified-elite-soldier-attempting-rescue-mission-180977734/",
+      "note": "赫庫蘭尼姆考古園區主任西拉諾的假說；救援船是否救到人不清楚"
+    }
+  ]
+}
