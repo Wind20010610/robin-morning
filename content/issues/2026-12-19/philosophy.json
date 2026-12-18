@@ -1,0 +1,276 @@
+{
+  "column": "philosophy",
+  "date": "2026-12-19",
+  "title": "大家心甘情願給的錢，能拿出來分嗎",
+  "dek": "一百萬人各自掏出一枚 25 美分，給同一個球星，每一步都沒人被逼。結果很不平均，這樣算不公平嗎？",
+  "brief": "1974 年，美國哲學家諾齊克假設一百萬人各給籃球明星張伯倫 25 美分，問他拿到的 25 萬美元公不公平。把這個例子搬進咖啡館：客人自願投進玻璃罐的錢，可以拿一部分出來分嗎？同在哈佛的羅爾斯，給了另一種問法。",
+  "topic_key": "philosophy:nozick-wilt-chamberlain",
+  "form": "dialogue",
+  "voice": "socratic",
+  "updated_at": "2026-12-19T02:58:00+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "hero": {
+    "id": "hero",
+    "kind": "photo",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Wilt_Chamberlain.jpg/1280px-Wilt_Chamberlain.jpg",
+    "width": 1280,
+    "height": 1619,
+    "alt": "黑白照片。一位非常高的年輕黑人男子站著，穿無袖球衣和短褲，球衣上有 Harlem 字樣，右手托著一顆籃球放在腰邊，看向鏡頭右側。背景是素色的牆。",
+    "caption": "1959 年的張伯倫，穿著哈林籃球隊的球衣。這一年後他進入 NBA，打了 14 個球季；1974 年，哲學家諾齊克拿他當例子，問一百萬人各給他 25 美分之後，這筆錢還公不公平。",
+    "credit": "Fred Palumbo 攝，《紐約世界電訊與太陽報》（New York World-Telegram & Sun）攝影部；美國國會圖書館藏（數位編號 cph.3c15428），經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wilt_Chamberlain.jpg",
+    "made": "1959"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "先講一個我編的情境。街角有家小咖啡館，四個店員，月初大家領一樣的薪水，手上的錢一樣多。其中小芸拉花拉得特別好，客人點拿鐵都指名要她。吧台上有個玻璃罐，貼著她的名字。客人拿到杯子，常常自己多投 10 塊進去，沒人規定，也沒人催，大家就是覺得那一杯值得。一天一百杯，一季九十天，罐子裡就有九萬塊。其他三個人的薪水一塊都沒少，可是現在店裡錢最多的，是她。",
+      "tag": "原創假設"
+    },
+    {
+      "type": "p",
+      "text": "月底結算那天，要決定這罐錢怎麼辦。一種做法是原封不動，全部歸小芸。另一種做法是拿一部分出來，分給洗杯子、顧收銀、跑外場的同事。"
+    },
+    {
+      "type": "p",
+      "text": "今天只問一個問題：**大家都是心甘情願投的錢，可以拿一部分出來分嗎？**你先在心裡回答「可以」或「不可以」，理由等一下再說。這個罐子不是我想出來的，是從 1974 年一位美國哲學家舉的籃球例子縮小來的，原版的數字大得多。"
+    },
+    {
+      "type": "h",
+      "text": "原版：一百萬枚硬幣"
+    },
+    {
+      "type": "p",
+      "text": "那位哲學家叫**諾齊克**，在哈佛大學教書。1974 年他出了一本書，叫《無政府、國家與烏托邦》，主張政府管得越少越好，最好只負責保護人不被殺、不被打、不被偷、不被騙。罐子的原版就在這本書的第 7 章，只是主角換成了美國職籃球星**張伯倫**。"
+    },
+    {
+      "type": "p",
+      "text": "張伯倫有多紅？他身高大約 216 公分，1962 年 3 月 2 日那場比賽，一個人拿了 100 分。諾齊克假設，每支球隊都搶著要他，他簽了一份合約：每場主場比賽，每張門票裡有 **25 美分**歸他。25 美分就是一枚美國硬幣。觀眾進場時，把這枚硬幣投進一個寫著他名字的箱子。先說清楚，這份合約是諾齊克編的，張伯倫沒有真的簽過。"
+    },
+    {
+      "type": "quote",
+      "text": "假設一個球季有一百萬人來看他的主場比賽，張伯倫最後拿到 25 萬美元，比平均收入多得多，甚至比任何其他人都多。他有權拿這筆收入嗎？",
+      "original": "Let us suppose that in one season one million persons attend his home games, and Wilt Chamberlain winds up with $250,000, a much larger sum than the average income and larger even than anyone else has. Is he entitled to this income?",
+      "cite": "諾齊克，《無政府、國家與烏托邦》第 7 章〈自由如何打亂模式〉，1974，頁 161（本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "一百萬人，一人一枚 25 美分，加起來剛好 25 萬美元。諾齊克特別交代，這些人本來可以拿那枚硬幣去看電影、買糖果。他們選了去看張伯倫打球，看得很興奮，覺得整張票都值得。"
+    },
+    {
+      "type": "h",
+      "text": "諾齊克怎麼問"
+    },
+    {
+      "type": "p",
+      "text": "他的問法很巧。他先請你挑一種你自己最滿意的分法，人人一樣多也行，照你最看重的標準來分也行。他把這個起點叫 D1。接著一百萬人各自投了硬幣，變成 D2，張伯倫多了 25 萬。然後他問：如果 D1 是公平的，大家又是自願從 D1 走到 D2，那 D2 憑什麼不公平？發給你的那一份，本來不就是讓你拿去用的嗎？"
+    },
+    {
+      "type": "p",
+      "text": "他再問那些沒買票的人。他們手上那一份，一分都沒少。兩個人之間你情我願的買賣，怎麼會讓一個本來沒份的第三個人，忽然有理由來要一份？"
+    },
+    {
+      "type": "p",
+      "text": "諾齊克把「照某個標準，先算好每個人該拿多少」的做法叫做模式。過年發紅包，說好每個姪子都一樣多，就是一種模式。他說，只要讓人自由花錢，任何模式都撐不久。要守住它，只剩兩條路：一直攔著，不讓人照自己的意思把錢給出去；或是一直把別人自願給某些人的東西，再拿走一部分。他甚至說，就算是社會主義的社會，到最後也得禁止成年人之間你情我願的買賣。"
+    },
+    {
+      "type": "svg",
+      "title": "同一筆 25 萬美元，兩種問法",
+      "svg": "<svg viewBox=\"0 0 640 400\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"張伯倫例子的論證圖\">\n<rect class=\"soft\" x=\"20\" y=\"20\" width=\"250\" height=\"70\" rx=\"10\"/>\n<text class=\"ink\" x=\"145\" y=\"48\" text-anchor=\"middle\" font-size=\"16\">D1：你最喜歡的分法</text>\n<text class=\"muted\" x=\"145\" y=\"72\" text-anchor=\"middle\" font-size=\"13\">例如人人一樣多</text>\n<line class=\"ink\" x1=\"270\" y1=\"55\" x2=\"360\" y2=\"55\" stroke-width=\"2\"/>\n<path class=\"ink\" d=\"M360 49 L372 55 L360 61 Z\"/>\n<text class=\"accent\" x=\"316\" y=\"40\" text-anchor=\"middle\" font-size=\"12\">一百萬人</text>\n<text class=\"accent\" x=\"316\" y=\"80\" text-anchor=\"middle\" font-size=\"12\">各投 25 美分</text>\n<rect class=\"soft\" x=\"375\" y=\"20\" width=\"245\" height=\"70\" rx=\"10\"/>\n<text class=\"ink\" x=\"497\" y=\"48\" text-anchor=\"middle\" font-size=\"16\">D2：張伯倫多了</text>\n<text class=\"ink\" x=\"497\" y=\"72\" text-anchor=\"middle\" font-size=\"16\">25 萬美元</text>\n<line class=\"muted\" x1=\"497\" y1=\"90\" x2=\"497\" y2=\"130\" stroke-width=\"2\"/>\n<line class=\"muted\" x1=\"170\" y1=\"130\" x2=\"497\" y2=\"130\" stroke-width=\"2\"/>\n<line class=\"muted\" x1=\"170\" y1=\"130\" x2=\"170\" y2=\"160\" stroke-width=\"2\"/>\n<line class=\"muted\" x1=\"470\" y1=\"130\" x2=\"470\" y2=\"160\" stroke-width=\"2\"/>\n<text class=\"ink\" x=\"320\" y=\"120\" text-anchor=\"middle\" font-size=\"14\">D2 公平嗎？</text>\n<rect class=\"paper\" x=\"30\" y=\"160\" width=\"280\" height=\"200\" rx=\"10\" stroke-width=\"2\"/>\n<rect class=\"gold\" x=\"30\" y=\"160\" width=\"280\" height=\"34\" rx=\"10\"/>\n<text class=\"paper\" x=\"170\" y=\"183\" text-anchor=\"middle\" font-size=\"15\">諾齊克（1974）</text>\n<text class=\"ink\" x=\"44\" y=\"220\" font-size=\"14\">起點公平，每一步都是自願</text>\n<text class=\"ink\" x=\"44\" y=\"246\" font-size=\"14\">→ D2 也公平</text>\n<text class=\"ink\" x=\"44\" y=\"280\" font-size=\"14\">要維持原來的分法，</text>\n<text class=\"ink\" x=\"44\" y=\"304\" font-size=\"14\">就得不斷插手：</text>\n<text class=\"ink\" x=\"44\" y=\"328\" font-size=\"14\">禁止交換，或事後拿走</text>\n<rect class=\"paper\" x=\"330\" y=\"160\" width=\"280\" height=\"200\" rx=\"10\" stroke-width=\"2\"/>\n<rect class=\"accent\" x=\"330\" y=\"160\" width=\"280\" height=\"34\" rx=\"10\"/>\n<text class=\"paper\" x=\"470\" y=\"183\" text-anchor=\"middle\" font-size=\"15\">羅爾斯（1971、1993）</text>\n<text class=\"ink\" x=\"344\" y=\"220\" font-size=\"14\">先問整套規則公不公平：</text>\n<text class=\"ink\" x=\"344\" y=\"246\" font-size=\"14\">不知道自己是誰時會選嗎</text>\n<text class=\"ink\" x=\"344\" y=\"280\" font-size=\"14\">稅和規則事先公布，</text>\n<text class=\"ink\" x=\"344\" y=\"304\" font-size=\"14\">錢是照著已知條件賺的</text>\n<text class=\"ink\" x=\"344\" y=\"328\" font-size=\"14\">→ 不算事後插手</text>\n</svg>",
+      "caption": "原創論證示意。左欄依諾齊克《無政府、國家與烏托邦》（1974）頁 160–164 整理；右欄上半依羅爾斯《正義論》（1971）第 3 節的無知之幕，下半依羅爾斯《政治自由主義》（1993）頁 283 的回應（轉引自 SEP〈Robert Nozick's Political Philosophy〉）。"
+    },
+    {
+      "type": "p",
+      "text": "搬回咖啡館就是這樣：月初大家一樣多，這是 D1。每個客人投的 10 塊都是自己的錢，沒人逼。洗杯子的同事薪水一塊沒少。照諾齊克的看法，罐子裡的錢是小芸的，月底硬要拿出來分，就是把客人自願給她的錢，再拿走一部分。"
+    },
+    {
+      "type": "h",
+      "text": "換一個條件：排班前，你不知道自己是誰"
+    },
+    {
+      "type": "p",
+      "text": "現在要請另一個人出場。**羅爾斯**也是美國哲學家，跟諾齊克同在哈佛教書。他比諾齊克早三年，在 1971 年出了《正義論》，主張一套公平的制度，要讓社會上過得最差的人，也能過得盡量好。諾齊克那本書，常被看成是在回應這位同事。諾齊克在書裡批評他之前，還先稱讚了一句：從此以後，政治哲學家要嘛在羅爾斯的理論裡面做，要嘛得說明為什麼不。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "portrait",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/dd/John_Rawls_%281971_photo_portrait%29.jpg",
+      "width": 1092,
+      "height": 1529,
+      "alt": "黑白半身肖像照。一位中年男子穿深色西裝外套、淺色襯衫，打著領帶，頭髮往後梳，臉微微側向一邊，表情平靜。",
+      "caption": "羅爾斯 1971 年的肖像，印在《正義論》初版精裝本的書衣折口上。這本書出版三年後，同在哈佛的諾齊克寫了一整節來回應它。",
+      "credit": "Alec Rawls 攝（羅爾斯之子）；Belknap Press of Harvard University Press 刊於《正義論》初版書衣，經 Wikimedia Commons（上傳者去除原印刷的綠色色調）",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:John_Rawls_(1971_photo_portrait).jpg",
+      "made": "1971"
+    },
+    {
+      "type": "p",
+      "text": "我們把咖啡館的一個條件換掉。還沒開店、還沒排班之前，四個人要先坐下來，把罐子的規則訂好。麻煩的是，你不知道自己到時候會是拉花的那個，還是洗杯子的那個。你會訂哪一種規則？"
+    },
+    {
+      "type": "quote",
+      "text": "這個情境的要點之一，是沒有人知道自己在社會上的位置、階級或地位，也沒有人知道自己在天生資質與能力的分配裡運氣如何，聰明多少、力氣多大等等。……正義的原則是在一層無知之幕後面選出來的。",
+      "original": "Among the essential features of this situation is that no one knows his place in society, his class position or social status, nor does any one know his fortune in the distribution of natural assets and abilities, his intelligence, strength, and the like. … The principles of justice are chosen behind a veil of ignorance.",
+      "cite": "羅爾斯，《正義論》第 3 節（1971；引文依 1999 年修訂版文字，本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "羅爾斯把這一層「不知道」叫做無知之幕：選規則的時候，假裝不知道自己會是誰。打個比方，讓切蛋糕的人最後拿，他自然會切得很平均。這個比方是我加的，不是羅爾斯的。羅爾斯說，這樣一來，沒有人能靠天生的運氣或出身，在選規則時占便宜，也沒有人能替自己量身訂做。幕後的人也不是什麼都不懂，一般的常識他們都有，只是不知道關於自己的那些事。"
+    },
+    {
+      "type": "p",
+      "text": "所以換你坐到幕後。你不知道自己會不會是洗杯子的那個。這時候，罐子要不要留一份給大家？你的答案跟剛才一樣嗎？"
+    },
+    {
+      "type": "p",
+      "text": "諾齊克對這一招不服。他說，幕後那些人不知道誰本來有權拿什麼，就會把要分的東西都當成天上掉下來的，好像沒有人做過什麼。照他的意思，罐子裡的錢不是天上掉的，是一杯一杯拉出來、客人一個一個投進去的。他還舉過一個例子：一群剛考完試、還不知道自己分數的學生，被叫來一起決定總分怎麼分，大概會同意人人一樣，不會剛好選中老師打的那份成績。"
+    },
+    {
+      "type": "h",
+      "text": "再換一個：她的手天生就穩"
+    },
+    {
+      "type": "p",
+      "text": "第二個條件：小芸拉花拉得好，不全是苦練來的，她的手天生就特別穩。張伯倫也一樣，216 公分不是練出來的。這會改變你的答案嗎？"
+    },
+    {
+      "type": "p",
+      "text": "羅爾斯在這裡講得很重。他說，沒有人應得自己比較好的天分，也沒有人應得比較好的起跑點。讓天生能力來決定誰拿多少，就等於讓一場天生的樂透來決定，從道德上看是隨意的。可是他沒有要把天分好的人拉下來。他說，天生怎麼分布，本身沒有公不公平可言；公不公平，要看制度怎麼處理它。"
+    },
+    {
+      "type": "p",
+      "text": "他的答案叫差異原則：可以有人賺得比別人多，前提是這樣安排，也要讓過得最差的人變好。放到咖啡館裡，就是可以讓最會拉花的人多拿，條件是她的拿鐵把客人帶進來，洗杯子的那位也跟著過得比較好。"
+    },
+    {
+      "type": "p",
+      "text": "諾齊克的回答很短：不管人的天生條件從道德上看是不是偶然得來，人都有權擁有它，也有權擁有從它而來的東西。照這個說法，手穩是她的，那雙手拉出來的花是她的，罐子裡的錢也是她的。"
+    },
+    {
+      "type": "h",
+      "text": "最後一個條件：規則先貼在罐子上"
+    },
+    {
+      "type": "p",
+      "text": "第三個條件：開店第一天，罐子上就貼了一張紙，寫著「罐內所得，月底三成撥進員工基金」。每個客人投錢之前都看得到，小芸接這份工作之前也看得到。一季九萬塊，三成就是兩萬七。月底把這兩萬七拿出來分，還算是把客人自願給她的錢拿走嗎？",
+      "tag": "原創假設"
+    },
+    {
+      "type": "quote",
+      "text": "不會有事先沒宣布、無法預料的干預，去打亂公民的預期和所得。應得的東西是照著公開的制度規定去賺、也照它兌現的。稅和各種限制，原則上都可以預見；人取得財產時，本來就知道要附帶某些轉移和重分配。",
+      "original": "There are no unannounced and unpredictable interferences with citizens' expectations and acquisitions. Entitlements are earned, and honored as the public system declares. Taxes and restrictions are all in principle foreseeable, and holdings are acquired on the known condition that certain transfers and redistributions will be made.",
+      "cite": "羅爾斯，《政治自由主義》第 7 講，1993，頁 283；轉引自 SEP〈Robert Nozick's Political Philosophy〉（本文自譯）"
+    },
+    {
+      "type": "p",
+      "text": "上面這段話，是研究諾齊克的學者從羅爾斯 1993 年的《政治自由主義》引出來的。這位學者認為，這是羅爾斯對張伯倫例子最直接的回答。意思是：稅就像罐子上那張紙，事先公布，原則上都料得到。錢是在大家都知道的條件下賺的，月底那三成，就不算事後插手。"
+    },
+    {
+      "type": "p",
+      "text": "諾齊克那邊會說，貼了紙也一樣。他有一句很有名的話：拿走人勞動賺來的錢，跟強迫人勞動是同一回事。照這個說法，那兩萬七，等於要她白白替別人拉了一部分的花。"
+    },
+    {
+      "type": "p",
+      "text": "也有學者替諾齊克回嘴：生意好壞一直在變，常常變得沒人料得到。要一直讓過得最差的人過得最好，規則就得一直跟著改。今年貼三成，明年可能改成四成，那張紙就不再是開店那天大家看到的那張。替羅爾斯講話的人則會說，差異原則看的是整套制度，和一個人一輩子的收入，不是每個月去翻那個罐子。"
+    },
+    {
+      "type": "table",
+      "title": "一次改一個條件：這筆錢還算他的嗎",
+      "head": [
+        "改掉的條件",
+        "諾齊克怎麼看",
+        "羅爾斯怎麼看"
+      ],
+      "rows": [
+        [
+          "一百萬人各自投 25 美分，都是自願的",
+          "起點公平，每個人只是把自己的錢拿去換想看的球；第三個人原本的份一分沒少，沒有理由出來討",
+          "要先看整套規則：收入是在什麼樣的制度底下賺到的"
+        ],
+        [
+          "你不知道自己會是張伯倫，還是看台上的觀眾",
+          "在幕後的人不知道誰本來有權得到什麼，會把要分的東西當成天上掉下來的",
+          "正是要在這種時候選規則，才沒有人能替自己量身訂做"
+        ],
+        [
+          "他的身高和球技是天生的",
+          "不管天生條件是不是偶然得來，人都有權擁有它，和從它而來的東西",
+          "沒有人應得自己的天分；天分好的人可以多得，條件是也讓運氣差的人過得更好"
+        ],
+        [
+          "抽成事先寫進規則（稅）",
+          "拿走勞動所得，等於強迫人替別人做工",
+          "事先公布、可以預見的稅，不算事後插手"
+        ]
+      ],
+      "caption": "諾齊克一欄依《無政府、國家與烏托邦》（1974）頁 161–163、169、198、226；羅爾斯一欄依《正義論》（1971）第 3、17 節與《政治自由主義》（1993）頁 283。羅爾斯 1971 年寫書時還沒有張伯倫這個例子，前三列是依他書中的原則整理，不是他對這個例子的直接回答。"
+    },
+    {
+      "type": "p",
+      "text": "我自己換了三次條件，答案晃了三次，到現在還沒定下來。罐子還在吧台上，貼著小芸的名字，裡面是九萬塊，旁邊多了一張寫著三成的紙。月底輪到你把它打開，你會拿出那兩萬七，還是把整罐交給她？"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Anarchy, State, and Utopia",
+      "publisher": "Robert Nozick；Basic Books",
+      "date": "1974",
+      "url": "https://www.hachettebookgroup.com/titles/robert-nozick/anarchy-state-and-utopia/9780465051007/",
+      "note": "連結為出版社書頁。讀第 7 章第 1 節〈How Liberty Upsets Patterns〉頁 160–164（張伯倫例子、25 美分、一百萬人、25 萬美元、From each as they choose、capitalist acts between consenting adults、頁 162 註：轉帳對第三人的影響與嫉妒）、頁 169（Taxation of earnings from labor is on a par with forced labor）、第 2 節頁 183（Political philosophers now must either work within Rawls' theory or explain why not）、頁 198（manna from heaven）、頁 226（entitled to natural assets）。逐字核對用的是 Internet Archive 上一份 1977 年印本的掃描文字，頁碼與 SEP 引用的頁碼一致；SEP 引頁 161–2 那句作 who has no claim、頁 163 作 continually realized，掃描本作 who had no claim、continuously realized，正文不引這兩句的原文。2026-12-19 查閱。"
+    },
+    {
+      "title": "A Theory of Justice",
+      "publisher": "John Rawls；Belknap Press of Harvard University Press（Internet Archive 館藏紀錄）",
+      "date": "1971",
+      "url": "https://archive.org/details/theoryofjustice00rawl",
+      "note": "連結為 1971 年初版的館藏借閱紀錄。讀第 3 節（原初情境、無知之幕：no one knows his place in society…；The principles of justice are chosen behind a veil of ignorance）、第 13 節（差異原則的定式）、第 17 節（The naturally advantaged are not to gain merely because they are more gifted…；No one deserves his greater natural capacity…）、第 12 節（the outcome of the natural lottery … is arbitrary from a moral perspective）、第 24 節。逐字依 1999 年修訂版文字；第 3 節那句與諾齊克 1974 年頁 198 前的轉述、SEP 引 TJ 12/11 對過，第 17 節那句與 SEP 引 1971 年版頁 101–102 對過。2026-12-19 查閱。"
+    },
+    {
+      "title": "Robert Nozick's Political Philosophy",
+      "publisher": "Eric Mack；Stanford Encyclopedia of Philosophy",
+      "date": "2026-06-03",
+      "url": "https://plato.stanford.edu/entries/nozick-political/",
+      "note": "首刊 2014-06-22，2026-06-03 實質修訂。讀第 4.1、4.2 節（歷史權利理論、How Liberty Upsets Patterns 的兩個問題、Steiner 的妙語、以「一生收入」回應的說法、羅爾斯 1993 年頁 283 的回應原文與頁 284「adjustments in the basic structure are always necessary」）。《政治自由主義》頁 283–284 兩句只讀到此處轉引，未讀原書。2026-12-19 查閱。"
+    },
+    {
+      "title": "Political Liberalism",
+      "publisher": "John Rawls；Columbia University Press",
+      "date": "1993",
+      "url": "https://cup.columbia.edu/book/political-liberalism/9780231130899",
+      "note": "連結為出版社書頁（擴充版）。第 7 講〈The Basic Structure as Subject〉頁 283–284 的引文轉引自 SEP 的 Mack 條目，未讀原書。2026-12-19 查閱。"
+    },
+    {
+      "title": "Original Position",
+      "publisher": "Samuel Freeman；Stanford Encyclopedia of Philosophy",
+      "date": "2023-10-24",
+      "url": "https://plato.stanford.edu/entries/original-position/",
+      "note": "首刊 2008-12-20。讀開頭總說與第 3 節 The Veil of Ignorance（幕後的人知道一般的科學與經濟常識，不知道自己的特定事實；TJ 12/11）、差異原則的定式；第 2 節提到諾齊克認為應從自然狀態而非原初情境出發（Nozick 1974, 183–231）。2026-12-19 查閱。"
+    },
+    {
+      "title": "John Rawls",
+      "publisher": "Leif Wenar；Stanford Encyclopedia of Philosophy",
+      "date": "2025-09-03",
+      "url": "https://plato.stanford.edu/entries/rawls/",
+      "note": "讀第 1 節生平：1921 年生於巴爾的摩、2002 年卒，1962 年起在哈佛任教三十多年，二戰當過步兵；《正義論》1971 年出版、1999 年修訂版。2026-12-19 查閱。"
+    },
+    {
+      "title": "Robert Nozick (1938—2002)",
+      "publisher": "Edward Feser；Internet Encyclopedia of Philosophy",
+      "date": "",
+      "url": "https://iep.utm.edu/nozick/",
+      "note": "讀開頭與生平：1938 年生於紐約布魯克林，在哈佛任教到 2002 年 1 月過世；年輕時傾向新左派與社會主義，後轉向；《無政府、國家與烏托邦》被視為對哈佛同事羅爾斯《正義論》的右翼回應；第 3 節對張伯倫例子的轉述。頁面未標發布日期。2026-12-19 查閱。"
+    },
+    {
+      "title": "Legends profile: Wilt Chamberlain",
+      "publisher": "NBA.com",
+      "date": "2021-09-13",
+      "url": "https://www.nba.com/news/history-nba-legend-wilt-chamberlain",
+      "note": "讀全文：身高 7 呎 1 吋；1958–59 年打哈林籃球隊（年薪據報約 5 萬美元）；1959–60 年起打 NBA；1962 年 3 月 2 日單場 100 分；1961–62 季平均 50.4 分；打 14 季、兩次冠軍；1972–73 季後退休；1999 年 10 月 12 日過世，63 歲。2026-12-19 查閱。"
+    }
+  ]
+}
