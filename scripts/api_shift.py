@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""API 版班次 (.github/workflows/api-shift.yml): some shifts run on the owner's monthly Console API credits (200 USD a
+"""API 版班次 (scripts/api_run.sh, from claude.ai routines): some shifts run on the owner's monthly Console API credits (200 USD a
 month that do not carry over; the owner, 2026-11-10) instead of the claude.ai plan's weekly quota. This decides whether
 a run should spend anything, and records what it cost.
 
@@ -59,7 +59,7 @@ PER_INSTALLMENT = 1.2   # USD a serial installment costs (0.94 measured on 2026-
 SWEEP_MAX = 20          # installments in one sweep run: four batches of five inside the job's two hours
 TW = dt.timezone(dt.timedelta(hours=8))
 # The football (scripts/football.py, from 2026-11-26) spends the same credits. Its running total is not in spend.json but
-# in content/football.json ("spend": {"cycle", "usd"}), which api-shift.yml fetches read only and names in FOOTBALL_JSON.
+# in content/football.json ("spend": {"cycle", "usd"}), which scripts/api_run.sh fetches read only and names in FOOTBALL_JSON.
 # What that file cannot show (no file, unreadable; since it was written) is counted at FOOTBALL_PER_DAY, the top of
 # football.py's normal range (11 USD a cycle of 33 days): the caps err on the side of stopping a little early, not by days.
 FOOTBALL_FROM = dt.datetime(2026, 11, 25, 18, tzinfo=dt.timezone.utc)  # 02:00 Taiwan time, before its first run
@@ -384,7 +384,7 @@ def record(shift, path, budget=None):
     usd = float(r.get("total_cost_usd") or 0)
     sub = r.get("subtype") or ("error" if r.get("is_error") else "")
     if "total_cost_usd" not in r and budget == "not-run":
-        # api-shift.yml: the Run step was skipped (Claude Code would not install), so nothing was spent
+        # api_run.sh: the Run step was skipped (Claude Code would not install), so nothing was spent
         usd, sub = 0.0, "not run"
         print("這一班沒有開始跑（Run the shift 被跳過）：記 0 USD")
     elif "total_cost_usd" not in r:

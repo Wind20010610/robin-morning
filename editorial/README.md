@@ -1,6 +1,6 @@
 # 知更鳥晨間記事・製刊手冊
 
-這份手冊給每天的排程編輯（Claude Code 雲端 routine，以及 `api-shift.yml` 用 API 額度跑的班）。
+這份手冊給每天的排程編輯（Claude Code 雲端 routine，以及 `scripts/api_run.sh` 用 API 額度跑的班）。
 本報每天台灣時間 07:30 出刊，**不允許缺稿**：除觀測站（無新進展時靜默）外，每一欄每天都要刊出。
 網站從 `main` 自動部署。
 這裡只寫現在要怎麼做。每條規定是哪天、為什麼加的，記在 `editorial/HISTORY.md`（沿革，沒有人必須讀）。
@@ -27,7 +27,7 @@
 | 週日補刊 | 週日 15:07、17:07，雲端排程 | — | 只在週日凌晨額度用完、刊期沒出齊時動工（見下方「週日補刊」） |
 | 地圖班 | 週三 16:37，雲端排程 | — | 後院的明信片快沒有新城市時畫一個（見 `columns/postcards.md`） |
 
-- API 班由 `wire.yml` 的半小時接力在表上的時刻啟動 `api-shift.yml`，指令是 `editorial/api-shifts/<班>.md`。
+- API 班由 claude.ai 排程（雲端環境「知更鳥 API」）在表上的時刻執行 `scripts/api_run.sh`，指令是 `editorial/api-shifts/<班>.md`。
 - API 班這一次要不要動工、寫哪幾欄，由 `scripts/api_shift.py` 決定（條件寫在它的檔頭）。
 - 演出班、備稿班的後備開工先看 `state/runs/<今天>.json`：已經有那一班的回報就直接結束。
 - 連載班的後備開工先跑 `python3 scripts/serial.py status`：都齊就只做班次回報後結束。
