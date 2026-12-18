@@ -1,0 +1,204 @@
+{
+  "column": "news",
+  "date": "2026-12-19",
+  "title": "北海道外海規模 7.2 地震，日本要 182 個市町村警戒一週",
+  "dek": "昨晚的地震之後，日本政府點名北海道到關東一週內提高警覺；同一天，日本通過新防衛文件，台電送出核二廠計畫。",
+  "brief": "北海道東方外海昨晚發生規模 7.2 地震，日本政府要北海道到關東共 182 個市町村，一週內留意更大的地震。日本內閣通過新版安保三文件，五年防衛預算增至 66.3 兆日圓，中國外交部表示反對。以色列新總理艾森科特說，以軍在加薩的部署會持續非常長的時間。",
+  "topic_key": "news:2026-12-19",
+  "form": "list",
+  "voice": "wire",
+  "updated_at": "2026-12-19T05:30:25+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "body": [
+    {
+      "type": "p",
+      "text": "**北海道東方外海**昨晚 8 點 55 分（台灣時間）發生**規模 7.2** 地震，最大震度 5 強。日本政府發布「後發地震注意情報」，呼籲北海道到關東 182 個市町村，一週內留意更大的地震。"
+    },
+    {
+      "type": "news",
+      "title": "世界",
+      "items": [
+        {
+          "headline": "北海道外海 7.2 地震",
+          "summary": "最大震度在別海町。氣象廳說不必擔心海嘯災害，青森縣東通核電廠沒有異常；中央社稿未提傷亡。一週內若沒發生地震，警戒結束。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/aopl/202612180347.aspx",
+          "when": "12 月 18 日晚間 8 時 55 分（日本時間 9 時 55 分），日本北海道東方外海",
+          "place": "JP"
+        },
+        {
+          "headline": "日本通過新安保三文件",
+          "summary": "高市早苗內閣 18 日通過三份國家安全文件，五年防衛預算增至 **66.3 兆日圓**，約為現行 1.5 倍。文件稱中國「仍然是前所未有的最大戰略挑戰」，並把中國對台灣「堅持和平統一方針」改成「表明和平統一方針」。中國外交部說這嚴重威脅區域和平（半島電視台報導）。錢從哪來，政府將討論調高企業所得稅。",
+          "source": "中央社、半島電視台、公視新聞網",
+          "url": "https://www.cna.com.tw/news/aopl/202612180322.aspx",
+          "when": "12 月 18 日，日本",
+          "place": [
+            "JP",
+            "CN"
+          ]
+        },
+        {
+          "headline": "以色列新總理：駐軍會很久",
+          "summary": "**艾森科特**是前以軍參謀總長，12 月 10 日接替尼坦雅胡任總理。他 18 日視察加薩邊境說：「這項部署將持續非常長的時間」，因為摧毀哈瑪斯的目標至今未實現。尼坦雅胡說新政府對加薩「更軟」。",
+          "source": "半島電視台、中央社",
+          "url": "https://www.aljazeera.com/news/2026/12/18/israeli-military-to-remain-in-gaza-a-very-long-time-eisenkot",
+          "when": "12 月 18 日，以色列與加薩邊境",
+          "place": [
+            "IL",
+            "PS"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "news",
+      "title": "台灣",
+      "items": [
+        {
+          "headline": "普發 1 萬元案過關",
+          "summary": "立法院昨天通過普發現金先行動支案，每人 **1 萬元**。民眾黨 8 席反對，民進黨 40 席棄權，抗議國民黨「選擇性審查」總預算。總統府說總預算 1 月 5 日前三讀，才有機會在農曆年前領到；入帳日期未定。",
+          "source": "中央社、公視新聞網",
+          "url": "https://www.cna.com.tw/news/aipl/202612180272.aspx",
+          "when": "12 月 18 日，台灣時間；立法院",
+          "place": "TW"
+        },
+        {
+          "headline": "核二再運轉計畫送審",
+          "summary": "台電昨天向核能安全委員會（核安會）送出核二廠再運轉計畫。核安會先做程序審查，報告齊備才進實質審查；台電說送件不等於獲准重啟。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/afe/202612180231.aspx",
+          "when": "12 月 18 日，台灣時間；新北核二廠、核安會",
+          "place": "TW"
+        },
+        {
+          "headline": "冷氣團今晚南下",
+          "summary": "鋒面今晚通過，冷氣團南下，基隆、北海岸有局部大雨。21 日晚到 22 日清晨最冷，北部約 13 至 15 度，中部約 11 至 13 度（中央社引氣象署預報員）。",
+          "source": "中央社",
+          "url": "https://www.cna.com.tw/news/ahel/202612180270.aspx",
+          "when": "12 月 18 日預報，19 日晚上起影響台灣",
+          "place": "TW"
+        }
+      ]
+    },
+    {
+      "type": "timeline",
+      "title": "接下來的日子",
+      "items": [
+        {
+          "when": "12.19",
+          "label": "冷氣團今晚起南下，鋒面雨 19 日晚到 20 日清晨",
+          "note": "中央氣象署預報員賴欣國，中央社 18 日報導"
+        },
+        {
+          "when": "12.19–26",
+          "label": "日本北海道、東北、關東 182 市町村的後發地震注意期",
+          "note": "中央社寫「未來 1 週」，終點日期為備料推算；無地震則結束"
+        },
+        {
+          "when": "12.21–22",
+          "label": "最冷時段（21 日晚間至 22 日清晨），中部低溫約 11 至 13 度",
+          "note": "中央社引氣象署預報"
+        },
+        {
+          "when": "2027.1.5",
+          "label": "總統府期望總預算案在這天前三讀，普發 1 萬元才有機會在農曆年前領到",
+          "note": "總統府發言人郭雅慧，公視 18 日報導；立法院未排定日期"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "日本北海道外海規模7.2地震　最大震度5強",
+      "publisher": "中央社",
+      "date": "2026-12-18",
+      "url": "https://www.cna.com.tw/news/aopl/202612180328.aspx",
+      "note": "W1：規模、深度、震度、海嘯說明"
+    },
+    {
+      "title": "北海道規模7.2地震　日本呼籲未來1週警戒",
+      "publisher": "中央社",
+      "date": "2026-12-18",
+      "url": "https://www.cna.com.tw/news/aopl/202612180347.aspx",
+      "note": "W1：後發地震注意情報、182 市町村、東通核電廠。兩稿都未提傷亡"
+    },
+    {
+      "title": "日本新版安保3文書出爐　中國仍是最大戰略挑戰",
+      "publisher": "中央社",
+      "date": "2026-12-18",
+      "url": "https://www.cna.com.tw/news/aopl/202612180322.aspx",
+      "note": "W2：三份文件、中國與台灣措辭、無核三原則"
+    },
+    {
+      "title": "Drones, arms exports: What's in Japan's new national security strategy?",
+      "publisher": "半島電視台",
+      "date": "2026-12-18",
+      "url": "https://www.aljazeera.com/news-analysis/2026/12/18/drones-arms-exports-whats-in-japans-new-national-security-strategy",
+      "note": "W2：66.3 兆日圓、GDP 3%、無人機、中國外交部反應（單一來源部分已在事實清單標明）"
+    },
+    {
+      "title": "日新版「安保三文件」修訂通過　暫不修無核三原則",
+      "publisher": "公視新聞網",
+      "date": "2026-12-18",
+      "url": "https://news.pts.org.tw/article/840689",
+      "note": "W2：五年防衛預算 66.3 兆日圓、約 1.5 倍、企業所得稅"
+    },
+    {
+      "title": "Israeli military to remain in Gaza 'a very long time': Eisenkot",
+      "publisher": "半島電視台",
+      "date": "2026-12-18",
+      "url": "https://www.aljazeera.com/news/2026/12/18/israeli-military-to-remain-in-gaza-a-very-long-time-eisenkot",
+      "note": "W3：艾森科特談話、18 個月目標、停火與空襲（含法新社、德新社）"
+    },
+    {
+      "title": "以色列新總理：以軍將續留加薩　哈瑪斯仍未瓦解",
+      "publisher": "中央社",
+      "date": "2026-12-18",
+      "url": "https://www.cna.com.tw/news/aopl/202612180331.aspx",
+      "note": "W3：就任日期、中文原話（法新社稿，與半島同源）"
+    },
+    {
+      "title": "普發現金1萬先行動支案通過　賴總統：行政團隊做好準備",
+      "publisher": "中央社",
+      "date": "2026-12-18",
+      "url": "https://www.cna.com.tw/news/aipl/202612180272.aspx",
+      "note": "T1：表決、各黨態度、賴總統臉書"
+    },
+    {
+      "title": "Taiwan's NT$10,000 cash handout moves closer to reality",
+      "publisher": "中央社英文網 Focus Taiwan",
+      "date": "2026-12-18",
+      "url": "https://focustaiwan.tw/politics/202612180014",
+      "note": "T1：45 比 8 比 40、動支 2,357 億元、行政院說法（金額為單一來源）"
+    },
+    {
+      "title": "總預算案牽動普發1萬時程　總統府籲明年1/5前完成三讀",
+      "publisher": "公視新聞網",
+      "date": "2026-12-18",
+      "url": "https://news.pts.org.tw/article/840574",
+      "note": "T1：總統府發言人郭雅慧談 1 月 5 日"
+    },
+    {
+      "title": "台電正式提送核二再運轉計畫　核安會：將先進行程序審查",
+      "publisher": "中央社",
+      "date": "2026-12-18",
+      "url": "https://www.cna.com.tw/news/afe/202612180231.aspx",
+      "note": "T2：提送內容、核安會審查程序"
+    },
+    {
+      "title": "Taipower submits plan to restart Second Nuclear Power Plant",
+      "publisher": "中央社英文網 Focus Taiwan",
+      "date": "2026-12-18",
+      "url": "https://focustaiwan.tw/business/202612180015",
+      "note": "T2：除役日期、2025 年 5 月無核（同為中央社系統）"
+    },
+    {
+      "title": "冷氣團明晚南下　21日入夜至22日清晨低溫探11度",
+      "publisher": "中央社",
+      "date": "2026-12-18",
+      "url": "https://www.cna.com.tw/news/ahel/202612180270.aspx",
+      "note": "T3：引中央氣象署預報員賴欣國；氣象署官網首頁未見此預報，單一來源"
+    }
+  ]
+}
