@@ -1,0 +1,287 @@
+{
+  "column": "music",
+  "date": "2026-12-19",
+  "title": "德弗札克嫌大提琴哀號咕噥，卻借了同事的總譜回家",
+  "dek": "他一直沒替大提琴寫協奏曲，直到在紐約聽了同事赫伯特的那一首。後來布拉姆斯說，早知道可以這樣寫，他自己就動手了。",
+  "brief": "德弗札克本來嫌大提琴「上面哀號、下面咕噥」，1894 年在紐約聽了同事赫伯特的大提琴協奏曲，才動筆寫自己的 B 小調這一首。曲中放了他妻子的姊姊約瑟芬娜愛聽的歌，她過世後，他又重寫了結尾。布拉姆斯聽了說，早知道可以這樣寫，他自己就動手了。",
+  "topic_key": "music:dvorak-op104",
+  "updated_at": "2026-12-19T00:51:22+08:00",
+  "spoiler": null,
+  "disclaimer": null,
+  "form": "compare",
+  "voice": "listener",
+  "hero": {
+    "type": "figure",
+    "id": "hero",
+    "kind": "portrait",
+    "src": "https://upload.wikimedia.org/wikipedia/commons/2/22/Anton%C3%ADn_Dvo%C5%99%C3%A1k_nel_1891.jpg",
+    "width": 400,
+    "height": 649,
+    "alt": "德弗札克的半身黑白肖像：留著大鬍子的中年男子，穿深色西裝，直視前方。",
+    "caption": "捷克作曲家德弗札克（Antonín Dvořák, 1841–1904）1891 年的肖像，攝影者不詳，取自義大利出版品《I grandi della musica classica》；比他動筆寫大提琴協奏曲早三年。",
+    "credit": "攝影者不詳；I grandi della musica classica，經 Wikimedia Commons",
+    "license": "Public domain",
+    "license_url": "",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Anton%C3%ADn_Dvo%C5%99%C3%A1k_nel_1891.jpg",
+    "made": "1891"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "德弗札克是捷克作曲家，他說過大提琴「上面哀號、下面咕噥」。這話出自一份留存下來的文件。"
+    },
+    {
+      "type": "p",
+      "text": "偏偏他後來寫了一首大提琴協奏曲，今天要聽的就是它：B 小調大提琴協奏曲，作品 104。協奏曲就是一個獨奏樂器和整個樂團輪流說話、也互相較勁的曲子，這首由大提琴當主角。B 小調你先當成這首曲子的「基準音」就好，小調聽起來偏暗。"
+    },
+    {
+      "type": "p",
+      "text": "時間是 1894 到 1895 年，地點在紐約。德弗札克 1892 年被請到那裡，當一所叫國家音樂院的音樂學校的院長，一直做到 1895 年；《新世界交響曲》也是在那段時間寫的，本欄 10 月 20 日寫過。改變他主意的，是學校裡的一位同事。"
+    },
+    {
+      "type": "h",
+      "text": "同事赫伯特的那一首"
+    },
+    {
+      "type": "p",
+      "text": "**維克多・赫伯特**（Victor Herbert）從 1889 年秋天起在音樂院教大提琴和作曲，自己是大提琴家，也在紐約愛樂拉大提琴。《新世界》1893 年 12 月 16 日首演，他是那個樂團的首席大提琴。1894 年他寫了自己的《第二號大提琴協奏曲》，E 小調，約 23 分鐘。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "portrait",
+      "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Victor_Herbert.jpg/1280px-Victor_Herbert.jpg",
+      "width": 1280,
+      "height": 1783,
+      "alt": "赫伯特的半身黑白照片：一位微胖、蓄著小鬍子的男子，穿西裝打領結，面向鏡頭。",
+      "caption": "美國作曲家、大提琴家與指揮赫伯特（Victor Herbert, 1859–1924）的肖像，約 1900 年，貝恩新聞社（Bain News Service）攝，美國國會圖書館藏；是首演六年後的樣子，不是 1894 年當時的照片。",
+      "credit": "Bain News Service／美國國會圖書館，經 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Victor_Herbert.jpg",
+      "made": "約 1900"
+    },
+    {
+      "type": "p",
+      "text": "首演是 1894 年 3 月 9 日與 10 日兩場，紐約愛樂演出，安東・賽德爾指揮，赫伯特自己獨奏。**德弗札克去聽了**，對配器印象深刻（配器就是把旋律分給哪些樂器），後來還把總譜借回去研究。"
+    },
+    {
+      "type": "p",
+      "text": "英文維基百科說，赫伯特的第二樂章也是 B 小調，這可能啟發了德弗札克選 B 小調。這只是維基百科的推測。",
+      "tag": "推論"
+    },
+    {
+      "type": "p",
+      "text": "德弗札克其實早就試過一次。1865 年他二十三歲左右，寫過一首大提琴協奏曲，只有大提琴和鋼琴，沒寫完，1925 年才從他的遺物裡找出來。後來他的朋友維漢（Hanuš Wihan，捷克四重奏的大提琴手）一直要他寫。"
+    },
+    {
+      "type": "h",
+      "text": "兩首擺在一起"
+    },
+    {
+      "type": "table",
+      "title": "同一年在紐約的兩首大提琴協奏曲",
+      "head": [
+        "",
+        "赫伯特：E 小調第二號大提琴協奏曲，Op. 30",
+        "德弗札克：B 小調大提琴協奏曲，Op. 104"
+      ],
+      "rows": [
+        [
+          "作曲者",
+          "維克多・赫伯特（Victor Herbert）：大提琴家，在紐約國家音樂院（National Conservatory of Music of America）教大提琴與作曲",
+          "安東寧・德弗札克（Antonín Dvořák）：1892 至 1895 年擔任紐約國家音樂院院長"
+        ],
+        [
+          "寫成",
+          "1894 年",
+          "1894 年 11 月 8 日動筆，1895 年 2 月 9 日完成；1895 年 5、6 月回波希米亞後改了結尾"
+        ],
+        [
+          "首演",
+          "1894 年 3 月 9 日、10 日，紐約愛樂（New York Philharmonic），安東・賽德爾（Anton Seidl）指揮，赫伯特自己獨奏",
+          "1896 年 3 月 19 日，倫敦皇后音樂廳（Queen's Hall），李奧・史登（Leo Stern）獨奏，德弗札克自己指揮"
+        ],
+        [
+          "長度與樂章",
+          "三個樂章，約 23 分鐘",
+          "三個樂章，約 40 分鐘"
+        ],
+        [
+          "獻給",
+          "紐約愛樂協會（Philharmonic Society of New York）",
+          "漢努什・維漢（Hanuš Wihan），布拉格的大提琴家、德弗札克的朋友"
+        ],
+        [
+          "出版",
+          "1898 年，紐約，E. Schuberth & Co.",
+          "1896 年，柏林，Simrock"
+        ],
+        [
+          "對大提琴的看法",
+          "赫伯特自己拉大提琴，這首是為自己的樂器寫的",
+          "德弗札克曾抱怨大提琴「上面哀號、下面咕噥」"
+        ]
+      ],
+      "caption": "資料依 BSO、德弗札克協會、IMSLP、維基百科整理；赫伯特協奏曲首演日期各來源有 3 月 9 日與 10 日之別。"
+    },
+    {
+      "type": "p",
+      "text": "兩首都是三個樂章，赫伯特約 23 分鐘，德弗札克約 40 分鐘。德弗札克的 1896 年在柏林出版，赫伯特的 1898 年才在紐約出版，晚了兩年。"
+    },
+    {
+      "type": "p",
+      "text": "赫伯特自己拉大提琴。劍橋一篇期刊文章的摘要說，他把這個樂器用得很熟練，學者早就承認這首啟發了德弗札克。"
+    },
+    {
+      "type": "h",
+      "text": "約瑟芬娜的歌"
+    },
+    {
+      "type": "p",
+      "text": "德弗札克 1894 年 11 月 8 日動筆，1895 年 2 月 9 日在紐約寫完。就在他動筆那個月，**約瑟芬娜**（Josefina）寫信說自己病得很重。她是他妻子安娜的姊姊，也是他年輕時愛慕過的人。"
+    },
+    {
+      "type": "p",
+      "text": "德弗札克在第二樂章中段，放進了自己寫的一首歌〈Leave me alone〉，那是約瑟芬娜喜歡的歌，是他得知她病重之後引的。"
+    },
+    {
+      "type": "p",
+      "text": "約瑟芬娜 1895 年 5 月過世，就在德弗札克回家不久。他回到波希米亞之後重寫了結尾，在終樂章接近結尾的地方，插進六十小節新寫的安靜音樂，回想第一樂章的主題和那首歌。"
+    },
+    {
+      "type": "h",
+      "text": "被拒絕的華彩"
+    },
+    {
+      "type": "p",
+      "text": "維漢替獨奏部分提了修改，有些被採用。他還寫了一段五十九小節的**華彩**，想放進終樂章。華彩就是樂團停下來、獨奏者一個人炫技的段落。德弗札克不接受，因為那會和他要給約瑟芬娜的結尾衝突。他對出版商說：「最後樂章裡沒有維漢做的那種華彩。」（照英文維基百科的英譯轉成中文）"
+    },
+    {
+      "type": "p",
+      "text": "結果這首獻給維漢的曲子，維漢沒能上台首演。1895 年 9 月，維漢和德弗札克在盧扎尼私下演出過。正式首演是 1896 年 3 月 19 日在倫敦的皇后音樂廳，獨奏是李奧・史登（Leo Stern），用的是 1684 年的斯特拉第瓦里琴，德弗札克親自指揮。維漢要到 1899 年才上台，1 月在海牙，12 月在布達佩斯。"
+    },
+    {
+      "type": "h",
+      "text": "布拉姆斯怎麼說"
+    },
+    {
+      "type": "p",
+      "text": "1896 年，大提琴家羅伯特・豪斯曼（Robert Hausmann）在**布拉姆斯**家裡試奏這首，布拉姆斯自己伴奏。他說了這句話："
+    },
+    {
+      "type": "quote",
+      "text": "早知道大提琴協奏曲可以這樣寫，我自己早就動手了！",
+      "cite": "布拉姆斯，1896 年聽羅伯特・豪斯曼（Robert Hausmann）在他家試奏德弗札克的協奏曲後所說；轉引自英文維基百科（出處為 Florence May, Johannes Brahms）；本文自譯",
+      "original": "If I had known that it was possible to compose such a concerto for the cello, I would have tried it myself!"
+    },
+    {
+      "type": "p",
+      "text": "隔年 3 月 7 日，維也納愛樂演出這首之前，布拉姆斯對朋友甘斯巴赫說：「今天你會聽到一首真正的曲子，一首男子漢的曲子！」"
+    },
+    {
+      "type": "h",
+      "text": "按下播放之前"
+    },
+    {
+      "type": "p",
+      "text": "下面這張錄音是羅斯托波維奇（Mstislav Rostropovich）拉大提琴，卡拉揚（Herbert von Karajan）指揮柏林愛樂，Deutsche Grammophon（簡稱 DG）1968 年 9 月在柏林的耶穌基督教堂錄的。同一張唱片還有柴可夫斯基的《洛可可主題變奏曲》。DG 的文章稱它是羅斯托波維奇商業上的大成功之一；1970 年《HiFi-Stereophonie》的樂評讚美卡拉揚的樂團有「柔軟奢華的音響」。"
+    },
+    {
+      "type": "p",
+      "text": "聽的時候留意兩處就夠了：第二樂章中間，那首約瑟芬娜喜歡的歌；終樂章快結束前，安靜下來的那一大段。之後幾小節很快的音樂，就把整首曲子收掉了。"
+    },
+    {
+      "type": "music",
+      "composer": "德弗札克（Antonín Dvořák）",
+      "work": "B 小調大提琴協奏曲，作品 104",
+      "work_original": "Cello Concerto in B minor, Op. 104, B. 191",
+      "composed": "1894–1895",
+      "performers": "姆斯蒂斯拉夫・羅斯托波維奇（Mstislav Rostropovich）大提琴、赫伯特・馮・卡拉揚（Herbert von Karajan）指揮 柏林愛樂（Berliner Philharmoniker）",
+      "recording": "Deutsche Grammophon，1968 年 9 月錄音於柏林耶穌基督教堂（Jesus-Christus-Kirche）",
+      "duration": "約 40 分鐘",
+      "movements": [
+        "I. Allegro",
+        "II. Adagio, ma non troppo",
+        "III. Finale: Allegro moderato – Andante – Allegro vivo"
+      ],
+      "spotify": {
+        "album": "",
+        "tracks": [],
+        "query": "Dvorak Cello Concerto in B minor Op. 104 Rostropovich Karajan Berliner Philharmoniker",
+        "artist_hint": "Rostropovich",
+        "track_filter": [
+          "Cello Concerto in B minor",
+          "Allegro",
+          "Adagio, ma non troppo",
+          "Finale"
+        ]
+      }
+    }
+  ],
+  "sources": [
+    {
+      "title": "Dvořák: Cello Concerto",
+      "publisher": "Boston Symphony Orchestra（BSO）",
+      "date": "",
+      "url": "https://www.bso.org/works/dvorak-cello-concerto",
+      "note": "赫伯特協奏曲 1894 年 3 月 9、10 日首演與德弗札克在場、維漢、歌曲〈Leave me alone〉在慢樂章、約瑟芬娜（Josefina）過世後加的六十小節、被拒的五十九小節華彩、布拉姆斯初見總譜時的話；頁面未標發布日期；2026-12-18 查閱"
+    },
+    {
+      "title": "Concerto for Cello and Orchestra in B minor, Op. 104, B191",
+      "publisher": "Antonín Dvořák 官方網站（Czech Philharmonic 與 Dvořák 協會）",
+      "date": "",
+      "url": "https://www.antonin-dvorak.cz/en/work/concerto-for-cello-and-orchestra-in-b-minor/",
+      "note": "寫作日期、德弗札克在場並借譜研究、「上面哀號下面咕噥」、獻給維漢、首演、出版；頁面未標發布日期；2026-12-18 查閱"
+    },
+    {
+      "title": "Cello Concerto (Dvořák)",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Cello_Concerto_(Dvo%C5%99%C3%A1k)",
+      "note": "樂章與長度、首演細節、布拉姆斯的話（轉引 Florence May）、赫伯特中間樂章同為 B 小調的推測、新世界交響曲首演日期；2026-12-18 查閱"
+    },
+    {
+      "title": "Cello Concerto No.2, Op.30 (Herbert, Victor)",
+      "publisher": "IMSLP",
+      "date": "",
+      "url": "https://imslp.org/wiki/Cello_Concerto_No.2,_Op.30_(Herbert,_Victor)",
+      "note": "赫伯特協奏曲的首演（記為 1894 年 3 月 10 日）、獻給、樂章數、長度、出版；2026-12-18 查閱"
+    },
+    {
+      "title": "Cello Concerto in B minor",
+      "publisher": "The Cleveland Orchestra",
+      "date": "",
+      "url": "https://www.clevelandorchestra.com/works/cello-concerto-in-b-minor",
+      "note": "赫伯特與賽德爾、紐約愛樂 1894 年 3 月；歌曲引用在第二樂章、終樂章回想；維漢的華彩；2026-12-18 查閱"
+    },
+    {
+      "title": "Victor Herbert",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Victor_Herbert",
+      "note": "赫伯特在國家音樂院任教（1889 年秋起）、E 小調第二號協奏曲、德弗札克因它受啟發；2026-12-18 查閱"
+    },
+    {
+      "title": "From the New World: Victor Herbert and his Second Cello Concerto",
+      "publisher": "Journal of the Society for American Music（Cambridge University Press），摘要",
+      "date": "",
+      "url": "https://www.cambridge.org/core/journals/journal-of-the-society-for-american-music/article/from-the-new-world-victor-herbert-and-his-second-cello-concerto/83F7066DA575998C3CAD7DF8E4BAED11",
+      "note": "只讀到摘要：赫伯特是大提琴家、他的協奏曲被學者認為啟發了德弗札克；2026-12-18 查閱"
+    },
+    {
+      "title": "Mstislav Rostropovich：Kraft der Kunst",
+      "publisher": "Deutsche Grammophon",
+      "date": "",
+      "url": "https://www.deutschegrammophon.com/de/kuenstler/mstislav-rostropovich/pressestimmen/kraft-der-kunst-66112",
+      "note": "羅斯托波維奇與卡拉揚錄音的時間（1968 年 9 月）與地點（耶穌基督教堂）；2026-12-18 查閱"
+    },
+    {
+      "title": "Dvořák: Cello Concerto / Rostropovich",
+      "publisher": "Deutsche Grammophon",
+      "date": "",
+      "url": "https://www.deutschegrammophon.com/en/catalogue/products/dvoak-cello-concerto-rostropovich-1725",
+      "note": "演出者、廠牌；2026-12-18 查閱"
+    }
+  ]
+}
