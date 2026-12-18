@@ -1,0 +1,285 @@
+{
+  "column": "perio",
+  "date": "2026-12-19",
+  "title": "平均值 14 年沒動，43 個牙面卻復發了",
+  "dek": "61 位極重度牙周炎病人維護了 14 年，全口平均一路持平。那 7 個人掉的 16 顆牙，是在哪裡被平均掉的？",
+  "brief": "Lindhe 與 Nyman 的經典追蹤：極重度牙周炎治好後規律回診維護，61 人裡多數人、多數牙位守了 14 年。但少數人的 43 個牙面明顯復發，也有人因此掉牙，每個人的平均值卻看不出來。這是單組、沒有對照的研究，到現在也還沒有隨機試驗比過維護和不維護。",
+  "takeaway": "重度牙周炎治好後每 3 到 6 個月維護，61 人裡多數人、多數牙位守了 14 年；但 15 人的 43 個牙面復發、7 人掉了 16 顆牙，全口平均卻看不出來。維護回診要一個牙位一個牙位看。",
+  "chairside": "有研究追蹤按時回來維護的病人十幾年，大多數人、大多數牙齒的牙周都維持健康。可是復發常常只出在少數幾個地方，也不一定是哪一年，所以每次回來，我們都會一顆一顆量、跟上次比。",
+  "topic_key": "perio:doi:10.1111/j.1600-051x.1984.tb00902.x",
+  "form": "timeline",
+  "voice": "colleague",
+  "updated_at": "2026-12-19T00:53:57+08:00",
+  "spoiler": null,
+  "disclaimer": "醫學教學導讀，非個別診療建議。",
+  "hero": {
+    "type": "svg",
+    "title": "Lindhe 與 Nyman 怎麼追蹤這群病人 14 年",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 720 430\">\n<rect class=\"paper\" x=\"0\" y=\"0\" width=\"720\" height=\"430\"/>\n<text class=\"ink\" x=\"20\" y=\"30\" font-size=\"17\" font-weight=\"bold\">75 人起步、61 人走完 14 年：這群病人怎麼被追蹤</text>\n<text class=\"muted\" x=\"20\" y=\"52\" font-size=\"12\">依 Lindhe、Nyman 1984 年論文摘要繪製；示意，時間軸不按比例</text>\n<rect class=\"soft\" x=\"120\" y=\"78\" width=\"560\" height=\"30\" rx=\"6\"/>\n<text class=\"ink\" x=\"400\" y=\"98\" font-size=\"13\" text-anchor=\"middle\">維護期：每 3 到 6 個月回診一次</text>\n<text class=\"accent\" x=\"60\" y=\"98\" font-size=\"12\" text-anchor=\"middle\">主動治療</text>\n<line class=\"ink\" stroke-width=\"2\" x1=\"50\" y1=\"160\" x2=\"690\" y2=\"160\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"160\" y1=\"148\" x2=\"160\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"200\" y1=\"148\" x2=\"200\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"240\" y1=\"148\" x2=\"240\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"280\" y1=\"148\" x2=\"280\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"320\" y1=\"148\" x2=\"320\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"360\" y1=\"148\" x2=\"360\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"400\" y1=\"148\" x2=\"400\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"440\" y1=\"148\" x2=\"440\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"480\" y1=\"148\" x2=\"480\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"520\" y1=\"148\" x2=\"520\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"560\" y1=\"148\" x2=\"560\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"600\" y1=\"148\" x2=\"600\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"640\" y1=\"148\" x2=\"640\" y2=\"172\"/>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"680\" y1=\"148\" x2=\"680\" y2=\"172\"/>\n<circle class=\"gold\" cx=\"60\" cy=\"160\" r=\"7\"/>\n<text class=\"ink\" x=\"60\" y=\"192\" font-size=\"12\" text-anchor=\"middle\">治療前</text>\n<circle class=\"gold\" cx=\"120\" cy=\"160\" r=\"7\"/>\n<text class=\"ink\" x=\"120\" y=\"192\" font-size=\"12\" text-anchor=\"middle\">結束</text>\n<circle class=\"gold\" cx=\"160\" cy=\"160\" r=\"7\"/>\n<text class=\"ink\" x=\"160\" y=\"192\" font-size=\"12\" text-anchor=\"middle\">1</text>\n<circle class=\"gold\" cx=\"240\" cy=\"160\" r=\"7\"/>\n<text class=\"ink\" x=\"240\" y=\"192\" font-size=\"12\" text-anchor=\"middle\">3</text>\n<circle class=\"gold\" cx=\"320\" cy=\"160\" r=\"7\"/>\n<text class=\"ink\" x=\"320\" y=\"192\" font-size=\"12\" text-anchor=\"middle\">5</text>\n<circle class=\"gold\" cx=\"440\" cy=\"160\" r=\"7\"/>\n<text class=\"ink\" x=\"440\" y=\"192\" font-size=\"12\" text-anchor=\"middle\">8</text>\n<circle class=\"gold\" cx=\"520\" cy=\"160\" r=\"7\"/>\n<text class=\"ink\" x=\"520\" y=\"192\" font-size=\"12\" text-anchor=\"middle\">10</text>\n<circle class=\"gold\" cx=\"600\" cy=\"160\" r=\"7\"/>\n<text class=\"ink\" x=\"600\" y=\"192\" font-size=\"12\" text-anchor=\"middle\">12</text>\n<circle class=\"gold\" cx=\"680\" cy=\"160\" r=\"7\"/>\n<text class=\"ink\" x=\"680\" y=\"192\" font-size=\"12\" text-anchor=\"middle\">14</text>\n<text class=\"muted\" x=\"690\" y=\"212\" font-size=\"12\" text-anchor=\"end\">治療後第幾年</text>\n<circle class=\"gold\" cx=\"30\" cy=\"236\" r=\"6\"/>\n<text class=\"ink\" x=\"42\" y=\"240\" font-size=\"12\">全口 X 光，量鄰面骨高</text>\n<line class=\"muted\" stroke-width=\"1.5\" x1=\"210\" y1=\"228\" x2=\"210\" y2=\"246\"/>\n<text class=\"ink\" x=\"220\" y=\"240\" font-size=\"12\">每年一次檢查：口腔衛生、牙齦、探測深度、附著水準</text>\n<rect class=\"soft\" x=\"20\" y=\"266\" width=\"214\" height=\"144\" rx=\"10\"/>\n<text class=\"ink\" x=\"34\" y=\"300\" font-size=\"20\" font-weight=\"bold\">61 人</text>\n<text class=\"ink\" x=\"34\" y=\"330\" font-size=\"13\">14 年報告分析的人數</text>\n<text class=\"ink\" x=\"34\" y=\"352\" font-size=\"13\">（1969 年起步時 75 人）</text>\n<rect class=\"soft\" x=\"253\" y=\"266\" width=\"214\" height=\"144\" rx=\"10\"/>\n<text class=\"ink\" x=\"267\" y=\"300\" font-size=\"20\" font-weight=\"bold\">平均值不動</text>\n<text class=\"ink\" x=\"267\" y=\"330\" font-size=\"13\">個人平均的探測深度、</text>\n<text class=\"ink\" x=\"267\" y=\"352\" font-size=\"13\">附著與骨高，14 年間</text>\n<text class=\"ink\" x=\"267\" y=\"374\" font-size=\"13\">沒有顯著變化</text>\n<rect class=\"soft\" x=\"486\" y=\"266\" width=\"214\" height=\"144\" rx=\"10\"/>\n<text class=\"accent\" x=\"500\" y=\"300\" font-size=\"20\" font-weight=\"bold\">43 個牙面</text>\n<text class=\"ink\" x=\"500\" y=\"330\" font-size=\"13\">15 人的 43 個牙面</text>\n<text class=\"ink\" x=\"500\" y=\"352\" font-size=\"13\">明顯復發；7 人</text>\n<text class=\"ink\" x=\"500\" y=\"374\" font-size=\"13\">共掉了 16 顆牙</text>\n</svg>",
+    "caption": "原創示意圖，依 Lindhe、Nyman 1984 年論文的 PubMed 摘要繪製：主動治療後每 3 到 6 個月回診，每年檢查一次，全口 X 光在治療前、治療結束與第 1、3、5、8、10、12、14 年拍攝。下方三格是摘要報告的結果。",
+    "credit": "知更鳥晨間記事原創圖解"
+  },
+  "body": [
+    {
+      "type": "p",
+      "text": "社長，今天這篇很妙。61 位極重度牙周炎病人，治好後維護了 14 年，每個人全口的平均探測深度、附著和骨高，14 年間都沒有顯著變化。可是同一篇摘要接著說：**15 個人的 43 個牙面**明顯復發，**7 個人總共掉了 16 顆牙**。"
+    },
+    {
+      "type": "p",
+      "text": "這是 **Jan Lindhe** 和他的老搭檔 **Sture Nyman** 1984 年 9 月登在 *J Clin Periodontol* 的 14 年報告。Lindhe 是瑞典的牙周學者，那本《Lindhe's Clinical Periodontology and Implant Dentistry》就掛他的名字。我們天天在排的定期維護，最早拿十幾年資料撐腰的研究，這篇是其中之一。全文要訂閱我沒拿到，下面的數字都只來自 PubMed 摘要。"
+    },
+    {
+      "type": "timeline",
+      "title": "一群重度牙周炎病人，從 1969 年追到今天的指引",
+      "items": [
+        {
+          "when": "1969 年",
+          "label": "75 位重度牙周病人轉介給 Lindhe 與 Nyman",
+          "note": "研究要驗證：菌斑是病因，願意把菌斑控制好的人，晚期也治得好"
+        },
+        {
+          "when": "治療期",
+          "label": "衛教、刮治根整，再開刀消除囊袋",
+          "note": "術前治療結束後 3 到 6 個月動手術；之後每 3 到 6 個月回診"
+        },
+        {
+          "when": "1975.4",
+          "label": "第一份報告",
+          "note": "晚期牙周病，在願意維持無菌斑齒列的病人身上可以治好"
+        },
+        {
+          "when": "1984.1",
+          "label": "Socransky、Lindhe 等提出「爆發」模型",
+          "note": "牙周破壞是個別牙位短時間發作，再進入緩解"
+        },
+        {
+          "when": "1984.9",
+          "label": "14 年報告：61 人",
+          "note": "個人平均值沒有顯著變化；15 人的 43 個牙面明顯復發，7 人掉了 16 顆牙"
+        },
+        {
+          "when": "2007 年",
+          "label": "美國海軍牙醫研究所的維護回顧",
+          "note": "把這篇列為「長期治療成功」的參考文獻之一"
+        },
+        {
+          "when": "2015.4",
+          "label": "Trombelli 等系統性回顧",
+          "note": "19 篇前瞻研究；維護 12 到 14 年，每年平均掉 0.09 顆牙"
+        },
+        {
+          "when": "2018.1",
+          "label": "Cochrane 回顧",
+          "note": "沒有任何隨機試驗比較「做維護」和「只監測」"
+        },
+        {
+          "when": "2020.7",
+          "label": "EFP S3 指引",
+          "note": "維護回診間隔 3 到 12 個月，依風險調整（Grade A，專家共識）"
+        }
+      ],
+      "caption": "依 Lindhe、Nyman 1975 與 1984 年、Socransky 等 1984 年、Trombelli 等 2015 年的 PubMed 摘要，Cochrane 2018 年摘要，EFP S3 指引全文與 2007 年《Clinical Update》整理。"
+    },
+    {
+      "type": "h",
+      "text": "他們怎麼做"
+    },
+    {
+      "type": "p",
+      "text": "病人是 1969 年轉介給兩位作者的 75 位極重度病人。先教菌斑控制、刮治根整，再開刀把病理性加深的囊袋消掉，之後每 3 到 6 個月回診，每年全套檢查一次。14 年報告分析其中 61 人，另外 14 人為什麼不在，摘要沒說。"
+    },
+    {
+      "type": "facts",
+      "title": "Lindhe 與 Nyman 的 14 年追蹤",
+      "items": [
+        [
+          "論文",
+          "Lindhe J, Nyman S，*J Clin Periodontol* 1984;11(8):504–514"
+        ],
+        [
+          "病人",
+          "1969 年轉介的 75 位極重度牙周病人；14 年報告分析其中 61 人"
+        ],
+        [
+          "主動治療",
+          "菌斑控制衛教、刮治與根面整平、手術消除病理性加深的囊袋"
+        ],
+        [
+          "維護",
+          "每 3 到 6 個月回診；每年檢查口腔衛生、牙齦、探測深度、附著水準"
+        ],
+        [
+          "X 光",
+          "治療前、治療結束，以及治療後第 1、3、5、8、10、12、14 年"
+        ],
+        [
+          "結果",
+          "個人平均值 14 年無顯著變化；15 人的 43 個牙面明顯復發；7 人掉了 16 顆牙"
+        ],
+        [
+          "對照組",
+          "沒有；1975 年的報告寫明，病人是因為能維持無菌斑的齒列才被選入"
+        ]
+      ]
+    },
+    {
+      "type": "h",
+      "text": "平均值把誰藏起來了"
+    },
+    {
+      "type": "quote",
+      "text": "這些資料讓人懷疑：在主動牙周治療之後的維護期，用個人平均值來描述牙周狀況的變化，是否妥當。",
+      "original": "The data reported question the validity of using individual mean values to describe alterations of the periodontal conditions during maintenance following active periodontal therapy.",
+      "cite": "Lindhe、Nyman，1984 年論文摘要，本文自譯"
+    },
+    {
+      "type": "p",
+      "text": "意思是，拿個人平均值追蹤維護期，靠不住。全口那麼多牙面，少數幾個掉了一大截附著，一平均就看不見了。而且這些流失散在維護期的不同年份。"
+    },
+    {
+      "type": "p",
+      "text": "這讓我想到同年 1 月 Socransky、Lindhe 等人的「爆發」模型：牙周破壞是個別牙位短時間發作一陣，再安靜下來。不過兩篇是我自己連起來的，14 年報告本身沒這樣說。"
+    },
+    {
+      "type": "h",
+      "text": "證據有多硬"
+    },
+    {
+      "type": "p",
+      "text": "老實說，不算硬。只有一組人，沒有「不維護」的對照組；病人由兩位作者親手治療和維護。1975 年同一批病人的第一份報告還寫明，他們是**因為有能力維持無菌斑的齒列**才被選進來。所以我推論，一般診所的病人未必有這個成績。"
+    },
+    {
+      "type": "figure",
+      "id": "f1",
+      "kind": "document",
+      "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Clinical_Update_Vol._29%2C_No._2_%28IA_07002PeriodontalMaintenanceAReview%29.pdf/page1-960px-Clinical_Update_Vol._29%2C_No._2_%28IA_07002PeriodontalMaintenanceAReview%29.pdf.jpg",
+      "width": 960,
+      "height": 1242,
+      "alt": "一頁黑白的英文刊物版面。左上角是一枚盾形徽章，旁邊大字寫著「Clinical Update」，右上角是海軍牙醫研究所在馬里蘭州貝塞斯達的地址。下面一行寫第 29 卷第 2 期、2007，接著是粗體標題「Periodontal maintenance: a review」與兩位作者的軍銜和姓名。正文分成左右兩欄，有好幾個粗體小標。",
+      "caption": "美國海軍牙醫研究所 2007 年出版的《Clinical Update》第 29 卷第 2 期〈牙周維護回顧〉第一頁。左欄引言說長期研究顯示，規劃良好的牙周治療能在大多數病人身上控制疾病、保住牙齒，引用的文獻之一（第 3 條）就是 Lindhe 與 Nyman 1984 年的 14 年追蹤。",
+      "credit": "Nicholas D. Shumaker、Anthony J. Opilka／U.S. Navy Naval Postgraduate Dental School，經 Internet Archive 與 Wikimedia Commons",
+      "license": "Public domain",
+      "license_url": "",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Clinical_Update_Vol._29,_No._2_(IA_07002PeriodontalMaintenanceAReview).pdf",
+      "made": "2007 年"
+    },
+    {
+      "type": "p",
+      "text": "對照組後來一直沒人補上。Trombelli 等 2015 年的系統性回顧，找不到「維護時做專業清潔」對「什麼都不做」的隨機試驗，只收到 19 篇前瞻研究；維護 12 到 14 年的病人，平均每年掉 0.09 顆牙。2018 年專門整理隨機試驗的 Cochrane 回顧也說，沒有試驗比過「做維護」和「只監測」。"
+    },
+    {
+      "type": "p",
+      "text": "所以歐洲牙周病學聯盟 EFP 2020 年的指引，建議維護間隔 3 個月到最多 12 個月、依風險調整，給了最強的 Grade A，但寫明是專家共識。"
+    },
+    {
+      "type": "h",
+      "text": "順手複習：怎樣才算「穩定」"
+    },
+    {
+      "type": "p",
+      "text": "EFP 指引的定義是：探診出血的牙位少於 10%，探測深度都不超過 4 毫米，4 毫米的牙位不出血。4 毫米以上又出血就可能不穩定，要再處理。"
+    },
+    {
+      "type": "p",
+      "text": "明天量維護病人，除了看整體，把這些牙位一個個挑出來跟上次比。"
+    },
+    {
+      "type": "paper",
+      "citation": "Lindhe J, Nyman S. Long-term maintenance of patients treated for advanced periodontal disease. *J Clin Periodontol*. 1984;11(8):504–514.",
+      "doi": "10.1111/j.1600-051x.1984.tb00902.x",
+      "pmid": "6384275",
+      "link": "https://doi.org/10.1111/j.1600-051x.1984.tb00902.x",
+      "access": "依 PubMed 摘要（本篇與 1975 年同一批病人的第一份報告），對照 Trombelli 等 2015、Cochrane 2018 摘要與 EFP 2020 指引全文整理；原文全文需訂閱，未取得",
+      "evidence": "公認經典・單組長期追蹤：75 人起步、61 人維護 14 年，無對照組",
+      "design": "單組長期追蹤：重度牙周炎治療後進入每 3 到 6 個月的維護，每年檢查，定期拍全口 X 光",
+      "sample": "1969 年轉介的 75 位極重度牙周病人，14 年報告分析 61 人",
+      "question": "極重度牙周炎治好之後，在規律維護下能不能維持 14 年？"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Long-term maintenance of patients treated for advanced periodontal disease（PubMed 6384275）",
+      "publisher": "Journal of Clinical Periodontology 1984;11(8):504–514；National Library of Medicine",
+      "date": "1984-09",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6384275/",
+      "note": "Lindhe、Nyman；依摘要全文（E-utilities efetch 取得）；全文需訂閱，未讀"
+    },
+    {
+      "title": "Crossref 書目紀錄：10.1111/j.1600-051x.1984.tb00902.x",
+      "publisher": "Crossref",
+      "date": "1984-09",
+      "url": "https://api.crossref.org/works/10.1111/j.1600-051x.1984.tb00902.x",
+      "note": "核對作者全名（Jan Lindhe、Sture Nyman）與卷期頁"
+    },
+    {
+      "title": "The effect of plaque control and surgical pocket elimination on the establishment and maintenance of periodontal health（PubMed 1055729）",
+      "publisher": "Journal of Clinical Periodontology 1975;2(2):67–79；National Library of Medicine",
+      "date": "1975-04",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1055729/",
+      "note": "同一批病人的第一份報告；依摘要：1969 年開始、75 人、選入條件、治療流程"
+    },
+    {
+      "title": "New concepts of destructive periodontal disease（PubMed 6582072）",
+      "publisher": "Journal of Clinical Periodontology 1984;11(1):21–32；National Library of Medicine",
+      "date": "1984-01",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6582072/",
+      "note": "Socransky、Haffajee、Goodson、Lindhe；依摘要：「爆發」模型"
+    },
+    {
+      "title": "Effect of professional mechanical plaque removal performed on a long-term, routine basis in the secondary prevention of periodontitis: a systematic review（PubMed 25495875）",
+      "publisher": "Journal of Clinical Periodontology 2015;42 Suppl 16:S221–S236；National Library of Medicine",
+      "date": "2015-04",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25495875/",
+      "note": "Trombelli、Franceschetti、Farina；依摘要：19 篇前瞻研究、每年掉牙率 0.15 與 0.09"
+    },
+    {
+      "title": "Supportive periodontal therapy (SPT) for maintaining the dentition in adults treated for periodontitis",
+      "publisher": "Cochrane Database of Systematic Reviews 2018, Issue 1, CD009376.pub2",
+      "date": "2018-01-01",
+      "url": "https://doi.org/10.1002/14651858.CD009376.pub2",
+      "note": "Manresa、Sanz-Miralles、Twigg、Bravo；依 PubMed 摘要（PMID 29291254）：4 篇試驗、307 人，沒有試驗比較 SPT 與只監測"
+    },
+    {
+      "title": "Treatment of stage I–III periodontitis—The EFP S3 level clinical practice guideline",
+      "publisher": "Journal of Clinical Periodontology 2020;47 Suppl 22:4–60（PMC7891343）",
+      "date": "2020-07",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891343/",
+      "note": "Sanz 等；讀全文第四步「支持性牙周照護」：R4.1、R4.2、穩定病人定義、復發風險"
+    },
+    {
+      "title": "Periodontal maintenance: a review（Clinical Update Vol. 29, No. 2）",
+      "publisher": "Naval Postgraduate Dental School, National Naval Medical Center（Internet Archive 典藏）",
+      "date": "2007",
+      "url": "https://archive.org/details/07002PeriodontalMaintenanceAReview",
+      "note": "Shumaker、Opilka；讀全文兩頁：引言與參考文獻第 3 條"
+    },
+    {
+      "title": "Jan Lindhe（Honorary Board）",
+      "publisher": "Osteology Foundation",
+      "date": "",
+      "url": "https://osteology.org/en/about/honorary-board/jan-lindhe",
+      "note": "經歷：哥德堡大學牙周科教授兼主任 1969–2001、賓州大學牙醫學院院長 1983–1988、1975 年 J Clin Periodontol 主編"
+    },
+    {
+      "title": "Jan Lindhe",
+      "publisher": "University of Gothenburg",
+      "date": "",
+      "url": "https://www.gu.se/en/about/find-staff/janlindhe",
+      "note": "Professor Emeritus；著作列有 2021 年第 7 版《Lindhe's Clinical Periodontology and Implant Dentistry》章節"
+    },
+    {
+      "title": "Jan Lindhe",
+      "publisher": "Wikipedia",
+      "date": "",
+      "url": "https://en.wikipedia.org/wiki/Jan_Lindhe",
+      "note": "1935 年生、瑞典牙周病學者"
+    },
+    {
+      "title": "File:Clinical Update Vol. 29, No. 2 (IA 07002PeriodontalMaintenanceAReview).pdf",
+      "publisher": "Wikimedia Commons",
+      "date": "",
+      "url": "https://commons.wikimedia.org/wiki/File:Clinical_Update_Vol._29,_No._2_(IA_07002PeriodontalMaintenanceAReview).pdf",
+      "note": "正文圖第 1 頁；Public domain（美國海軍出版品）"
+    }
+  ]
+}
