@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "complete": true,
   "note": "",
   "incomplete_since": null,
@@ -7,7 +7,6 @@
     "ntch:30383": {
       "title": "《神隱少女》舞台劇",
       "shows": [
-        "2026-12-18 台北",
         "2026-12-19 台北",
         "2026-12-20 台北",
         "2026-12-22 台北",
@@ -146,6 +145,13 @@
         "2027-02-13 台中"
       ],
       "why": "標題含「親子」"
+    },
+    "ntt:c-2M48HbXeUEW": {
+      "title": "賦格親子音樂劇場：森林嬉遊曲",
+      "shows": [
+        "2027-04-10 台中"
+      ],
+      "why": "標題含「親子」"
     }
   },
   "program_asked": {
@@ -177,10 +183,10 @@
     "opentix": {
       "ok": true,
       "note": "",
-      "new": 74,
+      "new": 73,
       "pages": 80,
-      "left": 64,
-      "newest": "2026-12-14"
+      "left": 62,
+      "newest": "2026-12-15"
     },
     "venues": {
       "ok": true,
@@ -188,17 +194,17 @@
       "read": {
         "ntch": {
           "ok": true,
-          "n": 129,
+          "n": 128,
           "note": ""
         },
         "wwy": {
           "ok": true,
-          "n": 117,
+          "n": 116,
           "note": ""
         },
         "ntt": {
           "ok": true,
-          "n": 36,
+          "n": 37,
           "note": ""
         },
         "bach": {
@@ -210,12 +216,6 @@
     }
   },
   "log": [
-    {
-      "date": "2026-12-05",
-      "feed": true,
-      "opentix": true,
-      "venues": true
-    },
     {
       "date": "2026-12-06",
       "feed": true,
@@ -290,6 +290,12 @@
     },
     {
       "date": "2026-12-18",
+      "feed": true,
+      "opentix": true,
+      "venues": true
+    },
+    {
+      "date": "2026-12-19",
       "feed": true,
       "opentix": true,
       "venues": true

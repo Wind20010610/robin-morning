@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "events": [
     {
       "id": "chen-pi-hsien-recital-2026",
@@ -567,13 +567,6 @@
       "note": "台北場 18:00 一樓大廳有導聆",
       "shows": [
         {
-          "date": "2026-12-18",
-          "time": "19:30",
-          "city": "高雄",
-          "venue": "衛武營國家藝術文化中心音樂廳",
-          "tickets": "https://www.opentix.life/event/2060315517627953153"
-        },
-        {
           "date": "2026-12-20",
           "time": "19:00",
           "city": "台北",
@@ -829,7 +822,7 @@
       "rating": 5,
       "why": "漢堡易北愛樂廳的駐廳樂團由首席指揮吉伯特帶隊，2/17 有角野隼斗彈《藍色狂想曲》，再接德弗札克《新世界》。2/18 曲目還沒公布。",
       "who": "吉伯特（指揮）、角野隼斗（鋼琴）、北德廣播易北愛樂樂團",
-      "note": "一般票 12 月 18 日 12:00 開賣",
+      "note": "一般票已開賣",
       "shows": [
         {
           "date": "2027-02-17",
@@ -1026,37 +1019,6 @@
           "url": "https://www.npac-ntt.org/program/events/c-WlZRMgyXcGS"
         }
       ]
-    },
-    {
-      "id": "kings-singers-tso-christmas-2026",
-      "title": "國王歌手與北市交聖誕音樂會",
-      "kind": "聲樂",
-      "rating": 4,
-      "why": "國王歌手是 1968 年在英國成軍的六人男聲重唱團，這次再度來台，和北市交同台唱聖誕歌與迪士尼選曲。楊智欽另帶樂團演《糖果屋》序曲和《胡桃鉗組曲》。",
-      "who": "國王歌手（The King's Singers，六人男聲重唱）、楊智欽（指揮）、臺北市立交響樂團",
-      "program": "《聖誕詼諧曲》（薩貝斯基編曲）、聖誕歌曲與人聲選曲、胡伯定克《糖果屋》序曲、迪士尼經典選曲、柴可夫斯基《胡桃鉗組曲》Op.71a",
-      "price": "NT$500–2,500",
-      "note": "約 110 分鐘含中場 20 分鐘；建議 6 歲以上",
-      "shows": [
-        {
-          "date": "2026-12-18",
-          "time": "19:30",
-          "city": "台北",
-          "venue": "國家音樂廳",
-          "tickets": "https://www.opentix.life/event/2080142462134394880"
-        }
-      ],
-      "uids": [
-        "2080142462134394880",
-        "ntch:29367"
-      ],
-      "sources": [
-        {
-          "title": "OPENTIX 節目頁",
-          "url": "https://www.opentix.life/event/2080142462134394880"
-        }
-      ],
-      "added": "2026-11-17"
     },
     {
       "id": "kerson-leong-ksso-2026",
@@ -2387,6 +2349,68 @@
         {
           "title": "OPENTIX 節目頁",
           "url": "https://www.opentix.life/event/2079445395087454209"
+        }
+      ]
+    },
+    {
+      "id": "hamelin-recital-2027",
+      "title": "漢默林鋼琴獨奏會",
+      "kind": "獨奏",
+      "rating": 4,
+      "why": "加拿大鋼琴家漢默林以技巧驚人、愛挖冷門曲目出名，以超技曲目與冷門作品聞名。國家音樂廳這場曲目還沒公布。",
+      "who": "漢默林 Marc-André Hamelin（鋼琴）",
+      "note": "曲目未公布；即將啟售",
+      "shows": [
+        {
+          "date": "2027-05-18",
+          "time": "19:30",
+          "city": "台北",
+          "venue": "國家音樂廳",
+          "tickets": "https://bachinspiration.org/events"
+        }
+      ],
+      "added": "2026-12-19",
+      "uids": [
+        "bach:6abe03b9d9e48255f5362a7a"
+      ],
+      "sources": [
+        {
+          "title": "巴哈靈感節目頁",
+          "url": "https://bachinspiration.org/events"
+        }
+      ]
+    },
+    {
+      "id": "chicago-musical-2027",
+      "title": "百老匯音樂劇《芝加哥》30週年巡演",
+      "kind": "音樂劇",
+      "rating": 4,
+      "why": "1996 年復排版的《芝加哥》，拿過六座東尼獎，現場由爵士樂隊伴奏。卡司還沒公布。",
+      "price": "NT$1,280–5,980",
+      "note": "12/16 起早鳥開賣；開演 4/14 起，台北場時間未列",
+      "shows": [
+        {
+          "date": "2027-04-14",
+          "time": "19:30",
+          "city": "高雄",
+          "venue": "衛武營國家歌劇院",
+          "tickets": "https://tickets.udnfunlife.com/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JABKFH"
+        },
+        {
+          "date": "2027-04-21",
+          "city": "台北",
+          "venue": "國家戲劇院",
+          "tickets": "https://tickets.udnfunlife.com/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JABKFH"
+        }
+      ],
+      "added": "2026-12-19",
+      "uids": [
+        "wwy:6b1a1aa95280d136f095a95e"
+      ],
+      "sources": [
+        {
+          "title": "udn 售票網",
+          "url": "https://tickets.udnfunlife.com/Application/UTK02/UTK0201_.aspx?PRODUCT_ID=P1JABKFH"
         }
       ]
     }
