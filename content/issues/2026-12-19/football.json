@@ -2,10 +2,10 @@
   "column": "football",
   "date": "2026-12-19",
   "title": "Pedri 能上場了，國王盃的球場卻對不上",
-  "dek": "Flick 說 Pedri 和 Espart 能踢皇家社會，Yamal 只說「希望」。國王盃對 Sporting，球場在哪，官網和 EFE、ESPN 說法不同。",
+  "dek": "Flick 說 Pedri 和 Espart 能踢皇家社會；Yamal 的歸期，ESPN 與 Goal 引的原話只有「希望」。國王盃對 Sporting，球場說法不一。",
   "brief": "Flick 賽前說 Pedri 和 Xavi Espart 能出場踢皇家社會，ESPN 說缺陣的有 Yamal、De Jong、Christensen 和 Bardghji。國王盃 16 強巴薩抽到西乙的 Sporting Gijón，單場，1 月 5 到 7 日，場地各家寫法不一。下一場是台灣時間 12 月 20 日週日清晨 4 點，主場對皇家社會。",
   "topic_key": "football:2026-12-19",
-  "updated_at": "2026-12-19T02:53:22+08:00",
+  "updated_at": "2026-12-19T03:03:00+08:00",
   "form": "qa",
   "voice": "fan",
   "spoiler": null,
@@ -34,11 +34,11 @@
   "body": [
     {
       "type": "p",
-      "text": "社長，**Pedri** 能踢了。Flick 在昨晚（台灣時間 12 月 18 日晚上 8 點）開了今年最後一場賽前記者會，說 Pedri 和 Xavi Espart 都可以出場，對 皇家社會 那場「可能有一些出場時間」。比賽是台灣時間週日（12 月 20 日）清晨 4 點，在 Spotify Camp Nou，也是巴薩今年的最後一場球。"
+      "text": "社長，**Pedri** 能踢了。Flick 昨天（12 月 18 日）開了今年最後一場賽前記者會，說 Pedri 和 Xavi Espart 都可以出場，對 皇家社會 那場「可能有一些出場時間」。比賽是台灣時間週日（12 月 20 日）清晨 4 點，在 Spotify Camp Nou，也是巴薩今年的最後一場球。"
     },
     {
       "type": "p",
-      "text": "名單上還是有空位。ESPN 說 Yamal、Frenkie de Jong、Christensen、Bardghji 這場都不在。這份缺陣名單只有 ESPN 一家寫，官網那篇沒列。"
+      "text": "Xavi Espart 是巴薩青訓 La Masia 出身的後衛，跟 Pedri 一樣是傷癒歸隊（官網、ESPN）。名單上還是有空位。ESPN 說 Yamal、Frenkie de Jong、Christensen、Bardghji 這場都不在，其中 Yamal 是大腿後側肌拉傷，還在養傷。這份缺陣名單只有 ESPN 一家寫，官網那篇沒列。"
     },
     {
       "type": "p",
@@ -70,7 +70,7 @@
     },
     {
       "type": "p",
-      "text": "官網還翻了舊帳：本世紀巴薩踢過 25 場年終場，16 勝 6 和 3 負。最近一次年終場碰皇家社會是 1990 年 12 月 30 日，在 Camp Nou 1–1，Dalian Atkinson 先進球，Txiki Begiristain 不到一分鐘就扳平。這個世紀的年終場，沒有一場是對皇家社會。"
+      "text": "官網還翻了舊帳：本世紀巴薩踢過 25 場年終場，16 勝 6 和 3 負。最近一次年終場碰皇家社會是 1990 年 12 月 30 日，Dalian Atkinson 先進球，Txiki Begiristain 約一分鐘後扳平，巴薩拿 1 分。這個世紀的年終場，沒有一場是對皇家社會。"
     },
     {
       "type": "h",
@@ -86,7 +86,7 @@
     },
     {
       "type": "p",
-      "text": "這一段是西班牙《馬卡報》報的，ESPN 每日轉會彙整轉述：巴薩在關注 Manchester City 的處境，如果 City 在英超的財務案被重罰，巴薩希望簽 Erling Haaland。《馬卡報》說有兩個障礙：Raphinha 今季踢中路，Haaland 怎麼跟他搭配；還有 €2 億的身價加每年 €3,000 萬的薪水，要怎麼符合西甲的財務規則。目前只是傳聞，巴薩沒有任何公告。",
+      "text": "先交代背景：Manchester City 9 月被裁定嚴重財務違規有罪，他們提出上訴，裁決預計下個月出來，若維持原判，可能面臨重罰，甚至降級（PA 經 ESPN）。這一段是西班牙《馬卡報》報的，ESPN 每日轉會彙整轉述：巴薩在關注 City 的處境，如果 City 真的被重罰，巴薩希望簽 City 的前鋒 Erling Haaland。《馬卡報》說有兩個障礙：Raphinha 今季踢中路，Haaland 怎麼跟他搭配；還有 €2 億的身價加每年 €3,000 萬的薪水，要怎麼符合西甲的財務規則。目前只是傳聞，巴薩沒有任何公告。",
       "tag": "傳聞"
     },
     {
@@ -103,7 +103,7 @@
     },
     {
       "type": "p",
-      "text": "Goal 引《阿斯報》寫的同一場記者會，Flick 的說法更保守：「走著看。也許休兵期過後他會回來。」他也說希望 Yamal 能趕上 1 月 2 日對 Espanyol。兩邊對起來，Flick 講的是「希望」，沒有給日期，我也只寫到這裡。"
+      "text": "Goal 引《阿斯報》寫的同一場記者會，Flick 的說法更保守：「走著看。也許休兵期過後他會回來。」他也說希望 Yamal 能趕上 1 月 2 日對 Espanyol。兩邊對起來，Flick 講的是「希望」，沒有給日期，我也只寫到這裡。官網的轉述寫得比較肯定，說 Flick「預期」他能趕上德比，但那不是 Flick 的原話。"
     },
     {
       "type": "h",
@@ -115,7 +115,7 @@
     },
     {
       "type": "p",
-      "text": "球場這件事，來源不一致。巴薩官網寫比賽在 Spotify Camp Nou，摘要也說巴薩是主場。EFE 兩篇寫巴薩要到 El Molinón，說「viajará hasta Asturias」（要去阿斯圖里亞斯），還引 Sporting 副會長 Joaquín Alonso 的話，說 Sporting 會在 El Molinón 接待巴薩。ESPN 說 El Molinón，Goal 墨西哥版也說巴薩要去 Sporting 那邊。官網是巴薩自己的網站，另一邊有三家媒體；我這裡不下定論，兩邊的說法照寫。"
+      "text": "球場這件事，來源不一致。巴薩官網寫比賽在 Spotify Camp Nou，摘要也說巴薩是主場。EFE 有兩篇直接寫 El Molinón，另一篇只說巴薩「viajará hasta Asturias」（要去阿斯圖里亞斯）。Sporting 副會長 Joaquín Alonso 說的是「很高興能接待巴薩」，El Molinón 是 EFE 記者自己的寫法。ESPN 說 El Molinón，Goal 墨西哥版也說巴薩要去 Sporting 那邊。官網是巴薩自己的網站，另一邊有三家媒體；我這裡不下定論，兩邊的說法照寫。"
     },
     {
       "type": "table",
@@ -171,11 +171,11 @@
     },
     {
       "type": "p",
-      "text": "這是兩隊 1993-94 賽季之後，第一次在國王盃淘汰賽碰頭（EFE）。那次打兩回合：巴薩在 El Molinón 3–0（Guillermo Amor、Sergi Barjuan、Julio Salinas 進球），回 Camp Nou 1–1，晉級。更早的 1980-81 決賽，巴薩 3–1 贏，**Quini** 兩球、Esteban Vigo 一球，Sporting 那邊是 Antonio Maceda 一球。EFE 說 Quini 是 Sporting 球迷「永遠的偶像」，他進那兩球時穿的是巴薩球衣。此前兩隊雙回合淘汰賽交手 7 次，全部是巴薩晉級。"
+      "text": "這是兩隊 1993-94 賽季之後，第一次在國王盃淘汰賽碰頭（EFE）。那次打兩回合：巴薩在 El Molinón 3–0（Guillermo Amor、Sergi Barjuan、Julio Salinas 進球），回 Camp Nou 1–1，晉級。更早的 1980-81 決賽，巴薩 3–1 贏，**Quini** 兩球、Esteban Vigo 一球，Sporting 那邊是 Antonio Maceda 一球。EFE 說 Quini 是 Sporting 球迷「永遠的偶像」，他進那兩球時穿的是巴薩球衣。另外，兩隊更早還交手過 7 次雙回合淘汰賽，全部是巴薩晉級。"
     },
     {
       "type": "p",
-      "text": "兩隊上一次交手是 2017 年 3 月，巴薩 2016-17 賽季西甲兩場 6–1、5–0 都贏。Alonso 賽前說，巴薩是熱門，Sporting 要拚晉級，還說：「雖然他們是全面足球，做得很好，看他們踢球是一種享受，我們會有機會。」"
+      "text": "兩隊上一次交手是 2017 年 3 月，巴薩 2016-17 賽季西甲兩場 6–1、5–0 都贏。Alonso 抽籤後說，巴薩是熱門，Sporting 要拚晉級，還說：「雖然他們是全面足球，做得很好，看他們踢球是一種享受，我們會有機會。」"
     },
     {
       "type": "p",
@@ -187,7 +187,7 @@
     },
     {
       "type": "p",
-      "text": "女足歐冠淘汰賽抽籤也在同一個時間。巴薩女足是上季冠軍，聯賽階段排第 4、13 分，所以免打附加賽，直接進八強。八強對手是 **Benfica 和 Manchester City 附加賽的勝者**。附加賽首回合 2 月 3、4 日，次回合 2 月 10、11 日，所以巴薩要到 2 月才知道對手。八強首回合 3 月 23、24 日，次回合 3 月 31 日、4 月 1 日。"
+      "text": "女足歐冠淘汰賽抽籤也在同一天。巴薩女足是上季冠軍，聯賽階段排第 4、13 分，所以免打附加賽，直接進八強。八強對手是 **Benfica 和 Manchester City 附加賽的勝者**。附加賽首回合 2 月 3、4 日，次回合 2 月 10、11 日，所以巴薩要到 2 月才知道對手。八強首回合 3 月 23、24 日，次回合 3 月 31 日、4 月 1 日。"
     },
     {
       "type": "p",
@@ -279,15 +279,15 @@
         },
         {
           "headline": "Bayern 訓練場燈柱上的男子，警方用電擊槍收場",
-          "summary": "12 月 17 日有個蒙面男子爬上 Bayern 訓練場的燈柱，警方趕到。AP 說，警方在數小時後用電擊槍結束對峙，救護人員檢查後，警方說他沒受傷。Bild（經 Goal）說是特種部隊在德國時間晚上 8 點制伏他並交給救護，兩邊對結束方式的說法不同。",
+          "summary": "12 月 17 日有個蒙面男子爬上 Bayern 訓練場的燈柱，警方趕到。AP 說，警方在數小時後用電擊槍結束對峙，救護人員檢查後，警方說他沒受傷。Bild（經 Goal）說是特種部隊制伏他並交給救護，Goal 寫行動在晚上 8 點結束，兩邊對結束方式的說法不同。",
           "source": "ESPN（AP）；Goal",
           "url": "https://www.espn.com/soccer/story/_/id/50810299",
           "when": "12 月 17 日",
           "place": "DE"
         },
         {
-          "headline": "City 主帥 Maresca：1 月不追任何球員",
-          "summary": "Manchester City 主帥 Maresca 說：「目前差不多一樣。我們不會因為一時的狀況去追球員。我們有計畫，現階段的計畫是 1 月不追任何球員、任何位置。」City 對 9 月的有罪裁決提出上訴，PA 說裁決預計下個月出來，上訴若被駁回，可能面臨重罰，包括降級。",
+          "headline": "City 主帥 Maresca：目前計畫是 1 月不追球員",
+          "summary": "Manchester City 主帥 Maresca 說：「目前差不多一樣。我們不會因為一時的狀況去追球員。我們有計畫，現階段的計畫是 1 月不追任何球員、任何位置。」City 對 9 月的有罪裁決提出上訴，PA 說裁決預計下個月出來，若裁決維持原判，可能面臨重罰，包括降級。",
           "source": "ESPN（PA）",
           "url": "https://www.espn.com/soccer/story/_/id/50817425",
           "when": "12 月 18 日",
@@ -419,7 +419,7 @@
     },
     {
       "type": "p",
-      "text": "女足下一場是 Copa de la Reina 16 強，客場打 Logroño United，西班牙時間 12 月 20 日週日 20:00，台灣是 12 月 21 日週一凌晨 3 點，官網稱這是她們年內最後一場。"
+      "text": "女足下一場是 Copa de la Reina 16 強，客場打 Logroño United，西班牙時間 12 月 20 日週日 20:00，台灣是 12 月 21 日週一凌晨 3 點，官網賽程上，這是她們年內最後一場。"
     }
   ],
   "sources": [
