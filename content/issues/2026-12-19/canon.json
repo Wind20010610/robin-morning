@@ -1,0 +1,352 @@
+{
+ "column": "canon",
+ "date": "2026-12-19",
+ "title": "有理由、有力氣、有辦法，哈姆雷特就是不動手",
+ "dek": "鬼魂要他報仇，他拖到第四幕，還說自己也不知道為什麼沒動手。這個說不清的空白，讓歌德、佛洛伊德、艾略特輪流替他填答案。",
+ "brief": "照艾略特的推測，莎士比亞接手老復仇故事時，拿掉了舊戲裡王子拖延的實際理由，演到第四幕，哈姆雷特自己都說不知道為什麼還沒動手。這個空白讓後人輪流填答案：歌德筆下的威廉說他是擔不起大事的好人，佛洛伊德說叔叔做了他小時候壓下去的願望。連罵它是「藝術上的失敗」的艾略特，也忍不住填了一次。",
+ "topic_key": "canon:hamlet",
+ "updated_at": "2026-12-19T02:16:00+08:00",
+ "form": "flow",
+ "voice": "critic",
+ "spoiler": "本文談到《哈姆雷特》的結局",
+ "disclaimer": null,
+ "hero": {
+  "id": "hero",
+  "kind": "illustration",
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Eug%C3%A8ne_Delacroix%2C_Hamlet_is_Tempted_to_Kill_the_King_%28Act_III%2C_Scene_III%29%2C_1834-1843%2C_NGA_58062.jpg/1280px-Eug%C3%A8ne_Delacroix%2C_Hamlet_is_Tempted_to_Kill_the_King_%28Act_III%2C_Scene_III%29%2C_1834-1843%2C_NGA_58062.jpg",
+  "width": 1280,
+  "height": 1969,
+  "alt": "黑白石版畫。左邊一個戴帽、穿長袍的男人跪在石柱前，低著頭，雙手合握；右邊一個穿緊身衣褲的年輕男人剛從敞開的門口跨進來，右手握著拔出一半的長劍，眼睛看向跪著的人。牆上掛著織錦，左下角簽著 Eug. Delacroix 1843，畫面下方印兩行法文。",
+  "caption": "德拉克洛瓦替《哈姆雷特》畫的石版畫第 VIII 號：第三幕第三景，國王克勞迪斯跪著禱告，哈姆雷特拔劍站在他背後，最後又把劍收了回去。畫下的法文是哈姆雷特的台詞：「他在禱告，我該把事情了結……可是想想，他在禱告，他會直接上天堂！」",
+  "credit": "Eugène Delacroix（歐仁・德拉克洛瓦），石版畫；美國國家藝廊（National Gallery of Art）Rosenwald Collection，1980.45.407；影像經 Wikimedia Commons",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix,_Hamlet_is_Tempted_to_Kill_the_King_(Act_III,_Scene_III),_1834-1843,_NGA_58062.jpg",
+  "made": "1834–1843（版上簽 1843）"
+ },
+ "body": [
+  {
+   "type": "p",
+   "text": "《哈姆雷特》為什麼是經典，兩句話講得完。**莎士比亞**接手一個早有人演過的復仇故事；照詩人兼評論家 **T・S・艾略特**的推測，他**把舊戲裡主角拖延的實際理由拿掉了**：王子有理由、有力氣、有辦法，演到第四幕，他自己說不知道為什麼還沒做。這個空白讓後來四百年的人輪流填進自己的答案，一齣戲就靠「一個人想不通」撐到今天。",
+   "tag": "詮釋"
+  },
+  {
+   "type": "facts",
+   "title": "作品資料",
+   "items": [
+    [
+     "劇名",
+     "《哈姆雷特》（Hamlet）"
+    ],
+    [
+     "作者",
+     "威廉・莎士比亞（William Shakespeare，1564–1616），英格蘭劇作家、詩人"
+    ],
+    [
+     "寫成",
+     "最可能在 1601 年；1602 年登記出版時註明「最近由宮內大臣劇團演出」（首演它的倫敦劇團）"
+    ],
+    [
+     "印本",
+     "最早 1603 年第一四開本（單齣戲的小冊子）；現代版本多以 1604 年第二四開本和 1623 年第一對開本（莎士比亞死後出的合集）為底"
+    ],
+    [
+     "故事",
+     "丹麥王子的父親遇害，叔叔克勞迪斯當上國王、娶了王后；父親的鬼魂現身，要王子報仇"
+    ],
+    [
+     "底本",
+     "丹麥學者薩克索 12 世紀記下的王子 Amleth 傳說、貝勒福雷 1570 年的法文改寫，以及一齣已經失傳的更早《哈姆雷特》"
+    ],
+    [
+     "篇幅",
+     "莎士比亞最長的一齣戲"
+    ]
+   ]
+  },
+  {
+   "type": "p",
+   "text": "這齣悲劇最可能在 1601 年寫成，故事很簡單：丹麥王子哈姆雷特的父親死了，叔叔克勞迪斯當上國王，還娶了王子的母親。父親的鬼魂現身，說自己是被弟弟毒死的，要兒子報仇。你可能沒看過這齣戲，但多半碰過它：「生存還是毀滅」就是它的台詞，迪士尼動畫《獅子王》的劇情也是從它借來的。Folger 莎士比亞圖書館說，它是莎士比亞「最受歡迎、也最令人困惑」的戲。"
+  },
+  {
+   "type": "p",
+   "text": "要看出拿掉了什麼，得先看舊故事。丹麥學者薩克索在 12 世紀記下的版本裡，至少王子 Amleth 為什麼裝瘋寫得清清楚楚：他怕自己太精明，叔叔會起疑，乾脆裝傻。莎士比亞動筆前，倫敦已經有一齣《哈姆雷特》，劇本失傳了；1596 年有人寫到，那齣戲的鬼魂像賣牡蠣的婦人一樣喊著「哈姆雷特，報仇」。"
+  },
+  {
+   "type": "p",
+   "text": "艾略特推測，舊戲裡的王子會拖，只因為國王身邊有衛兵；他裝瘋是為了躲過懷疑，而且成功了。他說莎士比亞的版本裡，拖延沒辦法再用「不得不」或「比較划算」來解釋，裝瘋反而讓國王起了疑心。難處從國王的衛兵身上，搬進了王子自己心裡。"
+  },
+  {
+   "type": "p",
+   "text": "哈姆雷特也給過理由，只是一次換一個。第二幕，他罵自己是頭驢，只會耍嘴皮；罵完又說，鬼魂可能是魔鬼假扮的，得先演一齣戲試探國王。第三幕他說，想太多會讓人變成懦夫，決心也被想得病懨懨的。頭圖畫的是接下來那一景：國王跪著禱告，他拔劍站在背後又收回去，理由是這時殺他，等於送他上天堂。到了第四幕，他在獨白裡，也就是一個人在台上對觀眾講心裡話的時候，連理由都不找了："
+  },
+  {
+   "type": "quote",
+   "text": "我不知道／為什麼我還活著，還在說「這件事得做」，／明明我有理由、有意志、有力氣、有辦法／去做。",
+   "original": "I do not know\nWhy yet I live to say this thing’s to do,\nSith I have cause, and will, and strength, and means\nTo do’t.",
+   "cite": "莎士比亞《哈姆雷特》第四幕第四景，哈姆雷特的獨白；本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "Folger 替這齣戲列的疑問裡就有這一條：既然他確定克勞迪斯是兇手，為什麼不動手？後來的人輪流回答。艾略特挖苦過，說歌德把哈姆雷特變成了自己小說裡的維特，柯勒律治把哈姆雷特變成了柯勒律治。"
+  },
+  {
+   "type": "p",
+   "text": "**歌德**是德國詩人，《浮士德》的作者。他在 1795 到 96 年出版的小說《威廉・麥斯特的學習時代》裡，讓主角威廉講解這齣戲。威廉抓住第一幕哈姆雷特那兩句「這世道脫了節；真倒楣，偏偏生下我來把它扳正」，然後說："
+  },
+  {
+   "type": "quote",
+   "text": "我覺得，這兩句話就是理解哈姆雷特一切舉動的鑰匙。我很清楚，莎士比亞要描寫的是：一件大事，壓在一個擔不起它的靈魂上。我看整齣戲都是照這個意思寫的。這裡是一棵橡樹，被種進一只珍貴的花瓶；那花瓶本來只該在懷裡養些可愛的花。樹根一長開，花瓶就碎了。",
+   "original": "In diesen Worten, dünkt mich, liegt der Schlüssel zu Hamlets ganzem Betragen, und mir ist deutlich, daß Shakespeare habe schildern wollen: eine große Tat auf eine Seele gelegt, die der Tat nicht gewachsen ist. Und in diesem Sinne find ich das Stück durchgängig gearbeitet. Hier wird ein Eichbaum in ein köstliches Gefäß gepflanzt, das nur liebliche Blumen in seinen Schoß hätte aufnehmen sollen; die Wurzeln dehnen aus, das Gefäß wird zernichtet.",
+   "cite": "歌德《威廉・麥斯特的學習時代》（1795–96）第四卷第十三章，小說主角威廉的話；「這兩句話」指第一幕第五景「時代脫了節」那兩句；本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "英國詩人、評論家柯勒律治在 1827 年的談話裡說，哈姆雷特不缺勇氣、本事、意志，也不缺機會，只是每件事都讓他想個不停。說完他還補一句：「容我這麼說，我自己身上也有一點哈姆雷特。」"
+  },
+  {
+   "type": "figure",
+   "id": "f1",
+   "kind": "document",
+   "src": "https://upload.wikimedia.org/wikipedia/commons/0/06/Die_Traumdeutung_%28Congress_scan%29.jpg",
+   "width": 608,
+   "height": 970,
+   "alt": "泛黃的書名頁，上方大字 DIE TRAUMDEUTUNG，下面是 VON DR. SIGM. FREUD，中間一行斜體拉丁文，底部印著 LEIPZIG UND WIEN. FRANZ DEUTICKE. 1900.",
+   "caption": "佛洛伊德《夢的解析》初版書名頁，萊比錫與維也納的 Franz Deuticke 出版，書上印 1900 年。談哈姆雷特為什麼拖延的那段，在這一版第 183 頁的註腳裡。",
+   "credit": "影像出處：美國國會圖書館佛洛伊德特展（經 Wikimedia Commons）",
+   "license": "Public domain",
+   "license_url": "",
+   "source_url": "https://commons.wikimedia.org/wiki/File:Die_Traumdeutung_(Congress_scan).jpg",
+   "made": "1900"
+  },
+  {
+   "type": "p",
+   "text": "**佛洛伊德**是奧地利醫師，精神分析的創始人。他 1900 年出版《夢的解析》，美國國會圖書館說，精神分析就從這本書開始。本欄 11 月 30 日講《伊底帕斯王》引過這本書，那段後面緊接著有個註腳談哈姆雷特："
+  },
+  {
+   "type": "quote",
+   "text": "這齣戲建立在哈姆雷特遲遲不去完成交給他的復仇任務上；這份遲疑的理由或動機是什麼，劇本沒有坦白交代，五花八門的解讀也都沒能說出來。",
+   "original": "Das Stück ist auf die Zögerung Hamlet's gebaut, die ihm zugetheilte Aufgabe der Rache zu erfüllen; welches die Gründe oder Motive dieser Zögerung sind, gesteht der Text nicht ein; die vielfältigsten Deutungsversuche haben es nicht anzugeben vermocht.",
+   "cite": "佛洛伊德《夢的解析》，1900 年初版第 183 頁註腳；本文自譯"
+  },
+  {
+   "type": "p",
+   "text": "他說歌德那派「想太多」的講法站不住，哈姆雷特一激動，照樣會出手殺人。佛洛伊德認為，小孩會依戀母親、敵視父親，長大後這些念頭被壓了下去。他的答案是：叔叔除掉父親、在母親身邊取代了父親，等於把哈姆雷特小時候被壓下去的願望做給他看，所以他什麼都做得到，就是對叔叔下不了手。同一個註腳裡他還說，觀眾對主角的性格一直摸不清，這齣戲照樣有壓倒性的效果。"
+  },
+  {
+   "type": "p",
+   "text": "最不買帳的是艾略特。他 1920 年在評論集《聖林》裡說，這齣戲「肯定是藝術上的失敗」，因為哈姆雷特被一種說不出來的情緒支配，那情緒比戲裡發生的事還大。他還說，恐怕有更多人是因為覺得它有趣，才認定它是藝術品，而不是因為它是藝術品才覺得有趣；它是「文學界的《蒙娜麗莎》」。"
+  },
+  {
+   "type": "p",
+   "text": "這個理由很有力，我還是站在原來那邊。艾略特挑的毛病，正是這齣戲撐了四百年的地方：主角說不清楚，看戲的人就忍不住替他說。艾略特自己也沒忍住，在同一篇文章裡下了診斷：哈姆雷特的厭惡來自母親，母親卻撐不起那麼大的厭惡。罵它失敗的人，也替他填了一次。",
+   "tag": "詮釋"
+  },
+  {
+   "type": "timeline",
+   "title": "一個復仇故事，四百年的解讀",
+   "items": [
+    {
+     "when": "12 世紀",
+     "label": "薩克索記下 Amleth 傳說",
+     "note": "丹麥學者薩克索寫進《丹麥人的事蹟》，1514 年付印"
+    },
+    {
+     "when": "1570 年",
+     "label": "貝勒福雷法文改寫",
+     "note": "收進《悲劇故事集》，加上王后與小叔通姦"
+    },
+    {
+     "when": "1589 年",
+     "label": "納許提到「整本整本的哈姆雷特」",
+     "note": "一般讀成當時倫敦已有這齣戲；劇本失傳，一般認為作者是基德"
+    },
+    {
+     "when": "1596 年",
+     "label": "舊戲的鬼魂喊「哈姆雷特，報仇」",
+     "note": "洛吉形容那鬼魂在劇場裡叫得像賣牡蠣的婦人"
+    },
+    {
+     "when": "1601 年",
+     "label": "莎士比亞版最可能寫成",
+     "note": "1603 年第一次印行"
+    },
+    {
+     "when": "1795–96",
+     "label": "歌德的小說",
+     "note": "《威廉・麥斯特的學習時代》：一件大事壓在擔不起的靈魂上"
+    },
+    {
+     "when": "1827.6.24",
+     "label": "柯勒律治",
+     "note": "「我自己身上也有一點哈姆雷特」"
+    },
+    {
+     "when": "1900 年",
+     "label": "佛洛伊德《夢的解析》",
+     "note": "拿哈姆雷特的拖延對照伊底帕斯"
+    },
+    {
+     "when": "1920 年",
+     "label": "艾略特《聖林》",
+     "note": "說這齣戲是「藝術上的失敗」，也是文學界的《蒙娜麗莎》"
+    },
+    {
+     "when": "1966 年",
+     "label": "史塔佩《羅森克蘭茲與吉爾登斯坦死了》首演",
+     "note": "主角是《哈姆雷特》裡兩個被送去送死的朝臣"
+    }
+   ]
+  },
+  {
+   "type": "spoiler",
+   "text": "以下談到《哈姆雷特》的結局"
+  },
+  {
+   "type": "p",
+   "text": "國王要到全劇最後一景才死。柯勒律治同一段話裡，補那句玩笑之前，還說整齣戲裡看起來最講道理的哈姆雷特，最後是被純粹的意外推著，才達成了目的。哈姆雷特臨死前的最後一句是：「其餘的，是沉默。」"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Hamlet",
+   "publisher": "Folger Shakespeare Library",
+   "date": "",
+   "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/",
+   "note": "介紹頁首段「most popular, and most puzzling」、revenge tragedy、四個疑問（含 why does he not act?）、「Shakespeare’s longest play」；版本段 Q1 1603、Q2 1604、F1 1623"
+  },
+  {
+   "title": "Hamlet, Act 4, scene 4",
+   "publisher": "Folger Shakespeare Library（The Folger Shakespeare 線上版）",
+   "date": "",
+   "url": "https://www.folger.edu/explore/shakespeares-works/hamlet/read/4/4/",
+   "note": "核對「I do not know / Why yet I live to say “This thing’s to do,”」與場景提要"
+  },
+  {
+   "title": "Hamlet",
+   "publisher": "Project Gutenberg（eBook #1524）",
+   "date": "1998-11-01",
+   "url": "https://www.gutenberg.org/ebooks/1524",
+   "note": "劇本全文：1.5 Remember me、The time is out of joint；2.2 rogue and peasant slave、unpack my heart with words、May be the devil、The play’s the thing；3.1 To be, or not to be、pale cast of thought；3.3 Now might I do it pat、hire and salary；4.4 I do not know / Why yet I live；5.2 The rest is silence"
+  },
+  {
+   "title": "Dates and sources",
+   "publisher": "Royal Shakespeare Company",
+   "date": "",
+   "url": "https://www.rsc.org.uk/hamlet/about-the-play/dates-and-sources",
+   "note": "1602 年出版登記、童伶劇團的時事指涉與 1601 年寫成；失傳的早期《哈姆雷特》與基德；薩克索 12 世紀、1514 付印；貝勒福雷 1570 與通姦情節；psychologically-acute 評語"
+  },
+  {
+   "title": "Hamlet",
+   "publisher": "Lost Plays Database（Folger Shakespeare Library）",
+   "date": "",
+   "url": "https://lostplays.folger.edu/Hamlet",
+   "note": "失傳的 Ur-Hamlet：納許 1589、韓斯洛帳本 1594 年 6 月 9 日紐因頓、洛吉 1596「Hamlet, reuenge」；學者對基德作者說的贊成與反對"
+  },
+  {
+   "title": "The Danish History, Books I-IX（Saxo Grammaticus 著，Oliver Elton 譯）",
+   "publisher": "Project Gutenberg（eBook #1150）",
+   "date": "2006-02-11",
+   "url": "https://www.gutenberg.org/ebooks/1150",
+   "note": "第三卷 Horwendil、Feng 與 Amleth：Feng 公開為弒兄辯解；Amleth 怕叔叔起疑而裝傻"
+  },
+  {
+   "title": "Wilhelm Meisters Lehrjahre — Band 4",
+   "publisher": "Project Gutenberg（eBook #2338）",
+   "date": "2000-09-01",
+   "url": "https://www.gutenberg.org/ebooks/2338",
+   "note": "歌德德文原文，第四卷第十三章 Wilhelm 談 Hamlet：「eine große Tat auf eine Seele gelegt」與橡樹、花瓶的比喻"
+  },
+  {
+   "title": "Wilhelm Meister's Apprenticeship and Travels, Vol. I（Thomas Carlyle 譯）",
+   "publisher": "Project Gutenberg（eBook #36483）",
+   "date": "2011-06-20",
+   "url": "https://www.gutenberg.org/ebooks/36483",
+   "note": "第四卷第十三章英譯，用來核對德文引文的意思"
+  },
+  {
+   "title": "Goethe's Literary Essays（J. E. Spingarn 編，1921）",
+   "publisher": "Project Gutenberg（eBook #76103）",
+   "date": "2025-05-16",
+   "url": "https://www.gutenberg.org/ebooks/76103",
+   "note": "書目列「1795-96. Wilhelm Meister’s Lehrjahre」；卷首轉引施萊格爾評語"
+  },
+  {
+   "title": "Specimens of the Table Talk of Samuel Taylor Coleridge",
+   "publisher": "Project Gutenberg（eBook #8489）",
+   "date": "2005-07-01",
+   "url": "https://www.gutenberg.org/ebooks/8489",
+   "note": "1827 年 6 月 24 日：Hamlet's character is the prevalence of the abstracting and generalizing habit……I have a smack of Hamlet myself（Gutenberg 本作「should he impelled」，應為 be）"
+  },
+  {
+   "title": "Die Traumdeutung（Sigmund Freud，初版）",
+   "publisher": "Franz Deuticke（Leipzig und Wien），掃描本經 Internet Archive",
+   "date": "1900",
+   "url": "https://archive.org/details/Freud_1900_Die_Traumdeutung_k",
+   "note": "第五章第 183 頁註腳〈Zur Deutung des „Hamlet“〉：Zögerung、gesteht der Text nicht ein、durch Goethe begründeten Auffassung、Hamlet kann alles, nur nicht……（OCR 全文核對，明顯 OCR 錯字依上下文校正）"
+  },
+  {
+   "title": "The Interpretation of Dreams（A. A. Brill 譯，1913）",
+   "publisher": "Project Gutenberg（eBook #66048）",
+   "date": "2021-08-12",
+   "url": "https://www.gutenberg.org/ebooks/66048",
+   "note": "註腳 CD 英譯，核對德文；第三版序「When I wrote it in 1899」"
+  },
+  {
+   "title": "The Individual: Theory（Sigmund Freud: Conflict & Culture 展）",
+   "publisher": "Library of Congress",
+   "date": "",
+   "url": "https://www.loc.gov/exhibits/freud/freud02a.html",
+   "note": "Die Traumdeutung, Leipzig and Vienna: 1900；「marks the beginning of psychoanalysis」"
+  },
+  {
+   "title": "The Sacred Wood: Essays on Poetry and Criticism（T. S. Eliot，Methuen 1920）",
+   "publisher": "Project Gutenberg（eBook #57795）",
+   "date": "2018-08-28",
+   "url": "https://www.gutenberg.org/ebooks/57795",
+   "note": "〈Hamlet and His Problems〉：Goethe made of Hamlet a Werther、Coleridge made of Hamlet a Coleridge；舊戲的拖延出於國王有衛兵；artistic failure；Mona Lisa of literature；objective correlative"
+  },
+  {
+   "title": "Dramaturg's Notes: Rosencrantz and Guildenstern Are Dead",
+   "publisher": "Folger Shakespeare Library（The Folger Spotlight，Michele Osherow 撰）",
+   "date": "2015-06-17",
+   "url": "https://www.folger.edu/blogs/folger-spotlight/dramaturgs-notes-rosencrantz-and-guildenstern-are-dead/",
+   "note": "朋友建議史塔佩寫那兩個朝臣；1966 年首演；隔年老維克劇院"
+  },
+  {
+   "title": "The Lion King Shakespeare: From Hamlet to Hal and Falstaff in Henry IV",
+   "publisher": "Folger Shakespeare Library（Shakespeare & Beyond，Austin Tichenor 撰）",
+   "date": "2019-07-26",
+   "url": "https://www.folger.edu/blogs/shakespeare-and-beyond/lion-king-shakespeare-hamlet-hal-falstaff-henry-iv/",
+   "note": "動畫《獅子王》創作者 made no secret of their plot’s debt to Hamlet；原構想 Bambi in Africa"
+  },
+  {
+   "title": "William Shakespeare Biography",
+   "publisher": "Shakespeare Birthplace Trust",
+   "date": "",
+   "url": "https://www.shakespeare.org.uk/explore-shakespeare/shakespedia/william-shakespeare/william-shakespeare-biography/",
+   "note": "1564 年生於斯特拉福；父親 1601 年過世；1616 年 4 月 23 日在斯特拉福過世，52 歲；兒子 Hamnet 11 歲過世"
+  },
+  {
+   "title": "Shakespeare Birthplace Trust welcomes the release of new ‘Hamnet’ film",
+   "publisher": "Shakespeare Birthplace Trust",
+   "date": "2025-11-27",
+   "url": "https://www.shakespeare.org.uk/about-us/news-media/press-releases/shakespeare-birthplace-trust-welcomes-the-release-of-new-hamnet-film/",
+   "note": "趙婷導演《Hamnet》，改編自 Maggie O’Farrell 小說；Hamnet 11 歲過世，1596 年 8 月 11 日葬於斯特拉福聖三一教堂墓園"
+  },
+  {
+   "title": "File:Eugène Delacroix, Hamlet is Tempted to Kill the King (Act III, Scene III), 1834-1843, NGA 58062.jpg",
+   "publisher": "Wikimedia Commons（National Gallery of Art 捐贈影像）",
+   "date": "",
+   "url": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Delacroix,_Hamlet_is_Tempted_to_Kill_the_King_(Act_III,_Scene_III),_1834-1843,_NGA_58062.jpg",
+   "note": "頭圖：石版畫，1834/1843，NGA 1980.45.407，Rosenwald Collection，CC0；版上法文與簽名從影像讀出"
+  },
+  {
+   "title": "File:Die Traumdeutung (Congress scan).jpg",
+   "publisher": "Wikimedia Commons",
+   "date": "",
+   "url": "https://commons.wikimedia.org/wiki/File:Die_Traumdeutung_(Congress_scan).jpg",
+   "note": "正文圖：初版書名頁，影像來自國會圖書館佛洛伊德特展；Commons 描述寫 1899，書頁上印 1900"
+  }
+ ]
+}
