@@ -770,10 +770,10 @@
    "status": "success"
   },
   {
-   "at": "2026-12-19T16:03:27+08:00",
+   "at": "2026-12-19T16:07+08:00",
    "shift": "serial",
-   "usd": 4.0,
-   "status": "pending"
+   "usd": 1.247,
+   "status": "success"
   }
  ]
 }
