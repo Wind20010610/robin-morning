@@ -774,6 +774,12 @@
    "shift": "serial",
    "usd": 1.247,
    "status": "success"
+  },
+  {
+   "at": "2026-12-19T17:33:52+08:00",
+   "shift": "reserve",
+   "usd": 10.0,
+   "status": "pending"
   }
  ]
 }
